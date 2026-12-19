@@ -75,7 +75,7 @@ def sanitize_md(raw: str) -> str:
     for ln in txt.splitlines():
         s = ln.strip()
         if not started:
-            if not s or s.startswith(("Loaded cached", "Update successful", "Authenticated with", "Connecting to MCP", "ℹ")):
+            if not s or s.startswith(("Loaded cached", "Update successful", "Authenticated with", "Connecting to MCP", "YOLO mode", "Approval mode", "ℹ")):
                 continue
             started = True
         out_lines.append(ln)
@@ -204,6 +204,11 @@ def setup_workspace_mcp(work_base: Path):
     if not ae_link.exists():
         shutil.copytree(AUDIT_ROOT / "catalog", ae_link / "catalog", dirs_exist_ok=True)
     mcp_cfg = {
+        "security": {
+            "folderTrust": {
+                "enabled": False
+            }
+        },
         "mcpServers": {
             "metarang-polyrepo-mcp": {
                 "command": "node",
@@ -212,26 +217,44 @@ def setup_workspace_mcp(work_base: Path):
                 "timeout": 30000,
                 "trust": True,
             }
-        }
+        },
+    }
+    trusted_map = {
+        str(work_base.resolve()): "TRUST_FOLDER",
+        str(AUDIT_ROOT.resolve()): "TRUST_FOLDER",
     }
     for gdir in [work_base / ".gemini", Path.home() / ".gemini"]:
         gdir.mkdir(parents=True, exist_ok=True)
         (gdir / "settings.json").write_text(json.dumps(mcp_cfg, indent=2) + "\n", encoding="utf-8")
+        (gdir / "trustedFolders.json").write_text(json.dumps(trusted_map, indent=2) + "\n", encoding="utf-8")
 
 
-def has_yolo_flag() -> bool:
+def detect_cli_flags() -> tuple[bool, bool]:
     h = subprocess.run(["gemini", "--help"], capture_output=True, encoding="utf-8", errors="replace", check=False)
-    return "--yolo" in ((h.stdout or "") + (h.stderr or ""))
+    htxt = (h.stdout or "") + (h.stderr or "")
+    return ("--yolo" in htxt), ("--skip-trust" in htxt)
 
 
-def invoke_gemini(prompt_text: str, use_yolo: bool, work_base: Path) -> str:
+def invoke_gemini(prompt_text: str, use_yolo: bool, use_skip_trust: bool, work_base: Path) -> str:
     instruction = "Output ONLY the requested clean GitHub-Flavored Markdown document with zero conversational intro or outro."
-    cmd = ["gemini", "--yolo", "-p", instruction] if use_yolo else ["gemini", "-p", instruction]
+    if use_yolo and use_skip_trust:
+        cmd = ["gemini", "--skip-trust", "--yolo", "-p", instruction]
+    elif use_skip_trust:
+        cmd = ["gemini", "--skip-trust", "-p", instruction]
+    elif use_yolo:
+        cmd = ["gemini", "--yolo", "-p", instruction]
+    else:
+        cmd = ["gemini", "-p", instruction]
+
+    cli_env = {k: v for k, v in os.environ.items() if k != "GOOGLE_API_KEY"}
+    cli_env["GEMINI_CLI_TRUST_WORKSPACE"] = "true"
+
     last_err = ""
     for attempt in range(1, 4):
         res = subprocess.run(
             cmd,
             cwd=str(work_base),
+            env=cli_env,
             input=prompt_text,
             capture_output=True,
             encoding="utf-8",
@@ -239,6 +262,19 @@ def invoke_gemini(prompt_text: str, use_yolo: bool, work_base: Path) -> str:
             timeout=420,
             check=False,
         )
+        if res.returncode == 55 and "--skip-trust" not in cmd:
+            cmd = ["gemini", "--skip-trust", "-p", instruction]
+            res = subprocess.run(
+                cmd,
+                cwd=str(work_base),
+                env=cli_env,
+                input=prompt_text,
+                capture_output=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=420,
+                check=False,
+            )
         cleaned = sanitize_md(res.stdout)
         if res.returncode == 0 and len(cleaned) >= 350:
             return cleaned
@@ -248,7 +284,7 @@ def invoke_gemini(prompt_text: str, use_yolo: bool, work_base: Path) -> str:
     raise RuntimeError(f"Gemini CLI failed after 3 attempts: {last_err}")
 
 
-def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, use_yolo: bool, stage_id: str, work_base: Path, bundle_out: Path):
+def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, use_yolo: bool, use_skip_trust: bool, stage_id: str, work_base: Path, bundle_out: Path):
     if not SAFE_SLUG_RE.match(slug) or slug not in catalog.get("repositories", {}):
         raise ValueError(f"Invalid or unregistered repository slug: {slug}")
     pack = catalog["repositories"][slug]
@@ -299,7 +335,7 @@ def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, use_yolo: bool
         "REAL SOURCE CODE EXCERPTS:",
         ast_scan["prioritized_source_excerpts"],
     ])
-    forensic_dossier_md = invoke_gemini(forensic_prompt, use_yolo, work_base)
+    forensic_dossier_md = invoke_gemini(forensic_prompt, use_yolo, use_skip_trust, work_base)
     print(f"  [PASS 1/8 FORENSIC DOSSIER GENERATED] {len(forensic_dossier_md):,} chars (EN + FA)", flush=True)
 
     # Vault 1: `audit-engine`
@@ -379,7 +415,7 @@ def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, use_yolo: bool
         f"EXISTING `{root_rel}` ON `main`:",
         orig_rm,
     ])
-    en_body = invoke_gemini(en_prompt, use_yolo, work_base)
+    en_body = invoke_gemini(en_prompt, use_yolo, use_skip_trust, work_base)
     hdr_en = build_header(slug, tx["primary_stack_detected"], root_rel, "en-US")
     full_en = hdr_en + "\n\n" + en_body + "\n"
 
@@ -404,7 +440,7 @@ def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, use_yolo: bool
             "SOURCE ENGLISH README BODY:",
             en_body,
         ])
-        tr_body = invoke_gemini(tr_prompt, use_yolo, work_base)
+        tr_body = invoke_gemini(tr_prompt, use_yolo, use_skip_trust, work_base)
         hdr_loc = build_header(slug, tx["primary_stack_detected"], root_rel, bcp47)
         wrapped = f'{hdr_loc}\n\n<div dir="{direction}" lang="{bcp47}">\n\n{tr_body}\n\n</div>\n'
         (t_out / "docs" / "i18n").mkdir(parents=True, exist_ok=True)
@@ -421,11 +457,11 @@ def main():
     catalog = json.loads((AUDIT_ROOT / "catalog" / "index-40-repos.json").read_text(encoding="utf-8"))
     work_base, bundle_out = get_work_dirs()
     setup_workspace_mcp(work_base)
-    use_yolo = has_yolo_flag()
+    use_yolo, use_skip_trust = detect_cli_flags()
 
     repos = [r.strip() for r in args.repos_csv.split(",") if r.strip()]
     for slug in repos:
-        process_one_repo_forensic_and_7lang(slug, catalog, use_yolo, args.stage_id, work_base, bundle_out)
+        process_one_repo_forensic_and_7lang(slug, catalog, use_yolo, use_skip_trust, args.stage_id, work_base, bundle_out)
 
 
 if __name__ == "__main__":
