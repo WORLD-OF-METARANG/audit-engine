@@ -1,0 +1,84 @@
+name: Cloud Gemini CLI + MCP 7-Language Deep README Generator
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_mode:
+        description: "Execution scope: pilot (single repo), wave1, wave2, or wave3"
+        required: true
+        default: "pilot"
+      repo_slug:
+        description: "Single repository slug when target_mode=pilot (e.g. shared-sdk)"
+        required: false
+        default: "shared-sdk"
+
+permissions:
+  contents: write
+
+jobs:
+  deep-gemini-mcp-sync:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    if: ${{ github.event.inputs.target_mode != 'pilot' || matrix.shard == 0 }}
+    steps:
+      - name: Mint Cross-Repo Governance App Token
+        id: app-token
+        continue-on-error: true
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc
+        with:
+          app-id: ${{ secrets.GOVERNANCE_APP_ID }}
+          private-key: ${{ secrets.GOVERNANCE_APP_PRIVATE_KEY }}
+          owner: WORLD-OF-METARANG
+
+      - name: Checkout audit-engine (40-Repo Catalog & Polyrepo MCP Server)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+
+      - name: Install Official Gemini CLI (@google/gemini-cli)
+        run: npm install -g @google/gemini-cli
+
+      - name: Run Deep Gemini CLI + Polyrepo MCP 7-Language Generator (No Auto-Merge)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CROSS_REPO_TOKEN: ${{ steps.app-token.outputs.token }}
+          METARANG_BUNDLE_OUT: /tmp/metarang-generated-readmes
+        run: |
+          TOTAL_SHARDS=4
+          if [ "${{ github.event.inputs.target_mode }}" = "pilot" ]; then
+            TOTAL_SHARDS=1
+          fi
+          python engine/cloud_gemini_7lang_worker.py \
+            --mode "${{ github.event.inputs.target_mode }}" \
+            --repo "${{ github.event.inputs.repo_slug }}" \
+            --shard "${{ matrix.shard }}" \
+            --total-shards "$TOTAL_SHARDS"
+
+      - name: Save Fallback Bundle to Staging Branch if Cross-Repo Push Deferred
+        run: |
+          if [ -d /tmp/metarang-generated-readmes ]; then
+            NEEDS_CACHE=0
+            for d in /tmp/metarang-generated-readmes/*; do
+              if [ -d "$d" ] && [ ! -f "$d/_PUSHED_BY_CLOUD" ]; then
+                NEEDS_CACHE=1
+              fi
+            done
+            if [ "$NEEDS_CACHE" = "1" ]; then
+              BNAME="bot/readme-bundle-shard-${{ matrix.shard }}"
+              git checkout -B "$BNAME"
+              mkdir -p _cloud_bundles
+              cp -r /tmp/metarang-generated-readmes/* _cloud_bundles/
+              git config user.name "world-of-metarang-governance-app[bot]"
+              git config user.email "6097802+world-of-metarang-governance-app[bot]@users.noreply.github.com"
+              git add _cloud_bundles
+              git commit -m "chore(readme-bundle): cache generated 7-lang bundle shard ${{ matrix.shard }}" || true
+              git push -u origin "$BNAME" --force
+            fi
+          fi
