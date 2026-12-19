@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="20" role="img" aria-label="task-hub: 95% | AUDIT-v2026.12.19-R2">
+  <clipPath id="r"><rect width="270" height="20" rx="3" fill="#fff"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="72" height="20" fill="#24292f"/>
+    <rect x="72" width="198" height="20" fill="#2ea44f"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text x="36" y="14">task-hub</text>
+    <text x="171" y="14" font-weight="bold">95% | AUDIT-v2026.12.19-R2</text>
+  </g>
+</svg>

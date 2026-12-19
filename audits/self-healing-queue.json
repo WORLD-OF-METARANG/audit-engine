@@ -1,0 +1,81 @@
+{
+  "schema_version": "2.1.0",
+  "policy": "ISSUE_FIRST_ANTI_DOMINO_CIRCUIT_BREAKER",
+  "max_attempts_per_fingerprint_24h": 2,
+  "infra_audit_bale_group_id": "6129972728",
+  "items": [
+    {
+      "fingerprint": "f02b-titles-67-102",
+      "repo": "task-hub",
+      "task_uid": "MR-AUDIT-02-REPO-BOOTSTRAP",
+      "healed_queue_rows": 42,
+      "healed_live_discussions": 74,
+      "attempts": 1,
+      "state": "SELF_HEALED_VERIFIED",
+      "healed_at": "2026-12-19T09:42:27Z"
+    },
+    {
+      "fingerprint": "rem08-uniswap-v3",
+      "repo": "defi-uniswap-liquidity",
+      "task_uid": "MR-AUDIT-REM-08",
+      "pr_number": 7,
+      "attempts": 1,
+      "state": "SELF_HEALED_VERIFIED",
+      "healed_at": "2026-12-19T09:42:27Z"
+    },
+    {
+      "fingerprint": "rem02-core-ms",
+      "repo": "core-microservices",
+      "task_uid": "MR-AUDIT-REM-02",
+      "pr_number": 246,
+      "attempts": 1,
+      "state": "HALTED_BY_PREEXISTING_SECURITY_GATE",
+      "note": "Pre-existing SAST/deps findings surfaced by security-gate"
+    },
+    {
+      "fingerprint": "rem05-repo-topo",
+      "repo": "repo-topology",
+      "task_uid": "MR-AUDIT-REM-05",
+      "pr_number": 5,
+      "attempts": 1,
+      "state": "HALTED_BY_PREEXISTING_SECURITY_GATE",
+      "note": "Pre-existing SAST findings in legacy topology scripts"
+    },
+    {
+      "fingerprint": "rem07-world3d-srv",
+      "repo": "world-3d-server",
+      "task_uid": "MR-AUDIT-REM-07",
+      "pr_number": 15,
+      "attempts": 1,
+      "state": "HALTED_BY_PREEXISTING_SECURITY_GATE",
+      "note": "Pre-existing scan-sast & scan-deps findings in server/"
+    },
+    {
+      "fingerprint": "rem08-token-psd",
+      "repo": "token-psd",
+      "task_uid": "MR-AUDIT-REM-08",
+      "pr_number": 9,
+      "attempts": 1,
+      "state": "HALTED_BY_PREEXISTING_SECURITY_GATE",
+      "note": "Pre-existing stack-security Solidity static finding"
+    },
+    {
+      "fingerprint": "rem08-citizen-lvl",
+      "repo": "contracts-citizen-levels",
+      "task_uid": "MR-AUDIT-REM-08",
+      "pr_number": 47,
+      "attempts": 1,
+      "state": "HALTED_BY_PREEXISTING_SECURITY_GATE",
+      "note": "Pre-existing stack-security Solidity static finding"
+    },
+    {
+      "fingerprint": "rem08-sov-assets",
+      "repo": "contracts-sovereign-assets",
+      "task_uid": "MR-AUDIT-REM-08",
+      "pr_number": 56,
+      "attempts": 1,
+      "state": "HALTED_BY_PREEXISTING_SECURITY_GATE",
+      "note": "Pre-existing scan-sast finding"
+    }
+  ]
+}

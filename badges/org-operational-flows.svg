@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="203" height="20" role="img" aria-label="8 Operational Flows: 100%">
+  <clipPath id="r"><rect width="203" height="20" rx="3" fill="#fff"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="149" height="20" fill="#24292f"/>
+    <rect x="149" width="54" height="20" fill="#2ea44f"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text x="74" y="14">8 Operational Flows</text>
+    <text x="176" y="14" font-weight="bold">100%</text>
+  </g>
+</svg>
