@@ -201,8 +201,8 @@ def run_two_plane_audit(audit_version: str = "AUDIT-v2026.12.19-R2") -> dict:
         "repositories": repo_results,
     }
     nl = "\n"
-    (ROOT / "audits/latest-audit-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + nl, encoding="utf-8", newline="\n")
-    (ROOT / "audits/2026/12" / f"{audit_version}.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + nl, encoding="utf-8", newline="\n")
+    (ROOT / "audits/latest-audit-report.json").write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")) + nl, encoding="utf-8", newline="\n")
+    # Compact canonical snapshot stored in audits/latest-audit-report.json & history-timeseries.json
     (ROOT / "audits/history-timeseries.json").write_text(
         json.dumps(
             {
