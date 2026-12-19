@@ -1,0 +1,304 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage1-devops",
+  "generated_at": "2026-12-19T19:15:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "93f32ecd9cf7c13e5a7d37aa5fb3f4644f636375",
+  "metadata": {
+    "repo_id": "REPO-040",
+    "operational_alias_id": "REPO-040",
+    "repo_slug": "audit-engine",
+    "full_name": "WORLD-OF-METARANG/audit-engine",
+    "license": "AGPL-3.0-only",
+    "science_branch": "devops-cybersecurity",
+    "execution_plane": "AI-Governance-Specs",
+    "dna_deployment_plane": "declarative-schema-or-ci",
+    "criticality_tier": "Tier-0-Constitutional",
+    "audit_readiness_pct": 87,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "atomic_lock_peers": [
+      "ci-actions",
+      "github-bale-router",
+      "repo-topology",
+      "code-graph",
+      "executive-specs",
+      "metarang-media",
+      "task-hub"
+    ],
+    "consumed_domains": [
+      "world.metarang.com"
+    ],
+    "primary_stack_detected": ".md(10), .py(9), .json(4), .yml(2)",
+    "ci_workflows": [
+      "cyclic-audit-loop.yml",
+      "metarang-core.yml"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 47,
+    "committed_pyc_binaries": 9,
+    "source_and_workflow_loc": 1371,
+    "test_file_count": 2,
+    "test_case_count": 3,
+    "test_loc": 46,
+    "total_code_loc": 1417,
+    "exported_symbol_count": 71,
+    "runtime_dependencies": {
+      "python": "3.12+ (stdlib only)",
+      "node": "20+ (stdlib ESM for MCP server)"
+    },
+    "dev_dependencies": {
+      "unittest": "Python stdlib",
+      "@google/gemini-cli": "unpinned in cloud-gemini-7lang-readme-sync.yml (finding SEC-AE-01)"
+    },
+    "modules": [
+      {
+        "path": ".github/workflows/cloud-gemini-7lang-readme-sync.yml",
+        "loc": 75,
+        "kind": "workflow",
+        "exports": [
+          "Cloud Gemini CLI + MCP Staged Deep Forensic & 7-Lang Pipeline"
+        ]
+      },
+      {
+        "path": ".github/workflows/cyclic-audit-loop.yml",
+        "loc": 26,
+        "kind": "workflow",
+        "exports": [
+          "Cyclic Two-Plane Polyrepo & Operational Flow Audit Loop"
+        ]
+      },
+      {
+        "path": ".github/workflows/metarang-core.yml",
+        "loc": 60,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Unified Governance & CI"
+        ]
+      },
+      {
+        "path": "engine/__init__.py",
+        "loc": 0,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "engine/badge_generator.py",
+        "loc": 43,
+        "kind": "python",
+        "exports": [
+          "render_flat_svg_badge",
+          "generate_all_badges"
+        ]
+      },
+      {
+        "path": "engine/cloud_gemini_7lang_worker.py",
+        "loc": 548,
+        "kind": "python",
+        "exports": [
+          "AUDIT_ROOT",
+          "SAFE_SLUG_RE",
+          "GEMINI_API_BASE",
+          "MODEL_CASCADE",
+          "AUDIT_VERSION_R3",
+          "HEADER_START",
+          "HEADER_END",
+          "SKIP_DIRS",
+          "CODE_EXTS",
+          "FUNC_PATTERNS",
+          "IMPORT_PATTERNS",
+          "LOCALES_7",
+          "get_work_dirs",
+          "sanitize_md",
+          "query_local_mcp_context",
+          "harvest_deep_source_forensics",
+          "build_header",
+          "setup_workspace_mcp",
+          "detect_cli_flags",
+          "call_gemini_rest_fallback",
+          "invoke_gemini",
+          "process_one_repo_forensic_and_7lang",
+          "main"
+        ]
+      },
+      {
+        "path": "engine/evidence_pack_builder.py",
+        "loc": 13,
+        "kind": "python",
+        "exports": [
+          "ROOT",
+          "CATALOG_FP",
+          "load_40_repo_catalog"
+        ]
+      },
+      {
+        "path": "engine/operational_flow_probes.py",
+        "loc": 119,
+        "kind": "python",
+        "exports": [
+          "INFRA_AUDIT_BALE_GROUP_ID",
+          "FLOW_WEIGHTS",
+          "PERSIAN_CHAR_RE",
+          "BOILERPLATE_EN_RE",
+          "USER_AGENT",
+          "GOV_WORKER_URL",
+          "check_bilingual_title_defects",
+          "_http_json",
+          "run_eight_operational_flow_probes"
+        ]
+      },
+      {
+        "path": "engine/readme_7lang_synchronizer.py",
+        "loc": 43,
+        "kind": "python",
+        "exports": [
+          "FALLBACK_LOCALES",
+          "load_dynamic_locales",
+          "build_audit_header_block"
+        ]
+      },
+      {
+        "path": "engine/self_healing_orchestrator.py",
+        "loc": 58,
+        "kind": "python",
+        "exports": [
+          "INFRA_AUDIT_BALE_GROUP_ID",
+          "MAX_ATTEMPTS_PER_24H",
+          "SELF_HEAL_COMMIT_PREFIX",
+          "compute_fault_fingerprint",
+          "evaluate_repair_eligibility",
+          "evaluate_blast_radius_gate"
+        ]
+      },
+      {
+        "path": "engine/ten_layer_auditor.py",
+        "loc": 240,
+        "kind": "python",
+        "exports": [
+          "ROOT",
+          "ORG_BASE",
+          "INFRA_AUDIT_BALE_GROUP_ID",
+          "USES_RE",
+          "SHA40_RE",
+          "SECRET_RE",
+          "TEN_LAYER_WEIGHTS",
+          "load_40_registry",
+          "audit_repo_10_layers",
+          "run_two_plane_audit",
+          "validate_committed_snapshots"
+        ]
+      },
+      {
+        "path": "mcp/polyrepo-stdio-server.mjs",
+        "loc": 140,
+        "kind": "javascript",
+        "exports": [
+          "ORG_BASE",
+          "CACHE_FP",
+          "AUDIT_CATALOG_FP",
+          "LOCAL_CATALOG_FP",
+          "LOCALES_FP",
+          "loadCatalog",
+          "CANONICAL_GLOSSARY",
+          "TOOLS",
+          "handleToolCall",
+          "handleJsonRpcMessage"
+        ]
+      },
+      {
+        "path": "perf_k6/__init__.py",
+        "loc": 0,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "perf_k6/adaptive_scheduler.py",
+        "loc": 6,
+        "kind": "python",
+        "exports": [
+          "evaluate_telemetry_circuit_breaker"
+        ]
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "total_repositories_indexed": 40,
+    "science_branches_count": 8,
+    "plane_a_structural_signals": 400,
+    "plane_b_operational_flows": 8,
+    "total_combined_signals": 408,
+    "bale_infra_audit_group_id": "6129972728",
+    "mcp_tools_exported": [
+      "get_repo_evidence_pack",
+      "list_org_40_taxonomy",
+      "get_i18n_glossary",
+      "read_repo_source_file"
+    ],
+    "registry_schema_drift": "registry/repos-40.json uses 'name' on entries 1-39 vs 'repo_slug' on entry 40; badge_generator.py hardcodes '95%' on audit-engine.svg vs 87% computed readiness"
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-AE-01",
+      "severity": "high",
+      "location": ".github/workflows/cloud-gemini-7lang-readme-sync.yml:33-47,74",
+      "summary": "Unpinned global `npm install -g @google/gemini-cli`, mismatched checkout/setup-python 40-char SHAs vs ci-actions@v2 canonical SHAs, non-standard PREFERRED_GEMINI_MODEL='gemini-3.8-flash', and unconditional `--force` branch push."
+    },
+    {
+      "id": "SEC-AE-02",
+      "severity": "medium",
+      "location": "engine/__pycache__/*.pyc & tests/__pycache__/*.pyc",
+      "summary": "9 compiled Python 3.14 `.pyc` bytecode binaries are committed to origin/main due to missing `.gitignore`."
+    },
+    {
+      "id": "SEC-AE-03",
+      "severity": "medium",
+      "location": "engine/operational_flow_probes.py:37-49",
+      "summary": "Unauthenticated HTTP probes in `_http_json()` swallow broad `Exception` without TLS certificate/response-schema hardening or authenticated audit header injection."
+    },
+    {
+      "id": "SEC-AE-04",
+      "severity": "medium",
+      "location": "engine/cloud_gemini_7lang_worker.py:384-396",
+      "summary": "Invokes `gh auth setup-git` and external `gemini` CLI via `subprocess.run` with cross-repo installation token in shared environment without explicit output/path confinement beyond `SAFE_SLUG_RE`."
+    },
+    {
+      "id": "SEC-AE-05",
+      "severity": "low",
+      "location": "engine/badge_generator.py:29",
+      "summary": "Hardcodes `95%` for `badges/audit-engine.svg` instead of reading `audit-engine`'s computed stability score (`87%`) from `audits/latest-audit-report.json`."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "PERF-AE-01",
+      "severity": "medium",
+      "location": "engine/cloud_gemini_7lang_worker.py:373-530",
+      "summary": "Sequential single-repo clone + 8-pass Gemini loop (Forensic + EN + 6 translations) risks hitting the 45-minute Actions timeout when `repos_csv` exceeds 4-5 large repositories."
+    },
+    {
+      "id": "DEBT-AE-01",
+      "severity": "medium",
+      "location": "registry/repos-40.json",
+      "summary": "Schema key inconsistency on entry #40 (`repo_slug` vs `name` on entries 1-39) and `ci_profile: 'golang'` mislabeling on `security-http3-api`."
+    },
+    {
+      "id": "TEST-AE-01",
+      "severity": "high",
+      "location": "tests/",
+      "summary": "Only 3 unit tests cover 1,116 Python LOC and 140 MJS LOC; `cloud_gemini_7lang_worker.py` (548 LOC), `badge_generator.py`, `readme_7lang_synchronizer.py`, `adaptive_scheduler.py`, and `mcp/polyrepo-stdio-server.mjs` have zero direct tests."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-AE-01-GITIGNORE-PYC",
+    "MR-AE-02-CLOUD-WORKFLOW-PIN",
+    "MR-AE-03-REGISTRY-PARITY",
+    "MR-AE-04-TEST-COVERAGE-90",
+    "MR-AE-05-PROBE-AUTH"
+  ]
+}

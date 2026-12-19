@@ -1,0 +1,155 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage1-devops",
+  "generated_at": "2026-12-19T19:15:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "d2f0fbb3e6d3c5c777aa85b6eb8e557be8d8ce29",
+  "metadata": {
+    "repo_id": "REPO-025",
+    "operational_alias_id": "REPO-019",
+    "repo_slug": "security-http3-api",
+    "full_name": "WORLD-OF-METARANG/security-http3-api",
+    "license": "AGPL-3.0-only",
+    "science_branch": "devops-cybersecurity",
+    "execution_plane": "Edge-Worker",
+    "dna_deployment_plane": "http3-quic-mtls-gateway",
+    "criticality_tier": "Tier-0-Constitutional",
+    "audit_readiness_pct": 78,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "atomic_lock_peers": [
+      "ci-actions",
+      "core-microservices",
+      "sso-core"
+    ],
+    "consumed_domains": [
+      "api.metarang.com"
+    ],
+    "primary_stack_detected": ".md(4), .json(3), .py(3), .yml(1)",
+    "ci_workflows": [
+      "metarang-core.yml"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 19,
+    "committed_pyc_binaries": 3,
+    "source_and_workflow_loc": 183,
+    "test_file_count": 1,
+    "test_case_count": 3,
+    "test_loc": 43,
+    "total_code_loc": 226,
+    "exported_symbol_count": 4,
+    "runtime_dependencies": {
+      "python": "3.12+ (stdlib only for scripts/validate_http3_security.py)",
+      "caddy": "Caddy v2 HTTP/3 QUIC reference (configs/Caddyfile.h3-strict)"
+    },
+    "dev_dependencies": {
+      "pytest": "unpinned in requirements.txt (finding SEC-H3-04)"
+    },
+    "modules": [
+      {
+        "path": ".github/workflows/metarang-core.yml",
+        "loc": 60,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Unified Governance & CI"
+        ]
+      },
+      {
+        "path": "configs/Caddyfile.h3-strict",
+        "loc": 36,
+        "kind": "config_or_script",
+        "exports": [
+          "Caddyfile.h3-strict"
+        ]
+      },
+      {
+        "path": "scripts/__init__.py",
+        "loc": 0,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "scripts/validate_http3_security.py",
+        "loc": 87,
+        "kind": "python",
+        "exports": [
+          "validate_policy_dict",
+          "validate_caddyfile_text",
+          "run_repository_audit"
+        ]
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "policy_id": "METARANG-HTTP3-ZERO-OVERRIDE",
+    "policy_schema_version": "2.2.0",
+    "required_alpn": [
+      "h3"
+    ],
+    "listen_protocol": "udp/443",
+    "tls_pin": "tls1.3..tls1.3",
+    "allow_0rtt_early_data": false,
+    "edge_mtls_mode": "require_and_verify",
+    "max_leaf_validity_days": 90,
+    "validator_gap": "validate_policy_dict() does not validate token_requirements (require_oauth2_jwt, allowed_jwt_algs, require_idempotency_key_on_mutations) or per_client_dedicated_issuing_ca"
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-H3-01",
+      "severity": "high",
+      "location": "scripts/validate_http3_security.py:7-34",
+      "summary": "`validate_policy_dict()` never checks `token_requirements` (`require_oauth2_jwt`, `allowed_jwt_algs`, `require_idempotency_key_on_mutations`) or `mtls_requirements.per_client_dedicated_issuing_ca`, allowing weak JWT algorithms (`none`/`HS256`) to pass CI silently."
+    },
+    {
+      "id": "SEC-H3-02",
+      "severity": "high",
+      "location": "scripts/validate_http3_security.py:37-57",
+      "summary": "`validate_caddyfile_text()` runs raw regexes without stripping `#` comments (commented directives could satisfy checks), omits checks for `admin off`, `auto_https disable_redirects`, `bind udp/0.0.0.0`, `Strict-Transport-Security`, and `tls_server_name`, and allows `max_leaf_validity_days <= 0`."
+    },
+    {
+      "id": "SEC-H3-03",
+      "severity": "medium",
+      "location": "scripts/__pycache__/*.pyc & tests/__pycache__/*.pyc",
+      "summary": "3 compiled Python 3.14 `.pyc` bytecode binaries are committed to `origin/main` because `.gitignore` is absent."
+    },
+    {
+      "id": "SEC-H3-04",
+      "severity": "medium",
+      "location": "requirements.txt & metarang.dna.json",
+      "summary": "`requirements.txt` has unpinned bare `pytest`; `metarang.dna.json` contradicts `AGENTS.md` and `audit-engine` (`tier-2-domain-service` / `stateless_execution: false` vs `Tier-0-Constitutional` / `http3-quic-mtls-gateway`)."
+    },
+    {
+      "id": "SEC-H3-05",
+      "severity": "medium",
+      "location": "configs/Caddyfile.h3-strict:29",
+      "summary": "Hardcodes internal upstream IP `https://10.20.0.20:8443` and lacks CI `caddy validate` syntax verification and negative tests for `protocols h1 h2` and `max_leaf_validity_days > 90`."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "PERF-H3-01",
+      "severity": "medium",
+      "location": "configs/Caddyfile.h3-strict",
+      "summary": "Single hardcoded upstream `10.20.0.20:8443` lacks load-balancing pool, health checks, QUIC connection/stream limits, and rate-limiting middleware required for 100M+ concurrent citizens."
+    },
+    {
+      "id": "TEST-H3-01",
+      "severity": "medium",
+      "location": "tests/test_http3_security_policy.py",
+      "summary": "Only 3 pytest cases; missing negative tests for HTTP/1.1 or HTTP/2 downgrade, commented-out directives, expired/excessive leaf validity, JWT algorithm tampering, and missing upstream CA pinning."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-H3-01-VALIDATOR-HARDEN",
+    "MR-H3-02-CLEAN-PYC-AND-PIN",
+    "MR-H3-03-DNA-METADATA-SYNC",
+    "MR-H3-04-CADDY-VALIDATE-CI",
+    "MR-H3-05-HYPERSCALE-UPSTREAM"
+  ]
+}
