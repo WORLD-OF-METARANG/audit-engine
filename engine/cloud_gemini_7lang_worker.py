@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
 """
 WORLD-OF-METARANG / audit-engine (`REPO-040`)
-Staged Ultra-Specialized Repository Source-Code Forensic & 7-Language Documentation Worker.
-Performs deep source-code AST/symbol inspection, generates bilingual forensic dossiers for
-5 specialized governance vaults (`audit-engine`, `code-graph`, `repo-topology`, `executive-specs`,
-`metarang-media`), and generates full-depth 7-language `README.md` bundles without auto-merging.
+Quota-Resilient Staged Repository Source-Code Forensic & 7-Language Documentation Worker.
 """
 import argparse
 import json
@@ -14,11 +11,21 @@ import shutil
 import subprocess
 import tempfile
 import time
+import urllib.error
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
 AUDIT_ROOT = Path(__file__).resolve().parents[1]
 SAFE_SLUG_RE = re.compile(r"^[a-zA-Z0-9._-]+$")
+GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
+
+MODEL_CASCADE = [
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-2.0-flash",
+    "gemini-2.0-flash-lite",
+]
 
 AUDIT_VERSION_R3 = "AUDIT-v2026.12.19-R3"
 HEADER_START = "<!-- METARANG-7LANG-HEADER-START -->"
@@ -89,6 +96,39 @@ def sanitize_md(raw: str) -> str:
     return txt.strip()
 
 
+def query_local_mcp_context(slug: str, work_base: Path) -> str:
+    mcp_script = AUDIT_ROOT / "mcp" / "polyrepo-stdio-server.mjs"
+    if not mcp_script.is_file():
+        return ""
+    rpc_lines = "\n".join([
+        json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}),
+        json.dumps({"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "get_repo_evidence_pack", "arguments": {"repo_slug": slug}}}),
+        json.dumps({"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "get_i18n_glossary", "arguments": {}}}),
+    ]) + "\n"
+    env_mcp = {**os.environ, "METARANG_ORG_BASE": str(work_base.resolve())}
+    res = subprocess.run(
+        ["node", str(mcp_script)],
+        input=rpc_lines,
+        env=env_mcp,
+        capture_output=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=20,
+        check=False,
+    )
+    chunks = []
+    for ln in (res.stdout or "").splitlines():
+        try:
+            obj = json.loads(ln)
+            if obj.get("id") in (2, 3):
+                for c in (obj.get("result") or {}).get("content", []):
+                    if c.get("text"):
+                        chunks.append(c["text"][:6000])
+        except Exception:
+            pass
+    return "\n".join(chunks)
+
+
 def harvest_deep_source_forensics(rdir: Path, slug: str) -> dict:
     files_inventory = []
     total_loc = 0
@@ -96,7 +136,7 @@ def harvest_deep_source_forensics(rdir: Path, slug: str) -> dict:
     exported_symbols = []
     module_imports = set()
     code_excerpts = []
-    excerpt_budget = 34000
+    excerpt_budget = 24000
 
     candidate_files = []
     for root, dirs, files in os.walk(rdir):
@@ -158,7 +198,7 @@ def harvest_deep_source_forensics(rdir: Path, slug: str) -> dict:
         })
 
         if excerpt_budget > 0 and prio <= 35 and loc > 0:
-            snippet = txt[: min(3800, excerpt_budget)]
+            snippet = txt[: min(3200, excerpt_budget)]
             code_excerpts.append(f"--- FILE: {rel} ({loc} LOC) ---\n{snippet}")
             excerpt_budget -= len(snippet)
 
@@ -204,11 +244,7 @@ def setup_workspace_mcp(work_base: Path):
     if not ae_link.exists():
         shutil.copytree(AUDIT_ROOT / "catalog", ae_link / "catalog", dirs_exist_ok=True)
     mcp_cfg = {
-        "security": {
-            "folderTrust": {
-                "enabled": False
-            }
-        },
+        "security": {"folderTrust": {"enabled": False}},
         "mcpServers": {
             "metarang-polyrepo-mcp": {
                 "command": "node",
@@ -229,28 +265,85 @@ def setup_workspace_mcp(work_base: Path):
         (gdir / "trustedFolders.json").write_text(json.dumps(trusted_map, indent=2) + "\n", encoding="utf-8")
 
 
-def detect_cli_flags() -> tuple[bool, bool]:
+def detect_cli_flags() -> tuple[bool, bool, list[str]]:
     h = subprocess.run(["gemini", "--help"], capture_output=True, encoding="utf-8", errors="replace", check=False)
     htxt = (h.stdout or "") + (h.stderr or "")
-    return ("--yolo" in htxt), ("--skip-trust" in htxt)
+    preferred = os.environ.get("PREFERRED_GEMINI_MODEL", "").strip()
+    models = []
+    if preferred:
+        models.append(preferred)
+    for m in MODEL_CASCADE:
+        if m not in models:
+            models.append(m)
+    return ("-m" in htxt or "--model" in htxt), ("--skip-trust" in htxt), models
 
 
-def invoke_gemini(prompt_text: str, use_yolo: bool, use_skip_trust: bool, work_base: Path) -> str:
+def call_gemini_rest_fallback(prompt_text: str, models: list[str]) -> str:
+    api_key = (os.environ.get("GEMINI_FORENSIC_API_KEY") or os.environ.get("GEMINI_API_KEY") or "").strip()
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY is empty in cloud runner environment")
+    sys_inst = "Output ONLY the requested clean GitHub-Flavored Markdown document with zero conversational preamble or closing remarks."
+    last_detail = ""
+    for model_name in models:
+        url = f"{GEMINI_API_BASE}/{model_name}:generateContent"
+        payload = json.dumps({
+            "systemInstruction": {"parts": [{"text": sys_inst}]},
+            "contents": [{"role": "user", "parts": [{"text": prompt_text}]}],
+            "generationConfig": {"temperature": 0.2, "maxOutputTokens": 8192},
+        }).encode("utf-8")
+        for attempt in range(1, 4):
+            req = urllib.request.Request(
+                url,
+                data=payload,
+                headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=240) as resp:
+                    body = json.loads(resp.read().decode("utf-8", errors="replace"))
+                parts = (((body.get("candidates") or [{}])[0].get("content") or {}).get("parts")) or []
+                text = "\n".join(p.get("text", "") for p in parts if p.get("text"))
+                cleaned = sanitize_md(text)
+                if len(cleaned) >= 350:
+                    print(f"    [REST-FALLBACK OK] model={model_name} ({len(cleaned):,} chars)", flush=True)
+                    time.sleep(5)
+                    return cleaned
+                last_detail = f"model={model_name} short_response={len(cleaned)}"
+            except urllib.error.HTTPError as he:
+                err_body = he.read().decode("utf-8", errors="replace")[:500]
+                last_detail = f"model={model_name} HTTP {he.code}: {err_body}"
+                print(f"    [REST-FALLBACK {model_name} attempt {attempt}/3] HTTP {he.code}", flush=True)
+                if he.code == 429:
+                    m_wait = re.search(r'"retryDelay"\s*:\s*"(\d+)s"', err_body)
+                    wait_s = min(45, int(m_wait.group(1)) + 2) if m_wait else (attempt * 12)
+                    if attempt < 2:
+                        time.sleep(wait_s)
+                        continue
+                    break
+                if he.code in (400, 404):
+                    break
+                time.sleep(attempt * 5)
+            except Exception as ex:
+                last_detail = f"model={model_name} err={ex}"
+                time.sleep(attempt * 5)
+    raise RuntimeError(f"All Gemini CLI & REST models exhausted quota: {last_detail}")
+
+
+def invoke_gemini(prompt_text: str, supports_model_flag: bool, use_skip_trust: bool, models: list[str], work_base: Path) -> str:
     instruction = "Output ONLY the requested clean GitHub-Flavored Markdown document with zero conversational intro or outro."
-    if use_yolo and use_skip_trust:
-        cmd = ["gemini", "--skip-trust", "--yolo", "-p", instruction]
-    elif use_skip_trust:
-        cmd = ["gemini", "--skip-trust", "-p", instruction]
-    elif use_yolo:
-        cmd = ["gemini", "--yolo", "-p", instruction]
-    else:
-        cmd = ["gemini", "-p", instruction]
-
     cli_env = {k: v for k, v in os.environ.items() if k != "GOOGLE_API_KEY"}
+    if os.environ.get("GEMINI_FORENSIC_API_KEY"):
+        cli_env["GEMINI_API_KEY"] = os.environ["GEMINI_FORENSIC_API_KEY"]
     cli_env["GEMINI_CLI_TRUST_WORKSPACE"] = "true"
 
-    last_err = ""
-    for attempt in range(1, 4):
+    for model_name in models[:2]:
+        cmd = ["gemini"]
+        if use_skip_trust:
+            cmd.append("--skip-trust")
+        if supports_model_flag:
+            cmd.extend(["-m", model_name])
+        cmd.extend(["-p", instruction])
+
         res = subprocess.run(
             cmd,
             cwd=str(work_base),
@@ -259,32 +352,25 @@ def invoke_gemini(prompt_text: str, use_yolo: bool, use_skip_trust: bool, work_b
             capture_output=True,
             encoding="utf-8",
             errors="replace",
-            timeout=420,
+            timeout=300,
             check=False,
         )
-        if res.returncode == 55 and "--skip-trust" not in cmd:
-            cmd = ["gemini", "--skip-trust", "-p", instruction]
-            res = subprocess.run(
-                cmd,
-                cwd=str(work_base),
-                env=cli_env,
-                input=prompt_text,
-                capture_output=True,
-                encoding="utf-8",
-                errors="replace",
-                timeout=420,
-                check=False,
-            )
         cleaned = sanitize_md(res.stdout)
         if res.returncode == 0 and len(cleaned) >= 350:
+            print(f"    [GEMINI-CLI OK] model={model_name} ({len(cleaned):,} chars)", flush=True)
+            time.sleep(5)
             return cleaned
-        last_err = f"exit={res.returncode} len={len(cleaned)} stderr={res.stderr[:500]} stdout={res.stdout[:300]}"
-        print(f"    [GEMINI-CLI RETRY {attempt}/3] {last_err}", flush=True)
-        time.sleep(attempt * 6)
-    raise RuntimeError(f"Gemini CLI failed after 3 attempts: {last_err}")
+        stderr_short = (res.stderr or "")[:320]
+        last_line = stderr_short.splitlines()[-1] if stderr_short else "empty"
+        print(f"    [GEMINI-CLI {model_name}] exit={res.returncode} -> switching model/transport ({last_line})", flush=True)
+        if "TerminalQuotaError" in (res.stderr or "") or "429" in (res.stderr or ""):
+            time.sleep(3)
+            continue
+
+    return call_gemini_rest_fallback(prompt_text, models)
 
 
-def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, use_yolo: bool, use_skip_trust: bool, stage_id: str, work_base: Path, bundle_out: Path):
+def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, supports_model_flag: bool, use_skip_trust: bool, models: list[str], stage_id: str, work_base: Path, bundle_out: Path):
     if not SAFE_SLUG_RE.match(slug) or slug not in catalog.get("repositories", {}):
         raise ValueError(f"Invalid or unregistered repository slug: {slug}")
     pack = catalog["repositories"][slug]
@@ -311,12 +397,13 @@ def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, use_yolo: bool
 
     print(f"\n=== [STAGE `{stage_id}` — DEEP SOURCE FORENSIC & 7-LANG] WORLD-OF-METARANG/{slug} ({pack['repo_id']}) ===", flush=True)
     ast_scan = harvest_deep_source_forensics(rdir, slug)
-    print(f"  [AST HARVESTED] files={ast_scan['total_source_files_scanned']} | LOC={ast_scan['total_lines_of_code']} | tests={ast_scan['total_test_files']} | symbols={len(ast_scan['exported_symbols'])}", flush=True)
+    mcp_live_dump = query_local_mcp_context(slug, work_base)
+    print(f"  [AST + MCP HARVESTED] files={ast_scan['total_source_files_scanned']} | LOC={ast_scan['total_lines_of_code']} | tests={ast_scan['total_test_files']} | symbols={len(ast_scan['exported_symbols'])} | mcp_bytes={len(mcp_live_dump)}", flush=True)
 
     forensic_prompt = "\n".join([
         "You are the Chief Enterprise Systems Auditor & Principal Architect of WORLD-OF-METARANG (Metaverse Rang).",
         f"Perform an ultra-specialized, code-grounded architectural, security, contract, and algorithmic forensic analysis of `WORLD-OF-METARANG/{slug}` (`{pack['repo_id']}`).",
-        "Write a comprehensive BILINGUAL (Part I in English, Part II in Persian / فارسی) Forensic Dossier grounded strictly on the real AST inventory and source code excerpts below.",
+        "Write a comprehensive BILINGUAL (Part I in English, Part II in Persian / فارسی) Forensic Dossier grounded strictly on the MCP Evidence Pack, AST inventory, and source code excerpts below.",
         "",
         "INCLUDE THESE 6 SPECIALIZED SECTIONS IN BOTH ENGLISH AND PERSIAN:",
         "1. Executive Identity & 4D Governance Taxonomy (Repo ID, Science Branch, Execution Plane, Criticality Tier, LOC, Test Files, Readiness Score)",
@@ -326,8 +413,8 @@ def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, use_yolo: bool
         "5. Hyperscale Performance (1M+ Concurrent Citizens), Test Coverage Gaps & Technical Debt Assessment",
         "6. Prioritized Engineering Evolution Roadmap (concrete actionable tasks for `WORLD-OF-METARANG/task-hub`)",
         "",
-        "CATALOG METADATA PACK:",
-        json.dumps(pack, ensure_ascii=False, indent=2),
+        "POLYREPO MCP SERVER EVIDENCE & GLOSSARY:",
+        mcp_live_dump or json.dumps(pack, ensure_ascii=False, indent=2),
         "",
         "AST & FILE INVENTORY SUMMARY:",
         json.dumps({k: v for k, v in ast_scan.items() if k != "prioritized_source_excerpts"}, ensure_ascii=False, indent=2),
@@ -335,10 +422,9 @@ def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, use_yolo: bool
         "REAL SOURCE CODE EXCERPTS:",
         ast_scan["prioritized_source_excerpts"],
     ])
-    forensic_dossier_md = invoke_gemini(forensic_prompt, use_yolo, use_skip_trust, work_base)
+    forensic_dossier_md = invoke_gemini(forensic_prompt, supports_model_flag, use_skip_trust, models, work_base)
     print(f"  [PASS 1/8 FORENSIC DOSSIER GENERATED] {len(forensic_dossier_md):,} chars (EN + FA)", flush=True)
 
-    # Vault 1: `audit-engine`
     v_audit = bundle_out / "vaults" / "audit-engine" / "catalog" / sci_branch / slug
     v_audit.mkdir(parents=True, exist_ok=True)
     (v_audit / "FORENSIC_DOSSIER.md").write_text(forensic_dossier_md + "\n", encoding="utf-8", newline="\n")
@@ -359,7 +445,6 @@ def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, use_yolo: bool
     }
     (v_audit / "technical-analysis.json").write_text(json.dumps(tech_analysis_json, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
-    # Vault 2: `code-graph`
     v_graph = bundle_out / "vaults" / "code-graph" / "snapshots" / "repos"
     v_graph.mkdir(parents=True, exist_ok=True)
     (v_graph / f"{slug}.symbols.json").write_text(
@@ -367,7 +452,6 @@ def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, use_yolo: bool
         encoding="utf-8", newline="\n"
     )
 
-    # Vault 3: `repo-topology`
     v_topo = bundle_out / "vaults" / "repo-topology" / "topology" / "agents-guides"
     v_topo.mkdir(parents=True, exist_ok=True)
     agent_guide_md = (
@@ -381,17 +465,14 @@ def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, use_yolo: bool
     )
     (v_topo / f"{slug}.GEMINI.md").write_text(agent_guide_md, encoding="utf-8", newline="\n")
 
-    # Vault 4: `executive-specs`
     v_specs = bundle_out / "vaults" / "executive-specs" / "architecture" / "dossiers" / sci_branch
     v_specs.mkdir(parents=True, exist_ok=True)
     (v_specs / f"{slug}-charter.md").write_text(forensic_dossier_md + "\n", encoding="utf-8", newline="\n")
 
-    # Vault 5: `metarang-media`
     v_media = bundle_out / "vaults" / "metarang-media" / "geo-dossiers"
     v_media.mkdir(parents=True, exist_ok=True)
     (v_media / f"{slug}.md").write_text(forensic_dossier_md + "\n", encoding="utf-8", newline="\n")
 
-    # PASS 2: GROUNDED ENGLISH README.md SYNTHESIZED FROM THE DEEP FORENSIC DOSSIER
     en_prompt = "\n".join([
         "You are the Principal Enterprise Architect of WORLD-OF-METARANG (Metaverse Rang).",
         f"Using the freshly completed Deep Forensic Dossier and AST Symbol Inventory below plus the existing `{root_rel}` on main, author a definitive, deeply technical English `{root_rel}` for `WORLD-OF-METARANG/{slug}` (`{pack['repo_id']}`).",
@@ -415,7 +496,7 @@ def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, use_yolo: bool
         f"EXISTING `{root_rel}` ON `main`:",
         orig_rm,
     ])
-    en_body = invoke_gemini(en_prompt, use_yolo, use_skip_trust, work_base)
+    en_body = invoke_gemini(en_prompt, supports_model_flag, use_skip_trust, models, work_base)
     hdr_en = build_header(slug, tx["primary_stack_detected"], root_rel, "en-US")
     full_en = hdr_en + "\n\n" + en_body + "\n"
 
@@ -427,7 +508,6 @@ def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, use_yolo: bool
         (t_out / "GEMINI.md").write_text(agent_guide_md, encoding="utf-8", newline="\n")
     print(f"  [PASS 2/8 EN README GENERATED] {root_rel} ({len(en_body):,} chars)", flush=True)
 
-    # PASSES 3..8: FULL-DEPTH TRANSLATIONS INTO fa, ar, ru, zh, tr, ja
     for idx, (code, bcp47, lang_en, lang_native, direction) in enumerate(LOCALES_7[1:], start=3):
         tr_prompt = "\n".join([
             f"Translate the ENTIRE English technical README.md below for `WORLD-OF-METARANG/{slug}` into fluent, publication-grade **{lang_en} ({lang_native}, `{bcp47}`)** with FULL technical depth.",
@@ -440,7 +520,7 @@ def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, use_yolo: bool
             "SOURCE ENGLISH README BODY:",
             en_body,
         ])
-        tr_body = invoke_gemini(tr_prompt, use_yolo, use_skip_trust, work_base)
+        tr_body = invoke_gemini(tr_prompt, supports_model_flag, use_skip_trust, models, work_base)
         hdr_loc = build_header(slug, tx["primary_stack_detected"], root_rel, bcp47)
         wrapped = f'{hdr_loc}\n\n<div dir="{direction}" lang="{bcp47}">\n\n{tr_body}\n\n</div>\n'
         (t_out / "docs" / "i18n").mkdir(parents=True, exist_ok=True)
@@ -457,11 +537,11 @@ def main():
     catalog = json.loads((AUDIT_ROOT / "catalog" / "index-40-repos.json").read_text(encoding="utf-8"))
     work_base, bundle_out = get_work_dirs()
     setup_workspace_mcp(work_base)
-    use_yolo, use_skip_trust = detect_cli_flags()
+    supports_model_flag, use_skip_trust, models = detect_cli_flags()
 
     repos = [r.strip() for r in args.repos_csv.split(",") if r.strip()]
     for slug in repos:
-        process_one_repo_forensic_and_7lang(slug, catalog, use_yolo, use_skip_trust, args.stage_id, work_base, bundle_out)
+        process_one_repo_forensic_and_7lang(slug, catalog, supports_model_flag, use_skip_trust, models, args.stage_id, work_base, bundle_out)
 
 
 if __name__ == "__main__":
