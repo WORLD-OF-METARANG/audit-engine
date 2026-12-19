@@ -43,7 +43,7 @@ jobs:
       - name: Execute Deep Source Forensic Analysis, Multi-Vault Packaging & 7-Lang README Sync
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GOOGLE_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_CLI_TRUST_WORKSPACE: "true"
           CROSS_REPO_TOKEN: ${{ steps.app-token.outputs.token }}
           INPUT_STAGE_ID: ${{ github.event.inputs.stage_id }}
           INPUT_REPOS_CSV: ${{ github.event.inputs.repos_csv }}
