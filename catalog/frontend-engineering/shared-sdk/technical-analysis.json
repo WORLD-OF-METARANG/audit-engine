@@ -1,0 +1,287 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "pilot_stage": "stage0-pilot",
+  "generated_at": "2026-12-19T18:45:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "361c05761616fe150fbbd6cc7e2d6eb4ede317b6",
+  "metadata": {
+    "repo_id": "REPO-007",
+    "repo_slug": "shared-sdk",
+    "full_name": "WORLD-OF-METARANG/shared-sdk",
+    "package_name": "@world-of-metarang/shared-sdk",
+    "package_version": "1.0.0",
+    "license": "AGPL-3.0-only",
+    "science_branch": "frontend-engineering",
+    "dna_science_branch": "shared-client-runtime-sdk",
+    "execution_plane": "Web-Portal-SSR-SPA",
+    "dna_deployment_plane": "declarative-schema-or-ci",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "audit_readiness_pct": 93,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "stateless_execution": true,
+    "task_hub_epic": "EP-02-SDK",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "atomic_lock_peers": [
+      "shared-contracts",
+      "sso-core",
+      "app-reactjs",
+      "web-nextjs",
+      "ai-mcp-server"
+    ],
+    "consumed_domains": [
+      "accounts.irpsc.com"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 27,
+    "ts_source_file_count": 12,
+    "barrel_entrypoint_count": 5,
+    "implementation_module_count": 7,
+    "script_file_count": 1,
+    "test_file_count": 1,
+    "test_case_count": 5,
+    "total_ts_loc": 3292,
+    "total_code_loc": 3474,
+    "abi_loc": 2817,
+    "abi_loc_share_pct": 85.57,
+    "exported_symbol_count": 47,
+    "subpath_exports": [
+      ".",
+      "./contracts",
+      "./web3",
+      "./sso",
+      "./i18n"
+    ],
+    "runtime_dependencies": {
+      "@wagmi/core": "^2.16.0",
+      "viem": "^2.22.0",
+      "wagmi": "^2.14.0"
+    },
+    "dev_dependencies": {
+      "typescript": "^5.7.2"
+    },
+    "dependency_overrides": {
+      "ws": "^8.23.0",
+      "decode-uri-component": "^0.5.1",
+      "uuid": "^13.0.1",
+      "zod": "^4.6.6"
+    },
+    "modules": [
+      {
+        "path": "src/index.ts",
+        "loc": 4,
+        "kind": "barrel",
+        "exports": []
+      },
+      {
+        "path": "src/contracts/index.ts",
+        "loc": 2,
+        "kind": "barrel",
+        "exports": []
+      },
+      {
+        "path": "src/contracts/abis.ts",
+        "loc": 2817,
+        "kind": "implementation",
+        "exports": [
+          "ARBITRUM_ONE_CHAIN_ID",
+          "ARBITRUM_SEPOLIA_CHAIN_ID",
+          "PSCTokenAbi",
+          "CitizenLevelCoreAbi",
+          "LevelKeyNFTAbi",
+          "LevelRewardNFTAbi",
+          "BatchUserStorageAbi",
+          "UniswapV3LiquidityAbi",
+          "UserStorageAbi",
+          "WhitelistWithLevelsAdvancedAbi",
+          "MetarangContractAbis",
+          "MetarangContractName"
+        ]
+      },
+      {
+        "path": "src/contracts/canonicalAuth.ts",
+        "loc": 27,
+        "kind": "implementation",
+        "exports": [
+          "CitizenIdentityRef",
+          "StandardStatus",
+          "VerifyAccessTokenRequest",
+          "VerifyAccessTokenResponse",
+          "isValidCitizenId"
+        ]
+      },
+      {
+        "path": "src/web3/index.ts",
+        "loc": 3,
+        "kind": "barrel",
+        "exports": []
+      },
+      {
+        "path": "src/web3/transports.ts",
+        "loc": 70,
+        "kind": "implementation",
+        "exports": [
+          "HyperscaleRpcOptions",
+          "DEFAULT_ARBITRUM_ONE_RPCS",
+          "DEFAULT_ARBITRUM_SEPOLIA_RPCS",
+          "createArbitrumFallbackTransport",
+          "createMetarangPublicClient",
+          "MetarangContractAddresses"
+        ]
+      },
+      {
+        "path": "src/web3/wagmiConfig.ts",
+        "loc": 50,
+        "kind": "implementation",
+        "exports": [
+          "MetarangWagmiConfigOptions",
+          "createMetarangBrowserWagmiConfig"
+        ]
+      },
+      {
+        "path": "src/web3/accountAbstraction.ts",
+        "loc": 48,
+        "kind": "implementation",
+        "exports": [
+          "SmartAccountConfig",
+          "ScopedSessionKeyGrant",
+          "ENTRYPOINT_V07_ADDRESS",
+          "createDefaultSmartAccountConfig",
+          "isSessionKeyActive",
+          "UserOperationCall"
+        ]
+      },
+      {
+        "path": "src/sso/index.ts",
+        "loc": 1,
+        "kind": "barrel",
+        "exports": []
+      },
+      {
+        "path": "src/sso/timeTunnelClient.ts",
+        "loc": 154,
+        "kind": "implementation",
+        "exports": [
+          "TIME_TUNNEL_DEFAULT_ISSUER",
+          "TimeTunnelOAuthConfig",
+          "PkceChallengePair",
+          "TimeTunnelTokenSet",
+          "generatePkceChallenge",
+          "TimeTunnelSsoClient"
+        ]
+      },
+      {
+        "path": "src/i18n/index.ts",
+        "loc": 1,
+        "kind": "barrel",
+        "exports": []
+      },
+      {
+        "path": "src/i18n/locales.ts",
+        "loc": 115,
+        "kind": "implementation",
+        "exports": [
+          "LocaleCode",
+          "LocaleDescriptor",
+          "SUPPORTED_LOCALES",
+          "DEFAULT_LOCALE",
+          "I18N_BUNDLE_SHA256",
+          "ABI_BUNDLE_SHA256",
+          "LOCALE_REGISTRY",
+          "isSupportedLocale",
+          "isRtlLocale",
+          "getLocaleMetadata"
+        ]
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "i18n_bundle_sha256": "dce100d2e74e3609a89bb7e4de4b044de8bc044cde9c78950c698ea9f91b06f9",
+    "i18n_parity": "SYNCHRONIZED_7_OF_7",
+    "i18n_keys_per_locale": 1819,
+    "abi_bundle_sha256": "cf221a919611fdd4d2733cbad59b95d46368a9d4b2a783ab40ef207900be8e66",
+    "upstream_abi_count": 11,
+    "exported_abi_count": 8,
+    "missing_abis": [
+      "CitizenLevelsPele",
+      "LevelAssets1155",
+      "LevelRewardNFTLegacy"
+    ],
+    "proto_missing_messages": [
+      "IntrospectCitizenSessionRequest",
+      "IntrospectCitizenSessionResponse",
+      "PaginationRequest"
+    ]
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-SDK-01",
+      "severity": "critical",
+      "location": ".github/workflows/metarang-core.yml:55",
+      "summary": "Broken secret interpolation `${ secrets.GEMINI_API_KEY }` (single braces) in security-gate job."
+    },
+    {
+      "id": "SEC-SDK-02",
+      "severity": "high",
+      "location": ".github/workflows/metarang-core.yml:37",
+      "summary": "ai-spec-gate depends only on [governance] instead of [governance, security-gate], violating ci-actions@v2 Sequential AI Queueing."
+    },
+    {
+      "id": "SEC-SDK-03",
+      "severity": "high",
+      "location": "src/sso/timeTunnelClient.ts:110-112",
+      "summary": "extraParams are applied after OAuth 2.1 / PKCE parameters in buildAuthorizationUrl(), enabling parameter overwrite."
+    },
+    {
+      "id": "SEC-SDK-04",
+      "severity": "medium",
+      "location": "src/sso/timeTunnelClient.ts:91-152",
+      "summary": "Missing HTTPS URL enforcement, fetch timeout, non-empty access_token assertion, state verification, and token refresh/revocation helpers."
+    },
+    {
+      "id": "SEC-SDK-05",
+      "severity": "medium",
+      "location": "src/web3/accountAbstraction.ts:25-42",
+      "summary": "paymasterRpcUrl lacks HTTPS validation; isSessionKeyActive permits 0n gas spend and unvalidated citizenId/zero addresses."
+    },
+    {
+      "id": "SEC-SDK-06",
+      "severity": "low",
+      "location": "src/contracts/canonicalAuth.ts:25-27",
+      "summary": "isValidCitizenId allows lowercase hm- prefix without canonical uppercase normalization."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "PERF-SDK-01",
+      "severity": "high",
+      "location": "src/web3/transports.ts:46",
+      "summary": "rank: false routes 100% of initial browser traffic to public rate-limited https://arb1.arbitrum.io/rpc."
+    },
+    {
+      "id": "PERF-SDK-02",
+      "severity": "medium",
+      "location": "package.json:47",
+      "summary": "Unused wagmi@^2.14.0 runtime dependency pulls React peer deps into non-React Edge/MCP consumers; missing sideEffects: false."
+    },
+    {
+      "id": "TEST-SDK-01",
+      "severity": "medium",
+      "location": "tests/sdk.test.mjs",
+      "summary": "Only 5 happy-path unit tests; missing negative-path coverage for OAuth HTTP failures, non-HTTPS AA URLs, expired session keys, and Sepolia/custom RPC branches."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-SDK-01-CI-GATE-FIX",
+    "MR-SDK-02-ABI-CODEGEN",
+    "MR-SDK-03-SSO-HARDENING",
+    "MR-SDK-04-HYPERSCALE-BUNDLE",
+    "MR-SDK-05-COVERAGE-95",
+    "MR-SDK-06-AA-EXECUTION"
+  ]
+}
