@@ -1,0 +1,146 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage2-arch",
+  "generated_at": "2026-12-19T19:55:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "bb214b0ddf1d6a5fcce8432fb69631a2c32455d5",
+  "metadata": {
+    "repo_id": "REPO-008",
+    "operational_alias_id": "REPO-035",
+    "repo_slug": "executive-specs",
+    "full_name": "WORLD-OF-METARANG/executive-specs",
+    "license": "AGPL-3.0-only",
+    "science_branch": "architecture-topology",
+    "execution_plane": "AI-Governance-Specs",
+    "dna_deployment_plane": "declarative-schema-or-ci",
+    "criticality_tier": "Tier-0-Constitutional",
+    "audit_readiness_pct": 89,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "atomic_lock_peers": [
+      "dao-governance",
+      "task-hub",
+      "ai-mcp-server",
+      "repo-topology",
+      "code-graph",
+      "audit-engine"
+    ],
+    "consumed_domains": [
+      "mcp.metarang.com",
+      "api.metarang.com",
+      "accounts.irpsc.com"
+    ],
+    "primary_stack_detected": ".md(5), .yml(1), .json(1)",
+    "ci_workflows": [
+      "metarang-core.yml"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 10,
+    "committed_pyc_binaries": 0,
+    "source_and_workflow_loc": 119,
+    "test_file_count": 0,
+    "test_case_count": 0,
+    "test_loc": 0,
+    "total_code_loc": 119,
+    "exported_symbol_count": 2,
+    "runtime_dependencies": {
+      "none": "Declarative Markdown + JSON Schema specification vault (0 runtime packages)"
+    },
+    "dev_dependencies": {},
+    "modules": [
+      {
+        "path": ".github/workflows/metarang-core.yml",
+        "loc": 58,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Unified Governance & CI"
+        ]
+      },
+      {
+        "path": "playbooks/refactor-protocol.schema.json",
+        "loc": 61,
+        "kind": "json_schema",
+        "exports": [
+          "MetaRang Multi-Repo AI Refactor Plan"
+        ]
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "mcp_spec_version": "2.0.0",
+    "mcp_endpoints": [
+      "/mcp (public edge-cached <50ms P99)",
+      "/mcp/dev (private Service Binding RPC: CODE_GRAPH, BALE_ROUTER)"
+    ],
+    "adr_count_on_main": 1,
+    "adr_0001_lifecycle": "dao-governance -> executive-specs (ADR) -> task-hub (Epic/Sub-Issues) -> ci-actions@v2",
+    "refactor_schema_required_fields": [
+      "epic_uid",
+      "adr_id",
+      "rollback_tag",
+      "ordered_waves"
+    ],
+    "refactor_schema_regex_bug": "epic_uid pattern '^EP-[0-9]{2,}$' rejects live alphanumeric task-hub epics (EP-README-SYNC-00, EP-ORG-AUDIT-00, EP-ALN-00, EP-ENTRY-00)",
+    "repo_count_drift": "All 4 Markdown specs cite 39 repositories instead of 40 (omitting REPO-040:audit-engine)",
+    "ci_gate_count_drift": "MULTI_REPO_AI_REFACTOR_PLAYBOOK.md cites 3 CI gates instead of 4 (omitting security-gate)"
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-ES-01",
+      "severity": "critical",
+      "location": ".github/workflows/metarang-core.yml:34, 55",
+      "summary": "`security-gate` passes malformed single-brace `GEMINI_API_KEY: ${ secrets.GEMINI_API_KEY }` instead of `${{ secrets.GEMINI_API_KEY }}`, silently disabling AI Redteam secret injection; `ai-spec-gate` also omits `security-gate` from `needs:`."
+    },
+    {
+      "id": "SEC-ES-02",
+      "severity": "high",
+      "location": "playbooks/refactor-protocol.schema.json:15-58",
+      "summary": "`epic_uid` regex `^EP-[0-9]{2,}$` rejects all real alphanumeric `task-hub` epics (`EP-README-SYNC-00`, `EP-ORG-AUDIT-00`, `EP-ALN-00`, `EP-ENTRY-00`, `EP-NEXT-QA-00`); schema also omits `additionalProperties: false`, `citizen_id` pattern (`^HM-[0-9]+$`), and non-empty `verification_commands` (`minItems: 1`)."
+    },
+    {
+      "id": "SEC-ES-03",
+      "severity": "medium",
+      "location": "README.md, adr/ADR-0001-dao-governance-rfc-lifecycle.md, playbooks/MULTI_REPO_AI_REFACTOR_PLAYBOOK.md, specs/MCP_V2_EXECUTIVE_SPEC.md",
+      "summary": "All 4 constitutional specifications state `39` repositories (omitting `audit-engine`, `REPO-040`), and `MULTI_REPO_AI_REFACTOR_PLAYBOOK.md:10` references `3` CI gates instead of the mandatory `4` Zero-Override `ci-actions@v2` gates."
+    },
+    {
+      "id": "SEC-ES-04",
+      "severity": "medium",
+      "location": "Repository root (missing AGENTS.md, GEMINI.md, metarang.dna.json, tests/)",
+      "summary": "Root `AGENTS.md`, `GEMINI.md`, `metarang.dna.json`, and automated JSON Schema / ADR lint tests (`tests/`) are absent on `origin/main`; catalog ID `REPO-008` aliases operational ID `REPO-035`."
+    },
+    {
+      "id": "SEC-ES-05",
+      "severity": "low",
+      "location": "adr/ADR-0001-dao-governance-rfc-lifecycle.md:12",
+      "summary": "References legacy `METARANG-HUB-META v2.1.0` while live `task-hub` templates and epics operate on `v2.2.0` / `v2.3.0`."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "PERF-ES-01",
+      "severity": "medium",
+      "location": "specs/MCP_V2_EXECUTIVE_SPEC.md",
+      "summary": "Declares `<50ms` P99 edge latency at 100M+ scale but lacks explicit cache TTL budgets, stale-while-revalidate rules, circuit-breaker thresholds, and k6 load-verification criteria linking to `audit-engine/perf_k6/`."
+    },
+    {
+      "id": "TEST-ES-01",
+      "severity": "medium",
+      "location": "tests/ (absent on origin/main)",
+      "summary": "Zero automated `jsonschema` meta-validation tests verify `playbooks/refactor-protocol.schema.json` against valid and invalid refactor plan fixtures or validate ADR frontmatter integrity."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-ES-01-FIX-SECRET-EXPR-AND-GATE-ORDER",
+    "MR-ES-02-SCHEMA-V2-ALPHANUM-EPICS",
+    "MR-ES-03-SYNC-40-REPOS-AND-4-GATES",
+    "MR-ES-04-JSON-SCHEMA-TEST-SUITE",
+    "MR-ES-05-MCP-V2-SLA-K6-ANNEX"
+  ]
+}

@@ -1,0 +1,424 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage2-arch",
+  "generated_at": "2026-12-19T19:55:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "e2819ebdf3709605298d7ec0b67afea93d348135",
+  "metadata": {
+    "repo_id": "REPO-001",
+    "operational_alias_id": "REPO-001",
+    "repo_slug": "task-hub",
+    "full_name": "WORLD-OF-METARANG/task-hub",
+    "license": "AGPL-3.0-only",
+    "science_branch": "architecture-topology",
+    "execution_plane": "AI-Governance-Specs",
+    "dna_deployment_plane": "cloudflare-workers-and-declarative-ledger",
+    "criticality_tier": "Tier-0-Constitutional",
+    "audit_readiness_pct": 95,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "atomic_lock_peers": [
+      "repo-topology",
+      "ci-actions",
+      "github-bale-router",
+      "metarang-media",
+      "audit-engine"
+    ],
+    "consumed_domains": [
+      "world.metarang.com",
+      "api.github.com"
+    ],
+    "primary_stack_detected": ".md(131), .yml(30), .json(22), .py(14), .js(5), .gs(2), .sh(1), .mjs(1)",
+    "ci_workflows": [
+      "build-science-resume.yml",
+      "capture-3d-preview.yml",
+      "metarang-core.yml",
+      "sla-watchdog.yml",
+      "validate-task-schema.yml"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 210,
+    "committed_pyc_binaries": 0,
+    "source_and_workflow_loc": 6621,
+    "test_file_count": 5,
+    "test_case_count": 13,
+    "test_loc": 321,
+    "total_code_loc": 6942,
+    "exported_symbol_count": 129,
+    "runtime_dependencies": {
+      "node": "Node.js 22 (ESM Worker + node:test)",
+      "python": "Python 3.12 (stdlib ledger & orchestrator scripts)",
+      "cloudflare_service_binding": "BALE_ROUTER -> metarang-github-bale-router (BaleRouterRPC)"
+    },
+    "dev_dependencies": {
+      "wrangler": "^3.109.0"
+    },
+    "modules": [
+      {
+        "path": ".github/workflows/build-science-resume.yml",
+        "loc": 65,
+        "kind": "workflow",
+        "exports": [
+          "Rebuild Templates, Science Pages & Contributor Resumes"
+        ]
+      },
+      {
+        "path": ".github/workflows/capture-3d-preview.yml",
+        "loc": 67,
+        "kind": "workflow",
+        "exports": [
+          "Capture 3D Architecture Preview"
+        ]
+      },
+      {
+        "path": ".github/workflows/metarang-core.yml",
+        "loc": 48,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Unified Governance & CI"
+        ]
+      },
+      {
+        "path": ".github/workflows/sla-watchdog.yml",
+        "loc": 46,
+        "kind": "workflow",
+        "exports": [
+          "Automated SLA Deadline Warning & Stalled Task Unassign Watchdog"
+        ]
+      },
+      {
+        "path": ".github/workflows/validate-task-schema.yml",
+        "loc": 66,
+        "kind": "workflow",
+        "exports": [
+          "Task Schema Audit & Autonomous Lifecycle Orchestrator (v2.2.0)"
+        ]
+      },
+      {
+        "path": "apps-script/Code.gs",
+        "loc": 332,
+        "kind": "apps_script",
+        "exports": [
+          "onOpen",
+          "getConfig_",
+          "optCol_",
+          "setCellIfCol_",
+          "publishReadyTasks",
+          "syncTemplateSchema",
+          "dispatchDueTasks",
+          "doPost"
+        ]
+      },
+      {
+        "path": "scripts/clean_slate_transfer_prep.py",
+        "loc": 281,
+        "kind": "python",
+        "exports": [
+          "process_repo",
+          "main"
+        ]
+      },
+      {
+        "path": "scripts/compile_historical_events_up_to_date.py",
+        "loc": 335,
+        "kind": "python",
+        "exports": [
+          "build_queue"
+        ]
+      },
+      {
+        "path": "scripts/generalize_approved_templates.py",
+        "loc": 157,
+        "kind": "python",
+        "exports": [
+          "validate_yaml_document",
+          "verify_child_bug_only_template",
+          "generalize_from_records",
+          "run_pipeline"
+        ]
+      },
+      {
+        "path": "scripts/generate_org_gemini_context.py",
+        "loc": 143,
+        "kind": "python",
+        "exports": [
+          "load_repos",
+          "render_gemini_md",
+          "generate_all",
+          "main"
+        ]
+      },
+      {
+        "path": "scripts/google-sheets-oneway-discussions-sync.gs",
+        "loc": 107,
+        "kind": "apps_script",
+        "exports": [
+          "syncDiscussionsFromGitHubOneWay",
+          "syncRepoReadmesMasterFromAudit"
+        ]
+      },
+      {
+        "path": "scripts/org_repo_manager.py",
+        "loc": 264,
+        "kind": "python",
+        "exports": [
+          "clean_desc",
+          "apply_metadata",
+          "create_task_hub",
+          "wait_for_repo",
+          "transfer_and_configure",
+          "main"
+        ]
+      },
+      {
+        "path": "scripts/rebuild_ledgers.py",
+        "loc": 294,
+        "kind": "python",
+        "exports": [
+          "load_json",
+          "write_md",
+          "resolve_tier_badge",
+          "rank_medal",
+          "build_readme_developer_component",
+          "main"
+        ]
+      },
+      {
+        "path": "scripts/setup_labels.sh",
+        "loc": 34,
+        "kind": "shell",
+        "exports": [
+          "setup_labels.sh"
+        ]
+      },
+      {
+        "path": "scripts/setup_projects_v2.py",
+        "loc": 419,
+        "kind": "python",
+        "exports": [
+          "gql",
+          "get_org_and_projects",
+          "get_project_fields",
+          "ensure_project",
+          "ensure_fields",
+          "set_field",
+          "add_epic",
+          "main"
+        ]
+      },
+      {
+        "path": "scripts/sync_templates_from_schema.py",
+        "loc": 137,
+        "kind": "python",
+        "exports": [
+          "yq",
+          "dump_yaml",
+          "validate_schema",
+          "build_yaml_dict",
+          "main"
+        ]
+      },
+      {
+        "path": "scripts/synthesize_deep_engineering_discussions.py",
+        "loc": 371,
+        "kind": "python",
+        "exports": [
+          "count_pure_prose_words",
+          "inspect_local_repo_evidence",
+          "synthesize_item_longform",
+          "rebuild_all_queue_items"
+        ]
+      },
+      {
+        "path": "scripts/task_lifecycle_orchestrator.py",
+        "loc": 802,
+        "kind": "python",
+        "exports": [
+          "gh_api",
+          "gh_graphql",
+          "get_repo_file",
+          "put_repo_file",
+          "delete_repo_file",
+          "parse_sections",
+          "find_field",
+          "default_directory_for_layer",
+          "extract_task_context",
+          "load_repo_profile_and_dna",
+          "upsert_comment",
+          "attach_dual_milestone_and_labels",
+          "run_pre_flight_audit",
+          "build_module_readme",
+          "build_dependency_matrix_md",
+          "publish_to_metarang_media",
+          "provision_approved_task",
+          "reprovision_or_abort_task",
+          "run_sla_watchdog",
+          "main"
+        ]
+      },
+      {
+        "path": "worker/src/fanout-utils.js",
+        "loc": 122,
+        "kind": "javascript",
+        "exports": [
+          "normalizeRepoSlug",
+          "resolveFanoutTargets",
+          "computeSubIssueScore",
+          "computeProgressRatio",
+          "buildMirroredSubIssueBody"
+        ]
+      },
+      {
+        "path": "worker/src/index.js",
+        "loc": 1614,
+        "kind": "javascript",
+        "exports": [
+          "toBase64Url",
+          "pemToArrayBuffer",
+          "createAppJwt",
+          "getInstallationToken",
+          "jsonResp",
+          "ghFetch",
+          "ghGraphQL",
+          "verifyApiKey",
+          "verifyGithubSignature",
+          "utf8ToBase64",
+          "decodeBase64Utf8",
+          "getRepoFile",
+          "putRepoFile",
+          "notifyBale",
+          "syncPrTemplatesFromCiActions",
+          "syncCoreCallerAcrossOrg",
+          "parseIssueFormFields",
+          "findFormField",
+          "resolveScienceAndPlatform",
+          "handleHubIssueSync",
+          "handlePublishHubIssue",
+          "handleSyncTemplates",
+          "handleDispatchTask",
+          "provisionNewOrTransferredRepo",
+          "handleGithubWebhook",
+          "handleAutoApproveGreenPr"
+        ]
+      },
+      {
+        "path": "worker/src/media-discussions.js",
+        "loc": 385,
+        "kind": "javascript",
+        "exports": [
+          "getIsoWeek",
+          "loadMediaConfig",
+          "createDiscussion",
+          "updateDiscussion",
+          "handleExternalMediaPublish",
+          "handleMediaWebhookEvent",
+          "runMediaCronTick"
+        ]
+      },
+      {
+        "path": "worker/src/projects-sync.js",
+        "loc": 141,
+        "kind": "javascript",
+        "exports": [
+          "classifyRepo",
+          "inferStatus",
+          "inferPriorityAndType",
+          "addItemAndSetFields",
+          "handleProjectWebhookEvent"
+        ]
+      },
+      {
+        "path": "worker/src/staged-publication-queue.js",
+        "loc": 391,
+        "kind": "javascript",
+        "exports": [
+          "countPureProseWords",
+          "computeSlaDeliveryBadge",
+          "enrichWithGeminiEvidenceEngine",
+          "renderBilingualDiscussionPayload",
+          "renderBacklinkMarkdownCard",
+          "processNextQueuedDiscussionTick",
+          "buildAutoLongformBilingualProse",
+          "enqueueStagedMediaDiscussionItem",
+          "MIN_PROSE_WORDS_PER_LANG",
+          "METARANG_LOCKED_GLOSSARY"
+        ]
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "system_version": "2.1.0",
+    "worker_version": "2.4.0",
+    "scoring_matrix_schema": "2.2.0",
+    "xp_base_formula": "S_task = B_level * (1 + W_tech + W_platform + W_cross)",
+    "xp_multi_repo_gamma": "gamma = min(2.0, 1.0 + 0.25 * (N - 1)); baseScore = round(((S_task * gamma) / N) * 10) / 10",
+    "xp_final_formula": "S_final = round(baseScore * Q_exec * 10) / 10 where Q_exec = round((0.70 + (weighted100/100)*0.55)*100)/100 in [0.70, 1.25]",
+    "kpi_weights_sum": "0.25 + 0.25 + 0.20 + 0.15 + 0.15 = 1.00",
+    "registry_total_repositories": 40,
+    "registry_defect": "schema/repo-registry.json audit-engine (REPO-040) entry has url='https://github.com/WORLD-OF-METARANG/ci-actions' and ci_profile='github-actions'",
+    "dynamic_readme_markers": [
+      "<!-- METARANG-DEVELOPER-RANKING:START -->",
+      "<!-- METARANG-DEVELOPER-RANKING:END -->"
+    ],
+    "bale_rpc_binding": "BALE_ROUTER -> metarang-github-bale-router (BaleRouterRPC)"
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-TH-01",
+      "severity": "critical",
+      "location": "worker/src/index.js:205-206",
+      "summary": "`verifyGithubSignature()` fails open (`if (!env.GITHUB_WEBHOOK_SECRET) return true;`), allowing any unauthenticated HTTP caller to forge `pull_request.closed` webhooks, mint arbitrary XP in `ledger/verified-completions.json`, and trigger privileged GitHub App writes if the secret is ever unset."
+    },
+    {
+      "id": "SEC-TH-02",
+      "severity": "high",
+      "location": "worker/src/index.js:200-219, 1520-1545",
+      "summary": "`verifyApiKey()`, `verifyGithubSignature()`, and unwired `handleAutoApproveGreenPr()` compare secrets (`WORKER_API_KEY`, `X-Hub-Signature-256`) with non-constant-time `===`/`!==` operators instead of `crypto.subtle.timingSafeEqual`, introducing timing side-channels alongside dead privileged code (`handleAutoApproveGreenPr`)."
+    },
+    {
+      "id": "SEC-TH-03",
+      "severity": "high",
+      "location": ".github/workflows/metarang-core.yml:1-48",
+      "summary": "Tier-0 `task-hub` completely omits the `security-gate` job (`reusable-security-gate.yml@v2`), disabling Gitleaks secret scanning, Semgrep SAST, Trivy, and AI Redteam on Pull Requests; `ai-spec-gate` also lacks `security-gate` in `needs:`."
+    },
+    {
+      "id": "SEC-TH-04",
+      "severity": "medium",
+      "location": "schema/repo-registry.json & worker/src/index.js:1259",
+      "summary": "`schema/repo-registry.json` lists `audit-engine` (`REPO-040`) with stale `url: https://github.com/WORLD-OF-METARANG/ci-actions` and `ci_profile: github-actions`; `worker/src/index.js:1259` excludes `'all-39-repos'` but NOT `'all-40-repos'` from `repoSet`, skewing multi-repo XP division on 40-repo epics."
+    },
+    {
+      "id": "SEC-TH-05",
+      "severity": "medium",
+      "location": "metarang.dna.json, worker/wrangler.toml:10-12 & .github/workflows/{build-science-resume,sla-watchdog}.yml",
+      "summary": "`metarang.dna.json` reports `has_agents_md: false`, `atomic_lock_peers: []`, and `mandatory_verification_commands: []`; `wrangler.toml` comments state 30-minute heartbeat while cron is `*/10 * * * *`; automated workflow commits omit `-s` DCO sign-off."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "PERF-TH-01",
+      "severity": "medium",
+      "location": "worker/src/index.js:1325-1370",
+      "summary": "GitHub Contents API optimistic-locking loop (`attempt <= 4`) on `ledger/verified-completions.json` faces write contention under high concurrent PR merge bursts at 100M+ ecosystem contributor scale without Durable Object serialization or queue batching."
+    },
+    {
+      "id": "TEST-TH-01",
+      "severity": "medium",
+      "location": "tests/ & worker/tests/fanout.test.mjs",
+      "summary": "13 tests cover template generalization, deep discussion synthesis, and fanout helpers, but zero unit tests exercise `verifyGithubSignature()` fail-closed behavior, `Q_exec` / `multiRepoGamma` boundary math, or `task_lifecycle_orchestrator.py` (802 LOC)."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-TH-01-FAILCLOSED-WEBHOOK",
+    "MR-TH-02-RESTORE-SEC-GATE",
+    "MR-TH-03-REGISTRY-40-SYNC",
+    "MR-TH-04-XP-GAMMA-TEST-SUITE",
+    "MR-TH-05-DO-LEDGER-SERIALIZER"
+  ]
+}

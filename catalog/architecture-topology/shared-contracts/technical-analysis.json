@@ -1,0 +1,403 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage2-arch",
+  "generated_at": "2026-12-19T19:55:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "9ad017ad5bd355cf2bd1a8ac3ece3e097fa1e0b9",
+  "metadata": {
+    "repo_id": "REPO-006",
+    "operational_alias_id": "REPO-006",
+    "repo_slug": "shared-contracts",
+    "full_name": "WORLD-OF-METARANG/shared-contracts",
+    "license": "AGPL-3.0-only",
+    "science_branch": "architecture-topology",
+    "execution_plane": "AI-Governance-Specs",
+    "dna_deployment_plane": "declarative-schema-or-ci",
+    "criticality_tier": "Tier-0-Constitutional",
+    "audit_readiness_pct": 74,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "atomic_lock_peers": [
+      "shared-sdk",
+      "blockchain-abi",
+      "core-microservices",
+      "world-3d-server",
+      "sso-core",
+      "i18n-engine"
+    ],
+    "consumed_domains": [
+      "api.metarang.com",
+      "accounts.irpsc.com"
+    ],
+    "primary_stack_detected": ".proto(23), .json(20), .yml(2), .yaml(2), .md(2), .py(2), .pyc(2), .toml(1)",
+    "ci_workflows": [
+      "contract-breaking-gate.yml",
+      "metarang-core.yml"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 57,
+    "committed_pyc_binaries": 2,
+    "source_and_workflow_loc": 4671,
+    "test_file_count": 1,
+    "test_case_count": 1,
+    "test_loc": 19,
+    "total_code_loc": 4690,
+    "exported_symbol_count": 63,
+    "runtime_dependencies": {
+      "python": "Python 3.12 (stdlib for scripts/validate_contracts.py)"
+    },
+    "dev_dependencies": {
+      "pytest": "via pyproject.toml [tool.pytest.ini_options] (not pinned in requirements)"
+    },
+    "modules": [
+      {
+        "path": ".github/workflows/contract-breaking-gate.yml",
+        "loc": 21,
+        "kind": "workflow",
+        "exports": [
+          "Contract Schema & Breaking-Change Gate"
+        ]
+      },
+      {
+        "path": ".github/workflows/metarang-core.yml",
+        "loc": 58,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Unified Governance & CI"
+        ]
+      },
+      {
+        "path": "proto/canonical/v1/auth_bridge.proto",
+        "loc": 35,
+        "kind": "protobuf",
+        "exports": [
+          "CanonicalAuthBridgeService"
+        ]
+      },
+      {
+        "path": "proto/canonical/v1/common.proto",
+        "loc": 22,
+        "kind": "protobuf",
+        "exports": []
+      },
+      {
+        "path": "proto/core/auth.proto",
+        "loc": 997,
+        "kind": "protobuf",
+        "exports": [
+          "AuthService",
+          "UserService",
+          "ProfileLimitationService",
+          "KYCService",
+          "CitizenService",
+          "PersonalInfoService",
+          "ProfilePhotoService",
+          "SettingsService",
+          "UserEventsService",
+          "WalletConnectionService",
+          "SearchService"
+        ]
+      },
+      {
+        "path": "proto/core/calendar.proto",
+        "loc": 93,
+        "kind": "protobuf",
+        "exports": [
+          "CalendarService"
+        ]
+      },
+      {
+        "path": "proto/core/commercial.proto",
+        "loc": 269,
+        "kind": "protobuf",
+        "exports": [
+          "WalletService",
+          "TransactionService",
+          "ReferralService",
+          "UserVariableService",
+          "WalletHistoryService"
+        ]
+      },
+      {
+        "path": "proto/core/commercial_rates.proto",
+        "loc": 19,
+        "kind": "protobuf",
+        "exports": [
+          "AssetRateService"
+        ]
+      },
+      {
+        "path": "proto/core/common.proto",
+        "loc": 62,
+        "kind": "protobuf",
+        "exports": []
+      },
+      {
+        "path": "proto/core/dynasty.proto",
+        "loc": 287,
+        "kind": "protobuf",
+        "exports": [
+          "DynastyService",
+          "JoinRequestService",
+          "FamilyService",
+          "DynastyPrizeService"
+        ]
+      },
+      {
+        "path": "proto/core/features.proto",
+        "loc": 917,
+        "kind": "protobuf",
+        "exports": [
+          "FeatureService",
+          "FeatureMarketplaceService",
+          "FeatureProfitService",
+          "BuildingService",
+          "MapsService",
+          "CitizenFeaturesService",
+          "CitizenBuildingsService",
+          "IsicCodeService"
+        ]
+      },
+      {
+        "path": "proto/core/financial.proto",
+        "loc": 98,
+        "kind": "protobuf",
+        "exports": [
+          "OrderService",
+          "StoreService"
+        ]
+      },
+      {
+        "path": "proto/core/levels.proto",
+        "loc": 324,
+        "kind": "protobuf",
+        "exports": [
+          "LevelService",
+          "ActivityService"
+        ]
+      },
+      {
+        "path": "proto/core/notifications.proto",
+        "loc": 115,
+        "kind": "protobuf",
+        "exports": [
+          "NotificationService",
+          "SMSService",
+          "EmailService"
+        ]
+      },
+      {
+        "path": "proto/core/social.proto",
+        "loc": 151,
+        "kind": "protobuf",
+        "exports": [
+          "FollowService",
+          "ChallengeService"
+        ]
+      },
+      {
+        "path": "proto/core/storage.proto",
+        "loc": 138,
+        "kind": "protobuf",
+        "exports": [
+          "FileStorageService",
+          "ImageService"
+        ]
+      },
+      {
+        "path": "proto/core/support.proto",
+        "loc": 297,
+        "kind": "protobuf",
+        "exports": [
+          "TicketService",
+          "ReportService",
+          "UserEventReportService",
+          "NoteService"
+        ]
+      },
+      {
+        "path": "proto/core/training.proto",
+        "loc": 273,
+        "kind": "protobuf",
+        "exports": [
+          "VideoService",
+          "CategoryService",
+          "CommentService",
+          "ReplyService"
+        ]
+      },
+      {
+        "path": "proto/world3d/protos/auth/auth.proto",
+        "loc": 114,
+        "kind": "protobuf",
+        "exports": [
+          "AuthService"
+        ]
+      },
+      {
+        "path": "proto/world3d/protos/common/common.proto",
+        "loc": 32,
+        "kind": "protobuf",
+        "exports": []
+      },
+      {
+        "path": "proto/world3d/protos/common/user.proto",
+        "loc": 30,
+        "kind": "protobuf",
+        "exports": []
+      },
+      {
+        "path": "proto/world3d/protos/health.proto",
+        "loc": 35,
+        "kind": "protobuf",
+        "exports": [
+          "HealthService"
+        ]
+      },
+      {
+        "path": "proto/world3d/protos/realtime/realtime.proto",
+        "loc": 17,
+        "kind": "protobuf",
+        "exports": [
+          "RealtimeService"
+        ]
+      },
+      {
+        "path": "proto/world3d/protos/realtime/realtime_stream.proto",
+        "loc": 24,
+        "kind": "protobuf",
+        "exports": [
+          "RealtimeStreamService"
+        ]
+      },
+      {
+        "path": "proto/world3d/src/voice/npc/voiceNpcPublisher.proto",
+        "loc": 65,
+        "kind": "protobuf",
+        "exports": [
+          "VoiceNpcPublisher"
+        ]
+      },
+      {
+        "path": "schemas/abi-envelope.schema.json",
+        "loc": 30,
+        "kind": "json_schema",
+        "exports": [
+          "MetaRang Normalized ABI Envelope v1.0.0"
+        ]
+      },
+      {
+        "path": "schemas/i18n-locales.schema.json",
+        "loc": 37,
+        "kind": "json_schema",
+        "exports": [
+          "WORLD-OF-METARANG Canonical 7-Language Manifest Schema"
+        ]
+      },
+      {
+        "path": "scripts/validate_contracts.py",
+        "loc": 111,
+        "kind": "python",
+        "exports": [
+          "read_json",
+          "read_text",
+          "validate_all",
+          "main"
+        ]
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "abi_index_version": "1.1.0",
+    "abi_chain_id": 42161,
+    "shared_contracts_abi_count": 11,
+    "blockchain_abi_dist_count": 11,
+    "shared_sdk_total_const_exports": 11,
+    "shared_sdk_contract_abi_count": 8,
+    "shared_sdk_missing_3_abis": [
+      "CitizenLevelsPele (1 entry)",
+      "LevelAssets1155 (48 entries)",
+      "LevelRewardNFTLegacy (41 entries)"
+    ],
+    "abi_semantic_parity_sc_vs_ba": "11/11 semantically identical JSON arrays",
+    "abi_sha256_canonicalization_drift": "shared-contracts bundle_sha256=cf221a919611fdd4... (Python json.dumps default spaces) vs blockchain-abi bundle_sha256=19082e2373813c11... (Node JSON.stringify compact)",
+    "proto_total_files": 23,
+    "proto_locked_files": 21,
+    "proto_unlocked_canonical_v1": [
+      "proto/canonical/v1/common.proto",
+      "proto/canonical/v1/auth_bridge.proto"
+    ],
+    "proto_duplicate_service_resolved": "AuthService duplicated across proto/core/auth.proto (59 RPCs) and proto/world3d/protos/auth/auth.proto (8 RPCs); unified via metarang.canonical.v1.CanonicalAuthBridgeService",
+    "openapi_specs_count": 4,
+    "i18n_locales": [
+      "fa",
+      "en",
+      "ar",
+      "ru",
+      "zh",
+      "tr",
+      "ja"
+    ],
+    "i18n_keys_per_locale": 1819,
+    "i18n_bundle_sha256": "dce100d2e74e3609a89bb7e4de4b044de8bc044cde9c78950c698ea9f91b06f9"
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-SC-01",
+      "severity": "critical",
+      "location": ".github/workflows/metarang-core.yml:34, 55",
+      "summary": "`security-gate` uses malformed single-brace `GEMINI_API_KEY: ${ secrets.GEMINI_API_KEY }` instead of `${{ secrets.GEMINI_API_KEY }}`, silently passing a literal string to AI Redteam; `ai-spec-gate` also omits `security-gate` from `needs:`."
+    },
+    {
+      "id": "SEC-SC-02",
+      "severity": "high",
+      "location": "abis/index.json, scripts/validate_contracts.py:72, shared-sdk/src/contracts/abis.ts & blockchain-abi/scripts/build-abi-registry.mjs:46",
+      "summary": "3-Way ABI Drift Reconciled: (1) `shared-sdk/src/contracts/abis.ts` exports 11 `const` symbols total (2 chain IDs + 1 aggregate map + only **8** ABIs), omitting `CitizenLevelsPele`, `LevelAssets1155` (48 entries), and `LevelRewardNFTLegacy` (41 entries) present in `shared-contracts/abis/index.json` (11 contracts). (2) All 11 ABI arrays are semantically identical between `shared-contracts` and `blockchain-abi`, yet **all 11 SHA-256 digests & `bundle_sha256` diverge** (`cf221a919611fdd4...` vs `19082e2373813c11...`) because Python `json.dumps()` inserts spaces while Node `JSON.stringify()` is compact."
+    },
+    {
+      "id": "SEC-SC-03",
+      "severity": "high",
+      "location": "scripts/validate_contracts.py:45-83 & schemas/contracts-baseline.lock.json",
+      "summary": "`validate_contracts.py` never verifies `abis/index.json:bundle_sha256`, never validates `i18n/locales-manifest.json:bundle_sha256` or per-locale SHA-256s, performs zero OpenAPI 3.1 or `protoc`/`buf` syntax validation, and `contracts-baseline.lock.json` only locks 21/23 `.proto` files (omitting `proto/canonical/v1/{common,auth_bridge}.proto`)."
+    },
+    {
+      "id": "SEC-SC-04",
+      "severity": "medium",
+      "location": "scripts/__pycache__/validate_contracts.cpython-314.pyc & tests/__pycache__/test_contracts_gate.cpython-314.pyc",
+      "summary": "2 compiled Python 3.14 `.pyc` bytecode binaries are committed to `origin/main` because `.gitignore` is completely absent."
+    },
+    {
+      "id": "SEC-SC-05",
+      "severity": "medium",
+      "location": "Root governance manifests & tests/test_contracts_gate.py",
+      "summary": "`AGENTS.md`, `GEMINI.md`, and `metarang.dna.json` are absent on `origin/main`, and `tests/test_contracts_gate.py` (19 LOC, 1 test) has zero negative tests for breaking ABI/gRPC removals or SHA-256 tampering."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "PERF-SC-01",
+      "severity": "medium",
+      "location": "proto/ & openapi/",
+      "summary": "Contract breaking-change detection relies on regex `service Name {` scanning rather than `buf breaking` / OpenAPI `oasdiff`, which misses wire-breaking Protobuf field-number reassignments, enum renumbering, and HTTP response schema regressions."
+    },
+    {
+      "id": "TEST-SC-01",
+      "severity": "medium",
+      "location": "tests/test_contracts_gate.py",
+      "summary": "Single happy-path assertion (`validate_all() == []`); lacks negative-path tests for ABI symbol deletion, SHA-256 mismatch, bundle hash tampering, canonical v1 proto breakage, and OpenAPI schema invalidity."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-SC-01-FIX-SECRET-EXPR-AND-ABI-CANON",
+    "MR-SC-02-SDK-11-ABI-PARITY",
+    "MR-SC-03-LOCK-CANONICAL-V1-PROTOS",
+    "MR-SC-04-CLEAN-PYC-AND-GITIGNORE",
+    "MR-SC-05-OPENAPI-NEGATIVE-TESTS"
+  ]
+}

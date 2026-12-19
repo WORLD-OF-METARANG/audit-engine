@@ -96,7 +96,7 @@ Strict workspace scope fence: each stage operates **ONLY** on its target reposit
 | Stage # | Stage ID | Science Branch | Repo Count | Target Repositories (`REPO-ID:slug`) | Status |
 | :---: | :--- | :--- | :---: | :--- | :---: |
 | **1** | `stage0-pilot` | `frontend-engineering` (Pilot) | 1 | `REPO-007:shared-sdk` | **Complete (6 PRs OPEN)** |
-| **2** | `stage1-governance` | `architecture-topology` | 5 | `REPO-001:task-hub`, `REPO-004:repo-topology`, `REPO-005:core-algorithms`, `REPO-006:shared-contracts`, `REPO-008:executive-specs` | Queued |
+| **2** | `stage2-arch` | `architecture-topology` | 5 | `REPO-001:task-hub`, `REPO-004:repo-topology`, `REPO-005:core-algorithms` (`REPO-015`), `REPO-006:shared-contracts`, `REPO-008:executive-specs` (`REPO-035`) | **Complete (10 PRs OPEN)** |
 | **3** | `stage1-devops` | `devops-cybersecurity` | 5 | `REPO-002:.github`, `REPO-003:ci-actions`, `REPO-010:github-bale-router`, `REPO-025:security-http3-api`, `REPO-040:audit-engine` | **Complete (10 PRs OPEN)** |
 | **4** | `stage3-ai-mcp` | `ai-agents-mcp` | 4 | `REPO-009:code-graph`, `REPO-011:metarang-media`, `REPO-038:ai-mcp-server`, `REPO-039:ai-npc-engine` | Queued |
 | **5** | `stage4-design-i18n` | `ui-ux-design-systems` | 2 | `REPO-018:ui-ux`, `REPO-024:i18n-engine` | Queued |
