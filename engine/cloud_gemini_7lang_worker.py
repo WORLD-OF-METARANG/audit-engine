@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """
 WORLD-OF-METARANG / audit-engine (`REPO-040`)
-Semgrep-Hardened Cloud Gemini CLI + Polyrepo MCP 7-Language Deep README Synchronizer.
-Updates target PR branches WITHOUT auto-merging so every PR stays open for review.
+Staged Ultra-Specialized Repository Source-Code Forensic & 7-Language Documentation Worker.
+Performs deep source-code AST/symbol inspection, generates bilingual forensic dossiers for
+5 specialized governance vaults (`audit-engine`, `code-graph`, `repo-topology`, `executive-specs`,
+`metarang-media`), and generates full-depth 7-language `README.md` bundles without auto-merging.
 """
 import argparse
 import json
@@ -12,6 +14,7 @@ import shutil
 import subprocess
 import tempfile
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 AUDIT_ROOT = Path(__file__).resolve().parents[1]
@@ -21,23 +24,31 @@ AUDIT_VERSION_R3 = "AUDIT-v2026.12.19-R3"
 HEADER_START = "<!-- METARANG-7LANG-HEADER-START -->"
 HEADER_END = "<!-- METARANG-7LANG-HEADER-END -->"
 
-WAVES = {
-    "1": [
-        "audit-engine", "task-hub", ".github", "ci-actions",
-        "github-bale-router", "i18n-engine", "shared-contracts", "shared-sdk",
-        "blockchain-abi", "code-graph", "executive-specs", "metarang-media",
-    ],
-    "2": [
-        "web-nextjs", "app-reactjs", "ui-ux", "sso-web", "admin-panel",
-        "shop-3d-web", "shop-3d-api", "assets-3d-models", "faqhub-web",
-        "faqhub-api", "core-algorithms",
-    ],
-    "3": [
-        "sso-core", "security-http3-api", "map-web", "map-api", "geo-maps",
-        "world-3d-client", "token-psc", "defi-uniswap-liquidity",
-        "dao-governance", "ai-mcp-server", "ai-npc-engine",
-    ],
+SKIP_DIRS = {
+    ".git", "node_modules", ".next", "dist", "build", "out",
+    "cache", "artifacts", "vendor", "__pycache__", "Library", "Temp", "Logs",
 }
+CODE_EXTS = {
+    ".ts", ".tsx", ".js", ".mjs", ".py", ".go", ".sol", ".php", ".cs",
+    ".proto", ".yaml", ".yml", ".toml", ".json", ".sh",
+}
+
+FUNC_PATTERNS = [
+    re.compile(r"^\s*export\s+(?:async\s+)?function\s+([A-Za-z0-9_$]+)", re.MULTILINE),
+    re.compile(r"^\s*export\s+(?:const|class|interface|type|enum)\s+([A-Za-z0-9_$]+)", re.MULTILINE),
+    re.compile(r"^\s*(?:async\s+)?def\s+([A-Za-z0-9_]+)\s*\(", re.MULTILINE),
+    re.compile(r"^\s*class\s+([A-Za-z0-9_]+)", re.MULTILINE),
+    re.compile(r"^\s*func\s+(?:\([^)]+\)\s*)?([A-Z][A-Za-z0-9_]*)\s*\(", re.MULTILINE),
+    re.compile(r"^\s*type\s+([A-Z][A-Za-z0-9_]*)\s+(?:struct|interface)", re.MULTILINE),
+    re.compile(r"^\s*(?:contract|library|interface)\s+([A-Za-z0-9_]+)", re.MULTILINE),
+    re.compile(r"^\s*function\s+([A-Za-z0-9_]+)\s*\([^)]*\)\s*(?:external|public)", re.MULTILINE),
+    re.compile(r"^\s*rpc\s+([A-Za-z0-9_]+)\s*\(", re.MULTILINE),
+]
+
+IMPORT_PATTERNS = [
+    re.compile(r"""from\s+["']([^"']+)["']"""),
+    re.compile(r"""require\(\s*["']([^"']+)["']\s*\)"""),
+]
 
 LOCALES_7 = [
     ("en", "en-US", "English", "English", "ltr"),
@@ -53,7 +64,7 @@ LOCALES_7 = [
 def get_work_dirs() -> tuple[Path, Path]:
     tmp_root = Path(os.environ.get("RUNNER_TEMP") or tempfile.gettempdir())
     work_base = Path(os.environ.get("METARANG_WORK_BASE") or (tmp_root / "metarang-work"))
-    bundle_out = Path(os.environ.get("METARANG_BUNDLE_OUT") or (tmp_root / "metarang-generated-readmes"))
+    bundle_out = Path(os.environ.get("METARANG_BUNDLE_OUT") or (tmp_root / "metarang-forensic-stage"))
     return work_base, bundle_out
 
 
@@ -76,6 +87,92 @@ def sanitize_md(raw: str) -> str:
     if txt.endswith("```"):
         txt = txt[:-3].strip()
     return txt.strip()
+
+
+def harvest_deep_source_forensics(rdir: Path, slug: str) -> dict:
+    files_inventory = []
+    total_loc = 0
+    total_test_files = 0
+    exported_symbols = []
+    module_imports = set()
+    code_excerpts = []
+    excerpt_budget = 34000
+
+    candidate_files = []
+    for root, dirs, files in os.walk(rdir):
+        dirs[:] = sorted([d for d in dirs if d not in SKIP_DIRS])
+        for fn in sorted(files):
+            fp = Path(root) / fn
+            rel = fp.relative_to(rdir).as_posix()
+            ext = fp.suffix.lower()
+            if fn.startswith(".env") and not fn.endswith((".example", ".sample")):
+                continue
+            if ext in {".png", ".jpg", ".jpeg", ".gif", ".webp", ".glb", ".ktx2", ".woff2", ".ico", ".lock"} or fn == "package-lock.json":
+                continue
+            try:
+                sz = fp.stat().st_size
+            except Exception:
+                continue
+            if sz > 350_000:
+                continue
+            is_test = ("test" in rel.lower() or "spec" in rel.lower())
+            if is_test:
+                total_test_files += 1
+            prio = 50
+            if rel in {"package.json", "go.mod", "go.work", "composer.json", "foundry.toml", "wrangler.toml", "metarang.dna.json"}:
+                prio = 10
+            elif any(rel.startswith(p) for p in ("src/", "engine/", "worker/src/", "contracts/", "mcp/", "cmd/", "internal/", "app/", "Packages/")):
+                prio = 20 if not is_test else 40
+            elif ext in {".proto", ".sol", ".ts", ".tsx", ".go", ".py", ".js", ".mjs", ".cs"}:
+                prio = 30 if not is_test else 45
+            candidate_files.append((prio, rel, fp, ext, sz, is_test))
+
+    candidate_files.sort(key=lambda x: (x[0], x[1]))
+
+    for prio, rel, fp, ext, sz, is_test in candidate_files:
+        if ext not in CODE_EXTS and rel not in {"Dockerfile", "Makefile"}:
+            continue
+        txt = fp.read_text(encoding="utf-8", errors="replace")
+        loc = len(txt.splitlines())
+        total_loc += loc
+        file_syms = []
+        for pat in FUNC_PATTERNS:
+            for m in pat.finditer(txt):
+                sym = m.group(1)
+                if sym not in file_syms and len(file_syms) < 25:
+                    file_syms.append(sym)
+                if f"{rel}:{sym}" not in exported_symbols and len(exported_symbols) < 120:
+                    exported_symbols.append(f"{rel}:{sym}")
+        for ipat in IMPORT_PATTERNS:
+            for im in ipat.finditer(txt):
+                imp = im.group(1)
+                if not imp.startswith(".") and len(module_imports) < 60:
+                    module_imports.add(imp)
+
+        files_inventory.append({
+            "path": rel,
+            "loc": loc,
+            "bytes": sz,
+            "is_test": is_test,
+            "symbols": file_syms[:12],
+        })
+
+        if excerpt_budget > 0 and prio <= 35 and loc > 0:
+            snippet = txt[: min(3800, excerpt_budget)]
+            code_excerpts.append(f"--- FILE: {rel} ({loc} LOC) ---\n{snippet}")
+            excerpt_budget -= len(snippet)
+
+    return {
+        "repo_slug": slug,
+        "analyzed_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "total_source_files_scanned": len(files_inventory),
+        "total_lines_of_code": total_loc,
+        "total_test_files": total_test_files,
+        "exported_symbols": exported_symbols,
+        "external_module_imports": sorted(module_imports),
+        "files_inventory": files_inventory[:80],
+        "prioritized_source_excerpts": "\n\n".join(code_excerpts),
+    }
 
 
 def build_header(slug: str, stack: str, root_rel: str, bcp47: str) -> str:
@@ -139,7 +236,7 @@ def invoke_gemini(prompt_text: str, use_yolo: bool, work_base: Path) -> str:
             capture_output=True,
             encoding="utf-8",
             errors="replace",
-            timeout=360,
+            timeout=420,
             check=False,
         )
         cleaned = sanitize_md(res.stdout)
@@ -147,55 +244,17 @@ def invoke_gemini(prompt_text: str, use_yolo: bool, work_base: Path) -> str:
             return cleaned
         last_err = f"exit={res.returncode} len={len(cleaned)} stderr={res.stderr[:500]} stdout={res.stdout[:300]}"
         print(f"    [GEMINI-CLI RETRY {attempt}/3] {last_err}", flush=True)
-        time.sleep(attempt * 5)
+        time.sleep(attempt * 6)
     raise RuntimeError(f"Gemini CLI failed after 3 attempts: {last_err}")
 
 
-def build_english_prompt(slug: str, root_rel: str, pack: dict, orig_rm: str) -> str:
-    tx = pack["taxonomy"]
-    return "\n".join([
-        "You are the Principal Enterprise Architect of WORLD-OF-METARANG (Metaverse Rang).",
-        f"Using the verified Ground-Truth Evidence Pack below (extracted across audit-engine, code-graph, repo-topology, shared-contracts, blockchain-abi, shared-sdk, and task-hub, and served via metarang-polyrepo-mcp) plus the existing `{root_rel}` on main, author a comprehensive, deeply technical English `{root_rel}` for `WORLD-OF-METARANG/{slug}`.",
-        "",
-        "STRICT GROUNDING RULES:",
-        "1. Only document real directories, scripts, files, contracts, and environment variable keys present in the Evidence Pack or Existing README.",
-        "2. Preserve domain-specific technical content, dynamic markers, and formulas from the Existing README.",
-        "3. Structure the document into these 8 complete sections in GitHub-Flavored Markdown:",
-        f"   - `# WORLD-OF-METARANG / {slug} ({pack['repo_id']})` + executive architectural overview",
-        f"   - `## 1. Architectural Role & Multi-Dimensional Taxonomy` (table with Repo ID `{pack['repo_id']}`, Science Branch `{tx['science_branch']}`, Execution Plane `{tx['execution_plane']}`, Criticality `{tx['criticality_tier']}`, Audit Version `{AUDIT_VERSION_R3}`, Readiness `{tx['audit_readiness_pct']}%`)",
-        "   - `## 2. Cross-Repository Architecture & Mermaid Integration Diagram` (valid ```mermaid flowchart LR``` showing real upstream/downstream peers in WORLD-OF-METARANG)",
-        "   - `## 3. Real Codebase Directory & Module Structure` (tree of actual directories/files from the Evidence Pack with concrete roles)",
-        "   - `## 4. Exported & Consumed Contracts, APIs, ABIs & SDK Bindings`",
-        "   - `## 5. Installation, Local Development, Build & Test Commands` (exact commands from `build_and_test_scripts` / detected stack)",
-        "   - `## 6. Environment Variables & Runtime Configuration` (table of keys from `environment_variable_keys` — no secret values)",
-        "   - `## 7. Zero-Override CI/CD Four-Gate Governance (ci-actions@v2) & Open-Source XP Workflow (task-hub)`",
-        "",
-        "GROUND-TRUTH EVIDENCE PACK JSON:",
-        json.dumps(pack, ensure_ascii=False, indent=2),
-        "",
-        f"EXISTING `{root_rel}` ON `main`:",
-        orig_rm,
-    ])
-
-
-def build_translation_prompt(slug: str, lang_en: str, lang_native: str, bcp47: str, en_body: str) -> str:
-    return "\n".join([
-        f"Translate the ENTIRE English technical README.md below for `WORLD-OF-METARANG/{slug}` into fluent, publication-grade **{lang_en} ({lang_native}, `{bcp47}`)** with FULL technical depth.",
-        "",
-        "STRICT RULES:",
-        "1. DO NOT summarize, shorten, or omit ANY section, table row, Mermaid diagram, CLI command block, or directory tree item. Translate every single section completely.",
-        "2. Keep code blocks, file paths, repository slugs, CLI commands, environment variable names, and Mermaid keywords intact; translate prose, headings, table headers, and descriptions accurately.",
-        "3. Output ONLY the translated Markdown body.",
-        "",
-        "SOURCE ENGLISH README BODY:",
-        en_body,
-    ])
-
-
-def process_one_repo(slug: str, catalog: dict, use_yolo: bool, w_uid: str, work_base: Path, bundle_out: Path):
+def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, use_yolo: bool, stage_id: str, work_base: Path, bundle_out: Path):
     if not SAFE_SLUG_RE.match(slug) or slug not in catalog.get("repositories", {}):
         raise ValueError(f"Invalid or unregistered repository slug: {slug}")
     pack = catalog["repositories"][slug]
+    tx = pack["taxonomy"]
+    sci_branch = tx["science_branch"]
+
     token = os.environ.get("CROSS_REPO_TOKEN", "").strip()
     env_gh = {**os.environ}
     if token:
@@ -214,83 +273,149 @@ def process_one_repo(slug: str, catalog: dict, use_yolo: bool, w_uid: str, work_
     root_rel = "profile/README.md" if is_dot_gh else "README.md"
     orig_rm = (rdir / root_rel).read_text(encoding="utf-8", errors="replace")[:7000] if (rdir / root_rel).is_file() else ""
 
-    print(f"\n=== [CLOUD GEMINI CLI + MCP DEEP REWRITE] WORLD-OF-METARANG/{slug} ({pack['repo_id']}) ===", flush=True)
-    en_body = invoke_gemini(build_english_prompt(slug, root_rel, pack, orig_rm), use_yolo, work_base)
-    hdr_en = build_header(slug, pack["taxonomy"]["primary_stack_detected"], root_rel, "en-US")
+    print(f"\n=== [STAGE `{stage_id}` — DEEP SOURCE FORENSIC & 7-LANG] WORLD-OF-METARANG/{slug} ({pack['repo_id']}) ===", flush=True)
+    ast_scan = harvest_deep_source_forensics(rdir, slug)
+    print(f"  [AST HARVESTED] files={ast_scan['total_source_files_scanned']} | LOC={ast_scan['total_lines_of_code']} | tests={ast_scan['total_test_files']} | symbols={len(ast_scan['exported_symbols'])}", flush=True)
+
+    forensic_prompt = "\n".join([
+        "You are the Chief Enterprise Systems Auditor & Principal Architect of WORLD-OF-METARANG (Metaverse Rang).",
+        f"Perform an ultra-specialized, code-grounded architectural, security, contract, and algorithmic forensic analysis of `WORLD-OF-METARANG/{slug}` (`{pack['repo_id']}`).",
+        "Write a comprehensive BILINGUAL (Part I in English, Part II in Persian / فارسی) Forensic Dossier grounded strictly on the real AST inventory and source code excerpts below.",
+        "",
+        "INCLUDE THESE 6 SPECIALIZED SECTIONS IN BOTH ENGLISH AND PERSIAN:",
+        "1. Executive Identity & 4D Governance Taxonomy (Repo ID, Science Branch, Execution Plane, Criticality Tier, LOC, Test Files, Readiness Score)",
+        "2. Module-by-Module Source Anatomy & Exported Symbols (exact files, functions/classes/types/contracts, state management, internal data flow)",
+        "3. Cross-Repository Contract Mesh & Blast-Radius Topology (Mermaid sequence/flowchart diagram + exact ABIs, Protobufs, OpenAPI routes, OAuth 2.1 / SDK / i18n bindings)",
+        "4. Security, Cryptography, Supply-Chain & CI Gate Audit (auth boundaries, secret hygiene, SHA pinning, SAST/dependency posture, potential vulnerabilities or edge cases)",
+        "5. Hyperscale Performance (1M+ Concurrent Citizens), Test Coverage Gaps & Technical Debt Assessment",
+        "6. Prioritized Engineering Evolution Roadmap (concrete actionable tasks for `WORLD-OF-METARANG/task-hub`)",
+        "",
+        "CATALOG METADATA PACK:",
+        json.dumps(pack, ensure_ascii=False, indent=2),
+        "",
+        "AST & FILE INVENTORY SUMMARY:",
+        json.dumps({k: v for k, v in ast_scan.items() if k != "prioritized_source_excerpts"}, ensure_ascii=False, indent=2),
+        "",
+        "REAL SOURCE CODE EXCERPTS:",
+        ast_scan["prioritized_source_excerpts"],
+    ])
+    forensic_dossier_md = invoke_gemini(forensic_prompt, use_yolo, work_base)
+    print(f"  [PASS 1/8 FORENSIC DOSSIER GENERATED] {len(forensic_dossier_md):,} chars (EN + FA)", flush=True)
+
+    # Vault 1: `audit-engine`
+    v_audit = bundle_out / "vaults" / "audit-engine" / "catalog" / sci_branch / slug
+    v_audit.mkdir(parents=True, exist_ok=True)
+    (v_audit / "FORENSIC_DOSSIER.md").write_text(forensic_dossier_md + "\n", encoding="utf-8", newline="\n")
+    tech_analysis_json = {
+        "schema_version": "2.2.0",
+        "stage_id": stage_id,
+        "audit_version": AUDIT_VERSION_R3,
+        "metadata": pack,
+        "ast_metrics": {
+            "total_source_files_scanned": ast_scan["total_source_files_scanned"],
+            "total_lines_of_code": ast_scan["total_lines_of_code"],
+            "total_test_files": ast_scan["total_test_files"],
+            "exported_symbols_count": len(ast_scan["exported_symbols"]),
+            "exported_symbols": ast_scan["exported_symbols"],
+            "external_module_imports": ast_scan["external_module_imports"],
+        },
+        "analyzed_at_utc": ast_scan["analyzed_at_utc"],
+    }
+    (v_audit / "technical-analysis.json").write_text(json.dumps(tech_analysis_json, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+    # Vault 2: `code-graph`
+    v_graph = bundle_out / "vaults" / "code-graph" / "snapshots" / "repos"
+    v_graph.mkdir(parents=True, exist_ok=True)
+    (v_graph / f"{slug}.symbols.json").write_text(
+        json.dumps({k: v for k, v in ast_scan.items() if k != "prioritized_source_excerpts"}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8", newline="\n"
+    )
+
+    # Vault 3: `repo-topology`
+    v_topo = bundle_out / "vaults" / "repo-topology" / "topology" / "agents-guides"
+    v_topo.mkdir(parents=True, exist_ok=True)
+    agent_guide_md = (
+        f"# GEMINI.md — Verified AI Agent Engineering Blueprint for `WORLD-OF-METARANG/{slug}` (`{pack['repo_id']}`)\n\n"
+        f"- **Science Branch / Plane / Tier:** `{sci_branch}` · `{tx['execution_plane']}` · `{tx['criticality_tier']}`\n"
+        f"- **Source Metrics (`{AUDIT_VERSION_R3}`):** `{ast_scan['total_source_files_scanned']}` source files · `{ast_scan['total_lines_of_code']}` LOC · `{ast_scan['total_test_files']}` test files\n"
+        f"- **Key Entrypoints:** `{', '.join(pack['entrypoints']) or 'declarative'}`\n"
+        f"- **Exported Symbols Sample:** `{', '.join(ast_scan['exported_symbols'][:25]) or 'declarative'}`\n"
+        f"- **Build & Test Scripts:** `{json.dumps(pack['build_and_test_scripts'], ensure_ascii=False)}`\n"
+        f"- **Governance Rule:** Issue-First via `WORLD-OF-METARANG/task-hub`, DCO sign-off (`git commit -s`), 40-char Action SHA pinning, and Zero-Override 4-Gate `ci-actions@v2`.\n"
+    )
+    (v_topo / f"{slug}.GEMINI.md").write_text(agent_guide_md, encoding="utf-8", newline="\n")
+
+    # Vault 4: `executive-specs`
+    v_specs = bundle_out / "vaults" / "executive-specs" / "architecture" / "dossiers" / sci_branch
+    v_specs.mkdir(parents=True, exist_ok=True)
+    (v_specs / f"{slug}-charter.md").write_text(forensic_dossier_md + "\n", encoding="utf-8", newline="\n")
+
+    # Vault 5: `metarang-media`
+    v_media = bundle_out / "vaults" / "metarang-media" / "geo-dossiers"
+    v_media.mkdir(parents=True, exist_ok=True)
+    (v_media / f"{slug}.md").write_text(forensic_dossier_md + "\n", encoding="utf-8", newline="\n")
+
+    # PASS 2: GROUNDED ENGLISH README.md SYNTHESIZED FROM THE DEEP FORENSIC DOSSIER
+    en_prompt = "\n".join([
+        "You are the Principal Enterprise Architect of WORLD-OF-METARANG (Metaverse Rang).",
+        f"Using the freshly completed Deep Forensic Dossier and AST Symbol Inventory below plus the existing `{root_rel}` on main, author a definitive, deeply technical English `{root_rel}` for `WORLD-OF-METARANG/{slug}` (`{pack['repo_id']}`).",
+        "",
+        "STRICT GROUNDING RULES:",
+        "1. Document real modules, exported functions/classes/types, scripts, contracts, and environment variable keys verified in the Forensic Dossier and AST Inventory.",
+        "2. Preserve domain-specific technical content, dynamic markers, and formulas from the Existing README.",
+        "3. Structure into these 8 complete sections in clean GitHub-Flavored Markdown:",
+        f"   - `# WORLD-OF-METARANG / {slug} ({pack['repo_id']})` + executive architectural overview",
+        f"   - `## 1. Architectural Role & Multi-Dimensional Taxonomy` (table with Repo ID `{pack['repo_id']}`, Science Branch `{sci_branch}`, Execution Plane `{tx['execution_plane']}`, Criticality `{tx['criticality_tier']}`, LOC `{ast_scan['total_lines_of_code']}`, Audit Version `{AUDIT_VERSION_R3}`, Readiness `{tx['audit_readiness_pct']}%`)",
+        "   - `## 2. Cross-Repository Architecture & Mermaid Integration Diagram` (valid ```mermaid flowchart LR``` showing real upstream/downstream peers)",
+        "   - `## 3. Codebase Anatomy, Modules & Exported Symbols` (tree of actual directories/files + table/list of real exported symbols & modules)",
+        "   - `## 4. Exported & Consumed Contracts, APIs, ABIs & SDK Bindings`",
+        "   - `## 5. Installation, Local Development, Build & Test Commands` (exact commands from `build_and_test_scripts`)",
+        "   - `## 6. Environment Variables & Runtime Configuration` (table of keys from `environment_variable_keys` — no secret values)",
+        "   - `## 7. Zero-Override CI/CD Four-Gate Governance (ci-actions@v2) & Open-Source XP Workflow (task-hub)`",
+        "",
+        "DEEP FORENSIC DOSSIER:",
+        forensic_dossier_md[:16000],
+        "",
+        f"EXISTING `{root_rel}` ON `main`:",
+        orig_rm,
+    ])
+    en_body = invoke_gemini(en_prompt, use_yolo, work_base)
+    hdr_en = build_header(slug, tx["primary_stack_detected"], root_rel, "en-US")
     full_en = hdr_en + "\n\n" + en_body + "\n"
 
-    b_repo_dir = bundle_out / slug
-    b_repo_dir.mkdir(parents=True, exist_ok=True)
-    for base_d in (rdir, b_repo_dir):
-        (base_d / root_rel).parent.mkdir(parents=True, exist_ok=True)
-        (base_d / root_rel).write_text(full_en, encoding="utf-8", newline="\n")
-    print(f"  [1/7 EN GENERATED] {root_rel} ({len(en_body):,} chars)", flush=True)
+    t_out = bundle_out / "target_repos" / slug
+    t_out.mkdir(parents=True, exist_ok=True)
+    (t_out / root_rel).parent.mkdir(parents=True, exist_ok=True)
+    (t_out / root_rel).write_text(full_en, encoding="utf-8", newline="\n")
+    if not (rdir / "GEMINI.md").is_file():
+        (t_out / "GEMINI.md").write_text(agent_guide_md, encoding="utf-8", newline="\n")
+    print(f"  [PASS 2/8 EN README GENERATED] {root_rel} ({len(en_body):,} chars)", flush=True)
 
-    for idx, (code, bcp47, lang_en, lang_native, direction) in enumerate(LOCALES_7[1:], start=2):
-        tr_body = invoke_gemini(build_translation_prompt(slug, lang_en, lang_native, bcp47, en_body), use_yolo, work_base)
-        hdr_loc = build_header(slug, pack["taxonomy"]["primary_stack_detected"], root_rel, bcp47)
+    # PASSES 3..8: FULL-DEPTH TRANSLATIONS INTO fa, ar, ru, zh, tr, ja
+    for idx, (code, bcp47, lang_en, lang_native, direction) in enumerate(LOCALES_7[1:], start=3):
+        tr_prompt = "\n".join([
+            f"Translate the ENTIRE English technical README.md below for `WORLD-OF-METARANG/{slug}` into fluent, publication-grade **{lang_en} ({lang_native}, `{bcp47}`)** with FULL technical depth.",
+            "",
+            "STRICT RULES:",
+            "1. DO NOT summarize, shorten, or omit ANY section, table row, Mermaid diagram, exported symbol description, CLI command block, or directory tree item.",
+            "2. Keep code blocks, file paths, symbol names, repository slugs, CLI commands, environment variable names, and Mermaid keywords intact; translate prose, headings, table headers, and explanations accurately.",
+            "3. Output ONLY the translated Markdown body.",
+            "",
+            "SOURCE ENGLISH README BODY:",
+            en_body,
+        ])
+        tr_body = invoke_gemini(tr_prompt, use_yolo, work_base)
+        hdr_loc = build_header(slug, tx["primary_stack_detected"], root_rel, bcp47)
         wrapped = f'{hdr_loc}\n\n<div dir="{direction}" lang="{bcp47}">\n\n{tr_body}\n\n</div>\n'
-        for base_d in (rdir, b_repo_dir):
-            (base_d / "docs/i18n").mkdir(parents=True, exist_ok=True)
-            (base_d / "docs/i18n" / f"README.{code}.md").write_text(wrapped, encoding="utf-8", newline="\n")
-        print(f"  [{idx}/7 {code.upper()} FULL TRANSLATION] docs/i18n/README.{code}.md ({len(tr_body):,} chars)", flush=True)
-
-    handoff_md = (
-        f"# {w_uid} — Deep Cloud Gemini CLI + MCP 7-Language `README.md` Rewrite on `{slug}`\n\n"
-        f"- Grounded on `WORLD-OF-METARANG/audit-engine` (`catalog/index-40-repos.json`) and `metarang-polyrepo-mcp`.\n"
-        f"- Delivered full-depth English `{root_rel}` + full-depth translations across `fa, ar, ru, zh, tr, ja`.\n"
-    )
-    for base_d in (rdir, b_repo_dir):
-        (base_d / "docs/tasks" / w_uid).mkdir(parents=True, exist_ok=True)
-        (base_d / "docs/tasks" / w_uid / "README.md").write_text(handoff_md, encoding="utf-8", newline="\n")
-
-    if token:
-        branch = f"feat/{w_uid.lower()}-7lang"
-        subprocess.run(["git", "checkout", "-B", branch], cwd=str(rdir), check=True)
-        subprocess.run(["git", "config", "user.name", "hosseinqadiri"], cwd=str(rdir), check=True)
-        subprocess.run(["git", "config", "user.email", "hosseinqadiri@users.noreply.github.com"], cwd=str(rdir), check=True)
-        ptitle = f"docs(deep-7lang-readme): rewrite grounded 7-language README via Gemini CLI + MCP & {AUDIT_VERSION_R3} ({w_uid})"
-        subprocess.run(["git", "add", "-A"], cwd=str(rdir), check=True)
-        subprocess.run(["git", "commit", "-s", "-m", ptitle], cwd=str(rdir), check=True)
-        push_res = subprocess.run(["git", "push", "-u", "origin", branch, "--force"], cwd=str(rdir), env=env_gh, capture_output=True, encoding="utf-8", check=False)
-        if push_res.returncode == 0:
-            ls_i = subprocess.run(["gh", "issue", "list", "-R", f"WORLD-OF-METARANG/{slug}", "--state", "all", "--search", f"{w_uid} in:title", "--json", "number"], env=env_gh, capture_output=True, encoding="utf-8", check=False)
-            iss_arr = json.loads(ls_i.stdout or "[]")
-            cnum = int(iss_arr[0]["number"]) if iss_arr else 1
-            pbody = (
-                f"## شناسه و اتصال تسک | Task Metadata\n\n"
-                f"- **Task-UID:** `{w_uid}`\n"
-                f"- **Citizen-ID:** `HM-2000001`\n"
-                f"- **Parent Hub Issue:** https://github.com/WORLD-OF-METARANG/task-hub/issues/98\n"
-                f"- **Linked Issue:**\n  - Closes WORLD-OF-METARANG/{slug}#{cnum}\n\n---\n\n"
-                f"## شرح تغییرات | Summary of Changes\n\n"
-                f"بازنویسی عمیق `{root_rel}` بر اساس شواهد واقعی کدبیس توسط **Gemini CLI + `ai-mcp-server`** (شامل دیاگرام Mermaid، درخت پوشه‌ها، اسکریپت‌ها، متغیرهای محیطی، قراردادها و میکرودیتای `Schema.org`) و **ترجمه کامل بدون خلاصه‌سازی به هر ۶ زبان رسمی دیگر** (`fa, ar, ru, zh, tr, ja`). *(بدون ادغام خودکار — آماده بازبینی شما).* \n\n---\n\n"
-                f"## تست و اعتبارسنجی | Verification & Testing\n\n"
-                f"- [x] تطبیق کامل با کاتالوگ `audit-engine` و صحت ساختار ۷ زبان (`RTL/LTR`).\n\n---\n\n"
-                f"## تعهدنامه حقوقی و لایسنس متن‌باز | DCO & Open-Source License Agreement\n\n"
-                f"- [x] **DCO Sign-Off:** تأیید می‌کنم این کد/اثر حاصل کار اصیل من است و حق قانونی انتشار آن را دارم. امضای `Signed-off-by` در commitهای مربوط ثبت شده است.\n"
-                f"- [x] **License Agreement:** می‌پذیرم مشارکت من تحت لایسنس رسمی و قابل‌اعمال مخزن منتشر شود و گزارش KPI آن در دفتر کل `WORLD-OF-METARANG/task-hub` ثبت گردد.\n"
-            )
-            ex_p = subprocess.run(["gh", "pr", "list", "-R", f"WORLD-OF-METARANG/{slug}", "--head", branch, "--state", "open", "--json", "number,url"], env=env_gh, capture_output=True, encoding="utf-8", check=False)
-            ex_arr = json.loads(ex_p.stdout or "[]")
-            if ex_arr:
-                pnum = str(ex_arr[0]["number"])
-                subprocess.run(["gh", "pr", "edit", pnum, "-R", f"WORLD-OF-METARANG/{slug}", "-t", ptitle, "-b", pbody], env=env_gh, check=False)
-                print(f"  [CLOUD PUSHED & UPDATED PR — HELD FOR REVIEW] {ex_arr[0]['url']}", flush=True)
-            else:
-                cp = subprocess.run(["gh", "pr", "create", "-R", f"WORLD-OF-METARANG/{slug}", "--base", "main", "--head", branch, "-t", ptitle, "-b", pbody], env=env_gh, capture_output=True, encoding="utf-8", check=False)
-                print(f"  [CLOUD PUSHED & OPENED PR — HELD FOR REVIEW] {(cp.stdout or '').strip()}", flush=True)
-            (b_repo_dir / "_PUSHED_BY_CLOUD").write_text("1", encoding="utf-8")
-        else:
-            print(f"  [INFO] Direct cross-repo push returned {push_res.returncode}; saved bundle to staging cache for local relay.", flush=True)
+        (t_out / "docs" / "i18n").mkdir(parents=True, exist_ok=True)
+        (t_out / "docs" / "i18n" / f"README.{code}.md").write_text(wrapped, encoding="utf-8", newline="\n")
+        print(f"  [PASS {idx}/8 {code.upper()} FULL TRANSLATION] docs/i18n/README.{code}.md ({len(tr_body):,} chars)", flush=True)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", default="pilot", choices=["pilot", "wave1", "wave2", "wave3"])
-    ap.add_argument("--repo", default="shared-sdk")
-    ap.add_argument("--shard", type=int, default=0)
-    ap.add_argument("--total-shards", type=int, default=1)
+    ap.add_argument("--stage-id", default="stage0-pilot")
+    ap.add_argument("--repos-csv", default="shared-sdk")
     args = ap.parse_args()
 
     catalog = json.loads((AUDIT_ROOT / "catalog" / "index-40-repos.json").read_text(encoding="utf-8"))
@@ -298,17 +423,9 @@ def main():
     setup_workspace_mcp(work_base)
     use_yolo = has_yolo_flag()
 
-    if args.mode == "pilot":
-        targets = [args.repo.strip()]
-        w_uid = "MR-README-01-WAVE1"
-    else:
-        wnum = args.mode.replace("wave", "")
-        full_list = WAVES[wnum]
-        targets = [r for idx, r in enumerate(full_list) if idx % args.total_shards == args.shard]
-        w_uid = f"MR-README-0{wnum}-WAVE{wnum}"
-
-    for slug in targets:
-        process_one_repo(slug, catalog, use_yolo, w_uid, work_base, bundle_out)
+    repos = [r.strip() for r in args.repos_csv.split(",") if r.strip()]
+    for slug in repos:
+        process_one_repo_forensic_and_7lang(slug, catalog, use_yolo, args.stage_id, work_base, bundle_out)
 
 
 if __name__ == "__main__":
