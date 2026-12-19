@@ -1,28 +1,24 @@
-name: Cloud Gemini CLI + MCP 7-Language Deep README Generator
+name: Cloud Gemini CLI + MCP Staged Deep Forensic & 7-Lang Pipeline
 
 on:
   workflow_dispatch:
     inputs:
-      target_mode:
-        description: "Execution scope: pilot (single repo), wave1, wave2, or wave3"
+      stage_id:
+        description: "Stage identifier (e.g. stage0-pilot, stage1-devops, stage2-arch)"
         required: true
-        default: "pilot"
-      repo_slug:
-        description: "Single repository slug when target_mode=pilot (e.g. shared-sdk)"
-        required: false
+        default: "stage0-pilot"
+      repos_csv:
+        description: "Comma-separated repository slugs for this stage (e.g. shared-sdk)"
+        required: true
         default: "shared-sdk"
 
 permissions:
   contents: write
 
 jobs:
-  deep-gemini-mcp-sync:
+  staged-forensic-analysis:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [0, 1, 2, 3]
-    if: ${{ github.event.inputs.target_mode != 'pilot' || matrix.shard == 0 }}
+    timeout-minutes: 45
     steps:
       - name: Mint Cross-Repo Governance App Token
         id: app-token
@@ -44,48 +40,34 @@ jobs:
       - name: Install Official Gemini CLI (@google/gemini-cli)
         run: npm install -g @google/gemini-cli
 
-      - name: Run Deep Gemini CLI + Polyrepo MCP 7-Language Generator (No Auto-Merge)
+      - name: Execute Deep Source Forensic Analysis, Multi-Vault Packaging & 7-Lang README Sync
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GOOGLE_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CROSS_REPO_TOKEN: ${{ steps.app-token.outputs.token }}
-          INPUT_TARGET_MODE: ${{ github.event.inputs.target_mode }}
-          INPUT_REPO_SLUG: ${{ github.event.inputs.repo_slug }}
-          MATRIX_SHARD: ${{ matrix.shard }}
+          INPUT_STAGE_ID: ${{ github.event.inputs.stage_id }}
+          INPUT_REPOS_CSV: ${{ github.event.inputs.repos_csv }}
         run: |
-          BUNDLE_DIR="$RUNNER_TEMP/metarang-generated-readmes"
+          BUNDLE_DIR="$RUNNER_TEMP/metarang-forensic-stage"
           export METARANG_BUNDLE_OUT="$BUNDLE_DIR"
-          TOTAL_SHARDS=4
-          if [ "$INPUT_TARGET_MODE" = "pilot" ]; then
-            TOTAL_SHARDS=1
-          fi
           python engine/cloud_gemini_7lang_worker.py \
-            --mode "$INPUT_TARGET_MODE" \
-            --repo "$INPUT_REPO_SLUG" \
-            --shard "$MATRIX_SHARD" \
-            --total-shards "$TOTAL_SHARDS"
+            --stage-id "$INPUT_STAGE_ID" \
+            --repos-csv "$INPUT_REPOS_CSV"
 
-      - name: Save Fallback Bundle to Staging Branch if Cross-Repo Push Deferred
+      - name: Cache Stage Multi-Vault Forensic Bundle Branch
         env:
-          MATRIX_SHARD: ${{ matrix.shard }}
+          INPUT_STAGE_ID: ${{ github.event.inputs.stage_id }}
         run: |
-          BUNDLE_DIR="$RUNNER_TEMP/metarang-generated-readmes"
+          BUNDLE_DIR="$RUNNER_TEMP/metarang-forensic-stage"
           if [ -d "$BUNDLE_DIR" ]; then
-            NEEDS_CACHE=0
-            for d in "$BUNDLE_DIR"/*; do
-              if [ -d "$d" ] && [ ! -f "$d/_PUSHED_BY_CLOUD" ]; then
-                NEEDS_CACHE=1
-              fi
-            done
-            if [ "$NEEDS_CACHE" = "1" ]; then
-              BNAME="bot/readme-bundle-shard-$MATRIX_SHARD"
-              git checkout -B "$BNAME"
-              mkdir -p _cloud_bundles
-              cp -r "$BUNDLE_DIR"/* _cloud_bundles/
-              git config user.name "world-of-metarang-governance-app[bot]"
-              git config user.email "6097802+world-of-metarang-governance-app[bot]@users.noreply.github.com"
-              git add _cloud_bundles
-              git commit -m "chore(readme-bundle): cache generated 7-lang bundle shard $MATRIX_SHARD" || true
-              git push -u origin "$BNAME" --force
-            fi
+            SAFE_STAGE=$(echo "$INPUT_STAGE_ID" | tr -cd 'a-zA-Z0-9_-')
+            BNAME="bot/forensic-bundle-$SAFE_STAGE"
+            git checkout -B "$BNAME"
+            mkdir -p _forensic_bundles
+            cp -r "$BUNDLE_DIR"/* _forensic_bundles/
+            git config user.name "world-of-metarang-governance-app[bot]"
+            git config user.email "6097802+world-of-metarang-governance-app[bot]@users.noreply.github.com"
+            git add _forensic_bundles
+            git commit -m "chore(forensic-bundle): stage multi-vault forensic bundle $SAFE_STAGE" || true
+            git push -u origin "$BNAME" --force
           fi
