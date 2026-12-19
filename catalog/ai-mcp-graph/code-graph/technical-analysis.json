@@ -1,0 +1,320 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage3-ai-mcp",
+  "generated_at": "2026-12-19T20:30:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "819c3c1ae5a56a0af420f0f1dc61c61dd6a4d7c5",
+  "metadata": {
+    "repo_id": "REPO-009",
+    "operational_alias_id": "REPO-009",
+    "repo_slug": "code-graph",
+    "full_name": "WORLD-OF-METARANG/code-graph",
+    "license": "AGPL-3.0-only",
+    "science_branch": "ai-mcp-graph",
+    "execution_plane": "Edge-Worker",
+    "dna_deployment_plane": "cloudflare-edge-worker",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "audit_readiness_pct": 81,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "atomic_lock_peers": [
+      "ai-mcp-server",
+      "task-hub",
+      "repo-topology",
+      "ci-actions",
+      "github-bale-router",
+      "audit-engine"
+    ],
+    "consumed_domains": [
+      "api.github.com",
+      "tapi.bale.ai"
+    ],
+    "primary_stack_detected": ".md(16), .go(10), .ts(8), .json(5), .yml(5)",
+    "ci_workflows": [
+      "deploy-worker.yml",
+      "incremental-index.yml",
+      "metarang-core.yml",
+      "nightly-self-heal.yml",
+      "pr-blast-radius-gate.yml"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 45,
+    "committed_pyc_binaries": 0,
+    "source_and_workflow_loc": 1702,
+    "test_file_count": 6,
+    "test_case_count": 7,
+    "test_loc": 245,
+    "total_code_loc": 1947,
+    "exported_symbol_count": 51,
+    "runtime_dependencies": {
+      "go-indexer": "Go 1.23 stdlib only (0 external Go dependencies)",
+      "gateway-deps": "@modelcontextprotocol/sdk@^1.12.0 (unused), zod@^3.24.2 (unused)",
+      "cloudflare-bindings": "CODE_GRAPH_DB (D1), CODE_GRAPH_KV (KV), AI, BALE_ROUTER (BaleRouterRPC)"
+    },
+    "dev_dependencies": {
+      "@cloudflare/workers-types": "^4.20250401.0",
+      "typescript": "^5.8.2",
+      "vitest": "^3.1.1",
+      "wrangler": "^4.10.0"
+    },
+    "modules": [
+      {
+        "path": ".github/workflows/deploy-worker.yml",
+        "loc": 33,
+        "kind": "workflow",
+        "exports": [
+          "Deploy Cloudflare Worker & D1 Migrations"
+        ]
+      },
+      {
+        "path": ".github/workflows/incremental-index.yml",
+        "loc": 58,
+        "kind": "workflow",
+        "exports": [
+          "Incremental Code-Graph Indexer"
+        ]
+      },
+      {
+        "path": ".github/workflows/metarang-core.yml",
+        "loc": 58,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Unified Governance & CI"
+        ]
+      },
+      {
+        "path": ".github/workflows/nightly-self-heal.yml",
+        "loc": 27,
+        "kind": "workflow",
+        "exports": [
+          "Nightly Self-Healing Graph Sync"
+        ]
+      },
+      {
+        "path": ".github/workflows/pr-blast-radius-gate.yml",
+        "loc": 59,
+        "kind": "workflow",
+        "exports": [
+          "Code-Graph CI & Ephemeral PR Blast-Radius Gate"
+        ]
+      },
+      {
+        "path": "gateway/src/graph/contextGovernor.ts",
+        "loc": 41,
+        "kind": "typescript",
+        "exports": [
+          "ContextLimits",
+          "enforceContextLimits",
+          "SlicedSymbol",
+          "sliceSymbolRow"
+        ]
+      },
+      {
+        "path": "gateway/src/graph/d1Queries.ts",
+        "loc": 257,
+        "kind": "typescript",
+        "exports": [
+          "getBlastRadius",
+          "traceCallChain",
+          "findSymbolReferences",
+          "searchSymbolsFTS5",
+          "getRepoTopologyImpact",
+          "exportArchitectureGraph"
+        ]
+      },
+      {
+        "path": "gateway/src/index.ts",
+        "loc": 124,
+        "kind": "typescript",
+        "exports": [
+          "CodeGraphRPC",
+          "CodeGraphRPC.exportArchitectureGraph",
+          "CodeGraphRPC.exportTaskHubArchitectureGraph",
+          "CodeGraphRPC.invalidateRepoCache",
+          "CodeGraphRPC.fetch"
+        ]
+      },
+      {
+        "path": "gateway/src/middleware/rateLimiter.ts",
+        "loc": 25,
+        "kind": "typescript",
+        "exports": [
+          "checkRateLimit"
+        ]
+      },
+      {
+        "path": "gateway/src/middleware/telemetry.ts",
+        "loc": 33,
+        "kind": "typescript",
+        "exports": [
+          "logStructured",
+          "notifyBaleCritical"
+        ]
+      },
+      {
+        "path": "gateway/src/types/env.ts",
+        "loc": 42,
+        "kind": "typescript",
+        "exports": [
+          "BaleRouterRPC",
+          "Env",
+          "CallerTier",
+          "ArchitectureGraphV2"
+        ]
+      },
+      {
+        "path": "indexer/cmd/codegraph-indexer/main.go",
+        "loc": 124,
+        "kind": "go",
+        "exports": [
+          "dnaGuardDoc",
+          "defaultSeedGraph",
+          "main"
+        ]
+      },
+      {
+        "path": "indexer/internal/exporter/taskhub_graph.go",
+        "loc": 184,
+        "kind": "go",
+        "exports": [
+          "topologyRepoEntry",
+          "topologyReposWrapper",
+          "topologyEdgeEntry",
+          "topologyEdgesDoc",
+          "MapDomainLayerToGraphLayer",
+          "MapRelationToCycle",
+          "formatLabel",
+          "BuildGraphFromTopologyDir",
+          "WriteArchitectureGraphV2"
+        ]
+      },
+      {
+        "path": "indexer/internal/linker/pipeline.go",
+        "loc": 93,
+        "kind": "go",
+        "exports": [
+          "RunCrossRepoPipeline"
+        ]
+      },
+      {
+        "path": "indexer/internal/model/graph.go",
+        "loc": 51,
+        "kind": "go",
+        "exports": [
+          "RepoNode",
+          "RepoEdge",
+          "ArchitectureGraphV2",
+          "Symbol",
+          "Edge"
+        ]
+      },
+      {
+        "path": "indexer/internal/overlay/pr_blast_radius.go",
+        "loc": 129,
+        "kind": "go",
+        "exports": [
+          "PRImpactReport",
+          "ComputeEphemeralOverlay"
+        ]
+      },
+      {
+        "path": "indexer/internal/scanner/scanner.go",
+        "loc": 249,
+        "kind": "go",
+        "exports": [
+          "makeSymbolID",
+          "ScanRepositoryConcurrent",
+          "extractFileSymbols",
+          "parseGoAST"
+        ]
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "rpc_entrypoint": "CodeGraphRPC (WorkerEntrypoint, 7 methods + invalidateRepoCache)",
+    "http_endpoints": [
+      "ANY /health",
+      "POST /internal/alert-test",
+      "default 403"
+    ],
+    "d1_migrations": [
+      "0001_initial_graph.sql (repos, files, symbols, edges, symbols_fts + 3 triggers)",
+      "0002_repo_topology_federation.sql (repo_topology_edges + 4 repos columns)"
+    ],
+    "ai_mcp_server_drift": "Service name mismatch (metarang-code-graph vs metarang-code-graph-gateway), 3 shifted RPC signatures, and caller.subject/tier mismatch",
+    "repo_federation_cap": "d1Queries.ts:180 hardcodes maxNodes=39 (truncates 40th repo audit-engine REPO-040)",
+    "wrangler_placeholders": "gateway/wrangler.toml:14,20 contain unprovisioned REPLACE_WITH_D1_DATABASE_ID and REPLACE_WITH_KV_NAMESPACE_ID",
+    "d1_ingestion_gap": "No D1 SQL writer exists in indexer/cmd/codegraph-indexer/main.go; incremental-index.yml and nightly-self-heal.yml are no-op stubs"
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-CG-01",
+      "severity": "critical",
+      "location": "gateway/src/middleware/rateLimiter.ts:9-24",
+      "summary": "Non-atomic KV read-modify-write rate limiter permits concurrent bypass, fails open on `NaN` limits (`NaN >= limit` is `false` and persists `'NaN'`), and triggers self-DoS by exhausting Cloudflare Free Tier 1,000 KV writes/day in <4 minutes at 300 req/min with no `try/catch`."
+    },
+    {
+      "id": "SEC-CG-02",
+      "severity": "critical",
+      "location": ".github/workflows/metarang-core.yml:37,55 & deploy-worker.yml:27",
+      "summary": "Syntax defect at `metarang-core.yml:55` (`${ secrets.GEMINI_API_KEY }` missing double braces) passes literal text instead of the secret; `:37` omits `security-gate` from `ai-spec-gate.needs`; `deploy-worker.yml:27` uses invalid step `if: ... && secrets.CLOUDFLARE_API_TOKEN != ''` and omits `permissions:`."
+    },
+    {
+      "id": "SEC-CG-03",
+      "severity": "high",
+      "location": "gateway/src/graph/d1Queries.ts:24,27-34,82-89,141,183-192",
+      "summary": "FTS5 `MATCH` syntax injection & semantic bug (`:141` preserves `-`, `.`, `AND/OR/NOT/NEAR` so hyphenated repo names like `code-graph` execute as `code NOT graph` and dots throw `SQLITE_ERROR`); unescaped `LIKE` wildcards (`:24`); three recursive CTEs use `UNION ALL` with no cycle guard (exponential $O(d^4)$ explosion)."
+    },
+    {
+      "id": "SEC-CG-04",
+      "severity": "high",
+      "location": "gateway/src/index.ts:19-101,115-118 & contextGovernor.ts:12-41",
+      "summary": "Unauthenticated `POST /internal/alert-test` allows Bale spam via any `Fetcher` binding; unauthenticated/unthrottled `invalidateRepoCache` and `exportArchitectureGraph`; `Number.isNaN(requestedHops)` fails on string inputs producing `hops: NaN`; unsanitized docstrings/signatures enable indirect prompt injection with no aggregate response byte budget."
+    },
+    {
+      "id": "SEC-CG-05",
+      "severity": "high",
+      "location": "indexer/internal/scanner/scanner.go:39-58,107-121,189-209",
+      "summary": "Go indexer allows symlink arbitrary file read outside repo root, reads entire file before 2 MiB check (and bypasses size cap completely for `.go` files), uses quadratic $O(M\\cdot L)$ `strings.Count` line counting, and slices UTF-8 docstrings by byte (`doc[:200]`) corrupting Persian/CJK text."
+    },
+    {
+      "id": "SEC-CG-06",
+      "severity": "high",
+      "location": "indexer/ (12 files) & .github/workflows/incremental-index.yml:38-41",
+      "summary": "12 inline gosec suppression annotations (`G304`) across `main.go`, `scanner.go`, `taskhub_graph.go`, and tests violate `ci-actions` Zero-Override policy; `incremental-index.yml:38-41` interpolates unvalidated `TARGET_REPO` into `gh api` path and references non-existent `indexer/go.sum` (`:52`)."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "PERF-CG-01",
+      "severity": "high",
+      "location": "gateway/migrations/0001_initial_graph.sql:64-87",
+      "summary": "`symbols_fts` marks `symbol_id UNINDEXED`, so delete/update triggers (`trg_symbols_ad`, `trg_symbols_au`) run full FTS5 table scans on every symbol mutation; missing indexes on `symbols(qualified_name)`, `symbols(file_id)`, and `files(path)`."
+    },
+    {
+      "id": "PERF-CG-02",
+      "severity": "medium",
+      "location": "indexer/internal/overlay/pr_blast_radius.go:74-96 & cmd/codegraph-indexer/main.go:111-113",
+      "summary": "`pr-overlay` only scans the single local repo (emitting 0 cross-repo AST edges), linearly scans `baseEdges` per frontier hop with no `maxHops` upper bound, and `incremental-index.yml`/`nightly-self-heal.yml` never persist outputs to D1."
+    },
+    {
+      "id": "DEBT-CG-01",
+      "severity": "medium",
+      "location": "gateway/package.json:13-14 & gateway/tests/",
+      "summary": "Unused `@modelcontextprotocol/sdk` and `zod` runtime deps; 0% test coverage on `gateway/src/index.ts`, `rateLimiter.ts`, `telemetry.ts`, `sliceSymbolRow`, 4/6 `d1Queries.ts` functions, and `cmd/codegraph-indexer/main.go`; 39-repo cap truncates `audit-engine` (`REPO-040`)."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-CG-01",
+    "MR-CG-02",
+    "MR-CG-03",
+    "MR-CG-04",
+    "MR-CG-05"
+  ]
+}
