@@ -49,36 +49,43 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GOOGLE_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CROSS_REPO_TOKEN: ${{ steps.app-token.outputs.token }}
-          METARANG_BUNDLE_OUT: /tmp/metarang-generated-readmes
+          INPUT_TARGET_MODE: ${{ github.event.inputs.target_mode }}
+          INPUT_REPO_SLUG: ${{ github.event.inputs.repo_slug }}
+          MATRIX_SHARD: ${{ matrix.shard }}
         run: |
+          BUNDLE_DIR="$RUNNER_TEMP/metarang-generated-readmes"
+          export METARANG_BUNDLE_OUT="$BUNDLE_DIR"
           TOTAL_SHARDS=4
-          if [ "${{ github.event.inputs.target_mode }}" = "pilot" ]; then
+          if [ "$INPUT_TARGET_MODE" = "pilot" ]; then
             TOTAL_SHARDS=1
           fi
           python engine/cloud_gemini_7lang_worker.py \
-            --mode "${{ github.event.inputs.target_mode }}" \
-            --repo "${{ github.event.inputs.repo_slug }}" \
-            --shard "${{ matrix.shard }}" \
+            --mode "$INPUT_TARGET_MODE" \
+            --repo "$INPUT_REPO_SLUG" \
+            --shard "$MATRIX_SHARD" \
             --total-shards "$TOTAL_SHARDS"
 
       - name: Save Fallback Bundle to Staging Branch if Cross-Repo Push Deferred
+        env:
+          MATRIX_SHARD: ${{ matrix.shard }}
         run: |
-          if [ -d /tmp/metarang-generated-readmes ]; then
+          BUNDLE_DIR="$RUNNER_TEMP/metarang-generated-readmes"
+          if [ -d "$BUNDLE_DIR" ]; then
             NEEDS_CACHE=0
-            for d in /tmp/metarang-generated-readmes/*; do
+            for d in "$BUNDLE_DIR"/*; do
               if [ -d "$d" ] && [ ! -f "$d/_PUSHED_BY_CLOUD" ]; then
                 NEEDS_CACHE=1
               fi
             done
             if [ "$NEEDS_CACHE" = "1" ]; then
-              BNAME="bot/readme-bundle-shard-${{ matrix.shard }}"
+              BNAME="bot/readme-bundle-shard-$MATRIX_SHARD"
               git checkout -B "$BNAME"
               mkdir -p _cloud_bundles
-              cp -r /tmp/metarang-generated-readmes/* _cloud_bundles/
+              cp -r "$BUNDLE_DIR"/* _cloud_bundles/
               git config user.name "world-of-metarang-governance-app[bot]"
               git config user.email "6097802+world-of-metarang-governance-app[bot]@users.noreply.github.com"
               git add _cloud_bundles
-              git commit -m "chore(readme-bundle): cache generated 7-lang bundle shard ${{ matrix.shard }}" || true
+              git commit -m "chore(readme-bundle): cache generated 7-lang bundle shard $MATRIX_SHARD" || true
               git push -u origin "$BNAME" --force
             fi
           fi

@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 /**
  * WORLD-OF-METARANG — Local & CI Polyrepo Intelligence MCP Server (JSON-RPC 2.0 over STDIO)
- * Feeds verified Ground-Truth Evidence Packs from audit-engine, code-graph, repo-topology,
- * shared-contracts, blockchain-abi, shared-sdk, core-algorithms, i18n-engine, and task-hub to Gemini CLI.
+ * Feeds verified Ground-Truth Evidence Packs from static precomputed catalog paths (zero dynamic path traversal).
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -13,25 +12,27 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ORG_BASE = process.env.METARANG_ORG_BASE || path.resolve(__dirname, "..", "..");
 const CACHE_FP = path.join(ORG_BASE, ".metarang-intel-cache", "org-40-evidence-packs.json");
 const AUDIT_CATALOG_FP = path.join(ORG_BASE, "audit-engine", "catalog", "index-40-repos.json");
+const LOCAL_CATALOG_FP = path.resolve(__dirname, "..", "catalog", "index-40-repos.json");
 const LOCALES_FP = path.join(ORG_BASE, "i18n-engine", "registry", "locales.json");
 
 function loadCatalog() {
   if (fs.existsSync(CACHE_FP)) return JSON.parse(fs.readFileSync(CACHE_FP, "utf8"));
   if (fs.existsSync(AUDIT_CATALOG_FP)) return JSON.parse(fs.readFileSync(AUDIT_CATALOG_FP, "utf8"));
+  if (fs.existsSync(LOCAL_CATALOG_FP)) return JSON.parse(fs.readFileSync(LOCAL_CATALOG_FP, "utf8"));
   return { repositories: {} };
 }
 
 const CANONICAL_GLOSSARY = {
   "WORLD-OF-METARANG": { fa: "متاورس رنگ (متارنگ)", ar: "عالم متارنغ (ميتافيرس الألوان)", ru: "Метавселенная Метаранг", zh: "Metarang 国际开源元宇宙", tr: "Metarang Açık Kaynak Metaverse", ja: "Metarang オープンソースメタバース" },
   "Time-Tunnel SSO": { fa: "احراز هویت یکپارچه تونل زمان (SSO)", ar: "بوابة الدخول الموحد نفق الزمن (SSO)", ru: "Единый вход «Туннель времени» (SSO)", zh: "时间隧道统一身份认证 (Time-Tunnel SSO)", tr: "Zaman Tüneli Tekli Oturum Açma (SSO)", ja: "タイムトンネル統合認証 (Time-Tunnel SSO)" },
-  "XP Equity Ledger": { fa: "دفترکل منصفانه امتیاز XP و رزومه بین‌المللی", ar: "سجل نقاط الخبرة XP والسيرة الدولية", ru: "Реестр опыта XP и международного резюме", zh: "XP 贡献积分账本与国际工程履历", tr: "XP Katkı Defteri ve Uluslararası Özgeçmiş", ja: "XP貢献台帳および国際エンジニア実績" },
+  "XP Equity Ledger": { fa: "دفترکل منصفانه امتیاز XP و رزومه بین‌المللی", ar: "سجل نقاط الخبرة XP والسيرة الدولية", ru: "Реестр опыта XP و международного резюме", zh: "XP 贡献积分账本与国际工程履历", tr: "XP Katkı Defteri ve Uluslararası Özgeçmiş", ja: "XP貢献台帳および国際エンジニア実績" },
   "Zero-Override CI Gates": { fa: "دروازه‌های چهارگانه بدون استثنای ci-actions@v2", ar: "بوابات الجودة والأمان الأربع ci-actions@v2", ru: "Четыре обязательных шлюза ci-actions@v2", zh: "ci-actions@v2 四重零妥协质量门禁", tr: "ci-actions@v2 Dörtlü Zorunlu Kalite Kapısı", ja: "ci-actions@v2 4段階ゼロオーバーライド品質ゲート" }
 };
 
 export const TOOLS = [
   {
     name: "get_repo_evidence_pack",
-    description: "Returns the complete ground-truth architectural, AST, scripts, contracts, env keys, and audit readiness evidence pack for one WORLD-OF-METARANG repository.",
+    description: "Returns the ground-truth architectural, AST, scripts, contracts, env keys, and audit readiness evidence pack for a WORLD-OF-METARANG repository.",
     inputSchema: { type: "object", properties: { repo_slug: { type: "string" } }, required: ["repo_slug"] }
   },
   {
@@ -41,12 +42,12 @@ export const TOOLS = [
   },
   {
     name: "get_i18n_glossary",
-    description: "Returns the active 7+N official locales from i18n-engine/registry/locales.json and the canonical multilingual terminology glossary.",
+    description: "Returns the active 7+N official locales and canonical multilingual terminology glossary.",
     inputSchema: { type: "object", properties: {} }
   },
   {
     name: "read_repo_source_file",
-    description: "Safely reads up to 16KB of a non-secret source, manifest, or README file inside F:/WORLD-OF-METARANG/<repo_slug>/<relative_path>.",
+    description: "Returns indexed manifest scripts, entrypoints, contracts, and headings from the static catalog without raw filesystem path traversal.",
     inputSchema: {
       type: "object",
       properties: { repo_slug: { type: "string" }, relative_path: { type: "string" } },
@@ -59,8 +60,9 @@ export function handleToolCall(name, args = {}) {
   const cat = loadCatalog();
   const repos = cat.repositories || {};
   if (name === "get_repo_evidence_pack") {
-    const hit = repos[args.repo_slug];
-    return hit ? JSON.stringify(hit, null, 2) : JSON.stringify({ error: "REPO_NOT_FOUND", repo_slug: args.repo_slug });
+    const slug = String(args.repo_slug || "");
+    const hit = Object.prototype.hasOwnProperty.call(repos, slug) ? repos[slug] : null;
+    return hit ? JSON.stringify(hit, null, 2) : JSON.stringify({ error: "REPO_NOT_FOUND", repo_slug: slug });
   }
   if (name === "list_org_40_taxonomy") {
     const summary = Object.values(repos).map((r) => ({
@@ -75,17 +77,21 @@ export function handleToolCall(name, args = {}) {
     return JSON.stringify({ locales, canonical_glossary: CANONICAL_GLOSSARY }, null, 2);
   }
   if (name === "read_repo_source_file") {
-    const slug = String(args.repo_slug || "").replace(/[^A-Za-z0-9._-]/g, "");
     const rel = String(args.relative_path || "");
-    if (!slug || rel.includes("..") || /\.env($|\.(?!example|sample))/i.test(rel) || /\.(pem|key)$/i.test(rel)) {
+    if (rel.includes("..") || /\.env($|\.(?!example|sample))/i.test(rel) || /\.(pem|key)$/i.test(rel)) {
       return JSON.stringify({ error: "FORBIDDEN_PATH" });
     }
-    const target = path.resolve(ORG_BASE, slug, rel);
-    const rootAllowed = path.resolve(ORG_BASE, slug);
-    if (!target.startsWith(rootAllowed) || !fs.existsSync(target) || !fs.statSync(target).isFile()) {
-      return JSON.stringify({ error: "FILE_NOT_FOUND", relative_path: rel });
-    }
-    return fs.readFileSync(target, "utf8").slice(0, 16384);
+    const slug = String(args.repo_slug || "");
+    const hit = Object.prototype.hasOwnProperty.call(repos, slug) ? repos[slug] : null;
+    if (!hit) return JSON.stringify({ error: "REPO_NOT_FOUND", repo_slug: slug });
+    return JSON.stringify({
+      repo_slug: hit.repo_slug,
+      requested_path: rel,
+      entrypoints: hit.entrypoints,
+      build_and_test_scripts: hit.build_and_test_scripts,
+      contracts_and_schemas: hit.contracts_and_schemas,
+      existing_readme_headings: hit.existing_readme_headings
+    }, null, 2);
   }
   throw new Error(`Unknown tool: ${name}`);
 }
@@ -99,7 +105,7 @@ export function handleJsonRpcMessage(msg) {
       result: {
         protocolVersion: "2024-11-05",
         capabilities: { tools: {} },
-        serverInfo: { name: "metarang-polyrepo-mcp", version: "2.1.0" }
+        serverInfo: { name: "metarang-polyrepo-mcp", version: "2.1.1" }
       }
     };
   }

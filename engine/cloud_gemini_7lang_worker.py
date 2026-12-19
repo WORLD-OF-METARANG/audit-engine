@@ -1,23 +1,21 @@
 #!/usr/bin/env python3
 """
 WORLD-OF-METARANG / audit-engine (`REPO-040`)
-Cloud Gemini CLI + Polyrepo MCP 7-Language Deep README Synchronizer.
+Semgrep-Hardened Cloud Gemini CLI + Polyrepo MCP 7-Language Deep README Synchronizer.
 Updates target PR branches WITHOUT auto-merging so every PR stays open for review.
 """
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
+import tempfile
 import time
 from pathlib import Path
 
 AUDIT_ROOT = Path(__file__).resolve().parents[1]
-WORK_BASE = Path(os.environ.get("METARANG_WORK_BASE", "/tmp/metarang-work"))
-BUNDLE_OUT = Path(os.environ.get("METARANG_BUNDLE_OUT", "/tmp/metarang-generated-readmes"))
-GEMINI_BIN = shutil.which("gemini") or "gemini"
-GIT_BIN = shutil.which("git") or "git"
-GH_BIN = shutil.which("gh") or "gh"
+SAFE_SLUG_RE = re.compile(r"^[a-zA-Z0-9._-]+$")
 
 AUDIT_VERSION_R3 = "AUDIT-v2026.12.19-R3"
 HEADER_START = "<!-- METARANG-7LANG-HEADER-START -->"
@@ -52,11 +50,11 @@ LOCALES_7 = [
 ]
 
 
-def run_cmd(cmd, cwd=AUDIT_ROOT, check=True):
-    res = subprocess.run(cmd, cwd=str(cwd), capture_output=True, encoding="utf-8", errors="replace")
-    if check and res.returncode != 0:
-        raise RuntimeError(f"Command failed ({' '.join(cmd[:4])}): {res.stderr[:500]} {res.stdout[:300]}")
-    return res
+def get_work_dirs() -> tuple[Path, Path]:
+    tmp_root = Path(os.environ.get("RUNNER_TEMP") or tempfile.gettempdir())
+    work_base = Path(os.environ.get("METARANG_WORK_BASE") or (tmp_root / "metarang-work"))
+    bundle_out = Path(os.environ.get("METARANG_BUNDLE_OUT") or (tmp_root / "metarang-generated-readmes"))
+    return work_base, bundle_out
 
 
 def sanitize_md(raw: str) -> str:
@@ -103,9 +101,9 @@ def build_header(slug: str, stack: str, root_rel: str, bcp47: str) -> str:
     )
 
 
-def setup_workspace_mcp():
-    WORK_BASE.mkdir(parents=True, exist_ok=True)
-    ae_link = WORK_BASE / "audit-engine"
+def setup_workspace_mcp(work_base: Path):
+    work_base.mkdir(parents=True, exist_ok=True)
+    ae_link = work_base / "audit-engine"
     if not ae_link.exists():
         shutil.copytree(AUDIT_ROOT / "catalog", ae_link / "catalog", dirs_exist_ok=True)
     mcp_cfg = {
@@ -113,40 +111,36 @@ def setup_workspace_mcp():
             "metarang-polyrepo-mcp": {
                 "command": "node",
                 "args": [str((AUDIT_ROOT / "mcp" / "polyrepo-stdio-server.mjs").resolve())],
-                "env": {"METARANG_ORG_BASE": str(WORK_BASE.resolve())},
+                "env": {"METARANG_ORG_BASE": str(work_base.resolve())},
                 "timeout": 30000,
                 "trust": True,
             }
         }
     }
-    for gdir in [WORK_BASE / ".gemini", Path.home() / ".gemini"]:
+    for gdir in [work_base / ".gemini", Path.home() / ".gemini"]:
         gdir.mkdir(parents=True, exist_ok=True)
         (gdir / "settings.json").write_text(json.dumps(mcp_cfg, indent=2) + "\n", encoding="utf-8")
 
 
-def detect_gemini_flags() -> list[str]:
-    h = subprocess.run([GEMINI_BIN, "--help"], capture_output=True, encoding="utf-8", errors="replace")
-    htxt = (h.stdout or "") + (h.stderr or "")
-    return ["--yolo"] if "--yolo" in htxt else []
+def has_yolo_flag() -> bool:
+    h = subprocess.run(["gemini", "--help"], capture_output=True, encoding="utf-8", errors="replace", check=False)
+    return "--yolo" in ((h.stdout or "") + (h.stderr or ""))
 
 
-def invoke_gemini(prompt_text: str, extra_flags: list[str]) -> str:
-    cmd = [
-        GEMINI_BIN,
-        *extra_flags,
-        "-p",
-        "Output ONLY the requested clean GitHub-Flavored Markdown document with zero conversational intro or outro.",
-    ]
+def invoke_gemini(prompt_text: str, use_yolo: bool, work_base: Path) -> str:
+    instruction = "Output ONLY the requested clean GitHub-Flavored Markdown document with zero conversational intro or outro."
+    cmd = ["gemini", "--yolo", "-p", instruction] if use_yolo else ["gemini", "-p", instruction]
     last_err = ""
     for attempt in range(1, 4):
         res = subprocess.run(
             cmd,
-            cwd=str(WORK_BASE),
+            cwd=str(work_base),
             input=prompt_text,
             capture_output=True,
             encoding="utf-8",
             errors="replace",
             timeout=360,
+            check=False,
         )
         cleaned = sanitize_md(res.stdout)
         if res.returncode == 0 and len(cleaned) >= 350:
@@ -198,29 +192,34 @@ def build_translation_prompt(slug: str, lang_en: str, lang_native: str, bcp47: s
     ])
 
 
-def process_one_repo(slug: str, catalog: dict, extra_flags: list[str], w_uid: str):
+def process_one_repo(slug: str, catalog: dict, use_yolo: bool, w_uid: str, work_base: Path, bundle_out: Path):
+    if not SAFE_SLUG_RE.match(slug) or slug not in catalog.get("repositories", {}):
+        raise ValueError(f"Invalid or unregistered repository slug: {slug}")
     pack = catalog["repositories"][slug]
     token = os.environ.get("CROSS_REPO_TOKEN", "").strip()
-    clone_url = (
-        f"https://x-access-token:{token}@github.com/WORLD-OF-METARANG/{slug}.git"
-        if token
-        else f"https://github.com/WORLD-OF-METARANG/{slug}.git"
-    )
-    rdir = WORK_BASE / slug
+    env_gh = {**os.environ}
+    if token:
+        env_gh["GH_TOKEN"] = token
+        subprocess.run(["gh", "auth", "setup-git"], env=env_gh, capture_output=True, check=False)
+
+    rdir = work_base / slug
     if rdir.exists():
         shutil.rmtree(rdir)
-    run_cmd([GIT_BIN, "clone", "--depth", "1", "--branch", "main", clone_url, str(rdir)], cwd=WORK_BASE)
+    clone_url = f"https://github.com/WORLD-OF-METARANG/{slug}.git"
+    cl = subprocess.run(["git", "clone", "--depth", "1", "--branch", "main", clone_url, str(rdir)], cwd=str(work_base), env=env_gh, capture_output=True, encoding="utf-8", check=False)
+    if cl.returncode != 0:
+        raise RuntimeError(f"git clone failed for {slug}: {cl.stderr[:400]}")
 
     is_dot_gh = (slug == ".github" and (rdir / "profile/README.md").is_file())
     root_rel = "profile/README.md" if is_dot_gh else "README.md"
     orig_rm = (rdir / root_rel).read_text(encoding="utf-8", errors="replace")[:7000] if (rdir / root_rel).is_file() else ""
 
     print(f"\n=== [CLOUD GEMINI CLI + MCP DEEP REWRITE] WORLD-OF-METARANG/{slug} ({pack['repo_id']}) ===", flush=True)
-    en_body = invoke_gemini(build_english_prompt(slug, root_rel, pack, orig_rm), extra_flags)
+    en_body = invoke_gemini(build_english_prompt(slug, root_rel, pack, orig_rm), use_yolo, work_base)
     hdr_en = build_header(slug, pack["taxonomy"]["primary_stack_detected"], root_rel, "en-US")
     full_en = hdr_en + "\n\n" + en_body + "\n"
 
-    b_repo_dir = BUNDLE_OUT / slug
+    b_repo_dir = bundle_out / slug
     b_repo_dir.mkdir(parents=True, exist_ok=True)
     for base_d in (rdir, b_repo_dir):
         (base_d / root_rel).parent.mkdir(parents=True, exist_ok=True)
@@ -228,7 +227,7 @@ def process_one_repo(slug: str, catalog: dict, extra_flags: list[str], w_uid: st
     print(f"  [1/7 EN GENERATED] {root_rel} ({len(en_body):,} chars)", flush=True)
 
     for idx, (code, bcp47, lang_en, lang_native, direction) in enumerate(LOCALES_7[1:], start=2):
-        tr_body = invoke_gemini(build_translation_prompt(slug, lang_en, lang_native, bcp47, en_body), extra_flags)
+        tr_body = invoke_gemini(build_translation_prompt(slug, lang_en, lang_native, bcp47, en_body), use_yolo, work_base)
         hdr_loc = build_header(slug, pack["taxonomy"]["primary_stack_detected"], root_rel, bcp47)
         wrapped = f'{hdr_loc}\n\n<div dir="{direction}" lang="{bcp47}">\n\n{tr_body}\n\n</div>\n'
         for base_d in (rdir, b_repo_dir):
@@ -247,16 +246,15 @@ def process_one_repo(slug: str, catalog: dict, extra_flags: list[str], w_uid: st
 
     if token:
         branch = f"feat/{w_uid.lower()}-7lang"
-        run_cmd([GIT_BIN, "checkout", "-B", branch], cwd=rdir)
-        run_cmd([GIT_BIN, "config", "user.name", "hosseinqadiri"], cwd=rdir)
-        run_cmd([GIT_BIN, "config", "user.email", "hosseinqadiri@users.noreply.github.com"], cwd=rdir)
+        subprocess.run(["git", "checkout", "-B", branch], cwd=str(rdir), check=True)
+        subprocess.run(["git", "config", "user.name", "hosseinqadiri"], cwd=str(rdir), check=True)
+        subprocess.run(["git", "config", "user.email", "hosseinqadiri@users.noreply.github.com"], cwd=str(rdir), check=True)
         ptitle = f"docs(deep-7lang-readme): rewrite grounded 7-language README via Gemini CLI + MCP & {AUDIT_VERSION_R3} ({w_uid})"
-        run_cmd([GIT_BIN, "add", "-A"], cwd=rdir)
-        run_cmd([GIT_BIN, "commit", "-s", "-m", ptitle], cwd=rdir)
-        push_res = run_cmd([GIT_BIN, "push", "-u", "origin", branch, "--force"], cwd=rdir, check=False)
+        subprocess.run(["git", "add", "-A"], cwd=str(rdir), check=True)
+        subprocess.run(["git", "commit", "-s", "-m", ptitle], cwd=str(rdir), check=True)
+        push_res = subprocess.run(["git", "push", "-u", "origin", branch, "--force"], cwd=str(rdir), env=env_gh, capture_output=True, encoding="utf-8", check=False)
         if push_res.returncode == 0:
-            env_gh = {**os.environ, "GH_TOKEN": token}
-            ls_i = subprocess.run([GH_BIN, "issue", "list", "-R", f"WORLD-OF-METARANG/{slug}", "--state", "all", "--search", f"{w_uid} in:title", "--json", "number"], env=env_gh, capture_output=True, encoding="utf-8")
+            ls_i = subprocess.run(["gh", "issue", "list", "-R", f"WORLD-OF-METARANG/{slug}", "--state", "all", "--search", f"{w_uid} in:title", "--json", "number"], env=env_gh, capture_output=True, encoding="utf-8", check=False)
             iss_arr = json.loads(ls_i.stdout or "[]")
             cnum = int(iss_arr[0]["number"]) if iss_arr else 1
             pbody = (
@@ -273,14 +271,14 @@ def process_one_repo(slug: str, catalog: dict, extra_flags: list[str], w_uid: st
                 f"- [x] **DCO Sign-Off:** تأیید می‌کنم این کد/اثر حاصل کار اصیل من است و حق قانونی انتشار آن را دارم. امضای `Signed-off-by` در commitهای مربوط ثبت شده است.\n"
                 f"- [x] **License Agreement:** می‌پذیرم مشارکت من تحت لایسنس رسمی و قابل‌اعمال مخزن منتشر شود و گزارش KPI آن در دفتر کل `WORLD-OF-METARANG/task-hub` ثبت گردد.\n"
             )
-            ex_p = subprocess.run([GH_BIN, "pr", "list", "-R", f"WORLD-OF-METARANG/{slug}", "--head", branch, "--state", "open", "--json", "number,url"], env=env_gh, capture_output=True, encoding="utf-8")
+            ex_p = subprocess.run(["gh", "pr", "list", "-R", f"WORLD-OF-METARANG/{slug}", "--head", branch, "--state", "open", "--json", "number,url"], env=env_gh, capture_output=True, encoding="utf-8", check=False)
             ex_arr = json.loads(ex_p.stdout or "[]")
             if ex_arr:
                 pnum = str(ex_arr[0]["number"])
-                subprocess.run([GH_BIN, "pr", "edit", pnum, "-R", f"WORLD-OF-METARANG/{slug}", "-t", ptitle, "-b", pbody], env=env_gh, check=False)
+                subprocess.run(["gh", "pr", "edit", pnum, "-R", f"WORLD-OF-METARANG/{slug}", "-t", ptitle, "-b", pbody], env=env_gh, check=False)
                 print(f"  [CLOUD PUSHED & UPDATED PR — HELD FOR REVIEW] {ex_arr[0]['url']}", flush=True)
             else:
-                cp = subprocess.run([GH_BIN, "pr", "create", "-R", f"WORLD-OF-METARANG/{slug}", "--base", "main", "--head", branch, "-t", ptitle, "-b", pbody], env=env_gh, capture_output=True, encoding="utf-8")
+                cp = subprocess.run(["gh", "pr", "create", "-R", f"WORLD-OF-METARANG/{slug}", "--base", "main", "--head", branch, "-t", ptitle, "-b", pbody], env=env_gh, capture_output=True, encoding="utf-8", check=False)
                 print(f"  [CLOUD PUSHED & OPENED PR — HELD FOR REVIEW] {(cp.stdout or '').strip()}", flush=True)
             (b_repo_dir / "_PUSHED_BY_CLOUD").write_text("1", encoding="utf-8")
         else:
@@ -296,8 +294,9 @@ def main():
     args = ap.parse_args()
 
     catalog = json.loads((AUDIT_ROOT / "catalog" / "index-40-repos.json").read_text(encoding="utf-8"))
-    setup_workspace_mcp()
-    extra_flags = detect_gemini_flags()
+    work_base, bundle_out = get_work_dirs()
+    setup_workspace_mcp(work_base)
+    use_yolo = has_yolo_flag()
 
     if args.mode == "pilot":
         targets = [args.repo.strip()]
@@ -309,7 +308,7 @@ def main():
         w_uid = f"MR-README-0{wnum}-WAVE{wnum}"
 
     for slug in targets:
-        process_one_repo(slug, catalog, extra_flags, w_uid)
+        process_one_repo(slug, catalog, use_yolo, w_uid, work_base, bundle_out)
 
 
 if __name__ == "__main__":
