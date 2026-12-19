@@ -1,0 +1,75 @@
+name: Cloud Gemini CLI + MCP Staged Deep Forensic & 7-Lang Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage_id:
+        description: "Stage identifier (e.g. stage0-pilot, stage1-devops, stage2-arch)"
+        required: true
+        default: "stage0-pilot"
+      repos_csv:
+        description: "Comma-separated repository slugs for this stage (e.g. shared-sdk)"
+        required: true
+        default: "shared-sdk"
+
+permissions:
+  contents: write
+
+jobs:
+  staged-forensic-analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Mint Cross-Repo Governance App Token
+        id: app-token
+        continue-on-error: true
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc
+        with:
+          app-id: ${{ secrets.GOVERNANCE_APP_ID }}
+          private-key: ${{ secrets.GOVERNANCE_APP_PRIVATE_KEY }}
+          owner: WORLD-OF-METARANG
+
+      - name: Checkout audit-engine (40-Repo Catalog & Polyrepo MCP Server)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+
+      - name: Install Official Gemini CLI (@google/gemini-cli)
+        run: npm install -g @google/gemini-cli
+
+      - name: Execute Deep Source Forensic Analysis, Multi-Vault Packaging & 7-Lang README Sync
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_FORENSIC_API_KEY: ${{ secrets.GEMINI_FORENSIC_API_KEY }}
+          PREFERRED_GEMINI_MODEL: "gemini-3.8-flash"
+          GEMINI_CLI_TRUST_WORKSPACE: "true"
+          CROSS_REPO_TOKEN: ${{ steps.app-token.outputs.token }}
+          INPUT_STAGE_ID: ${{ github.event.inputs.stage_id }}
+          INPUT_REPOS_CSV: ${{ github.event.inputs.repos_csv }}
+        run: |
+          BUNDLE_DIR="$RUNNER_TEMP/metarang-forensic-stage"
+          export METARANG_BUNDLE_OUT="$BUNDLE_DIR"
+          python engine/cloud_gemini_7lang_worker.py \
+            --stage-id "$INPUT_STAGE_ID" \
+            --repos-csv "$INPUT_REPOS_CSV"
+
+      - name: Cache Stage Multi-Vault Forensic Bundle Branch
+        env:
+          INPUT_STAGE_ID: ${{ github.event.inputs.stage_id }}
+        run: |
+          BUNDLE_DIR="$RUNNER_TEMP/metarang-forensic-stage"
+          if [ -d "$BUNDLE_DIR" ]; then
+            SAFE_STAGE=$(echo "$INPUT_STAGE_ID" | tr -cd 'a-zA-Z0-9_-')
+            BNAME="bot/forensic-bundle-$SAFE_STAGE"
+            git checkout -B "$BNAME"
+            mkdir -p _forensic_bundles
+            cp -r "$BUNDLE_DIR"/* _forensic_bundles/
+            git config user.name "world-of-metarang-governance-app[bot]"
+            git config user.email "6097802+world-of-metarang-governance-app[bot]@users.noreply.github.com"
+            git add _forensic_bundles
+            git commit -m "chore(forensic-bundle): stage multi-vault forensic bundle $SAFE_STAGE" || true
+            git push -u origin "$BNAME" --force
+          fi
