@@ -1,0 +1,26 @@
+name: Cyclic Two-Plane Polyrepo & Operational Flow Audit Loop
+
+on:
+  schedule:
+    - cron: "30 3 * * *"
+  repository_dispatch:
+    types: [post-merge-incremental-audit]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-two-plane-audit-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout audit-engine
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Validate 408 Signals, Bilingual Title Gate & Anti-Domino Self-Healing Suite
+        run: |
+          python engine/ten_layer_auditor.py --validate-only
+          python -m unittest discover -s tests
