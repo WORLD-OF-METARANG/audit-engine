@@ -205,3 +205,77 @@ sequenceDiagram
 | **P2** | `MR-BR-05-RECEIPT-SHARDING` | `MR-AUDIT-03-BALE-RECEIPTS` | Replace single-key `bale_recent_receipts` RMW with Durable Object or KV list prefix pagination (`bale_receipt:<ts>:<id>`) to eliminate KV 1-write/sec contention. | Supports bursty 40-repo parallel release waves without lost receipts. |
 
 </div>
+
+---
+
+## Forensic Addendum (`AUDIT-v2026.12.19-R3` / `stage5a-portals`) — `MR-XP-BALE-NOTIFY-01`: `task-hub` → `github-bale-router` Per-Repo Bale XP Award Notification Gap & Signed HMAC Specification
+
+### A. Line-Level Forensic Root-Cause Trace (`origin/main`)
+
+1. **`task-hub/worker/src/index.js:1106-1115` (No Issue-Close XP Trigger):** `handleGithubWebhook()` handles `issues` events strictly for `["opened", "edited", "labeled"]` on `env.HUB_REPO`. Direct `issues.closed` completions never invoke XP award or Bale announcement flows.
+2. **`task-hub/worker/src/index.js:1325-1382` (Incomplete 2-of-6 Payload & Missing Cumulative Ledger Aggregation):** Although `compData.completions` (`ledger/verified-completions.json`) is loaded and updated in memory at lines `1327-1368`, the notification at lines `1375-1382` only emits `totalXp` (the PR's `xp_awarded` + `base_score × Q_exec`), `repoName`, `task_uid`, `@pr.user.login` (`citizenId`), and `pr.html_url`. It omits **4 of the 6 mandatory fields**: (a) completed activity title (`pr.title` / issue title), (b) cumulative `total_xp` across all completions for `citizenId`, (c) `developer_level` / tier badge, (d) explicit integer `delivered_tasks_count`, and (e) direct bilingual resume URL (`contributors/profiles/<HM-ID>.md`).
+3. **`task-hub/worker/src/index.js:265-280` (Silent RPC Error Swallowing & Static Fallback):** `notifyBale()` calls `env.BALE_ROUTER.notifyRepo(repoName, text, meta)`, catches and swallows exceptions at lines `270-272`, and falls back to a single static `env.BALE_CHAT_ID` (ignoring per-repo mapping) or silently returns at line `274` if `BALE_BOT_TOKEN`/`BALE_CHAT_ID` are unset.
+4. **`task-hub/scripts/rebuild_ledgers.py:30-38, 167-168, 258-277` & `.github/workflows/build-science-resume.yml:32-65` (Async Profile Rebuild Emits Zero Bale Callback):** `resolve_tier_badge(total_xp)` (`L1_Pioneer` `<1200`, `L2_Senior` `>=1200`, `L3_Principal` `>=4000`, `L4_Grand_Architect` `>=10000`), cumulative `st["total_xp"]`, integer `len(st["completed"])`, and `contributors/profiles/{cid}.md` are computed ONLY asynchronously inside GitHub Actions after `verified-completions.json` is pushed — and neither the script nor workflow sends any signed callback to `github-bale-router`.
+5. **`github-bale-router/worker.js:160-206, 350-397, 543-595, 980-1011, 1623-1634` (No Signed XP Callback Endpoint & Generic GitHub Merge Cards):** `fetch()` only serves `/audit/bale-receipts`, `/?test=1`, `/admin/sync-repos`, and GitHub webhooks (`POST /`). Direct `pull_request.closed` (`350-397`) and `issues.closed` (`543-595`) handlers send generic merge/close notices with zero XP data; the only XP regex (`980-1011`) lives inside `metarang-media` discussion briefs (`4320166284`); and `BaleRouterRPC.notifyRepo()` (`1623-1634`) lacks 6-field schema validation and `(repo_slug, task_uid, citizen_id)` idempotency.
+6. **`github-bale-router/kv-seed.json:67-84, 1-270` (Verified Target Portal Mappings):** Target working groups are mapped (`repo:web-nextjs` → `5243326621`, `repo:app-reactjs` → `5619503559`, `repo:sso-web` → `5893559597`), while missing keys (such as `repo:audit-engine`) fall back to `FALLBACK_DEV_CHAT_ID` (`4812582801`) at `worker.js:1404,1415-1416`.
+
+### B. Signed HMAC Callback Contract (`POST /api/xp-award` & `BaleRouterRPC.notifyXpAward`)
+
+- **Transport & Auth:** `POST https://<bale-router-host>/api/xp-award` (plus worker-to-worker `BaleRouterRPC.notifyXpAward(payload)`):
+  - Headers: `X-MetaRang-Signature-256: sha256=<hex>`, `X-MetaRang-Timestamp: <unix-seconds>` (reject if `|now - ts| > 300s`), `X-MetaRang-Delivery-Id: xp:<repo_slug>:<task_uid>:<citizen_id>`.
+  - Signature input: `${timestamp}.${rawBody}` verified with `crypto.subtle.timingSafeEqual` against dedicated `XP_NOTIFY_HMAC_SECRET` (fail-closed HTTP `500`/`401` if unset).
+  - Routing: `resolveRepoConfig(payload.repo_slug, env)` → KV key `repo:<target_repo_slug>` (`team_chat_id`), deduplicated in KV via `xp_award:<repo_slug>:<task_uid>:<citizen_id>` (`TTL = 604800s`), sent plain-text via `sendWithThreeBotPool()` (no `parse_mode`), and persisted via `recordVerifiedBaleReceipt()`.
+- **Mandatory 6-Field JSON Payload Schema:**
+  ```json
+  {
+    "schema_version": "1.0.0",
+    "delivery_id": "xp:web-nextjs:MR-README-02-WAVE2:HM-2000001",
+    "repo_slug": "web-nextjs",
+    "task_uid": "MR-README-02-WAVE2",
+    "citizen_id": "HM-2000001",
+    "github_handle": "hosseinqadiri",
+    "xp_awarded": 625.0,
+    "xp_breakdown": { "base_score": 500.0, "multi_repo_gamma": 1.0, "q_exec": 1.25, "weighted_kpi_100": 100.0 },
+    "activity_title": "docs(i18n-readme): author full-depth 7-language README bundle (MR-README-02-WAVE2)",
+    "activity_url": "https://github.com/WORLD-OF-METARANG/web-nextjs/pull/246",
+    "total_xp": 12450.5,
+    "developer_level": "🏛️ Grand Architect / معمار ارشد",
+    "developer_tier_slug": "L4_Grand_Architect",
+    "delivered_tasks_count": 24,
+    "resume_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/HM-2000001.md"
+  }
+  ```
+- **Rich Persian Bale Message Format (All 6 Mandatory Fields Rendered Plain-Text):**
+  ```text
+  🏆 واریز امتیاز تخصصی و ارتقای رزومه بین‌المللی متارنگ ({project_title_fa})
+  ━━━━━━━━━━━━━━━━━━━━
+  ⚡ امتیاز کسب‌شده این فعالیت: +{xp_awarded} XP (پایه: {base_score} × ضریب Q_exec: {q_exec})
+  📌 عنوان فعالیت تکمیل‌شده: {activity_title}
+  🆔 شناسه تسک و مخزن: {task_uid} | WORLD-OF-METARANG/{repo_slug}
+  👤 متخصص: @{github_handle} ({citizen_id})
+  💎 مجموع کل امتیاز (Total XP): {total_xp} XP
+  🎖 سطح تخصصی فعلی: {developer_level}
+  📦 تعداد کل تسک‌های تحویل‌شده: {delivered_tasks_count} تسک تاییدشده
+  📘 رزومه بین‌المللی متن‌باز (دوزبانه): {resume_url}
+  🔗 لینک PR/ایشو: {activity_url}
+  ```
+
+### C. `task-hub`-Ready Work Package (`MR-XP-BALE-NOTIFY-01`)
+
+| Field | Specification |
+| :--- | :--- |
+| **Proposed `Task-UID`** | `MR-XP-BALE-NOTIFY-01` (`Priority: P0`) |
+| **Target Repos (Atomic Lock)** | `WORLD-OF-METARANG/task-hub` + `WORLD-OF-METARANG/github-bale-router` |
+| **Concrete Acceptance Criteria** | 1. Add fail-closed HMAC-SHA256 `POST /api/xp-award` and `BaleRouterRPC.notifyXpAward()` in `github-bale-router/worker.js` enforcing all 6 mandatory fields, `300s` replay guard, KV idempotency, and `repo:<target_repo_slug>` routing via `sendWithThreeBotPool()`.<br>2. Update `task-hub/worker/src/index.js:1325-1389` and `scripts/rebuild_ledgers.py` / `.github/workflows/build-science-resume.yml` to compute cumulative `total_xp`, `developer_level` (shared tier thresholds), integer `delivered_tasks_count`, `activity_title`, and `resume_url`, dispatching signed `POST /api/xp-award` after profile commit (with unit tests verifying all 6 fields, invalid HMAC `401`, replay `409`, and repo-group routing for `web-nextjs`, `app-reactjs`, `sso-web`). |
+| **Exact Verification Command** | `npm --prefix worker test && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v` (in `task-hub`) AND `npm test` (in `github-bale-router`) |
+
+<div dir="rtl" lang="fa-IR">
+
+### ضمیمه کالبدشکافی فارسی (`MR-XP-BALE-NOTIFY-01`) — رفع شکاف اعلان واریز امتیاز XP در گروه بله هر مخزن
+
+بررسی خط‌به‌خط کد منبع روی `origin/main` نشان داد که در وضعیت فعلی:
+1. فایل `task-hub/worker/src/index.js` (خطوط `1375-1382`) هنگام مرج PR فقط امتیاز همان تسک و لینک PR را می‌فرستد و **عنوان فعالیت تکمیل‌شده، مجموع کل XP، سطح تخصصی توسعه‌دهنده (`developer_level`)، عدد صحیح تعداد تسک‌های تحویل‌شده (`delivered_tasks_count`) و لینک مستقیم رزومه دوزبانه در `task-hub`** را ارسال نمی‌کند؛ همچنین خطاهای RPC را در خطوط `270-272` بی‌صدا بلعیده و بسته شدن مستقیم ایشوها (`issues.closed`) را پوشش نمی‌دهد.
+2. محاسبه `total_xp`، نشان سطح (`resolve_tier_badge` در `scripts/rebuild_ledgers.py:30-38`)، تعداد تسک‌های تحویل‌شده (`len(st["completed"])`) و ساخت فایل رزومه (`contributors/profiles/<HM-ID>.md`) تنها در ورک‌فلو `build-science-resume.yml` انجام می‌شود که هیچ فراخوانی امضاشده‌ای به `github-bale-router` ارسال نمی‌کند.
+3. مخزن `github-bale-router/worker.js` (خطوط `160-206`, `350-397`, `543-595`) فاقد نقطه پایانی HTTP امضاشده با HMAC (`POST /api/xp-award`) و قالب‌ساز ۶-فیلدی `BaleRouterRPC.notifyXpAward()` است. بسته کاری اولویت `P0` با شناسه **`MR-XP-BALE-NOTIFY-01`** قرارداد کامل فراخوانی امضاشده HMAC-SHA256 و پیام فارسی غنی ۶-فیلدی را برای ارسال قطعی به گروه بله متناظر هر مخزن (`repo:<target_repo_slug>`) تعریف می‌کند.
+
+</div>

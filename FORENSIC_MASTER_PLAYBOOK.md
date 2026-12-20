@@ -127,7 +127,7 @@ Strict workspace scope fence: each stage operates **ONLY** on its target reposit
 | **3** | `stage1-devops` | `devops-cybersecurity` | 5 | `REPO-002:.github`, `REPO-003:ci-actions`, `REPO-010:github-bale-router`, `REPO-025:security-http3-api`, `REPO-040:audit-engine` | **Complete (10 PRs OPEN)** |
 | **4** | `stage3-ai-mcp` | `ai-agents-mcp` (`ai-mcp-graph`) | 4 | `REPO-009:code-graph`, `REPO-011:metarang-media`, `REPO-038:ai-mcp-server`, `REPO-039:ai-npc-engine` | **Complete (9 PRs OPEN)** |
 | **5** | `stage4-ui-i18n` | `ui-ux-design-systems` | 2 | `REPO-024:i18n-engine`, `REPO-018:ui-ux` | **Complete (7 PRs OPEN)** |
-| **6** | `stage5a-frontend-core` | `frontend-engineering` (Part A) | 3 | `REPO-012:web-nextjs`, `REPO-013:app-reactjs`, `REPO-014:sso-web` | Queued |
+| **6** | `stage5a-frontend-core` | `frontend-engineering` (Part A) | 3 | `REPO-012:web-nextjs`, `REPO-013:app-reactjs`, `REPO-014:sso-web` | **Complete (8 PRs OPEN)** |
 | **7** | `stage5b-frontend-domain` | `frontend-engineering` (Part B) | 3 | `REPO-015:shop-3d-web`, `REPO-016:faqhub-web`, `REPO-021:admin-panel` | Queued |
 | **8** | `stage6-backend` | `backend-distributed` | 4 | `REPO-019:core-microservices`, `REPO-020:sso-core`, `REPO-022:shop-3d-api`, `REPO-023:faqhub-api` | Queued |
 | **9** | `stage7a-spatial-gis` | `3d-spatial-unity` (Part A) | 3 | `REPO-017:map-web`, `REPO-026:map-api`, `REPO-027:geo-maps` | Queued |

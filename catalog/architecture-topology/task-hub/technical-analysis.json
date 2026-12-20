@@ -366,7 +366,25 @@
       "<!-- METARANG-DEVELOPER-RANKING:START -->",
       "<!-- METARANG-DEVELOPER-RANKING:END -->"
     ],
-    "bale_rpc_binding": "BALE_ROUTER -> metarang-github-bale-router (BaleRouterRPC)"
+    "bale_rpc_binding": "BALE_ROUTER -> metarang-github-bale-router (BaleRouterRPC)",
+    "xp_bale_notify_gap": {
+      "work_package_id": "MR-XP-BALE-NOTIFY-01",
+      "trace_locations": [
+        "worker/src/index.js:265-280 (notifyBale swallows BALE_ROUTER RPC errors; falls back to static single BALE_CHAT_ID or returns silently)",
+        "worker/src/index.js:1106-1115 (issues webhook only handles opened/edited/labeled on task-hub; ignores issues.closed XP awards)",
+        "worker/src/index.js:1181-1389 (pull_request.closed merged handler writes verified-completions.json at lines 1360-1368 and calls notifyBale at 1377-1382 with only 2 of 6 mandatory fields: omits activity_title, cumulative total_xp, developer_level, delivered_tasks_count, and resume_url)",
+        "scripts/rebuild_ledgers.py:30-38,167-168,258-277 & .github/workflows/build-science-resume.yml:32-65 (sole source of resolve_tier_badge(), cumulative total_xp, delivered_tasks_count, and contributors/profiles/<HM-ID>.md, yet emits zero Bale callback)"
+      ],
+      "mandatory_six_fields": [
+        "xp_awarded (+ breakdown: base_score, multi_repo_gamma, q_exec, kpi_scores)",
+        "activity_title (issue/PR title, task_uid, repo_slug, pr_url)",
+        "total_xp (developer cumulative total XP)",
+        "developer_level (tier badge synchronized with resolve_tier_badge)",
+        "delivered_tasks_count (explicit integer count of delivered tasks)",
+        "resume_url (https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/<HM-ID>.md)"
+      ],
+      "signed_callback_endpoint": "POST /api/xp-award on github-bale-router (HMAC-SHA256 X-MetaRang-Signature-256 + X-MetaRang-Timestamp + X-MetaRang-Delivery-Id) + BaleRouterRPC.notifyXpAward"
+    }
   },
   "security_and_ci_findings": [
     {
@@ -398,6 +416,12 @@
       "severity": "medium",
       "location": "metarang.dna.json, worker/wrangler.toml:10-12 & .github/workflows/{build-science-resume,sla-watchdog}.yml",
       "summary": "`metarang.dna.json` reports `has_agents_md: false`, `atomic_lock_peers: []`, and `mandatory_verification_commands: []`; `wrangler.toml` comments state 30-minute heartbeat while cron is `*/10 * * * *`; automated workflow commits omit `-s` DCO sign-off."
+    },
+    {
+      "id": "GAP-TH-XP-BALE-01",
+      "severity": "high",
+      "location": "worker/src/index.js:265-280,1106-1115,1325-1382 & scripts/rebuild_ledgers.py:30-38,258-277 & .github/workflows/build-science-resume.yml:32-65",
+      "summary": "XP awards upon PR merge / issue completion are NOT reliably announced with all 6 mandatory fields to the target repository's mapped Bale group (`repo:<target_repo_slug>`): `worker/src/index.js:1375-1382` omits activity title, cumulative `total_xp`, `developer_level`, `delivered_tasks_count`, and resume URL, swallows RPC errors at line `270-272`, ignores `issues.closed`, and `build-science-resume.yml` / `rebuild_ledgers.py` emit zero signed HMAC callback after updating `contributors/profiles/<HM-ID>.md`."
     }
   ],
   "hyperscale_and_debt_findings": [
@@ -415,6 +439,7 @@
     }
   ],
   "task_hub_roadmap": [
+    "MR-XP-BALE-NOTIFY-01",
     "MR-TH-01-FAILCLOSED-WEBHOOK",
     "MR-TH-02-RESTORE-SEC-GATE",
     "MR-TH-03-REGISTRY-40-SYNC",

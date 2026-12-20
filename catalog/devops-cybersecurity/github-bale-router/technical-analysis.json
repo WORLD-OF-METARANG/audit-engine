@@ -139,7 +139,26 @@
       "POST /admin/sync-repos",
       "POST /"
     ],
-    "registry_drift": "kv-seed.json omits repo:audit-engine (relying on hardcoded fallback in worker.js:1402) and retains legacy repo:security-gate"
+    "registry_drift": "kv-seed.json omits repo:audit-engine (relying on hardcoded fallback in worker.js:1402) and retains legacy repo:security-gate",
+    "xp_bale_notify_gap": {
+      "work_package_id": "MR-XP-BALE-NOTIFY-01",
+      "trace_locations": [
+        "worker.js:160-206 (fetch() exposes only /audit/bale-receipts, /?test=1, /admin/sync-repos, and GitHub webhook POST /; NO signed HMAC HTTP callback endpoint POST /api/xp-award for task-hub CI or Worker)",
+        "worker.js:350-397 & 543-595 (pull_request.closed merged and issues.closed handlers emit generic merge/close notices with zero XP, tier, count, or resume URL fields)",
+        "worker.js:980-1011 (only XP regex parser exists inside discussion media briefs routed to metarang-media 4320166284, not target repo working groups)",
+        "worker.js:1623-1634 (BaleRouterRPC.notifyRepo forwards raw unvalidated text without 6-field schema validation or per-(task_uid,repo_slug,citizen_id) idempotency)",
+        "kv-seed.json:67-84 (verified target portal chat IDs: repo:web-nextjs=5243326621, repo:app-reactjs=5619503559, repo:sso-web=5893559597; repo:audit-engine still missing from kv-seed.json)"
+      ],
+      "mandatory_six_fields": [
+        "xp_awarded (+ breakdown)",
+        "activity_title (+ task_uid + repo_slug)",
+        "total_xp",
+        "developer_level",
+        "delivered_tasks_count (integer)",
+        "resume_url"
+      ],
+      "signed_callback_endpoint": "POST /api/xp-award (HMAC-SHA256 constant-time verification via XP_NOTIFY_HMAC_SECRET, 300s replay window, KV idempotency key xp_award:<repo>:<task_uid>:<citizen_id>)"
+    }
   },
   "security_and_ci_findings": [
     {
@@ -171,6 +190,12 @@
       "severity": "medium",
       "location": "worker.js:161-251",
       "summary": "No inbound rate-limiting or payload-size ceiling before `await request.text()` / `JSON.parse()` on webhook and diagnostic routes."
+    },
+    {
+      "id": "GAP-BR-XP-BALE-01",
+      "severity": "high",
+      "location": "worker.js:160-206,350-397,543-595,980-1011,1623-1634 & kv-seed.json:1-270",
+      "summary": "`github-bale-router` lacks a signed HMAC HTTP callback endpoint (`POST /api/xp-award`) and structured `BaleRouterRPC.notifyXpAward()` formatter to deliver rich 6-field Persian XP award cards to the target repository's KV-mapped Bale working group (`repo:<target_repo_slug>`); direct GitHub `pull_request.closed` (lines 350-397) and `issues.closed` (lines 543-595) handlers carry zero XP ledger context."
     }
   ],
   "hyperscale_and_debt_findings": [
@@ -194,6 +219,7 @@
     }
   ],
   "task_hub_roadmap": [
+    "MR-XP-BALE-NOTIFY-01",
     "MR-BR-01-LOCK-TEST-ENDPOINT",
     "MR-BR-02-FAIL-CLOSED-HMAC",
     "MR-BR-03-KV-40REPO-PARITY",
