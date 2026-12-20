@@ -1,0 +1,624 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage6-backend",
+  "generated_at": "2026-12-20T10:18:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "d897e832ee15686ece2f82cecc74155de9f4f557",
+  "metadata": {
+    "repo_id": "REPO-023",
+    "operational_alias_id": "REPO-023",
+    "repo_slug": "faqhub-api",
+    "full_name": "WORLD-OF-METARANG/faqhub-api",
+    "package_name": "world-of-metarang/faqhub-api (composer: laravel/laravel)",
+    "package_version": "Laravel 13.x / PHP 8.4",
+    "license": "AGPL-3.0-only",
+    "science_branch": "backend-distributed",
+    "execution_plane": "Backend-Go-Laravel",
+    "dna_deployment_plane": "laravel13-php84-qa-knowledge-api",
+    "criticality_tier": "Tier-3-Experience-Edge",
+    "audit_readiness_pct": 89,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "wave_task_uid": "MR-README-03-WAVE3",
+    "bale_working_group_chat_id": "kv-seed:repo:faqhub-api",
+    "atomic_lock_peers": [
+      "faqhub-web",
+      "sso-core",
+      "ai-mcp-server",
+      "shared-contracts",
+      "ci-actions"
+    ],
+    "consumed_domains": [
+      "api.faqhub.ir",
+      "faqhub.ir",
+      "accounts.irpsc.com",
+      "api.metarang.com"
+    ],
+    "primary_stack_detected": ".php(225), .png(51), (noext)(22), .svg(14), .jpg(6), .md(5), .sh(5)",
+    "ci_workflows": [
+      "metarang-core.yml"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 365,
+    "committed_pyc_binaries": 0,
+    "non_test_module_count": 141,
+    "source_and_workflow_loc": 13475,
+    "test_file_count": 97,
+    "test_case_count": 897,
+    "test_loc": 16608,
+    "total_code_loc": 30083,
+    "exported_symbol_count": 373,
+    "runtime_dependencies": {
+      "php": "^8.4",
+      "laravel/framework": "^13.0",
+      "laravel/sanctum": "^4.3",
+      "laravel/reverb": "^1.10",
+      "spatie/laravel-activitylog": "^5.0",
+      "spatie/laravel-sitemap": "^8.2",
+      "sentry/sentry-laravel": "^4.0",
+      "league/flysystem-ftp": "^3.0",
+      "morilog/jalali": "^3.4",
+      "sadegh19b/laravel-persian-validation": "^2.1",
+      "ybazli/faker": "^1.0 (dev dep misplaced in prod require)"
+    },
+    "dev_dependencies": {
+      "phpunit/phpunit": "^12.0",
+      "brianium/paratest": "^7.20",
+      "laravel/pint": "^1.30",
+      "mockery/mockery": "^1.6"
+    },
+    "modules": [
+      {
+        "path": "database/seeders/MigrateDatabaseSeeder.php",
+        "loc": 657,
+        "kind": "php",
+        "exports": [
+          "MigrateDatabaseSeeder",
+          "run"
+        ]
+      },
+      {
+        "path": "database/seeders/PersianDataSeeder.php",
+        "loc": 440,
+        "kind": "php",
+        "exports": [
+          "PersianDataSeeder",
+          "run"
+        ]
+      },
+      {
+        "path": "app/Http/Controllers/Api/QuestionController.php",
+        "loc": 438,
+        "kind": "php",
+        "exports": [
+          "QuestionController",
+          "index",
+          "search",
+          "store",
+          "show",
+          "update",
+          "destroy",
+          "publish",
+          "vote",
+          "pin",
+          "unpin",
+          "feature"
+        ]
+      },
+      {
+        "path": "app/Services/HtmlSanitizer.php",
+        "loc": 393,
+        "kind": "php",
+        "exports": [
+          "HtmlSanitizer",
+          "sanitize",
+          "escape"
+        ]
+      },
+      {
+        "path": "app/Rules/SecureImage.php",
+        "loc": 387,
+        "kind": "php",
+        "exports": [
+          "SecureImage",
+          "validate"
+        ]
+      },
+      {
+        "path": "app/Models/Question.php",
+        "loc": 337,
+        "kind": "php",
+        "exports": [
+          "Question",
+          "category",
+          "user",
+          "publisher",
+          "tags",
+          "answers",
+          "comments",
+          "votes",
+          "upVotes",
+          "downVotes",
+          "pinnedByUsers",
+          "featuredByUsers"
+        ]
+      },
+      {
+        "path": "resources/views/emails/login-notification.blade.php",
+        "loc": 334,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "app/Http/Controllers/AuthController.php",
+        "loc": 331,
+        "kind": "php",
+        "exports": [
+          "AuthController",
+          "redirect",
+          "callback",
+          "me",
+          "logout"
+        ]
+      },
+      {
+        "path": "app/Services/ActivityService.php",
+        "loc": 316,
+        "kind": "php",
+        "exports": [
+          "ActivityService",
+          "getActivities",
+          "hasMoreActivities",
+          "getActivityStats"
+        ]
+      },
+      {
+        "path": "app/Http/Controllers/Api/DashboardController.php",
+        "loc": 295,
+        "kind": "php",
+        "exports": [
+          "DashboardController",
+          "stats",
+          "recommendedQuestions",
+          "popularQuestions",
+          "activeUsers",
+          "activity"
+        ]
+      },
+      {
+        "path": "app/Models/User.php",
+        "loc": 286,
+        "kind": "php",
+        "exports": [
+          "User",
+          "getImageUrlAttribute",
+          "getLevelNameAttribute",
+          "isAdmin",
+          "questions",
+          "publishedQuestions",
+          "answers",
+          "publishedAnswers",
+          "comments",
+          "publishedComments",
+          "votes",
+          "verifications"
+        ]
+      },
+      {
+        "path": "app/Jobs/GenerateSitemaps.php",
+        "loc": 266,
+        "kind": "php",
+        "exports": [
+          "GenerateSitemaps",
+          "handle"
+        ]
+      },
+      {
+        "path": "app/Http/Controllers/Api/AnswerController.php",
+        "loc": 251,
+        "kind": "php",
+        "exports": [
+          "AnswerController",
+          "index",
+          "store",
+          "update",
+          "destroy",
+          "publish",
+          "vote",
+          "toggleCorrectness"
+        ]
+      },
+      {
+        "path": "app/Services/ActivityLogger.php",
+        "loc": 247,
+        "kind": "php",
+        "exports": [
+          "ActivityLogger",
+          "logQuestionCreated",
+          "logAnswerCreated",
+          "logCommentCreated",
+          "logVote",
+          "logPublishing",
+          "logFeaturing",
+          "logUnfeaturing",
+          "logAnswerCorrectness"
+        ]
+      },
+      {
+        "path": "app/Http/Controllers/Api/CommentController.php",
+        "loc": 234,
+        "kind": "php",
+        "exports": [
+          "CommentController",
+          "index",
+          "store",
+          "update",
+          "destroy",
+          "publish",
+          "vote"
+        ]
+      },
+      {
+        "path": "app/Http/Controllers/Api/AuthorController.php",
+        "loc": 224,
+        "kind": "php",
+        "exports": [
+          "AuthorController",
+          "index",
+          "show",
+          "questions"
+        ]
+      },
+      {
+        "path": "docker-compose.dev.yml",
+        "loc": 219,
+        "kind": "yml",
+        "exports": []
+      },
+      {
+        "path": "app/Http/Controllers/Api/UserController.php",
+        "loc": 218,
+        "kind": "php",
+        "exports": [
+          "UserController",
+          "stats",
+          "activity",
+          "updateImage",
+          "profile",
+          "updateSettings"
+        ]
+      },
+      {
+        "path": "config/session.php",
+        "loc": 217,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "docker-compose.yml",
+        "loc": 201,
+        "kind": "yml",
+        "exports": []
+      },
+      {
+        "path": "lang/en/validation.php",
+        "loc": 198,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "Dockerfile",
+        "loc": 196,
+        "kind": "(noext)",
+        "exports": []
+      },
+      {
+        "path": "config/database.php",
+        "loc": 196,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "app/Services/QuestionFilterService.php",
+        "loc": 181,
+        "kind": "php",
+        "exports": [
+          "QuestionFilterService",
+          "filter",
+          "getPaginatedQuestions"
+        ]
+      },
+      {
+        "path": "app/Models/Answer.php",
+        "loc": 175,
+        "kind": "php",
+        "exports": [
+          "Answer",
+          "question",
+          "user",
+          "publisher",
+          "comments",
+          "votes",
+          "upVotes",
+          "downVotes",
+          "verifications",
+          "correctnessMarks",
+          "scopePublished",
+          "scopeVisible"
+        ]
+      },
+      {
+        "path": "app/Policies/QuestionPolicy.php",
+        "loc": 172,
+        "kind": "php",
+        "exports": [
+          "QuestionPolicy",
+          "viewAny",
+          "view",
+          "create",
+          "update",
+          "delete",
+          "publish",
+          "feature",
+          "unfeature"
+        ]
+      },
+      {
+        "path": "database/migrations/2026_01_05_000001_add_performance_indexes.php",
+        "loc": 165,
+        "kind": "php",
+        "exports": [
+          "up",
+          "down"
+        ]
+      },
+      {
+        "path": "config/sentry.php",
+        "loc": 144,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "config/logging.php",
+        "loc": 143,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "app/Models/Comment.php",
+        "loc": 142,
+        "kind": "php",
+        "exports": [
+          "Comment",
+          "user",
+          "publisher",
+          "commentable",
+          "votes",
+          "upVotes",
+          "downVotes",
+          "scopePublished",
+          "scopeVisible"
+        ]
+      },
+      {
+        "path": "app/Http/Controllers/Api/CategoryController.php",
+        "loc": 134,
+        "kind": "php",
+        "exports": [
+          "CategoryController",
+          "index",
+          "popular",
+          "store",
+          "show",
+          "questions",
+          "update",
+          "destroy"
+        ]
+      },
+      {
+        "path": "config/app.php",
+        "loc": 127,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "docker/entrypoint.sh",
+        "loc": 124,
+        "kind": "sh",
+        "exports": []
+      },
+      {
+        "path": "app/Policies/AnswerPolicy.php",
+        "loc": 122,
+        "kind": "php",
+        "exports": [
+          "AnswerPolicy",
+          "update",
+          "delete",
+          "publish",
+          "toggleCorrectness"
+        ]
+      },
+      {
+        "path": "config/cache.php",
+        "loc": 121,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "config/mail.php",
+        "loc": 118,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "config/auth.php",
+        "loc": 117,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "config/queue.php",
+        "loc": 112,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "app/Http/Controllers/Api/TagController.php",
+        "loc": 109,
+        "kind": "php",
+        "exports": [
+          "TagController",
+          "index",
+          "store",
+          "show",
+          "questions",
+          "update",
+          "destroy"
+        ]
+      },
+      {
+        "path": "app/Http/Resources/QuestionResource.php",
+        "loc": 102,
+        "kind": "php",
+        "exports": [
+          "QuestionResource",
+          "toArray"
+        ]
+      },
+      {
+        "path": "app/Policies/CommentPolicy.php",
+        "loc": 98,
+        "kind": "php",
+        "exports": [
+          "CommentPolicy",
+          "viewAny",
+          "view",
+          "create",
+          "update",
+          "delete",
+          "publish"
+        ]
+      },
+      {
+        "path": "database/factories/UserFactory.php",
+        "loc": 97,
+        "kind": "php",
+        "exports": [
+          "UserFactory",
+          "definition",
+          "unverified",
+          "withLoginNotification",
+          "withoutUsername",
+          "withImage",
+          "admin"
+        ]
+      },
+      {
+        "path": "config/reverb.php",
+        "loc": 95,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "config/filesystems.php",
+        "loc": 94,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "routes/api.php",
+        "loc": 94,
+        "kind": "php",
+        "exports": []
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "sec_fhw_01_root_cause_cross_check": "AuthController::callback() (L138-166) redirects with raw Sanctum token in URL fragment (#token=), forcing faqhub-web AuthContext to copy it to localStorage['auth_token'] & POST unvalidated to /api/auth/session (SEC-FHW-01). Meanwhile, /api/auth/me enforces 1h expiry, sanctum.php configures 30d expiry, and OptionalAuthSanctum ignores expires_at completely.",
+    "faqhub_web_api_parity": "8 CONCRETE MISMATCHES with faqhub-web/src/services/api.ts: (1) GET /users/{id} 404 dead route; (2) GET /questions/{id} vs {question:slug} + {data} wrapper; (3) vote() returns top-level {upvotes,downvotes,user_vote} while web reads response.data; (4) getTag(slug) misses .data unwrap; (5) getCategoryServer misses .data unwrap; (6) getCategoryQuestionsServer expects category key; (7) getAuthorQuestionsServer expects author key; (8) 1h token vs 30d cookie TTL desync.",
+    "ai_mcp_server_parity": "ai-mcp-server lists faqhub-api as an atomic-lock peer, but search_metarang_docs (ai-mcp-server/src/tools/index.ts:281-295) makes 0 HTTP calls to faqhub-api and returns a broken static WordPress-style link (${faqhubUrl}/?s=...).",
+    "sql_and_query_security": "Zero direct SQL injection (all raw SQL clauses are static literals). However: public email enumeration oracle in AuthorController::index (orWhere('email','like',...)), unescaped LIKE '%...%' full-table scans, unbounded per_page/limit DoS, raw $e->getMessage() disclosure in Author/Dashboard controllers, and heavy N+1 policy/vote queries.",
+    "rate_limiting_status": "COMPLETELY REMOVED ON origin/main: ApiRateLimiter middleware and tests were deleted in commit d43115aa (PR #35); 0 throttle:* middleware or RateLimiter::for definitions exist on any route.",
+    "xss_sanitization_status": "CRITICAL BYPASS: StoreQuestionRequest/UpdateQuestionRequest/StoreAnswerRequest sanitize inside validated(), but QuestionController::{store,update}, AnswerController::store, and CommentController::store read raw $request->content directly; HtmlSanitizer also has unwrapNode() child-skip, div#sanitizer-wrapper, and data:image/svg+xml bypasses.",
+    "reverb_and_prod_runtime": "Zero ShouldBroadcast events exist, yet docker-compose.yml exposes reverb:8080 with allowed_origins:['*'] & weak fallback secrets, and overrides prod app command with 'php artisan serve' instead of PHP-FPM+Nginx; routes/web.php:9 exposes app()->version().",
+    "bale_working_group": "repo:faqhub-api (team_chat_id: 5592462467, github-bale-router/kv-seed.json)"
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-FHA-01",
+      "severity": "critical",
+      "location": "app/Http/Controllers/AuthController.php:33, 68-73, 105-110, 158-166; app/Models/User.php:55-72",
+      "summary": "Global non-session-bound oauth_state cache key (OAuth Login CSRF + 2-user login race condition), non-constant-time check, missing PKCE (S256), raw bearer token in URL fragment #token= (root cause of faqhub-web SEC-FHW-01), plaintext OAuth tokens in DB, and access_token omitted from User::$hidden."
+    },
+    {
+      "id": "SEC-FHA-02",
+      "severity": "critical",
+      "location": "app/Http/Controllers/Api/{QuestionController:92,196; AnswerController:83; CommentController:62}; app/Services/HtmlSanitizer.php:202-207, 226-237, 247-249, 323-336",
+      "summary": "Server-side XSS sanitization completely bypassed on Question store/update and Answer store because controllers read raw $request->content instead of $request->validated() (codified in QuestionSecurityTest.php:99 & AnswerSecurityTest.php:84); HtmlSanitizer also contains unwrapNode() child-skip, div#sanitizer-wrapper, and data:image/svg+xml bypasses."
+    },
+    {
+      "id": "SEC-FHA-03",
+      "severity": "high",
+      "location": "bootstrap/app.php:19-25; routes/api.php:1-95 (commit d43115aa); app/Http/Controllers/Api/{AuthorController,TagController,CategoryController}.php",
+      "summary": "Complete absence of API rate limiting on origin/main after ApiRateLimiter was deleted in commit d43115aa; combined with 5 MB content limits, unescaped LIKE '%...%' full-table scans, and unbounded per_page/limit parameters, enables trivial DoS."
+    },
+    {
+      "id": "SEC-FHA-04",
+      "severity": "high",
+      "location": "app/Http/Middleware/OptionalAuthSanctum.php:26-52; app/Http/Controllers/AuthController.php:138-140; config/sanctum.php:55",
+      "summary": "OptionalAuthSanctum never checks $accessToken->expires_at or config('sanctum.expiration'), allowing expired 1-hour Sanctum tokens to authenticate indefinitely on all auth.optional endpoints and view moderation-pending items, while conflicting with 30-day sanctum.php & faqhub-web cookie TTLs."
+    },
+    {
+      "id": "SEC-FHA-05",
+      "severity": "high",
+      "location": "app/Http/Controllers/Api/QuestionController.php:24-26, 119-130, 172; app/Http/Controllers/Api/CategoryController.php:95-104; app/Services/ActivityService.php:33-37",
+      "summary": "Unpublished content disclosure IDOR chain: QuestionController::show skips QuestionPolicy::view and eager-loads unpublished comments; CategoryController::questions omits ->published(); /api/dashboard/activity publicly exposes slugs of newly created unpublished items."
+    },
+    {
+      "id": "SEC-FHA-06",
+      "severity": "high",
+      "location": "app/Policies/CommentPolicy.php:77-96; app/Http/Controllers/Api/QuestionController.php:414-437; app/Http/Controllers/Api/AuthorController.php:36-42, 114-120; app/Http/Controllers/Api/DashboardController.php:47,110,189,255,291",
+      "summary": "Dead-code authorization bypass in CommentPolicy::publish allows any Level-2 user to publish own/higher-level comments; QuestionController::processTags bypasses admin-only TagPolicy::create; AuthorController::index exposes public email enumeration via orWhere('email','like',...) and leaks raw $e->getMessage()."
+    },
+    {
+      "id": "SEC-FHA-07",
+      "severity": "medium",
+      "location": "docker-compose.yml:33,47-48,81,112-144; config/reverb.php:85; routes/web.php:8-10; bootstrap/app.php:20; .github/workflows/metarang-core.yml:37; composer.json:3-7,20",
+      "summary": "Production docker-compose runs 'php artisan serve' with weak fallback secrets and exposes unused Reverb (allowed_origins:['*']); routes/web.php:9 discloses Laravel version; global StartSession allocates sessions on stateless API calls; ai-spec-gate missing security-gate dependency; composer.json claims MIT (vs AGPL-3.0) and puts ybazli/faker in prod require; tracked build/junit.xml."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "TEST-FHA-01",
+      "severity": "high",
+      "location": "tests/Feature/Question/QuestionSecurityTest.php:99-110; tests/Feature/Answer/AnswerSecurityTest.php:84; build/junit.xml",
+      "summary": "Security tests actively assert unstripped <script> tag persistence on store(); ApiRateLimiterTest was deleted in d43115aa; OptionalAuthSanctumTest lacks expired-token rejection coverage; CommentPolicyTest misses dead-code bypass; local XAMPP build/junit.xml is tracked in git."
+    },
+    {
+      "id": "PERF-FHA-01",
+      "severity": "high",
+      "location": "app/Http/Resources/{QuestionResource:58-101, AnswerResource:34}; app/Http/Controllers/Api/QuestionController.php:125-172; app/Http/Middleware/OptionalAuthSanctum.php:51; bootstrap/app.php:20; docker-compose.yml:81",
+      "summary": "Severe N+1 policy and vote queries (2-6 extra SQL queries per row), synchronous last_used_at DB write on every auth.optional GET, global StartSession allocation on stateless API traffic, and single-process 'php artisan serve' in production compose."
+    },
+    {
+      "id": "DEBT-FHA-01",
+      "severity": "medium",
+      "location": "faqhub-api <-> faqhub-web / ai-mcp-server; README.md; .env.example; GEMINI.md (missing); AGENTS.md (missing)",
+      "summary": "8 concrete API contract mismatches with faqhub-web, zero OpenAPI 3.1 contract in shared-contracts, zero live calls from ai-mcp-server, missing OAuth/FTP/Reverb vars in .env.example (FQHUB_FRONTEND_URL vs FRONTEND_APP_URL split), and severely stale README describing Laravel 12 + Vue 3 + MIT."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-FHA-01-OAUTH-PKCE-STATE-AND-BFF-SESSION-EXCHANGE",
+    "MR-FHA-02-SERVER-XSS-SANITIZATION-AND-HTML-PURIFIER",
+    "MR-FHA-03-RATE-LIMITING-RBAC-IDOR-AND-QUERY-HARDENING",
+    "MR-FHA-04-PROD-FPM-NGINX-N1-PERF-AND-REVERB-CLEANUP",
+    "MR-FHA-05-CONTRACT-PARITY-OPENAPI-MCP-AND-CI-SYNC"
+  ]
+}

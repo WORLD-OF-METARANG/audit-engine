@@ -1,0 +1,128 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage7b-gis",
+  "generated_at": "2026-12-20T11:25:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "108f670422c3023347e1a740f1a659674b07b696",
+  "metadata": {
+    "repo_id": "REPO-026",
+    "operational_alias_id": "REPO-026",
+    "repo_slug": "map-api",
+    "full_name": "WORLD-OF-METARANG/map-api",
+    "package_name": "map-api (Meli MAP Backend)",
+    "package_version": "unversioned (Node.js 22 + Express 4.22.3 + MySQL2 3.24.6 + Axios 1.21.0)",
+    "license": "AGPL-3.0-only",
+    "science_branch": "3d-spatial-unity",
+    "execution_plane": "Backend-Go-Laravel",
+    "dna_deployment_plane": "container-cluster-horizontal",
+    "criticality_tier": "Tier-2-Core-Domain",
+    "audit_readiness_pct": 83,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "wave_task_uid": "MR-README-03-WAVE3",
+    "bale_working_group_chat_id": "kv-seed:repo:map-api (team_chat_id:5540189949)",
+    "atomic_lock_peers": [
+      "map-web",
+      "geo-maps",
+      "app-reactjs",
+      "web-nextjs",
+      "shared-contracts",
+      "ci-actions"
+    ],
+    "primary_domains": [
+      "api-map.metarang.com",
+      "map.metarang.com",
+      "world.metarang.com"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 18,
+    "committed_pyc_binaries": 0,
+    "non_test_module_count": 6,
+    "source_and_workflow_loc": 344,
+    "test_file_count": 0,
+    "test_case_count": 0,
+    "test_loc": 0,
+    "total_code_loc": 344,
+    "exported_symbol_count": 12,
+    "test_verification_summary": "0 automated unit/integration tests (`0` test files, no `test`/`lint` scripts in `package.json`); `npm ci --omit=dev` installs `96` lockfile packages cleanly and `node --check index.js` exits `0`; `package.json` and `vercel.json` pass `python3 -m json.tool`."
+  },
+  "offline_sovereignty_assessment": {
+    "status": "CRITICAL_FAILURE (HARD_EXTERNAL_CDN_ON_CACHE_MISS)",
+    "external_cdn_urls_in_repo": 2,
+    "external_endpoints": [
+      "https://tiles-a.basemaps.cartocdn.com/vectortiles/carto.streets/v1/",
+      "https://tiles.basemaps.cartocdn.com/fonts/"
+    ],
+    "local_pmtiles_mbtiles_engine": false,
+    "postgis_geocoder_implemented": false,
+    "max_zoom_enforced": null,
+    "summary": "CRITICAL offline-sovereignty gap: uncached tiles and font glyphs require live egress to CartoCDN (`basemaps.cartocdn.com`). Zero local PMTiles/MBTiles reader, zero local glyph/sprite disk store, zero PostGIS spatial DB, and zero zoom-0..20 pre-baked archive exist in runtime code."
+  },
+  "cross_repo_contract_verification": {
+    "active_consumer_mesh": "Actively consumed in production by `map-web` (`src/main.js`), `app-reactjs` (`public/tile.json`, `styleMapDark.json`, `styleMapLight.json`), and `web-nextjs` (`public/tile.json`, `styleMapDark.json`, `styleMapLight.json`, `tests/e2e/crawl.spec.ts`) via `GET /tiles/{z}/{x}/{y}.mvt` and `GET /fonts/{fontstack}/{range}`.",
+    "shared_contracts_drift": "Zero OpenAPI 3.1 or `.proto` definitions for `map-api` exist in `WORLD-OF-METARANG/shared-contracts`; `.github/readme.md` specifies `/api/v1/tiles/{z}/{x}/{y}.pbf`, `/api/v1/metadata`, `/api/v1/sprites/{sprite}.json`, `/api/v1/geocode/search`, `/api/v1/geocode/reverse`, and `/api/v1/health`, none of which are implemented in `index.js`.",
+    "upstream_external_dependency": "`index.js:67-78` hardcodes `https://tiles-a.basemaps.cartocdn.com/vectortiles/carto.streets/v1/` and `index.js:155` hardcodes `https://tiles.basemaps.cartocdn.com/fonts/`—breaking offline sovereignty whenever uncached tiles or glyph ranges are requested."
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-MA-01",
+      "severity": "CRITICAL",
+      "location": "index.js:67-78, 84-122, 154-195; .github/readme.md:1-130",
+      "commit_attribution": "00cdb48 | 2026-10-28 | parsa | refactor: optimize backend and strengthen security (#9); fbce50e | 2026-11-16 | Hossein Ghadiri",
+      "title": "Hard runtime dependency on external CartoCDN (zero offline sovereignty) & complete spec-to-code divergence vs `.github/readme.md`",
+      "detail": "`downloadTile()` (`index.js:67-78`) and `downloadFontData()` (`index.js:154-169`) fetch uncached MVT vector tiles and PBF glyphs from external `tiles-a.basemaps.cartocdn.com` / `tiles.basemaps.cartocdn.com`. During international internet outages or CDN blocks, every cache miss returns HTTP `500` across `map-web`, `app-reactjs`, and `web-nextjs`. Meanwhile `.github/readme.md` documents a non-existent 100% offline Go/PostGIS/PMTiles zoom-20 architecture (`cmd/`, `internal/`, `data/tiles/`, `/api/v1/geocode/*`)."
+    },
+    {
+      "id": "SEC-MA-02",
+      "severity": "HIGH",
+      "location": "index.js:70-122, 171-195",
+      "commit_attribution": "00cdb48 | 2026-10-28 | parsa | refactor: optimize backend and strengthen security (#9)",
+      "title": "Unbounded tile coordinates (`z/x/y`), missing rate limiting, missing `timeout`/`maxRedirects` in `downloadTile()`, and MySQL disk-exhaustion DoS",
+      "detail": "`GET /tiles/:zoom/:x/:y` (`index.js:84-99`) checks only `/^\\d+$/` and `Number.isSafeInteger`, never bounding `0 <= zoom <= 20` or `0 <= x,y < 2^zoom`; `downloadTile()` (`index.js:72-76`) calls `axios()` with NO `timeout` and NO `maxRedirects: 0` (unlike `downloadFontData()` at lines 164-165); there is zero rate limiting (`express-rate-limit` absent) and no storage quota/eviction on MySQL `LONGBLOB` tables, allowing unauthenticated attackers to exhaust upstream quotas and fill the MySQL disk."
+    },
+    {
+      "id": "SEC-MA-03",
+      "severity": "HIGH",
+      "location": "index.js:11-65, 80-82; .env.example:3",
+      "commit_attribution": "00cdb48 | 2026-10-28 | parsa & eeda109 | 2026-11-16 | parsa | fix: cors (#23)",
+      "title": "Single non-pooled MySQL connection, fake `/health` probe, malformed `CORS_ORIGIN` token (`5175`), and missing HTTP security/cache headers",
+      "detail": "`handleDisconnect()` (`index.js:27-51`) opens a single `mysql.createConnection()` instead of `mysql.createPool()`, serializing all concurrent spatial tile queries across 3 frontend apps and risking dropped queries during reconnect; `GET /health` (`index.js:80-82`) never pings MySQL; `.env.example:3` contains a broken bare origin `5175` and insecure `http://` production origins (`http://map.metarang.com`, `http://world.metarang.com`); Express omits `helmet`, `X-Powered-By` removal, `Cache-Control`, `ETag`, and `Content-Encoding`."
+    },
+    {
+      "id": "SEC-MA-04",
+      "severity": "MEDIUM",
+      "location": "package.json:1-14; Dockerfile:1-14; vercel.json:1-16; .github/workflows/metarang-core.yml:32-46",
+      "commit_attribution": "66e7a23 | 2026-11-17 | parsa; f6267ba | 2026-06-20 | root; 108f670 | 2026-12-17 | hosseinqadiri",
+      "title": "Zero automated tests, unnamed `package.json`, root unpinned Docker container, stale `vercel.json`, and CI `ai-spec-gate` missing `security-gate`",
+      "detail": "`package.json` lacks `name`, `version`, `test`, and `lint` scripts; `Dockerfile:1` uses floating `docker.arvancloud.ir/node:22-alpine` as `root` without `HEALTHCHECK`; legacy `vercel.json` is incompatible with stateful MySQL caching; no OpenAPI 3.1 contract exists in `shared-contracts`; and `.github/workflows/metarang-core.yml:34` sets `ai-spec-gate.needs: [governance]` instead of `[governance, security-gate]`."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    "Hard runtime dependency on external CartoCDN (zero offline sovereignty) & complete spec-to-code divergence vs `.github/readme.md`",
+    "Unbounded tile coordinates (`z/x/y`), missing rate limiting, missing `timeout`/`maxRedirects` in `downloadTile()`, and MySQL disk-exhaustion DoS",
+    "Single non-pooled MySQL connection, fake `/health` probe, malformed `CORS_ORIGIN` token (`5175`), and missing HTTP security/cache headers",
+    "Zero automated tests, unnamed `package.json`, root unpinned Docker container, stale `vercel.json`, and CI `ai-spec-gate` missing `security-gate`"
+  ],
+  "task_hub_roadmap": [
+    {
+      "task_uid": "MR-MA-01-OFFLINE-PMTILES-Z20",
+      "priority": "P0",
+      "target_repo": "WORLD-OF-METARANG/map-api (atomic peers: map-web, geo-maps, shared-contracts)",
+      "criteria": "Eliminate hard CartoCDN runtime egress by introducing a 100% local PMTiles/MBTiles (`z0..z20`) + local glyph/sprite disk engine (with explicit `OFFLINE_ONLY=true` sovereign mode), publish OpenAPI 3.1 spec in `shared-contracts/openapi/map-api/openapi.yaml`, and reconcile `.github/readme.md` with actual implemented routes (`/tiles`, `/fonts`, `/api/v1/*`).",
+      "verification": "OFFLINE_ONLY=true npm test && ! grep -q 'basemaps.cartocdn.com' index.js"
+    },
+    {
+      "task_uid": "MR-MA-02-POOL-RATELIMIT-HARDEN",
+      "priority": "P1",
+      "target_repo": "WORLD-OF-METARANG/map-api (atomic peer: ci-actions)",
+      "criteria": "Replace `mysql.createConnection` with `mysql.createPool`, enforce `0 <= zoom <= 20` and `0 <= x,y < 2^zoom`, add `express-rate-limit`, `helmet`, `Cache-Control`/`ETag`, `timeout` + `maxRedirects: 0` on upstream fetches, real DB ping on `/health`, remove invalid `5175` from `.env.example`, remove stale `vercel.json`, add Node `node:test` unit suite, and fix `metarang-core.yml` `needs: [governance, security-gate]`.",
+      "verification": "npm ci && npm test && node --check index.js"
+    }
+  ]
+}

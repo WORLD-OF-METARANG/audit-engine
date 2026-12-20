@@ -1,0 +1,229 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage1-devops",
+  "generated_at": "2026-12-19T19:15:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "2cd784babb29c0be93b1f4ed50aaa70128201673",
+  "metadata": {
+    "repo_id": "REPO-010",
+    "operational_alias_id": "REPO-039",
+    "repo_slug": "github-bale-router",
+    "full_name": "WORLD-OF-METARANG/github-bale-router",
+    "license": "AGPL-3.0-only",
+    "science_branch": "devops-cybersecurity",
+    "execution_plane": "Edge-Worker",
+    "dna_deployment_plane": "cloudflare-workers-kv-ai",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "audit_readiness_pct": 90,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "atomic_lock_peers": [
+      "task-hub",
+      "ci-actions",
+      "audit-engine",
+      "metarang-media"
+    ],
+    "consumed_domains": [
+      "tapi.bale.ai",
+      "generativelanguage.googleapis.com"
+    ],
+    "primary_stack_detected": ".md(15), .json(5), .mjs(2), .sh(1), .js(1), .yml(1)",
+    "ci_workflows": [
+      "metarang-core.yml"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 21,
+    "committed_pyc_binaries": 0,
+    "source_and_workflow_loc": 1827,
+    "test_file_count": 2,
+    "test_case_count": 8,
+    "test_loc": 391,
+    "total_code_loc": 2218,
+    "exported_symbol_count": 35,
+    "runtime_dependencies": {
+      "cloudflare-workers": "compatibility_date=2026-12-01",
+      "kv_binding": "REPO_REGISTRY_KV (id: 70b0f6ddd3694c09995fbe0a9b5aec7b)",
+      "ai_binding": "AI (@cf/meta/m2m100-1.2b)"
+    },
+    "dev_dependencies": {
+      "node:test": "Node.js 22 built-in test runner via tests/cf-loader.mjs"
+    },
+    "modules": [
+      {
+        "path": ".github/workflows/metarang-core.yml",
+        "loc": 60,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Unified Governance & CI"
+        ]
+      },
+      {
+        "path": "deploy.sh",
+        "loc": 65,
+        "kind": "config_or_script",
+        "exports": [
+          "deploy.sh"
+        ]
+      },
+      {
+        "path": "worker.js",
+        "loc": 1702,
+        "kind": "javascript",
+        "exports": [
+          "PROD_ISOLATE_SEMANTIC_LOCKS",
+          "ENV_KV_SEMANTIC_LOCKS",
+          "SEMANTIC_DEDUP_WINDOW_MS",
+          "computeSemanticBaleHash",
+          "getSynchronousLockMap",
+          "shouldSuppressDuplicateBaleMessage",
+          "INFRA_AUDIT_GROUP_ID",
+          "recordVerifiedBaleReceipt",
+          "isAuthorizedAuditRequest",
+          "ALLOWED_ORG",
+          "BALE_API_BASE",
+          "MAX_BALE_LEN",
+          "SAFE_TRUNCATE_LEN",
+          "BURST_WINDOW_MS",
+          "MENTION_GIT_MANAGER",
+          "MENTION_RELEASE_MANAGER",
+          "CENTRAL_CHANNELS",
+          "DEFAULT_GLOSSARY",
+          "processGitHubEvent",
+          "sendWithThreeBotPool",
+          "getGlossary",
+          "translateTitle",
+          "handleKillSwitchBanner",
+          "detectAffectedModules",
+          "resolveRepoConfig",
+          "handleAdminSync",
+          "handleTestRequest",
+          "verifyGitHubSignature",
+          "formatJalaliDateTime",
+          "cleanSnippet",
+          "firstLine",
+          "sleep",
+          "jsonResponse",
+          "BaleRouterRPC"
+        ]
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "kv_seed_total_entries": 41,
+    "kv_seed_repo_keys": 40,
+    "kv_seed_has_audit_engine": false,
+    "kv_seed_has_legacy_security_gate": true,
+    "rpc_methods_exported": [
+      "notifyInfraAudit",
+      "getAuditReceipts",
+      "notifyRepo",
+      "notifySubIssueFanout"
+    ],
+    "named_exports": [
+      "BaleRouterRPC",
+      "resolveRepoConfig",
+      "translateTitle",
+      "cleanSnippet",
+      "verifyGitHubSignature",
+      "CENTRAL_CHANNELS"
+    ],
+    "http_endpoints": [
+      "GET /audit/bale-receipts",
+      "GET /?test=1",
+      "POST /admin/sync-repos",
+      "POST /"
+    ],
+    "registry_drift": "kv-seed.json omits repo:audit-engine (relying on hardcoded fallback in worker.js:1402) and retains legacy repo:security-gate",
+    "xp_bale_notify_gap": {
+      "work_package_id": "MR-XP-BALE-NOTIFY-01",
+      "trace_locations": [
+        "worker.js:160-206 (fetch() exposes only /audit/bale-receipts, /?test=1, /admin/sync-repos, and GitHub webhook POST /; NO signed HMAC HTTP callback endpoint POST /api/xp-award for task-hub CI or Worker)",
+        "worker.js:350-397 & 543-595 (pull_request.closed merged and issues.closed handlers emit generic merge/close notices with zero XP, tier, count, or resume URL fields)",
+        "worker.js:980-1011 (only XP regex parser exists inside discussion media briefs routed to metarang-media 4320166284, not target repo working groups)",
+        "worker.js:1623-1634 (BaleRouterRPC.notifyRepo forwards raw unvalidated text without 6-field schema validation or per-(task_uid,repo_slug,citizen_id) idempotency)",
+        "kv-seed.json:67-84 (verified target portal chat IDs: repo:web-nextjs=5243326621, repo:app-reactjs=5619503559, repo:sso-web=5893559597; repo:audit-engine still missing from kv-seed.json)"
+      ],
+      "mandatory_six_fields": [
+        "xp_awarded (+ breakdown)",
+        "activity_title (+ task_uid + repo_slug)",
+        "total_xp",
+        "developer_level",
+        "delivered_tasks_count (integer)",
+        "resume_url"
+      ],
+      "signed_callback_endpoint": "POST /api/xp-award (HMAC-SHA256 constant-time verification via XP_NOTIFY_HMAC_SECRET, 300s replay window, KV idempotency key xp_award:<repo>:<task_uid>:<citizen_id>)"
+    }
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-BR-01",
+      "severity": "critical",
+      "location": "worker.js:193-195,1472-1519",
+      "summary": "Unauthenticated diagnostic endpoint `GET /?test=1&chat_id=<id>&bot=<1|2|3>` allows any anonymous caller to send arbitrary Bale messages via the production 3-bot pool, invoke Gemini/Workers AI translation, and disclose KV repo configs (`sample_kv_lookup`)."
+    },
+    {
+      "id": "SEC-BR-02",
+      "severity": "high",
+      "location": "worker.js:223-228",
+      "summary": "Fail-open HMAC verification: `if (env.GITHUB_WEBHOOK_SECRET)` skips webhook signature verification completely when `GITHUB_WEBHOOK_SECRET` is unset or empty instead of failing closed with HTTP 500/401."
+    },
+    {
+      "id": "SEC-BR-03",
+      "severity": "high",
+      "location": "worker.js:82-89,1433-1436",
+      "summary": "`isAuthorizedAuditRequest()` uses non-constant-time `Array.includes()` and accepts `GITHUB_WEBHOOK_SECRET` as an audit read key (violating secret domain separation); `handleAdminSync()` uses non-constant-time `!==` against `ADMIN_API_SECRET`."
+    },
+    {
+      "id": "SEC-BR-04",
+      "severity": "high",
+      "location": "kv-seed.json",
+      "summary": "`kv-seed.json` omits `repo:audit-engine` (`REPO-040`) while keeping legacy `repo:security-gate`, violating the 100% active-repository KV coverage invariant in `AGENTS.md`."
+    },
+    {
+      "id": "SEC-BR-05",
+      "severity": "medium",
+      "location": "worker.js:161-251",
+      "summary": "No inbound rate-limiting or payload-size ceiling before `await request.text()` / `JSON.parse()` on webhook and diagnostic routes."
+    },
+    {
+      "id": "GAP-BR-XP-BALE-01",
+      "severity": "high",
+      "location": "worker.js:160-206,350-397,543-595,980-1011,1623-1634 & kv-seed.json:1-270",
+      "summary": "`github-bale-router` lacks a signed HMAC HTTP callback endpoint (`POST /api/xp-award`) and structured `BaleRouterRPC.notifyXpAward()` formatter to deliver rich 6-field Persian XP award cards to the target repository's KV-mapped Bale working group (`repo:<target_repo_slug>`); direct GitHub `pull_request.closed` (lines 350-397) and `issues.closed` (lines 543-595) handlers carry zero XP ledger context."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "PERF-BR-01",
+      "severity": "medium",
+      "location": "worker.js:1-1702",
+      "summary": "Monolithic 1,702-LOC single file mixes HTTP ingress, crypto verification, 3-bot failover, dedup, translation, event formatters, media sheet parsers, and RPC entrypoint, increasing maintenance and regression blast radius."
+    },
+    {
+      "id": "PERF-BR-02",
+      "severity": "medium",
+      "location": "worker.js:66-80",
+      "summary": "`recordVerifiedBaleReceipt()` performs read-modify-write on a single KV key (`bale_recent_receipts`) per delivery, creating lost-update races and hitting Cloudflare KV 1-write/sec/key limits under bursty multi-repo CI waves."
+    },
+    {
+      "id": "DEBT-BR-01",
+      "severity": "low",
+      "location": "wrangler.toml & worker.js",
+      "summary": "No `package.json` `wrangler` devDependency pinned for reproducible deployments; `deploy.sh` invokes unpinned `npx -y wrangler`."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-XP-BALE-NOTIFY-01",
+    "MR-BR-01-LOCK-TEST-ENDPOINT",
+    "MR-BR-02-FAIL-CLOSED-HMAC",
+    "MR-BR-03-KV-40REPO-PARITY",
+    "MR-BR-04-MODULARIZE-WORKER",
+    "MR-BR-05-RECEIPT-SHARDING"
+  ]
+}

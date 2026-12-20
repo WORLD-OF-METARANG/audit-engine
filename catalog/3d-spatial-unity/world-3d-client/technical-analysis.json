@@ -1,0 +1,127 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage7a-spatial",
+  "generated_at": "2026-12-20T11:05:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "0880bc19065ebca306704de673cd259ff618f58e",
+  "metadata": {
+    "repo_id": "REPO-028",
+    "operational_alias_id": "REPO-028",
+    "repo_slug": "world-3d-client",
+    "full_name": "WORLD-OF-METARANG/world-3d-client",
+    "package_name": "Meta_Linked_World (com.metargb.linkedworld)",
+    "package_version": "Unity 6000.2.6f2 (v0.1.0)",
+    "license": "AGPL-3.0-only",
+    "science_branch": "3d-spatial-unity",
+    "execution_plane": "Spatial-Unity-GIS",
+    "dna_deployment_plane": "unity6-urp-openxr-webgl-client",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "audit_readiness_pct": 83,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "wave_task_uid": "MR-README-03-WAVE3",
+    "bale_working_group_chat_id": "kv-seed:repo:world-3d-client (team_chat_id:4662887635)",
+    "atomic_lock_peers": [
+      "world-3d-server",
+      "assets-3d-models",
+      "shared-contracts",
+      "sso-core",
+      "ci-actions"
+    ],
+    "primary_domains": [
+      "dev-world-3d.metarang.com",
+      "world.metarang.com",
+      "accounts.irpsc.com"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 5881,
+    "committed_pyc_binaries": 0,
+    "non_test_module_count": 254,
+    "source_and_workflow_loc": 50709,
+    "test_file_count": 35,
+    "test_case_count": 0,
+    "test_loc": 22243,
+    "total_code_loc": 72952,
+    "exported_symbol_count": 414,
+    "test_verification_summary": "0 NUnit [Test]/[UnityTest] automated EditMode/PlayMode tests (35 C# files / 13,200+ LOC under Assets/Scripts/Network_A/Tests/ are manual MonoBehaviour smoke-test controllers); Unity 6000.2.6f2 headless editor is required for compilation and PlayMode execution."
+  },
+  "cross_repo_contract_verification": {
+    "world_3d_server_grpc_parity": "Client Network_A (`GrpcNativeUnaryClient.cs`, `GrpcStreamingRealtimeTransport.cs`, `ServerConfig.cs`) targets `metaverse.v1.AuthService`, `metaverse.v1.HealthService`, and `metaverse.v1.realtime.RealtimeStreamService.Open` on `dev-world-3d.metarang.com:443` (gRPC-Web) and `:50052` (native gRPC TLS), matching `world-3d-server/server/protos/**` and `shared-contracts/proto/world3d/**`.",
+    "dedicated_ticket_handshake": "`GameServerTicketClient.cs` and `DedicatedGameTicketClient.cs` request single-use join tickets from `world-3d-server` control plane (`https://dev-world-3d.metarang.com`) before opening WebSocket/Mirror gameplay sessions.",
+    "assets_3d_ktx2_drift": "`Packages/manifest.json` lacks `com.unity.cloud.ktx` (KTX2/Basis Universal transcoder) and pins `org.khronos.unitygltf` to a local Windows drive path (`file:E:/Meta RGB/...`), creating an ingestion mismatch with `assets-3d-models` `.glb`/`.ktx2` pipelines.",
+    "spatial_audio_drift": "Audio currently relies on stock `AudioMixer` (`MuteCommand.cs`) and WebRTC voice signaling constants (`RealtimeMessageTypes.cs:45-47`); neither Meta XR Audio SDK nor VME2 HRTF spatializer is installed in `Packages/manifest.json`."
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-W3C-01",
+      "severity": "CRITICAL",
+      "location": "Packages/manifest.json:26",
+      "title": "Hardcoded Windows absolute developer path for UnityGLTF breaks reproducible builds & CI",
+      "detail": "`org.khronos.unitygltf` resolves to `file:E:/Meta RGB/Packages/UnityGLTF-release-2.15.0/UnityGLTF-release-2.15.0`, guaranteeing Unity Package Manager resolution failure on every Linux CI runner, macOS workstation, or external open-source contributor machine."
+    },
+    {
+      "id": "SEC-W3C-02",
+      "severity": "CRITICAL",
+      "location": "Assets/Script/Login/Runtime/Meta_LoginManager.cs:87-107",
+      "title": "Plaintext password persistence in Unity PlayerPrefs",
+      "detail": "`Meta_LoginManager.cs` reads and writes raw citizen passwords in plaintext via `PlayerPrefs.SetString(\"SavedPassword\", PasswordInput.text)` (stored unencrypted in Windows Registry / macOS plist / Android XML / browser IndexedDB)."
+    },
+    {
+      "id": "SEC-W3C-03",
+      "severity": "HIGH",
+      "location": "Assets/Scripts/Network_A/Core/GrpcNativeUnaryClient.cs:127; Assets/Scripts/Network_A/Realtime/Transport/GrpcStreaming/GrpcStreamingRealtimeTransport.cs:284-287; Assets/Scripts/Network_A/Auth/ServerConfig.cs:24,71,183; Assets/Scripts/Network_A/Realtime/Core/RealtimeConfig.cs:9,38,132",
+      "title": "Insecure plaintext gRPC (`ChannelCredentials.Insecure`) & `ws://` downgrade defaults plus legacy `irpsc.com` endpoints",
+      "detail": "Native unary and streaming gRPC clients silently fall back to `ChannelCredentials.Insecure` whenever `UseTls` is false or URI begins with `http://`/`grpc://`; `RealtimeConfig` defaults to `ws://127.0.0.1:8080`, and `Meta_AutoStart.cs:35,44` / `Meta_LoginManager.cs:163,168` hardcode legacy `3ddevelop.irpsc.com` and `accounts.irpsc.com`."
+    },
+    {
+      "id": "SEC-W3C-04",
+      "severity": "HIGH",
+      "location": "Packages/manifest.json:1-70; ProjectSettings/ProjectSettings.asset",
+      "title": "Missing KTX2/Basis Universal transcoder, missing Meta XR Audio / VME2 spatializer, and template bundle IDs",
+      "detail": "Zero `com.unity.cloud.ktx` (KTX2/Basis Universal) or Meta XR Audio SDK / VME2 spatializer dependencies exist in `Packages/manifest.json`; Standalone, VisionOS, and iOS `applicationIdentifier` entries still retain `com.Default-Company.VR-Template`."
+    },
+    {
+      "id": "SEC-W3C-05",
+      "severity": "HIGH",
+      "location": ".github/workflows/metarang-core.yml:16-36; Assets/Scripts/Network_A/Tests/",
+      "title": "Zero automated NUnit EditMode/PlayMode tests & CI sequential AI queue violation",
+      "detail": "All 35 test scripts under `Assets/Scripts/Network_A/Tests/` are manual MonoBehaviour smoke controllers (`0` `[Test]`/`[UnityTest]` methods); `.github/workflows/metarang-core.yml` sets `ai-spec-gate.needs: [governance]` instead of `[governance, security-gate]` and uses broad top-level `write` permissions."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    "Hardcoded Windows absolute developer path for UnityGLTF breaks reproducible builds & CI",
+    "Plaintext password persistence in Unity PlayerPrefs",
+    "Insecure plaintext gRPC (`ChannelCredentials.Insecure`) & `ws://` downgrade defaults plus legacy `irpsc.com` endpoints",
+    "Missing KTX2/Basis Universal transcoder, missing Meta XR Audio / VME2 spatializer, and template bundle IDs",
+    "Zero automated NUnit EditMode/PlayMode tests & CI sequential AI queue violation"
+  ],
+  "task_hub_roadmap": [
+    {
+      "task_uid": "MR-W3C-01-UPM-KTX2",
+      "priority": "P0",
+      "target_repo": "WORLD-OF-METARANG/world-3d-client (atomic peer: assets-3d-models)",
+      "criteria": "Replace `file:E:/Meta RGB/...` in `Packages/manifest.json:26` with OpenUPM/git-tagged `org.khronos.unitygltf` and install `com.unity.cloud.ktx` (KTX2/Basis Universal) + update Standalone/iOS/VisionOS bundle IDs to `com.metargb.linkedworld`.",
+      "verification": "! grep -q 'file:E:/' Packages/manifest.json && grep -q 'com.unity.cloud.ktx' Packages/manifest.json"
+    },
+    {
+      "task_uid": "MR-W3C-02-AUTH-TLS",
+      "priority": "P0",
+      "target_repo": "WORLD-OF-METARANG/world-3d-client (atomic peer: world-3d-server, sso-core)",
+      "criteria": "Remove plaintext `SavedPassword` from `PlayerPrefs` (`Meta_LoginManager.cs:87-107`) in favor of OS-backed refresh-token storage, enforce TLS-only (`SslCredentials` / `wss://`) in non-`UNITY_EDITOR` builds (`GrpcNativeUnaryClient.cs`, `GrpcStreamingRealtimeTransport.cs`), and externalize all `dev-world-3d.metarang.com` / `irpsc.com` URLs into ScriptableObject environment profiles.",
+      "verification": "! rg -n 'SavedPassword|ChannelCredentials\\.Insecure' Assets/Script Assets/Scripts/Network_A/Core Assets/Scripts/Network_A/Realtime/Transport"
+    },
+    {
+      "task_uid": "MR-W3C-03-AUDIO-TESTS-CI",
+      "priority": "P1",
+      "target_repo": "WORLD-OF-METARANG/world-3d-client (atomic peer: ci-actions, world-3d-server)",
+      "criteria": "Integrate Meta XR Audio SDK / VME2 spatial audio bindings aligned with `world-3d-server` V8 directional voice, add NUnit EditMode tests (`[Test]`) for `ServerConfig`, `AuthDtos`, `RealtimeEnvelope`, and fix `.github/workflows/metarang-core.yml` (`ai-spec-gate.needs: [governance, security-gate]`).",
+      "verification": "grep -q 'needs: \\[governance, security-gate\\]' .github/workflows/metarang-core.yml && rg -q '\\[Test\\]' Assets/"
+    }
+  ]
+}

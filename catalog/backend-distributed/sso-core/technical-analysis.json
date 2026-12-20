@@ -1,0 +1,610 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage6-backend",
+  "generated_at": "2026-12-20T10:18:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "cf378af1fedb8160ec6d28642aad169631602e00",
+  "metadata": {
+    "repo_id": "REPO-020",
+    "operational_alias_id": "REPO-020",
+    "repo_slug": "sso-core",
+    "full_name": "WORLD-OF-METARANG/sso-core",
+    "package_name": "github.com/iranpsc/SSO-Paradise-Supply-Chain-Go",
+    "package_version": "go1.26.12",
+    "license": "AGPL-3.0-only",
+    "science_branch": "backend-distributed",
+    "execution_plane": "Backend-Go-Laravel",
+    "dna_deployment_plane": "go-http-oauth21-sso-core",
+    "criticality_tier": "Tier-0-Constitutional",
+    "audit_readiness_pct": 83,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "wave_task_uid": "MR-README-03-WAVE3",
+    "bale_working_group_chat_id": "kv-seed:repo:sso-core",
+    "atomic_lock_peers": [
+      "sso-web",
+      "shared-sdk",
+      "shared-contracts",
+      "core-microservices",
+      "ci-actions"
+    ],
+    "consumed_domains": [
+      "accounts.irpsc.com",
+      "world.metarang.com"
+    ],
+    "primary_stack_detected": ".go(155), .md(15), .sql(11), (noext)(9), .html(5), .txt(4), .example(3)",
+    "ci_workflows": [
+      "metarang-core.yml"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 218,
+    "committed_pyc_binaries": 0,
+    "non_test_module_count": 125,
+    "source_and_workflow_loc": 21521,
+    "test_file_count": 51,
+    "test_case_count": 126,
+    "test_loc": 5710,
+    "total_code_loc": 27231,
+    "exported_symbol_count": 311,
+    "runtime_dependencies": {
+      "github.com/btcsuite/btcd/btcec/v2": "v2.5.1",
+      "github.com/go-sql-driver/mysql": "v1.10.1",
+      "github.com/joho/godotenv": "v1.5.1",
+      "github.com/redis/go-redis/v9": "v9.23.0",
+      "golang.org/x/crypto": "v0.59.0",
+      "modernc.org/sqlite": "v1.62.0"
+    },
+    "dev_dependencies": {
+      "github.com/alicebob/miniredis/v2": "v2.40.0"
+    },
+    "modules": [
+      {
+        "path": "ssogo-backup.sql",
+        "loc": 7416,
+        "kind": "sql",
+        "exports": []
+      },
+      {
+        "path": "mysql_backup_2026-11-06_10-21-27.sql",
+        "loc": 1575,
+        "kind": "sql",
+        "exports": []
+      },
+      {
+        "path": "internal/transport/httpapi/web_contracts.go",
+        "loc": 585,
+        "kind": "go",
+        "exports": [
+          "Header",
+          "WriteHeader",
+          "Write"
+        ]
+      },
+      {
+        "path": "internal/infrastructure/mysql/import.go",
+        "loc": 543,
+        "kind": "go",
+        "exports": [
+          "ImportReport",
+          "ImportLaravel",
+          "ImportLaravelWithOptions"
+        ]
+      },
+      {
+        "path": "internal/transport/httpapi/server.go",
+        "loc": 540,
+        "kind": "go",
+        "exports": [
+          "Server",
+          "New"
+        ]
+      },
+      {
+        "path": "internal/infrastructure/mysql/store.go",
+        "loc": 471,
+        "kind": "go",
+        "exports": [
+          "Store",
+          "DSN",
+          "Open",
+          "Close",
+          "Create",
+          "CreateRegistration",
+          "ByEmail",
+          "ByLogin",
+          "ByID",
+          "CodeExists",
+          "CreateSession",
+          "SessionUser"
+        ]
+      },
+      {
+        "path": "internal/infrastructure/mysql/migrate.go",
+        "loc": 416,
+        "kind": "go",
+        "exports": [
+          "Migrate"
+        ]
+      },
+      {
+        "path": "internal/transport/httpapi/oauth.go",
+        "loc": 385,
+        "kind": "go",
+        "exports": []
+      },
+      {
+        "path": "internal/application/oauth.go",
+        "loc": 384,
+        "kind": "go",
+        "exports": [
+          "OAuthClient",
+          "SkipsAuthorization",
+          "SupportsGrant",
+          "Authorization",
+          "OAuthCode",
+          "OAuthTokens",
+          "TokenPair",
+          "GrantIdentity",
+          "AccessSigner",
+          "OAuthRepository",
+          "OAuth",
+          "OAuthError"
+        ]
+      },
+      {
+        "path": "internal/application/web3.go",
+        "loc": 346,
+        "kind": "go",
+        "exports": [
+          "Web3",
+          "VerifyOutcome",
+          "LoginNonce",
+          "LaravelLoginNonce",
+          "LinkNonce",
+          "LaravelLinkNonce",
+          "Link",
+          "Verify"
+        ]
+      },
+      {
+        "path": "internal/infrastructure/sqlite/store.go",
+        "loc": 328,
+        "kind": "go",
+        "exports": [
+          "Store",
+          "Open",
+          "Close",
+          "Create",
+          "ByEmail",
+          "ByLogin",
+          "ByID",
+          "CodeExists",
+          "CreateSession",
+          "SessionUser",
+          "SessionLookup",
+          "RevokeSessions"
+        ]
+      },
+      {
+        "path": "internal/infrastructure/mysql/oauth.go",
+        "loc": 300,
+        "kind": "go",
+        "exports": [
+          "OAuthClient",
+          "HasGrantedOAuthScopes",
+          "CreateOAuthClient",
+          "SaveOAuthCode",
+          "ExchangeOAuthCode",
+          "RotateOAuthRefresh",
+          "OAuthUser",
+          "RevokeOAuthToken",
+          "PersonalOAuthClient",
+          "IssuePersonalOAuthToken",
+          "BindLegacyCode"
+        ]
+      },
+      {
+        "path": "internal/application/auth.go",
+        "loc": 292,
+        "kind": "go",
+        "exports": [
+          "Auth",
+          "Digest",
+          "Register",
+          "Login",
+          "LoginRemember",
+          "AuthenticatePassword",
+          "StartSession",
+          "StartSessionFor",
+          "Authenticate",
+          "Logout",
+          "SendVerification",
+          "ForgotPassword"
+        ]
+      },
+      {
+        "path": "internal/infrastructure/mysql/web3.go",
+        "loc": 271,
+        "kind": "go",
+        "exports": [
+          "UserByWallet",
+          "UserByCode",
+          "WalletOf",
+          "WalletTaken",
+          "AttachWallet",
+          "CreateWalletUser",
+          "AttachWalletByCode",
+          "SaveChallenge",
+          "PullChallenge",
+          "SetSessionAttribute",
+          "SessionAttribute",
+          "PullSessionAttribute"
+        ]
+      },
+      {
+        "path": "internal/transport/httpapi/profile.go",
+        "loc": 239,
+        "kind": "go",
+        "exports": []
+      },
+      {
+        "path": "internal/infrastructure/cache/cache.go",
+        "loc": 222,
+        "kind": "go",
+        "exports": [
+          "Store"
+        ]
+      },
+      {
+        "path": "internal/transport/httpapi/contracts.go",
+        "loc": 207,
+        "kind": "go",
+        "exports": []
+      },
+      {
+        "path": "cmd/api/main.go",
+        "loc": 203,
+        "kind": "go",
+        "exports": []
+      },
+      {
+        "path": "internal/infrastructure/cache/users.go",
+        "loc": 197,
+        "kind": "go",
+        "exports": [
+          "Create",
+          "ByID",
+          "ByEmail",
+          "ByLogin",
+          "CodeExists",
+          "UpdateIdentity",
+          "ChangePassword",
+          "CreateSession",
+          "SessionUser",
+          "RevokeSessions",
+          "SaveAction",
+          "VerifyEmail"
+        ]
+      },
+      {
+        "path": "internal/infrastructure/mysql/import_tokens.go",
+        "loc": 180,
+        "kind": "go",
+        "exports": []
+      },
+      {
+        "path": "cmd/seed-local/main.go",
+        "loc": 170,
+        "kind": "go",
+        "exports": []
+      },
+      {
+        "path": "internal/infrastructure/security/jwt.go",
+        "loc": 158,
+        "kind": "go",
+        "exports": [
+          "JWT",
+          "LoadJWT",
+          "SignAccess",
+          "VerifyAccess",
+          "MarshalJSON",
+          "UnmarshalJSON"
+        ]
+      },
+      {
+        "path": "internal/infrastructure/mysql/operations.go",
+        "loc": 155,
+        "kind": "go",
+        "exports": [
+          "EnqueueMail",
+          "ClaimMail",
+          "FinishMail",
+          "CheckRate",
+          "ConfigureRateLimit",
+          "CheckBudget"
+        ]
+      },
+      {
+        "path": "internal/infrastructure/security/laravel_cookie.go",
+        "loc": 138,
+        "kind": "go",
+        "exports": [
+          "DecodeCookie",
+          "ParseLaravelFileSession",
+          "LaravelPasswordMAC",
+          "SessionGuardHash"
+        ]
+      },
+      {
+        "path": "internal/infrastructure/security/php_session.go",
+        "loc": 138,
+        "kind": "go",
+        "exports": [
+          "ParsePHPSession"
+        ]
+      },
+      {
+        "path": "internal/infrastructure/mail/smtp.go",
+        "loc": 135,
+        "kind": "go",
+        "exports": [
+          "SMTP",
+          "Send",
+          "SendMultipart"
+        ]
+      },
+      {
+        "path": "cmd/worker/main.go",
+        "loc": 133,
+        "kind": "go",
+        "exports": []
+      },
+      {
+        "path": "scripts/verify-laravel-import.go",
+        "loc": 133,
+        "kind": "go",
+        "exports": []
+      },
+      {
+        "path": "internal/domain/media.go",
+        "loc": 122,
+        "kind": "go",
+        "exports": [
+          "ValidateImage",
+          "ValidateDocument"
+        ]
+      },
+      {
+        "path": "internal/transport/httpapi/web3.go",
+        "loc": 119,
+        "kind": "go",
+        "exports": []
+      },
+      {
+        "path": "internal/transport/httpapi/swagger.go",
+        "loc": 116,
+        "kind": "go",
+        "exports": [
+          "HandleFunc"
+        ]
+      },
+      {
+        "path": "internal/infrastructure/mysql/import_sessions.go",
+        "loc": 115,
+        "kind": "go",
+        "exports": [
+          "ImportOptions"
+        ]
+      },
+      {
+        "path": "internal/transport/httpapi/oauth_consent.go",
+        "loc": 114,
+        "kind": "go",
+        "exports": []
+      },
+      {
+        "path": "scripts/install-prepared-laravel-import.py",
+        "loc": 112,
+        "kind": "py",
+        "exports": []
+      },
+      {
+        "path": "internal/application/ports.go",
+        "loc": 107,
+        "kind": "go",
+        "exports": [
+          "Accounts",
+          "Sessions",
+          "Actions",
+          "Passwords",
+          "Mailer",
+          "PasswordSafety",
+          "Wallets",
+          "Challenges",
+          "SessionAttributes",
+          "WalletRegistry",
+          "RegistrationCallbacks",
+          "Registration"
+        ]
+      },
+      {
+        "path": "internal/infrastructure/security/web3.go",
+        "loc": 103,
+        "kind": "go",
+        "exports": [
+          "VerifyWalletSignature"
+        ]
+      },
+      {
+        "path": "internal/infrastructure/sqlite/profile.go",
+        "loc": 101,
+        "kind": "go",
+        "exports": [
+          "PersonalInfo",
+          "SavePersonalInfo",
+          "SaveAvatar",
+          "Media",
+          "PublicProfile"
+        ]
+      },
+      {
+        "path": "cmd/seed-local/check.go",
+        "loc": 100,
+        "kind": "go",
+        "exports": []
+      },
+      {
+        "path": "internal/application/profile.go",
+        "loc": 99,
+        "kind": "go",
+        "exports": [
+          "Profiles",
+          "Profile",
+          "Update",
+          "Get",
+          "UpdateAvatar"
+        ]
+      },
+      {
+        "path": "internal/domain/account.go",
+        "loc": 98,
+        "kind": "go",
+        "exports": [
+          "Validation",
+          "Error",
+          "User",
+          "ValidateIdentity",
+          "ValidatePassword",
+          "ValidateResetPassword",
+          "ValidateChangedPassword"
+        ]
+      },
+      {
+        "path": "compose.yaml",
+        "loc": 97,
+        "kind": "yaml",
+        "exports": []
+      },
+      {
+        "path": "internal/application/legacy_sessions.go",
+        "loc": 95,
+        "kind": "go",
+        "exports": [
+          "LegacyCookieDecoder",
+          "LegacyRememberStore",
+          "LegacySessionRestore",
+          "LegacySessionRestorer",
+          "RestoreLegacyCookie"
+        ]
+      },
+      {
+        "path": "internal/domain/profile.go",
+        "loc": 95,
+        "kind": "go",
+        "exports": [
+          "PersonalInfo",
+          "ValidNationalCode",
+          "Validate",
+          "Media",
+          "PublicProfile"
+        ]
+      },
+      {
+        "path": "scripts/prepare-laravel-deferred-import.py",
+        "loc": 90,
+        "kind": "py",
+        "exports": []
+      },
+      {
+        "path": "internal/infrastructure/mysql/login_limits.go",
+        "loc": 89,
+        "kind": "go",
+        "exports": [
+          "ReserveLoginAttempt"
+        ]
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "sso_web_parity": "Aligned tightly with sso-web/src/proxy.ts (/api/*, /oauth/*, /web3/*, /sanctum/csrf-cookie, /storage/*, /email/verify/*) and User/PersonalInfo JSON contracts; publicUser handler (httpapi/server.go:294) is unregistered dead code",
+    "shared_sdk_parity": "BREAKING DRIFT: shared-sdk TimeTunnelSsoClient requests scopes ['openid','profile','citizen:read'] on /oauth/authorize, but application/oauth.go:171 rejects any non-empty scope on /oauth/authorize and rejects openid/citizen:read everywhere; passportTokens() (httpapi/oauth.go:333) omits scope, citizen_id, and sub expected by timeTunnelClient.ts:143-152",
+    "canonical_auth_bridge_proto": "0% IMPLEMENTED: Zero gRPC listener, zero protobuf stubs, and zero VerifyAccessToken/IntrospectCitizenSession RPCs matching shared-contracts/proto/canonical/v1/auth_bridge.proto",
+    "openapi_contract_parity": "internal/transport/httpapi/openapi_operations.json (54 ops, OpenAPI 3.0.3) is byte-identical to shared-contracts/openapi/sso-core/openapi_operations.json, but omits 7 registered routes (/logout, /email/verification-notification, 5 /oauth/device* routes), falsely claims password grant is disabled (L708), and diverges on POST /api/oauth/authorize body",
+    "oauth21_pkce_posture": "Non-compliant with OAuth 2.1: accepts downgradeable PKCE plain (application/oauth.go:160,203-205), makes PKCE optional for confidential clients (L161), and keeps deprecated grant_type=password active (httpapi/oauth.go:246,264-314)",
+    "jwt_jwks_rotation": "RS256 with strict alg/typ enforcement (jwt.go:115), but omits kid, iss, and citizen_id claims, holds only 1 static RSA key (no zero-downtime key ring), and exposes no /.well-known/jwks.json or /.well-known/openid-configuration endpoint",
+    "sql_parameterization": "100% bound parameters (?) across mysql/* and sqlite/*; dynamic identifiers pass QuoteIdentifier (^[A-Za-z0-9_]+$); zero SQLi vectors found; MySQL DSN lacks TLS toggle and hardcodes MaxOpenConns(10)",
+    "committed_sql_backups": "CRITICAL: 3 full MySQL --all-databases dumps (~15.3 MB: mysql_backup_2026-11-06_10-21-27.sql, ssogo-backup.sql, ssogo-backup.sql.gz) tracked on origin/main exposing 8,207 bcrypt hashes, 8,202 emails, KYC personal_infos, oauth_clients secrets, and active tokens",
+    "bale_working_group": "repo:sso-core (team_chat_id: 5893559597, github-bale-router/kv-seed.json)"
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-SSO-01",
+      "severity": "critical",
+      "location": "mysql_backup_2026-11-06_10-21-27.sql:1026,1238,1302,1514,1551; ssogo-backup.sql:531,1610,1839,1948,2132,2236,2316,2353; ssogo-backup.sql.gz",
+      "summary": "Three full production/staging MySQL --all-databases dumps (~15.3 MB) are committed on public origin/main, exposing mysql.user hashes, 8,207 bcrypt password hashes, 8,202 emails, KYC personal_infos, oauth_clients secrets/hashes, active oauth tokens/sessions, and mail_outbox links. Requires immediate git history purge and full credential/token/key rotation."
+    },
+    {
+      "id": "SEC-SSO-02",
+      "severity": "high",
+      "location": "internal/transport/httpapi/server.go:457-458; internal/transport/httpapi/contracts.go:187-199; internal/transport/httpapi/web_contracts.go:357-365",
+      "summary": "Global IP rate limiter is completely bypassed for all isLegacyWeb routes (/register, /password/reset, /password/confirm, /change-password, /password/email, /oauth/authorize, /oauth/token/refresh); POST /password/email checks Accounts.ByEmail before rate limiting and returns explicit 422 'user not found', enabling unlimited unauthenticated email enumeration."
+    },
+    {
+      "id": "SEC-SSO-03",
+      "severity": "high",
+      "location": "internal/application/oauth.go:160-161, 203-205, 276-279; internal/transport/httpapi/oauth.go:152-182, 246, 264-314; internal/application/password_grant.go:8-38",
+      "summary": "OAuth 2.1 compliance & consent defects: accepts downgradeable PKCE method 'plain', allows confidential clients to omit PKCE, leaves deprecated ROPC grant_type=password active in contradiction to docs, and lets POST /api/oauth/authorize bypass session-bound auth_token consent verification."
+    },
+    {
+      "id": "SEC-SSO-04",
+      "severity": "high",
+      "location": "internal/infrastructure/security/jwt.go:20, 85-86; internal/transport/httpapi/server.go:55-110; internal/application/oauth.go:359-369",
+      "summary": "JWT header/claims omit kid, iss, and citizen_id, support only a single static RSA key (no key-ring rotation), and expose no /.well-known/jwks.json or /.well-known/openid-configuration endpoint. Additionally, OAuth.Revoke() calls VerifyAccess() on JWTs, failing on expired access tokens without revoking the still-active parent grant and refresh token."
+    },
+    {
+      "id": "SEC-SSO-05",
+      "severity": "high",
+      "location": ".github/workflows/metarang-core.yml:16-20, 37; 19 inline static-analysis suppression comments across internal/, cmd/, scripts/",
+      "summary": "CI Zero-Override & queue violations: ai-spec-gate declares needs: [governance] instead of [governance, security-gate] (causing Gemini 429 collisions), top-level workflow permissions grant broad write scopes across all jobs, and 19 inline gosec/Semgrep suppression comments exist in Go source files."
+    },
+    {
+      "id": "SEC-SSO-06",
+      "severity": "medium",
+      "location": "internal/transport/httpapi/web3.go:62-81; internal/application/web3.go:256-273; internal/transport/httpapi/profile.go:191-195; internal/infrastructure/cache/cache.go:37,161",
+      "summary": "Unverified-email users can link wallets via POST /api/web3/verify (bypassing verified-email gate on /api/web3/link); PUT /api/account/avatar calls ParseMultipartForm without http.MaxBytesReader or RemoveAll() (/tmp disk-fill DoS); Redis sso:user:<id> unnecessarily caches bcrypt password_hash; all 9 SetCookie calls hardcode Secure:true ignoring s.secure; cmd/worker omits production SMTP TLS enforcement."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "PERF-SSO-01",
+      "severity": "high",
+      "location": "internal/infrastructure/cache/{rate,sliding_sessions,users,cache}.go; internal/transport/httpapi/server.go:176,449,527; internal/infrastructure/mysql/{store,cleanup}.go",
+      "summary": "Every authenticated API GET triggers 7-9 MySQL queries (including 2-3 FOR UPDATE write transactions on rate_limits & sessions) because rate limiting bypasses Redis, session auth runs 3x per request, sso:session:<hash> is written on every request but never read, MySQL pool is hardcoded to MaxOpenConns(10), and Cleanup never purges rate_limits or sent/dead mail_outbox rows."
+    },
+    {
+      "id": "TEST-SSO-01",
+      "severity": "medium",
+      "location": "cmd/{migrate,manage,import,seed-local,testdb}; internal/infrastructure/cache/*; internal/application/{web3,password_grant}.go",
+      "summary": "Zero automated tests for 5 of 7 cmd/* binaries and 9 of 10 cache/* modules; zero contract tests verifying parity with shared-sdk TimeTunnelSsoClient, auth_bridge.proto, or full 61-route OpenAPI 3.1 coverage."
+    },
+    {
+      "id": "DEBT-SSO-01",
+      "severity": "medium",
+      "location": "go.mod:1; README.md; cmd/api/main.go:123; internal/transport/httpapi/server.go:294",
+      "summary": "Legacy module path github.com/iranpsc/SSO-Paradise-Supply-Chain-Go, hardcoded auth.Locale='fa' ignoring APP_LOCALE, dead publicUser handler, missing metarang.dna.json / GEMINI.md / AGENTS.md, and stale English-only README citing Go 1.25."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-SSO-01-DUMP-PURGE-AND-CI-HARDENING",
+    "MR-SSO-02-OAUTH21-JWKS-AND-SDK-CONTRACT",
+    "MR-SSO-03-CANONICAL-AUTH-BRIDGE-GRPC",
+    "MR-SSO-04-SECURITY-HARDENING-RATE-LIMIT-WEB3",
+    "MR-SSO-05-REDIS-HOTPATH-PERF-AND-TESTS"
+  ]
+}

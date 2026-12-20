@@ -1,0 +1,656 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage6-backend",
+  "generated_at": "2026-12-20T10:18:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "8e83d14a7d6f2c019af4a55c3e550b5ac6caeab1",
+  "metadata": {
+    "repo_id": "REPO-022",
+    "operational_alias_id": "REPO-022",
+    "repo_slug": "shop-3d-api",
+    "full_name": "WORLD-OF-METARANG/shop-3d-api",
+    "package_name": "world-of-metarang/shop-3d-api (composer: laravel/laravel)",
+    "package_version": "1.0.63 (Laravel 13.46.0)",
+    "license": "AGPL-3.0-only",
+    "science_branch": "backend-distributed",
+    "execution_plane": "Backend-Go-Laravel",
+    "dna_deployment_plane": "laravel13-php84-3d-marketplace-api",
+    "criticality_tier": "Tier-2-Core-Domain",
+    "audit_readiness_pct": 89,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "wave_task_uid": "MR-README-03-WAVE3",
+    "bale_working_group_chat_id": "kv-seed:repo:shop-3d-api",
+    "atomic_lock_peers": [
+      "shop-3d-web",
+      "sso-core",
+      "shared-contracts",
+      "world-3d-client",
+      "ci-actions"
+    ],
+    "consumed_domains": [
+      "model3d.ir",
+      "api.model3d.ir",
+      "accounts.irpsc.com",
+      "pec.shaparak.ir"
+    ],
+    "primary_stack_detected": ".php(272), (noext)(25), .md(6), .js(5), .json(4), .yml(3), .conf(3)",
+    "ci_workflows": [
+      "metarang-core.yml"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 330,
+    "committed_pyc_binaries": 0,
+    "non_test_module_count": 234,
+    "source_and_workflow_loc": 15791,
+    "test_file_count": 49,
+    "test_case_count": 290,
+    "test_loc": 6922,
+    "total_code_loc": 22713,
+    "exported_symbol_count": 653,
+    "runtime_dependencies": {
+      "php": "^8.3 (Dockerfile: 8.4-fpm-alpine)",
+      "laravel/framework": "^13.0",
+      "laravel/sanctum": "^4.0",
+      "pion/laravel-chunk-upload": "^1.6",
+      "spatie/laravel-permission": "^6.25 (installed, unused)",
+      "maatwebsite/excel": "^3.1",
+      "predis/predis": "^3.7.1",
+      "sentry/sentry-laravel": "^4.27",
+      "spatie/laravel-sitemap": "^8.0",
+      "guzzlehttp/guzzle": "^7.15.2"
+    },
+    "dev_dependencies": {
+      "phpunit/phpunit": "^12.0",
+      "brianium/paratest": "^7.20",
+      "laravel/pint": "^1.0",
+      "barryvdh/laravel-debugbar": "^4.0"
+    },
+    "modules": [
+      {
+        "path": "openapi.yaml",
+        "loc": 1822,
+        "kind": "yaml",
+        "exports": []
+      },
+      {
+        "path": "config/excel.php",
+        "loc": 365,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "app/Models/Product.php",
+        "loc": 329,
+        "kind": "php",
+        "exports": [
+          "Product",
+          "setDelevileryTimeAttribute",
+          "setSlugAttribute",
+          "getIsFreeAttribute",
+          "getUrlAttribute",
+          "toSitemapTag",
+          "scopeCreatedByAdmin",
+          "category",
+          "images",
+          "latestImage",
+          "oldestImage",
+          "files"
+        ]
+      },
+      {
+        "path": "app/Services/CheckoutService.php",
+        "loc": 278,
+        "kind": "php",
+        "exports": [
+          "CheckoutService",
+          "state",
+          "accountRedirect",
+          "initiatePayment",
+          "verify",
+          "initiateOrderRepayment"
+        ]
+      },
+      {
+        "path": "app/Services/AdminProductService.php",
+        "loc": 268,
+        "kind": "php",
+        "exports": [
+          "AdminProductService",
+          "paginate",
+          "find",
+          "nextSku",
+          "formData",
+          "store",
+          "update",
+          "delete",
+          "removeImage",
+          "removeFile",
+          "import",
+          "discardTempUpload"
+        ]
+      },
+      {
+        "path": "app/Http/Controllers/Api/V1/UserAssetController.php",
+        "loc": 255,
+        "kind": "php",
+        "exports": [
+          "UserAssetController",
+          "getCategories",
+          "getCategoryProducts",
+          "getProduct",
+          "search",
+          "getAvatars",
+          "getAvatar"
+        ]
+      },
+      {
+        "path": "lang/fa/validation.php",
+        "loc": 229,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "app/Imports/ProductImport.php",
+        "loc": 225,
+        "kind": "php",
+        "exports": [
+          "ProductImport",
+          "array",
+          "chunkSize"
+        ]
+      },
+      {
+        "path": "app/Services/ProductService.php",
+        "loc": 212,
+        "kind": "php",
+        "exports": [
+          "ProductService",
+          "list",
+          "latestProducts",
+          "findBySku",
+          "similarProducts",
+          "paginateForCategory",
+          "paginateForTag"
+        ]
+      },
+      {
+        "path": "config/session.php",
+        "loc": 201,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "lang/en/validation.php",
+        "loc": 189,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "docker-compose.yml",
+        "loc": 174,
+        "kind": "yml",
+        "exports": []
+      },
+      {
+        "path": "app/Http/Controllers/Api/V1/ProductController.php",
+        "loc": 168,
+        "kind": "php",
+        "exports": [
+          "ProductController",
+          "index",
+          "show",
+          "reviews",
+          "storeReview",
+          "updateReview",
+          "storeReviewReply",
+          "updateReviewReply",
+          "storeFilters"
+        ]
+      },
+      {
+        "path": "config/sentry.php",
+        "loc": 162,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "app/Models/Category.php",
+        "loc": 160,
+        "kind": "php",
+        "exports": [
+          "Category",
+          "getUrlAttribute",
+          "getBreadcrumbAttribute",
+          "toSitemapTag",
+          "parent",
+          "children",
+          "products",
+          "image"
+        ]
+      },
+      {
+        "path": "routes/api.php",
+        "loc": 160,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "app/Models/User.php",
+        "loc": 156,
+        "kind": "php",
+        "exports": [
+          "User",
+          "role",
+          "hasRole",
+          "orders",
+          "transactions",
+          "products",
+          "hasPurchased",
+          "tickets",
+          "hasReviewed"
+        ]
+      },
+      {
+        "path": "Dockerfile",
+        "loc": 153,
+        "kind": "(noext)",
+        "exports": []
+      },
+      {
+        "path": "app/Services/CartService.php",
+        "loc": 151,
+        "kind": "php",
+        "exports": [
+          "CartService",
+          "items",
+          "snapshot",
+          "add",
+          "update",
+          "remove",
+          "clear"
+        ]
+      },
+      {
+        "path": "config/database.php",
+        "loc": 151,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "app/Http/Controllers/FileUploadController.php",
+        "loc": 148,
+        "kind": "php",
+        "exports": [
+          "FileUploadController",
+          "upload"
+        ]
+      },
+      {
+        "path": "config/websockets.php",
+        "loc": 145,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "app/Http/Controllers/Api/V1/AdminProductController.php",
+        "loc": 144,
+        "kind": "php",
+        "exports": [
+          "AdminProductController",
+          "index",
+          "formData",
+          "store",
+          "show",
+          "update",
+          "destroy",
+          "import",
+          "destroyImage",
+          "destroyFile",
+          "upload",
+          "discardTempUpload"
+        ]
+      },
+      {
+        "path": "config/app.php",
+        "loc": 144,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "app/Rules/SecureFile.php",
+        "loc": 136,
+        "kind": "php",
+        "exports": [
+          "SecureFile",
+          "validate"
+        ]
+      },
+      {
+        "path": "config/logging.php",
+        "loc": 131,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "app/Services/TicketService.php",
+        "loc": 126,
+        "kind": "php",
+        "exports": [
+          "TicketService",
+          "paginateForUser",
+          "store",
+          "show",
+          "update",
+          "delete",
+          "respond",
+          "downloadAttachment",
+          "downloadResponseAttachment"
+        ]
+      },
+      {
+        "path": "config/mail.php",
+        "loc": 126,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "config/cache.php",
+        "loc": 124,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "app/Http/Controllers/Auth/LoginController.php",
+        "loc": 120,
+        "kind": "php",
+        "exports": [
+          "LoginController",
+          "redirect",
+          "callback",
+          "logout"
+        ]
+      },
+      {
+        "path": "config/auth.php",
+        "loc": 117,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "app/Services/ReviewService.php",
+        "loc": 116,
+        "kind": "php",
+        "exports": [
+          "ReviewService",
+          "forProduct",
+          "store",
+          "storeReply",
+          "update",
+          "updateReply"
+        ]
+      },
+      {
+        "path": "app/Http/Controllers/Api/V1/AdminReviewController.php",
+        "loc": 115,
+        "kind": "php",
+        "exports": [
+          "AdminReviewController",
+          "index",
+          "approve",
+          "update",
+          "destroy",
+          "replies",
+          "storeReply",
+          "approveReply",
+          "updateReply",
+          "destroyReply"
+        ]
+      },
+      {
+        "path": "app/Parsian/Request.php",
+        "loc": 110,
+        "kind": "php",
+        "exports": [
+          "Request",
+          "send",
+          "callbackurl",
+          "additionalData",
+          "originator"
+        ]
+      },
+      {
+        "path": "config/queue.php",
+        "loc": 109,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "app/Http/Controllers/Api/V1/TicketController.php",
+        "loc": 108,
+        "kind": "php",
+        "exports": [
+          "TicketController",
+          "index",
+          "store",
+          "show",
+          "update",
+          "destroy",
+          "storeResponse",
+          "downloadAttachment",
+          "downloadResponseAttachment"
+        ]
+      },
+      {
+        "path": "app/Models/Order.php",
+        "loc": 108,
+        "kind": "php",
+        "exports": [
+          "Order",
+          "user",
+          "orderItems",
+          "transaction",
+          "products",
+          "isPaid"
+        ]
+      },
+      {
+        "path": "app/Parsian/RequestResponse.php",
+        "loc": 103,
+        "kind": "php",
+        "exports": [
+          "RequestResponse",
+          "success",
+          "message",
+          "token",
+          "url",
+          "redirect",
+          "error"
+        ]
+      },
+      {
+        "path": "app/Http/Controllers/Api/V1/CheckoutController.php",
+        "loc": 101,
+        "kind": "php",
+        "exports": [
+          "CheckoutController",
+          "show",
+          "account",
+          "payment",
+          "verify",
+          "repay"
+        ]
+      },
+      {
+        "path": "app/Models/Ticket.php",
+        "loc": 101,
+        "kind": "php",
+        "exports": [
+          "Ticket",
+          "responses",
+          "user",
+          "isOpen",
+          "isClosed",
+          "isHighPriority",
+          "isLowPriority",
+          "isNormalPriority",
+          "close",
+          "getPriorityTitleAttribute",
+          "getResponseStatusAttribute",
+          "getStatusAttribute"
+        ]
+      },
+      {
+        "path": "app/Models/Review.php",
+        "loc": 99,
+        "kind": "php",
+        "exports": [
+          "Review",
+          "product",
+          "user",
+          "scopeApproved",
+          "approve",
+          "likes",
+          "replies"
+        ]
+      },
+      {
+        "path": "app/Services/AdminReviewService.php",
+        "loc": 97,
+        "kind": "php",
+        "exports": [
+          "AdminReviewService",
+          "paginate",
+          "findWithReplies",
+          "approve",
+          "update",
+          "delete",
+          "storeReply",
+          "approveReply",
+          "updateReply",
+          "deleteReply"
+        ]
+      },
+      {
+        "path": "app/Services/AvatarService.php",
+        "loc": 97,
+        "kind": "php",
+        "exports": [
+          "AvatarService",
+          "paginateForUser",
+          "store"
+        ]
+      },
+      {
+        "path": "app/Parsian/Parsian.php",
+        "loc": 96,
+        "kind": "php",
+        "exports": [
+          "Parsian",
+          "orderId",
+          "amount",
+          "merchantId",
+          "token",
+          "request",
+          "verification"
+        ]
+      },
+      {
+        "path": "app/Http/Requests/Api/UpdateAdminProductRequest.php",
+        "loc": 94,
+        "kind": "php",
+        "exports": [
+          "UpdateAdminProductRequest",
+          "authorize",
+          "rules"
+        ]
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "shop_3d_web_parity": "All 72 storefront/auth/cart/checkout/user/ticket/admin calls in shop-3d-web/lib/* match routes/api.php; PORTABILITY HAZARD: shop-3d-web sends raw HTTP PUT with multipart/form-data on 4 endpoints (admin products/categories, user profile, tickets), which requires PHP 8.4 request_parse_body() despite composer.json allowing php ^8.3",
+    "openapi_shared_contracts_drift": "DRIFT (36B across 8 hunks): local openapi.yaml (OpenAPI 3.1.0, 69 paths / 91 ops) uses assetBearerAuth on /user/assets/*, while shared-contracts/openapi/shop-3d-api/openapi.yaml still declares stale basicAuth with contradictory bearer/JWT metadata",
+    "3d_asset_upload_security": "CRITICAL: POST /api/v1/submit-order accepts unauthenticated arbitrary files stored on public disk while docker/nginx/default.conf executes *.php under /storage/; SecureFile uses extension-only checks for .glb/.gltf/.fbx/.bin and skips content scan >=10MB; DownloadFileJob executes unguarded file_get_contents() SSRF; unused POST /upload lacks admin check",
+    "payment_and_psc_psd_integrity": "CRITICAL: 0 PSC/PSD/wallet rails (fiat Parsian SOAP only); CheckoutService::verify() writes untrusted client status=0 on SOAP failure (zero-cost bypass), 0 DB::transaction/lockForUpdate calls, unauthenticated GET /checkout/verify mutates state, and config/payment-gateway.php:4 commits a hardcoded default Parsian merchant ID",
+    "paid_asset_download_controls": "CRITICAL: 4 bypasses — ProductPolicy::download() omits where('status', 0) (unpaid orders unlock downloads); UserAssetController::getProduct() IDOR lacks user ownership check; AvatarController::download() serves unpublished/unpurchased paid avatars; File::getUrlAttribute() mints permanent non-expiring signed URLs",
+    "rbac_cors_and_throttle": "spatie/laravel-permission 6.25 installed but completely unused (string User::$role instead); RateLimiter::for('api') is dead code (0 routes throttled); config/cors.php hardcodes localhost/dev origins with supports_credentials:true; trustProxies('*'); User::$hidden omits plaintext access_token/refresh_token",
+    "bale_working_group": "repo:shop-3d-api (team_chat_id: 5336516852, github-bale-router/kv-seed.json)"
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-S3A-01",
+      "severity": "critical",
+      "location": "app/Services/CheckoutService.php:135, 157-164; app/Models/Order.php:104-107",
+      "summary": "Zero-cost payment bypass: on failed Parsian SOAP verification, CheckoutService::verify() writes client-controlled query parameter status (e.g. status=0) to transactions.status and orders.status, marking unpaid orders as paid (Order::isPaid() === true) and unlocking permanent paid 3D asset downloads."
+    },
+    {
+      "id": "SEC-S3A-02",
+      "severity": "critical",
+      "location": "app/Policies/ProductPolicy.php:39-44; app/Http/Resources/ProductResource.php:15, 67",
+      "summary": "Zero-cost paid 3D asset download bypass: ProductPolicy::download() checks $user->orders()->whereHas('products', ...)->exists() without filtering where('status', 0), so creating an unpaid checkout order immediately unlocks permanent signed download URLs on GET /api/v1/products/{sku}."
+    },
+    {
+      "id": "SEC-S3A-03",
+      "severity": "critical",
+      "location": "app/Http/Requests/Api/StoreSubmitOrderRequest.php:44; app/Services/SubmitOrderService.php:24; docker/nginx/default.conf:23-34",
+      "summary": "Unauthenticated arbitrary file upload to public webroot RCE/Stored XSS: POST /api/v1/submit-order lacks MIME/extension validation and stores files on the public disk (/storage/attachments/), while Nginx executes *.php under /var/www/html/public without denying /storage/."
+    },
+    {
+      "id": "SEC-S3A-04",
+      "severity": "critical",
+      "location": "app/Http/Controllers/Api/V1/UserAssetController.php:100-121",
+      "summary": "IDOR exposing paid 3D assets: GET /api/v1/user/assets/products/{product} returns permanent signed $file->url download links for any product ID without verifying user ownership."
+    },
+    {
+      "id": "SEC-S3A-05",
+      "severity": "high",
+      "location": "app/Http/Requests/Api/StoreAvatarRequest.php:21-22; app/Jobs/DownloadFileJob.php:37-38; app/Models/File.php:48-51; app/Http/Controllers/Api/V1/{AvatarController,BuildPackageController}.php",
+      "summary": "SSRF via raw file_get_contents($this->url) in DownloadFileJob writing arbitrary responses to public/avatars/*.png and products/*.glb; permanent non-expiring signed URLs (URL::signedRoute); unauthenticated AvatarController::download() serving unpublished/paid avatars and unauthenticated BuildPackageController exposing signed URLs."
+    },
+    {
+      "id": "SEC-S3A-06",
+      "severity": "high",
+      "location": "app/Services/CheckoutService.php:84-232; config/payment-gateway.php:4; routes/web.php:42-44; app/Rules/SecureFile.php:79-104; app/Services/AdminProductService.php:209,245-266",
+      "summary": "Zero DB::transaction/lockForUpdate (double-fulfillment races), unauthenticated state-mutating GET /checkout/verify, hardcoded default Parsian merchant ID in config/payment-gateway.php:4, unused non-admin 100 MB POST /upload endpoint, extension-only 3D file checks + >=10MB scan skip in SecureFile, and 0777 upload directory creation."
+    },
+    {
+      "id": "SEC-S3A-07",
+      "severity": "medium",
+      "location": "app/Providers/AppServiceProvider.php:31-33; app/Support/IntendedUrl.php:17; app/Services/ProductService.php:170-174; config/cors.php:22-43; bootstrap/app.php:20-27; app/Models/User.php:23-46; .github/workflows/metarang-core.yml:37",
+      "summary": "Dead rate limiter (0 routes throttled); open redirect prefix bypass (str_starts_with); ungrouped orWhere in ProductService leaking draft products & private avatars; hardcoded localhost/dev CORS origins with credentials:true and trustProxies('*'); plaintext OAuth tokens omitted from User::$hidden; ephemeral APP_KEY fallback in docker/entrypoint.sh; ai-spec-gate missing security-gate dependency."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "TEST-S3A-01",
+      "severity": "high",
+      "location": "coverage.xml (270 KB tracked); tests/Feature/CheckoutTest.php; tests/Unit/Services/CheckoutServiceTest.php; tests/Unit/Policies/PolicyCoverageTest.php",
+      "summary": "Coverage theater: tracked coverage.xml reports 100% (2935/2935) statements while missing 4 CRITICAL bypasses due to mocked CheckoutService in feature tests and missing negative-path security assertions; spatie/laravel-permission 6.25 is installed but unused."
+    },
+    {
+      "id": "PERF-S3A-01",
+      "severity": "high",
+      "location": "app/Http/Controllers/Api/V1/{ProductController,CategoryController}.php; app/Services/{ProductService,AvatarService,ReviewService}.php; app/Http/Middleware/AuthenticateWithOnceBasic.php; app/Parsian/{Request,Verification}.php",
+      "summary": "Unbounded take/per_page pagination DoS, full-table ORDER BY RAND() in similarProducts/AvatarService, missing index/UNIQUE on transactions.token and product_user(product_id,user_id), full User::count() on every review page, no timeouts on SSO HTTP or Parsian SOAP clients."
+    },
+    {
+      "id": "DEBT-S3A-01",
+      "severity": "medium",
+      "location": "composer.json:8 vs Dockerfile:6; README.md; GEMINI.md (missing); AGENTS.md (missing); metarang.dna.json (missing)",
+      "summary": "PHP ^8.3 vs 8.4 mismatch breaks shop-3d-web raw PUT+FormData on 8.3; stale README citing iranpsc/3drgb, Blade UI, PHP 8.1 & MIT license; missing GEMINI.md, AGENTS.md, metarang.dna.json; Runflare mirror in Dockerfile."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-S3A-01-PAYMENT-AND-DOWNLOAD-HOTFIX",
+    "MR-S3A-02-UPLOAD-RCE-SSRF-HARDENING",
+    "MR-S3A-03-AUTH-CORS-THROTTLE-HARDENING",
+    "MR-S3A-04-CONTRACT-PARITY-AND-SECURITY-TESTS",
+    "MR-S3A-05-GOVERNANCE-CI-AND-PSC-READINESS"
+  ]
+}

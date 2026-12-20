@@ -1,0 +1,558 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage5a-portals",
+  "generated_at": "2026-12-20T05:50:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "2131b66eb100ab13ec20d700cb9f4d6a18d58bd3",
+  "metadata": {
+    "repo_id": "REPO-012",
+    "operational_alias_id": "REPO-012",
+    "repo_slug": "web-nextjs",
+    "full_name": "WORLD-OF-METARANG/web-nextjs",
+    "package_name": "paradiseapp",
+    "package_version": "2.2.10",
+    "license": "AGPL-3.0-only",
+    "science_branch": "frontend-engineering",
+    "execution_plane": "Web-Portal-SSR-SPA",
+    "dna_deployment_plane": "nextjs-standalone-ssr-isr",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "audit_readiness_pct": 85,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "wave_task_uid": "MR-README-02-WAVE2",
+    "bale_working_group_chat_id": "5243326621",
+    "atomic_lock_peers": [
+      "shared-sdk",
+      "i18n-engine",
+      "ui-ux",
+      "core-microservices",
+      "admin-panel",
+      "sso-web",
+      "ci-actions"
+    ],
+    "consumed_domains": [
+      "metarang.com",
+      "api.metarang.com",
+      "dev-api.metarang.com",
+      "admin.metarang.com",
+      "s3.metarang.com",
+      "accounts.irpsc.com"
+    ],
+    "primary_stack_detected": ".tsx(360), .ts(69), .md(19), .json(18), .js(15), .mjs(7), .yml(3)",
+    "ci_workflows": [
+      "metarang-core.yml",
+      "nextjs-suites.yml",
+      "google-rich-results-inspection.yml"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 871,
+    "committed_pyc_binaries": 0,
+    "non_test_module_count": 452,
+    "source_and_workflow_loc": 67774,
+    "test_file_count": 25,
+    "test_case_count": 179,
+    "test_loc": 5960,
+    "total_code_loc": 73734,
+    "exported_symbol_count": 707,
+    "runtime_dependencies": {
+      "@emotion/react": "^11.13.3",
+      "@emotion/styled": "^11.13.0",
+      "@mui/material": "^6.0.2",
+      "@next/bundle-analyzer": "^14.1.0",
+      "@next/font": "^13.4.19",
+      "@supabase/supabase-js": "^2.81.1",
+      "@tailwindcss/typography": "^0.5.16",
+      "atropos": "^2.0.2",
+      "axios": "^1.5.0",
+      "chart.js": "^4.4.7",
+      "clsx": "^2.1.1",
+      "date-fns": "^4.1.0",
+      "embla-carousel-react": "^8.6.0",
+      "formik": "^2.4.3",
+      "gltf-loader": "^1.0.0",
+      "gsap": "^3.15.0",
+      "html-truncate": "^1.2.2",
+      "jalaali-js": "^1.2.8",
+      "js-cookie": "^3.0.5",
+      "keen-slider": "^6.8.6",
+      "lottie-react": "^2.4.0",
+      "maplibre-gl": "6.4.1",
+      "moment-jalaali": "^0.10.4",
+      "motion": "^12.43.0",
+      "next": "16.4.3",
+      "next-seo": "^6.4.0",
+      "next-themes": "^0.2.1",
+      "nodemailer": "^10.0.16",
+      "persianjs": "^0.4.0",
+      "randomcolor": "^0.6.2",
+      "react": "19.2.8",
+      "react-cookie": "^7.2.0",
+      "react-dom": "19.2.8",
+      "react-google-recaptcha": "^3.1.0",
+      "react-map-gl": "8.1.3",
+      "react-masonry-css": "^1.0.16",
+      "react-modal": "^3.16.1",
+      "react-player": "^2.15.1",
+      "react-quill-new": "^3.7.0",
+      "react-select": "^5.10.2",
+      "react-slick": "^0.31.0",
+      "react-spinners": "^0.17.0",
+      "react-toastify": "^10.0.6",
+      "react-tooltip": "^5.23.0",
+      "sharp": "^0.35.5",
+      "slick-carousel": "^1.8.1",
+      "swiper": "12.1.2",
+      "tailwind-merge": "^3.6.0",
+      "three": "^0.185.0",
+      "webpack": "^5.82.0",
+      "yup": "^1.2.0"
+    },
+    "dev_dependencies": {
+      "@fortawesome/fontawesome-svg-core": "^6.4.0",
+      "@fortawesome/free-solid-svg-icons": "^6.4.0",
+      "@fortawesome/react-fontawesome": "^0.2.0",
+      "@playwright/test": "1.56.1",
+      "@svgr/webpack": "^8.1.0",
+      "@tailwindcss/postcss": "^4.3.3",
+      "@testing-library/dom": "^10.4.2",
+      "@testing-library/jest-dom": "6.9.1",
+      "@testing-library/react": "^16.3.3",
+      "@testing-library/user-event": "14.6.1",
+      "@types/js-cookie": "^3.0.6",
+      "@types/node": "20.19.25",
+      "@types/nodemailer": "^6.4.17",
+      "@types/randomcolor": "^0.5.9",
+      "@types/react": "^19.2.18",
+      "@types/react-dom": "^19.2.4",
+      "@types/react-google-recaptcha": "^2.1.5",
+      "@types/react-modal": "^3.16.0",
+      "@types/three": "^0.185.0",
+      "@vitejs/plugin-react": "4.7.0",
+      "eslint": "^9.39.5",
+      "eslint-config-next": "^16.3.8",
+      "jsdom": "26.1.0",
+      "msw": "2.11.5",
+      "tailwindcss": "^4.3.3",
+      "typescript": "^5.9.3",
+      "vite": "6.4.5",
+      "vitest": "4.1.12",
+      "webpack-bundle-analyzer": "^4.10.2",
+      "@schemaorg-rs/wasm": "0.3.0",
+      "axe-core": "4.14.0"
+    },
+    "modules": [
+      {
+        "path": ".github/workflows/google-rich-results-inspection.yml",
+        "loc": 26,
+        "kind": "workflow",
+        "exports": [
+          "Google Search Console Rich Results Inspection"
+        ]
+      },
+      {
+        "path": ".github/workflows/metarang-core.yml",
+        "loc": 60,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Unified Governance & CI"
+        ]
+      },
+      {
+        "path": ".github/workflows/nextjs-suites.yml",
+        "loc": 44,
+        "kind": "workflow",
+        "exports": [
+          "Next.js Quality, Isolated & Lighthouse Suites"
+        ]
+      },
+      {
+        "path": "next.config.js",
+        "loc": 201,
+        "kind": "js",
+        "exports": []
+      },
+      {
+        "path": "src/app/[lang]/api/citizen/[id]/route.ts",
+        "loc": 37,
+        "kind": "ts",
+        "exports": [
+          "GET"
+        ]
+      },
+      {
+        "path": "src/app/[lang]/api/firstpage-video/[filename]/route.ts",
+        "loc": 104,
+        "kind": "ts",
+        "exports": [
+          "GET"
+        ]
+      },
+      {
+        "path": "src/app/[lang]/api/model/route.ts",
+        "loc": 468,
+        "kind": "ts",
+        "exports": [
+          "GET",
+          "OPTIONS"
+        ]
+      },
+      {
+        "path": "src/app/[lang]/api/sendEmail/route.ts",
+        "loc": 182,
+        "kind": "ts",
+        "exports": [
+          "runtime",
+          "POST"
+        ]
+      },
+      {
+        "path": "src/app/[lang]/api/webhook/route.ts",
+        "loc": 81,
+        "kind": "ts",
+        "exports": [
+          "runtime",
+          "POST"
+        ]
+      },
+      {
+        "path": "src/app/[lang]/layout.tsx",
+        "loc": 253,
+        "kind": "tsx",
+        "exports": [
+          "dynamicParams",
+          "LangLayout"
+        ]
+      },
+      {
+        "path": "src/app/[lang]/page.tsx",
+        "loc": 374,
+        "kind": "tsx",
+        "exports": [
+          "generateMetadata",
+          "LangPage"
+        ]
+      },
+      {
+        "path": "src/app/api/dev/webhook-inspector/route.ts",
+        "loc": 30,
+        "kind": "ts",
+        "exports": [
+          "runtime",
+          "dynamic",
+          "GET",
+          "DELETE"
+        ]
+      },
+      {
+        "path": "src/app/api/webhook/route.ts",
+        "loc": 81,
+        "kind": "ts",
+        "exports": [
+          "runtime",
+          "POST"
+        ]
+      },
+      {
+        "path": "src/middleware.ts",
+        "loc": 30,
+        "kind": "ts",
+        "exports": [
+          "middleware",
+          "config"
+        ]
+      },
+      {
+        "path": "src/schemas/json-ld/registry.ts",
+        "loc": 651,
+        "kind": "ts",
+        "exports": [
+          "JsonLdValue",
+          "JsonLdSchemaDefinition",
+          "JsonLdSchemaId",
+          "JsonLdValues",
+          "JsonLdRouteConfig",
+          "getJsonLdRouteConfig",
+          "getJsonLdSchemaDefinition",
+          "validateJsonLdRegistry",
+          "validateJsonLdData",
+          "generateJsonLd",
+          "serializeJsonLd"
+        ]
+      },
+      {
+        "path": "src/components/features/levels/Sample3D.tsx",
+        "loc": 1211,
+        "kind": "tsx",
+        "exports": [
+          "Sample3D"
+        ]
+      },
+      {
+        "path": "src/components/utils/actions.js",
+        "loc": 1182,
+        "kind": "js",
+        "exports": [
+          "getApiBaseUrl",
+          "getAdminApiBaseUrl",
+          "getCurrentApiEnvironment",
+          "getTranslation",
+          "getLangArray",
+          "getMainFile",
+          "getAllCitizen",
+          "getFooterData",
+          "getAllLevels",
+          "getLevelTabs",
+          "getAllVersions",
+          "getSingleLevel"
+        ]
+      },
+      {
+        "path": "src/app/[lang]/citizens/[id]/summary/FeaturesMap.tsx",
+        "loc": 1034,
+        "kind": "tsx",
+        "exports": [
+          "FeaturesMap"
+        ]
+      },
+      {
+        "path": "src/components/utils/items.tsx",
+        "loc": 962,
+        "kind": "tsx",
+        "exports": [
+          "Items",
+          "ItemsENG",
+          "imageSources"
+        ]
+      },
+      {
+        "path": "src/components/utils/modals-content.js",
+        "loc": 942,
+        "kind": "js",
+        "exports": [
+          "Modals_fa",
+          "Modals_en",
+          "imageSources"
+        ]
+      },
+      {
+        "path": "src/components/templates/envent/EventList.tsx",
+        "loc": 910,
+        "kind": "tsx",
+        "exports": []
+      },
+      {
+        "path": "src/components/templates/envent/Calendar.tsx",
+        "loc": 789,
+        "kind": "tsx",
+        "exports": [
+          "Calendar"
+        ]
+      },
+      {
+        "path": "src/app/[lang]/citizens/[id]/buildings/BuildingsList.tsx",
+        "loc": 768,
+        "kind": "tsx",
+        "exports": [
+          "BuildingsList"
+        ]
+      },
+      {
+        "path": "src/components/shared/sidebar/AllSideTab.jsx",
+        "loc": 703,
+        "kind": "jsx",
+        "exports": [
+          "SideBarContent"
+        ]
+      },
+      {
+        "path": "src/app/[lang]/citizens/[id]/summary/Map.tsx",
+        "loc": 685,
+        "kind": "tsx",
+        "exports": [
+          "MapMarkerItem",
+          "MapComponent"
+        ]
+      },
+      {
+        "path": "src/components/features/comments/CommentList.tsx",
+        "loc": 662,
+        "kind": "tsx",
+        "exports": []
+      },
+      {
+        "path": "src/components/shared/MetarangCTA.tsx",
+        "loc": 653,
+        "kind": "tsx",
+        "exports": [
+          "AvalancheCTA"
+        ]
+      },
+      {
+        "path": "scripts/mock-api-server.mjs",
+        "loc": 625,
+        "kind": "mjs",
+        "exports": []
+      },
+      {
+        "path": "src/components/shared/BreadCrumb.tsx",
+        "loc": 604,
+        "kind": "tsx",
+        "exports": [
+          "BreadCrumb"
+        ]
+      },
+      {
+        "path": "src/app/[lang]/news/categories/[category]/[slug]/page.tsx",
+        "loc": 594,
+        "kind": "tsx",
+        "exports": [
+          "dynamic",
+          "generateMetadata",
+          "dynamicParams",
+          "NewsPage"
+        ]
+      },
+      {
+        "path": "src/components/utils/articles.js",
+        "loc": 567,
+        "kind": "js",
+        "exports": [
+          "articles"
+        ]
+      },
+      {
+        "path": "src/components/templates/referral/invite-list.tsx",
+        "loc": 539,
+        "kind": "tsx",
+        "exports": [
+          "InviteList"
+        ]
+      },
+      {
+        "path": "src/components/templates/verion/versionList.tsx",
+        "loc": 531,
+        "kind": "tsx",
+        "exports": []
+      },
+      {
+        "path": "src/app/[lang]/news/admin/AdminNews.tsx",
+        "loc": 517,
+        "kind": "tsx",
+        "exports": [
+          "AdminNews"
+        ]
+      },
+      {
+        "path": "src/components/features/onepager/MetarangStories.tsx",
+        "loc": 513,
+        "kind": "tsx",
+        "exports": [
+          "AvalancheStories"
+        ]
+      },
+      {
+        "path": "src/components/templates/referral/invite-chart.js",
+        "loc": 503,
+        "kind": "js",
+        "exports": [
+          "InviteChart"
+        ]
+      },
+      {
+        "path": "src/components/features/video/SingleVideoDashboardModule.tsx",
+        "loc": 502,
+        "kind": "tsx",
+        "exports": []
+      },
+      {
+        "path": "src/app/[lang]/education/category/[category]/[subcategory]/[videoId]/loading.tsx",
+        "loc": 467,
+        "kind": "tsx",
+        "exports": [
+          "Loading"
+        ]
+      },
+      {
+        "path": "src/app/[lang]/rand-id/hm/components/FreeId.tsx",
+        "loc": 457,
+        "kind": "tsx",
+        "exports": []
+      },
+      {
+        "path": "src/components/list/ContactCommunicationRoutes.tsx",
+        "loc": 455,
+        "kind": "tsx",
+        "exports": []
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "app_router_pages": 31,
+    "api_route_handlers": 8,
+    "json_ld_schemas_count": 22,
+    "shared_sdk_adoption": "0 imports (@world-of-metarang/shared-sdk not installed; accounts.irpsc.com is static outbound link in src/components/utils/items.tsx:944)",
+    "i18n_parity": "Runtime Admin API dictionary fetch + local fa/en fallback; MOCK_ACTIVE_LANGUAGES=fa,en,ar,ru,zh (5/7 locales; tr & ja omitted from .env.example)",
+    "dark_mode_and_rtl": "html className='dark' default (src/app/[lang]/layout.tsx:114); dir={langData.direction} placed on <main> (line 149) instead of <html>",
+    "security_headers_csp": "NONE configured in next.config.js:83-140; /lang/:path* exposes Access-Control-Allow-Origin: *; remotePatterns permits plaintext http://",
+    "bale_working_group_chat_id": "5243326621 (repo:web-nextjs in github-bale-router/kv-seed.json:73-78)"
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-WN-01",
+      "severity": "critical",
+      "location": "src/app/api/dev/webhook-inspector/route.ts:7-30 & src/lib/webhook-inspector/auth.ts:5-28",
+      "summary": "Unauthenticated dev webhook inspector API: `GET` and `DELETE /api/dev/webhook-inspector` only verify `WEBHOOK_INSPECTOR_ENABLED === 'true'` and NEVER invoke `isWebhookInspectorAdmin(request)` from `src/lib/webhook-inspector/auth.ts`, contradicting `.env.example` and exposing up to 150 captured webhook payloads/headers to any anonymous caller whenever enabled."
+    },
+    {
+      "id": "SEC-WN-02",
+      "severity": "high",
+      "location": "next.config.js:83-140,172-192",
+      "summary": "Zero HTTP security headers configured (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`); `/lang/:path*` sets wildcard `Access-Control-Allow-Origin: *`; `images.remotePatterns` permits plaintext `http://` hosts (`api.metarang.com`, `admin.metarang.com`, `rgb.irpsc.com`, `localhost`)."
+    },
+    {
+      "id": "SEC-WN-03",
+      "severity": "high",
+      "location": "src/app/[lang]/api/webhook/route.ts:12-17,53 & src/app/api/webhook/route.ts:12-17,53",
+      "summary": "Duplicate webhook handlers compare plaintext `x-webhook-secret` with non-constant-time `!==`, log raw payloads with `console.log`, and leave `CACHE_INVALIDATION_HMAC_SECRET` / `INTERNAL_SERVICE_KEY` (declared in `.env.example`) unimplemented with zero HMAC-SHA256 verification."
+    },
+    {
+      "id": "SEC-WN-04",
+      "severity": "high",
+      "location": "src/components/features/categories/DashboardHeaderModule.tsx:18,31; SectionTimer.tsx:183; versionContent.tsx:12; versionList.tsx:491; Accordion.tsx:42; EducationCategoriesCard.tsx:156; RondCard.tsx:135,172,186",
+      "summary": "20+ `dangerouslySetInnerHTML` sinks render backend/CMS HTML directly without `sanitizeHtml()` (only `ModalCard.tsx`, `ProfileAbout.tsx`, and `detailsReadMore.tsx` sanitize), creating stored XSS exposure if upstream CMS/API content is compromised."
+    },
+    {
+      "id": "SEC-WN-05",
+      "severity": "medium",
+      "location": ".github/workflows/metarang-core.yml:35-56; src/app/[lang]/layout.tsx:113-149; .env.example",
+      "summary": "`ai-spec-gate` declares `needs: [governance]` instead of `[governance, security-gate]` (risking Gemini 429 collisions); `dir={langData.direction}` sits on `<main>` instead of `<html>`; `MOCK_ACTIVE_LANGUAGES` covers 5/7 locales (`tr,ja` missing); `@world-of-metarang/shared-sdk` has 0 adoption."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "PERF-WN-01",
+      "severity": "medium",
+      "location": "package.json",
+      "summary": "Overlapping UI/slider/animation stacks (`@mui/material` + `@emotion/*` + Tailwind CSS 4 + `swiper` + `slick-carousel` + `react-slick` + `keen-slider` + `embla-carousel-react` + `gsap` + `motion` + `lottie-react` + `atropos`) inflate client JS bundle size and complicate Core Web Vitals at 100M+ traffic."
+    },
+    {
+      "id": "DEBT-WN-01",
+      "severity": "medium",
+      "location": "src/app/[lang]/api/webhook/route.ts & src/app/api/webhook/route.ts",
+      "summary": "100% duplicated 82-LOC webhook handlers and dual `.env.example` / `env.example` + `LICENSE` / `LICENSE.txt` root files create maintenance drift."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-WN-01-LOCK-INSPECTOR-AND-HMAC",
+    "MR-WN-02-CSP-AND-XSS-SANITIZATION",
+    "MR-WN-03-CI-QUEUE-AND-7LANG-HTML-DIR",
+    "MR-WN-04-SHARED-SDK-SSO-INTEGRATION",
+    "MR-WN-05-CAROUSEL-UI-CONSOLIDATION"
+  ]
+}

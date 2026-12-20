@@ -13,13 +13,13 @@
 - **Env Keys:** `none`
 
 ## `REPO-033` · `WORLD-OF-METARANG/contracts-citizen-levels`
-- **Plane / Tier / Readiness:** `OnChain-Web3-Arbitrum` · `Tier-1-Mission-Critical` · **`95%`**
+- **Plane / Tier / Readiness:** `OnChain-Web3-Arbitrum` · `Tier-1-Mission-Critical` · **`84%`**
 - **Directories:** `.github/, docs/, hardhat/, interfaces/, mocks/, scripts/, test/, tests/, tokens/`
 - **Entrypoints & Contracts:** `hardhat/hardhat.config.js, BatchUserStorage.sol, HadETasarEngine.sol, LevelAssets1155.sol, LevelKeyNFT.sol, LevelRewardNFT.sol, MerkleWhitelist.sol, mocksMockCitizenshipLevelProvider.sol, ProductionLevelSystem.sol, testPSCSystem.t.sol`
 - **Env Keys:** `none`
 
 ## `REPO-034` · `WORLD-OF-METARANG/contracts-sovereign-assets`
-- **Plane / Tier / Readiness:** `OnChain-Web3-Arbitrum` · `Tier-1-Mission-Critical` · **`95%`**
+- **Plane / Tier / Readiness:** `OnChain-Web3-Arbitrum` · `Tier-1-Mission-Critical` · **`78%`**
 - **Directories:** `.github/, Ariyana F1/, Ariyana F1-U1/, Ariyana tower/, docs/, greate tunb/, tests/, The Aryana Island/, the Earth/, The Earth NFT/`
 - **Entrypoints & Contracts:** `The Aryana Island/foundry.toml, The Aryana Island/lib/forge-std/foundry.toml, The Aryana Island/lib/openzeppelin-contracts/foundry.toml, The Aryana Island/lib/openzeppelin-contracts/hardhat.config.js, The Aryana Island/lib/openzeppelin-contracts/lib/forge-std/foundry.toml, The Aryana Island/lib/openzeppelin-contracts/scripts/solhint-custom/index.js, The Earth NFT/foundry.toml, The Middle Tower/foundry.toml, The Middle Tower/lib/forge-std/foundry.toml, The Middle Tower/lib/openzeppelin-contracts/foundry.toml`
 - **Env Keys:** `none`
@@ -37,7 +37,7 @@
 - **Env Keys:** `none`
 
 ## `REPO-037` · `WORLD-OF-METARANG/dao-governance`
-- **Plane / Tier / Readiness:** `OnChain-Web3-Arbitrum` · `Tier-1-Mission-Critical` · **`80%`**
+- **Plane / Tier / Readiness:** `OnChain-Web3-Arbitrum` · `Tier-1-Mission-Critical` · **`76%`**
 - **Directories:** `.github/, docs/, workers/`
 - **Entrypoints & Contracts:** `wrangler.toml, workers/index.ts`
 - **Env Keys:** `GITHUB_OWNER, GITHUB_DAO_REPO, PSC_ADVISORS_CREATOR_SHARE_RATIO, COOLDOWN_SECONDS, MIN_VOTE_UNIT`

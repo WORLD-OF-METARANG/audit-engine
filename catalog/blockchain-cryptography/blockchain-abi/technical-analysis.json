@@ -1,0 +1,127 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage8a-web3",
+  "generated_at": "2026-12-20T12:40:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect, Lead Web3/Smart-Contract Auditor & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "b0b6cb5dbc642be5fe6e8b746068f88ffb883533",
+  "metadata": {
+    "repo_id": "REPO-036",
+    "operational_alias_id": "REPO-036",
+    "repo_slug": "blockchain-abi",
+    "full_name": "WORLD-OF-METARANG/blockchain-abi",
+    "package_name": "@world-of-metarang/blockchain-abi",
+    "package_version": "1.1.0 (11 Arbitrum One ABIs · SHA-256 Registry Pipeline)",
+    "license": "MIT",
+    "science_branch": "blockchain-cryptography",
+    "execution_plane": "OnChain-Web3-Arbitrum",
+    "dna_deployment_plane": "declarative-schema-or-ci",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "audit_readiness_pct": 89,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "wave_task_uid": "MR-README-01-WAVE1",
+    "bale_working_group_chat_id": "kv-seed:repo:blockchain-abi (team_chat_id:4529250228)",
+    "atomic_lock_peers": [
+      "shared-contracts",
+      "shared-sdk",
+      "token-psc",
+      "token-psd",
+      "defi-uniswap-liquidity",
+      "contracts-citizen-levels",
+      "contracts-sovereign-assets",
+      "ci-actions"
+    ],
+    "primary_domains": [
+      "metarang.com",
+      "arbiscan.io (Arbitrum One 42161)"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 38,
+    "committed_pyc_binaries": 0,
+    "non_test_module_count": 3,
+    "source_and_workflow_loc": 288,
+    "test_file_count": 1,
+    "test_case_count": 2,
+    "test_loc": 36,
+    "total_code_loc": 324,
+    "test_verification_summary": "`npm run lint` (`[ABI-CHECK-PASS] 11/11 contracts verified, bundle_sha256=19082e2373813c11...`) and `npm test` (`2/2` `node --test` cases passing in `140ms`); 3-way reconciliation proved `11/11` AST equality vs `0/11` SHA-256 parity against `shared-contracts` (compact JS vs spaced Python JSON serialization), `8/11` export coverage in `shared-sdk`, and `0%` semantic overlap for `PSCToken` (`StepVestingWallet`) and `UniswapV3Liquidity` (`UniswapV2Factory`) against live Solidity repos.",
+    "exported_symbol_count": 21
+  },
+  "web3_security_and_abi_assessment": {
+    "status": "PIPELINE_GREEN_SEMANTIC_AND_SHA256_DRIFT",
+    "target_network": "Arbitrum One (chainId: 42161)",
+    "bundle_sha256_blockchain_abi": "19082e2373813c11d122093a71fabe70abaa42b3132d20bf883d9d459b62dbd4",
+    "bundle_sha256_shared_contracts": "cf221a919611fdd4d2733cbad59b95d46368a9d4b2a783ab40ef207900be8e66",
+    "ast_parity_vs_shared_contracts": "11/11 (100%)",
+    "sha256_parity_vs_shared_contracts": "0/11 (0% — compact vs spaced JSON canonicalization)",
+    "shared_sdk_coverage": "8/11 (missing CitizenLevelsPele, LevelAssets1155, LevelRewardNFTLegacy)",
+    "live_sol_parity_stage8a": "PSCToken 0/21, UniswapV3Liquidity 0/7, token-psd absent",
+    "summary": "Build & node:test pipeline passes 2/2 cleanly, but semantic ABI mismatch for PSCToken/UniswapV3Liquidity, compact-vs-spaced SHA-256 drift vs shared-contracts, and 3 missing exports in shared-sdk require coordinated cross-repo sync."
+  },
+  "cross_repo_contract_verification": {
+    "shared_contracts_3way_parity": "AST EQUAL (`11/11`) / SHA-256 DIVERGENT (`0/11`): `blockchain-abi` hashes compact `JSON.stringify(abi)` (`19082e2373813c11d122093a71fabe70abaa42b3132d20bf883d9d459b62dbd4`) whereas `shared-contracts` hashes Python default spaced `json.dumps(abi)` (`cf221a919611fdd4d2733cbad59b95d46368a9d4b2a783ab40ef207900be8e66`). Both must converge on RFC 8785 JCS or compact sorted JSON.",
+    "shared_sdk_3way_parity": "PARTIAL (`8/11`): `shared-sdk/src/contracts/abis.ts` exports `PSCTokenAbi`, `CitizenLevelCoreAbi`, `LevelKeyNFTAbi`, `LevelRewardNFTAbi`, `BatchUserStorageAbi`, `UniswapV3LiquidityAbi`, `UserStorageAbi`, `WhitelistWithLevelsAdvancedAbi`, omitting `CitizenLevelsPele`, `LevelAssets1155`, and `LevelRewardNFTLegacy` (tracked in `MR-SDK-02-ABI-CODEGEN`).",
+    "live_solidity_stage8a_parity": "BROKEN (`0%` OVERLAP): `PSCToken.abi.json` is `StepVestingWallet` (`11` functions, `0/21` match with `token-psc/src/ParadiseSupplyChain.sol`); `UniswapV3Liquidity.abi.json` is `UniswapV2Factory` (`createPair`/`getPair`, `0/7` match with `defi-uniswap-liquidity`); `PSCTreasury`, `SupplyChainModule`, `MerkleAirdrop`, and `token-psd` (`ParadiasToken`) are absent; `CitizenLevelCore` (`mintLevelReward`) and `CitizenLevelsPele` (`mintLevelKey`) are 1-function stubs."
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-ABI-01",
+      "severity": "HIGH",
+      "location": "PSC_ABI.json.txt; LqABI.json.txt; dist/abis/PSCToken.abi.json; dist/abis/UniswapV3Liquidity.abi.json",
+      "commit_attribution": "e46f869d | 2026-06-16 | Parsa.Rad | Add files via upload; b0b6cb5d | 2026-12-18 | Hossein Ghadiri (#13)",
+      "title": "Semantic ABI mismatch vs live Solidity contracts (`PSCToken` = `StepVestingWallet`, `UniswapV3Liquidity` = `UniswapV2Factory`, `token-psd` absent)",
+      "detail": "`dist/abis/PSCToken.abi.json` (`11` functions: `beneficiary`, `release`, `stepDuration`, `totalSteps`, `vestedAmount`, etc.) is a legacy `StepVestingWallet` ABI with `0/21` overlap against live `token-psc/src/ParadiseSupplyChain.sol` (`ERC20`/`ERC20Burnable`/`ERC20Permit`/`setTreasury`). `dist/abis/UniswapV3Liquidity.abi.json` (`createPair`, `getPair`) is a Uniswap V2 Factory ABI with `0/7` overlap against Uniswap V3 `defi-uniswap-liquidity`. `PSCTreasury`, `SupplyChainModule`, `MerkleAirdrop`, and `token-psd` are completely absent from the registry, and `CitizenLevelCore`/`CitizenLevelsPele` are 1-function stubs."
+    },
+    {
+      "id": "SEC-ABI-02",
+      "severity": "HIGH",
+      "location": "scripts/build-abi-registry.mjs:46-47,76-78; dist/index.json:6 vs shared-contracts/abis/index.json:6",
+      "commit_attribution": "b0b6cb5d | 2026-12-18 | Hossein Ghadiri | feat(abi): add canonical 11-contract SHA-256 ABI build pipeline (#13)",
+      "title": "Compact vs spaced JSON SHA-256 canonicalization drift (`19082e23...` vs `cf221a91...`) across 11/11 contracts",
+      "detail": "All `11/11` ABI ASTs are 100% identical between `blockchain-abi/dist/abis/*.abi.json` and `shared-contracts/abis/*.abi.json`, yet `0/11` per-contract digests match (`bundle_sha256` = `19082e2373813c11d122093a71fabe70abaa42b3132d20bf883d9d459b62dbd4` vs `cf221a919611fdd4d2733cbad59b95d46368a9d4b2a783ab40ef207900be8e66`). `build-abi-registry.mjs:46` hashes compact JS `JSON.stringify(abi)`, whereas `shared-contracts` hashed Python's default spaced `json.dumps(abi)`, breaking cross-repo cryptographic provenance verification."
+    },
+    {
+      "id": "SEC-ABI-03",
+      "severity": "MEDIUM",
+      "location": "dist/index.json vs shared-sdk/src/contracts/abis.ts; Pele.jason.txt",
+      "commit_attribution": "b0b6cb5d | 2026-12-18 | Hossein Ghadiri (#13); e46f869d | 2026-06-16 | Parsa.Rad",
+      "title": "Downstream `shared-sdk` missing 3/11 ABIs, zero deployed Arbitrum addresses & 5 legacy CRLF `.txt` source files",
+      "detail": "`shared-sdk/src/contracts/abis.ts` exports only `8/11` contracts (omitting `CitizenLevelsPele`, `LevelAssets1155`, `LevelRewardNFTLegacy`); `dist/index.json` carries no Arbitrum One (`42161`) / Arbitrum Sepolia (`421614`) deployment address map; and `5` root legacy ABI files (`LevelRewardNFT_ABI.json.txt`, `LqABI.json.txt`, `PSC_ABI.json.txt`, `Pele.jason.txt`, `levelABI.json.txt`) retain `CRLF` endings and typo extensions."
+    },
+    {
+      "id": "SEC-ABI-04",
+      "severity": "MEDIUM",
+      "location": "scripts/build-abi-registry.mjs:96-109; .github/workflows/metarang-core.yml:34",
+      "commit_attribution": "b0b6cb5d | 2026-12-18 | Hossein Ghadiri (#13); 49462f5c | 2026-12-17 | hosseinqadiri",
+      "title": "`--check` mode skips per-file `dist/abis/*.abi.json` & `dist/index.{mjs,d.ts}` verification + CI queue drift",
+      "detail": "`scripts/build-abi-registry.mjs:96-109` checks only `dist/index.json`'s `bundle_sha256` without verifying individual `dist/abis/*.abi.json`, `dist/index.mjs`, or `dist/index.d.ts` byte-for-byte against regenerated output; `.github/workflows/metarang-core.yml:34` sets `ai-spec-gate.needs: [governance]` instead of `[governance, security-gate]`."
+    }
+  ],
+  "engineering_roadmap": [
+    {
+      "task_uid": "MR-ABI-01-CANONICAL-SYNC",
+      "priority": "P0",
+      "target": "WORLD-OF-METARANG/blockchain-abi (atomic peers: shared-contracts, shared-sdk, token-psc, token-psd, defi-uniswap-liquidity)",
+      "criteria": "Replace `PSC_ABI.json.txt` (`StepVestingWallet`) and `LqABI.json.txt` (`UniswapV2Factory`) with Foundry-compiled ABIs for `PSCToken`, `PSCTreasury`, `SupplyChainModule`, `MerkleAirdrop`, `PSDToken`, and Uniswap V3 `INonfungiblePositionManager`/`IUniswapV3Factory`/`IUniswapV3Pool`; standardize compact sorted RFC 8785 JSON SHA-256 across `blockchain-abi` and `shared-contracts` (`100%` hash parity); export all contracts + typed Arbitrum `42161`/`421614` address registries to `shared-sdk`.",
+      "verification": "npm run lint && npm test && node scripts/verify-shared-contracts-parity.mjs"
+    },
+    {
+      "task_uid": "MR-ABI-02-DEEP-CHECK-CI",
+      "priority": "P1",
+      "target": "WORLD-OF-METARANG/blockchain-abi (atomic peers: ci-actions)",
+      "criteria": "Extend `build-abi-registry.mjs --check` to verify every `dist/abis/*.abi.json`, `dist/index.mjs`, and `dist/index.d.ts` byte-for-byte, normalize legacy `CRLF` files to `LF`, deprecate `Pele.jason.txt` typo alias, and fix `.github/workflows/metarang-core.yml` (`ai-spec-gate.needs: [governance, security-gate]`).",
+      "verification": "npm run build && npm run lint && npm test"
+    }
+  ],
+  "applied_audit_skills": [
+    "trailofbits/sharp-edges",
+    "trailofbits/insecure-defaults",
+    "4-layer-web3-forensics"
+  ]
+}

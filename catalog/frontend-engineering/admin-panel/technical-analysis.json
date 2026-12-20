@@ -1,0 +1,514 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage5b-portals",
+  "generated_at": "2026-12-20T07:00:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "3392406d7161df69d310f8b34976adf549310580",
+  "metadata": {
+    "repo_id": "REPO-021",
+    "operational_alias_id": "REPO-021",
+    "repo_slug": "admin-panel",
+    "full_name": "WORLD-OF-METARANG/admin-panel",
+    "package_name": "metarang-admin-panel (laravel/laravel + Vue 3 SPA)",
+    "package_version": "Laravel 13.0 / Vue 3.5.44 / Vite 8.3.5",
+    "license": "AGPL-3.0-only",
+    "science_branch": "frontend-engineering",
+    "execution_plane": "Web-Portal-SSR-SPA",
+    "dna_deployment_plane": "laravel13-vue3-spa-docker",
+    "criticality_tier": "Tier-2-Core-Domain",
+    "audit_readiness_pct": 91,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "wave_task_uid": "MR-README-02-WAVE2",
+    "bale_working_group_chat_id": "kv-seed:repo:admin-panel",
+    "atomic_lock_peers": [
+      "core-microservices",
+      "web-nextjs",
+      "app-reactjs",
+      "sso-core",
+      "shared-contracts",
+      "i18n-engine",
+      "ui-ux",
+      "ci-actions"
+    ],
+    "consumed_domains": [
+      "admin.metarang.com",
+      "metarang.com",
+      "sentry.irpsc.com"
+    ],
+    "primary_stack_detected": ".php(621), .vue(105), .js(49), (noext)(29), .woff2(24), .md(11), .svg(10)",
+    "ci_workflows": [
+      "metarang-core.yml"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 881,
+    "committed_pyc_binaries": 0,
+    "non_test_module_count": 631,
+    "source_and_workflow_loc": 67755,
+    "test_file_count": 148,
+    "test_case_count": 1865,
+    "test_loc": 44786,
+    "total_code_loc": 112541,
+    "exported_symbol_count": 513,
+    "runtime_dependencies": {
+      "@ckeditor/ckeditor5-vue": "^7.4.2",
+      "@primeuix/themes": "^1.2.5",
+      "@tailwindcss/postcss": "^4.1.16",
+      "autoprefixer": "^10.4.21",
+      "axios": "^1.21.0",
+      "ckeditor5": "47.6.2",
+      "dompurify": "^3.4.17",
+      "flatpickr": "^4.6.13",
+      "jquery": "^3.7.1",
+      "persian-date": "^1.1.0",
+      "persian-datepicker": "^1.2.0",
+      "pinia": "^3.0.4",
+      "primevue": "^4.4.1",
+      "resumablejs": "^1.1.0",
+      "select2": "4.1.0-rc.0",
+      "simple-line-icons": "^2.5.1",
+      "sweetalert2": "^11.26.3",
+      "tailwindcss": "^4.1.16",
+      "vue": "^3.5.44",
+      "vue-flatpickr-component": "^12.0.0",
+      "vue-router": "^4.6.3",
+      "composer:php": "^8.4",
+      "composer:guzzlehttp/guzzle": "^7.8",
+      "composer:kavenegar/laravel": "^1.3",
+      "composer:laravel/framework": "^13.0",
+      "composer:laravel/sanctum": "^4.3",
+      "composer:laravel/tinker": "^3.0",
+      "composer:laravel/ui": "^4.6.3",
+      "composer:league/flysystem-ftp": "3.0",
+      "composer:maatwebsite/excel": "^3.1.70",
+      "composer:morilog/jalali": "3.*",
+      "composer:pion/laravel-chunk-upload": "^1.6",
+      "composer:predis/predis": "^2.2",
+      "composer:psr/simple-cache": "^3.0",
+      "composer:sadegh19b/laravel-persian-validation": "^2.0",
+      "composer:sentry/sentry-laravel": "^4.27",
+      "composer:spatie/laravel-activitylog": "^4.12",
+      "composer:spatie/laravel-permission": "^6.25"
+    },
+    "dev_dependencies": {
+      "@popperjs/core": "^2.11.6",
+      "@vitejs/plugin-vue": "^6.0.6",
+      "baseline-browser-mapping": "^2.11.0",
+      "laravel-vite-plugin": "^3.1.0",
+      "lodash": "^4.18.1",
+      "postcss": "^8.5.26",
+      "sass": "^1.56.1",
+      "vite": "^8.3.5",
+      "composer:brianium/paratest": "^7.20",
+      "composer:fakerphp/faker": "^1.23",
+      "composer:laravel/pint": "^1.24",
+      "composer:laravel/sail": "^1.65",
+      "composer:mockery/mockery": "^1.6",
+      "composer:nunomaduro/collision": "^8.9",
+      "composer:phpunit/phpunit": "^12.0",
+      "composer:spatie/laravel-ignition": "^2.12"
+    },
+    "modules": [
+      {
+        "path": ".github/workflows/metarang-core.yml",
+        "loc": 60,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Unified Governance & CI"
+        ]
+      },
+      {
+        "path": "vite.config.js",
+        "loc": 141,
+        "kind": "js",
+        "exports": []
+      },
+      {
+        "path": "bootstrap/app.php",
+        "loc": 51,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "routes/api.php",
+        "loc": 455,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "routes/web.php",
+        "loc": 24,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "app/Http/Middleware/EnsureAdminSanctumAuth.php",
+        "loc": 28,
+        "kind": "php",
+        "exports": [
+          "EnsureAdminSanctumAuth"
+        ]
+      },
+      {
+        "path": "app/Http/Middleware/SecurityHeaders.php",
+        "loc": 29,
+        "kind": "php",
+        "exports": [
+          "SecurityHeaders"
+        ]
+      },
+      {
+        "path": "app/Http/Middleware/CaptureContentChanges.php",
+        "loc": 51,
+        "kind": "php",
+        "exports": [
+          "CaptureContentChanges"
+        ]
+      },
+      {
+        "path": "resources/views/app.blade.php",
+        "loc": 27,
+        "kind": "php",
+        "exports": []
+      },
+      {
+        "path": "resources/js/app.js",
+        "loc": 38,
+        "kind": "js",
+        "exports": []
+      },
+      {
+        "path": "resources/js/router/index.js",
+        "loc": 658,
+        "kind": "js",
+        "exports": []
+      },
+      {
+        "path": "resources/js/router/menuConfig.js",
+        "loc": 119,
+        "kind": "js",
+        "exports": [
+          "requiredRolesForPath"
+        ]
+      },
+      {
+        "path": "resources/js/utils/api.ts",
+        "loc": 288,
+        "kind": "ts",
+        "exports": [
+          "ApiResponse",
+          "getSanctumStatefulHeaders",
+          "authApi",
+          "ensureAdminTabSession"
+        ]
+      },
+      {
+        "path": "resources/js/store/authStore.js",
+        "loc": 137,
+        "kind": "js",
+        "exports": [
+          "useAuthStore"
+        ]
+      },
+      {
+        "path": "resources/js/store/themeStore.js",
+        "loc": 30,
+        "kind": "js",
+        "exports": [
+          "useThemeStore"
+        ]
+      },
+      {
+        "path": "resources/js/pages/videos/Listing.vue",
+        "loc": 1153,
+        "kind": "vue",
+        "exports": [
+          "Listing"
+        ]
+      },
+      {
+        "path": "resources/js/pages/levels/Gift.vue",
+        "loc": 989,
+        "kind": "vue",
+        "exports": [
+          "Gift"
+        ]
+      },
+      {
+        "path": "resources/js/components/ui/FileUploadModal.vue",
+        "loc": 966,
+        "kind": "vue",
+        "exports": [
+          "FileUploadModal"
+        ]
+      },
+      {
+        "path": "resources/js/pages/levels/GeneralInfo.vue",
+        "loc": 936,
+        "kind": "vue",
+        "exports": [
+          "GeneralInfo"
+        ]
+      },
+      {
+        "path": "resources/js/pages/activity-logs/Listing.vue",
+        "loc": 844,
+        "kind": "vue",
+        "exports": [
+          "Listing"
+        ]
+      },
+      {
+        "path": "resources/js/pages/levels/Gem.vue",
+        "loc": 817,
+        "kind": "vue",
+        "exports": [
+          "Gem"
+        ]
+      },
+      {
+        "path": "resources/js/pages/calendar/Listing.vue",
+        "loc": 795,
+        "kind": "vue",
+        "exports": [
+          "Listing"
+        ]
+      },
+      {
+        "path": "resources/js/pages/levels/Listing.vue",
+        "loc": 787,
+        "kind": "vue",
+        "exports": [
+          "Listing"
+        ]
+      },
+      {
+        "path": "app/Services/Translations/TranslationService.php",
+        "loc": 772,
+        "kind": "php",
+        "exports": [
+          "TranslationService"
+        ]
+      },
+      {
+        "path": "resources/js/components/Sidebar.vue",
+        "loc": 771,
+        "kind": "vue",
+        "exports": [
+          "Sidebar"
+        ]
+      },
+      {
+        "path": "resources/js/pages/videos/SubCategories.vue",
+        "loc": 709,
+        "kind": "vue",
+        "exports": [
+          "SubCategories"
+        ]
+      },
+      {
+        "path": "resources/js/pages/maps/MapsListing.vue",
+        "loc": 691,
+        "kind": "vue",
+        "exports": [
+          "MapsListing"
+        ]
+      },
+      {
+        "path": "resources/js/pages/translations/TranslationsIndex.vue",
+        "loc": 669,
+        "kind": "vue",
+        "exports": [
+          "TranslationsIndex"
+        ]
+      },
+      {
+        "path": "resources/js/pages/profile/Profile.vue",
+        "loc": 631,
+        "kind": "vue",
+        "exports": [
+          "Profile"
+        ]
+      },
+      {
+        "path": "resources/js/pages/support/SupportTickets.vue",
+        "loc": 605,
+        "kind": "vue",
+        "exports": [
+          "SupportTickets"
+        ]
+      },
+      {
+        "path": "resources/js/pages/videos/Categories.vue",
+        "loc": 604,
+        "kind": "vue",
+        "exports": [
+          "Categories"
+        ]
+      },
+      {
+        "path": "resources/js/pages/variables/SystemVariables.vue",
+        "loc": 580,
+        "kind": "vue",
+        "exports": [
+          "SystemVariables"
+        ]
+      },
+      {
+        "path": "resources/js/pages/dynasty/DynastyPrizes.vue",
+        "loc": 556,
+        "kind": "vue",
+        "exports": [
+          "DynastyPrizes"
+        ]
+      },
+      {
+        "path": "resources/js/pages/isic-codes/Listing.vue",
+        "loc": 536,
+        "kind": "vue",
+        "exports": [
+          "Listing"
+        ]
+      },
+      {
+        "path": "resources/js/pages/lands/FeatureLimits.vue",
+        "loc": 532,
+        "kind": "vue",
+        "exports": [
+          "FeatureLimits"
+        ]
+      },
+      {
+        "path": "resources/js/pages/variables/ColorOptions.vue",
+        "loc": 527,
+        "kind": "vue",
+        "exports": [
+          "ColorOptions"
+        ]
+      },
+      {
+        "path": "resources/js/components/ui/PersianDatePicker.vue",
+        "loc": 509,
+        "kind": "vue",
+        "exports": [
+          "PersianDatePicker"
+        ]
+      },
+      {
+        "path": "app/Services/Translations/AutoTranslationService.php",
+        "loc": 502,
+        "kind": "php",
+        "exports": [
+          "AutoTranslationService"
+        ]
+      },
+      {
+        "path": "resources/js/pages/dynasty/DynastyMessages.vue",
+        "loc": 491,
+        "kind": "vue",
+        "exports": [
+          "DynastyMessages"
+        ]
+      },
+      {
+        "path": "resources/js/pages/levels/Licenses.vue",
+        "loc": 473,
+        "kind": "vue",
+        "exports": [
+          "Licenses"
+        ]
+      },
+      {
+        "path": "resources/js/pages/variables/ColorsPrice.vue",
+        "loc": 470,
+        "kind": "vue",
+        "exports": [
+          "ColorsPrice"
+        ]
+      },
+      {
+        "path": "app/Http/Controllers/Api/AdminsController.php",
+        "loc": 463,
+        "kind": "php",
+        "exports": [
+          "AdminsController"
+        ]
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "backend_api_surface": "52 Api controllers, 83 Eloquent models, 33 domain services, 100 migrations; routes/api.php (455 LOC) enforces auth:sanctum + EnsureAdminSanctumAuth + CaptureContentChanges + 17 granular Spatie role:* groups",
+    "vue_spa_surface": "52 Vue 3 pages + 53 components; Vite 8.3.5 build passes in 4.12s (ckeditor chunk 1,009 kB, legacy jquery/select2 chunk 161 kB); pinia aliased to resources/js/utils/pinia-lite.js in vite.config.js:107-109",
+    "webhook_openapi_contract": "docs/content-webhooks.openapi.json (OpenAPI 3.0.3 POST /api/webhooks/cache-revalidate via x-webhook-secret) synchronized with shared-contracts/openapi/admin-panel/content-webhooks.openapi.json and web-nextjs cache invalidation",
+    "rbac_and_xss_controls": "DOMPurify 3.4.17 sanitizes the sole v-html sink in DynastyMessages.vue:141 via resources/js/utils/sanitize.js; menuConfig.js:34 omits super-admin on admins item while routes/api.php:296 allows access-management|super-admin",
+    "security_headers_csp": "app/Http/Middleware/SecurityHeaders.php:21-26 sets HSTS, X-Frame-Options: SAMEORIGIN, X-Content-Type-Options: nosniff, Referrer-Policy: same-origin, Permissions-Policy — omits Content-Security-Policy",
+    "i18n_and_theme": "Compliant with MetaRang Dark-Mode default (themeStore.js:8 defaults to 'dark' via data-theme); hardcoded dir='rtl' in app.blade.php:2; SQLite translation studio manages game/client strings, but Admin SPA UI itself is Persian-only (0/7 i18n-engine integration)",
+    "shared_sdk_adoption": "0 imports (@world-of-metarang/shared-sdk not installed; 0/7 i18n-engine imports)",
+    "production_container_runtime": "docker/php/Dockerfile:177 launches single-threaded `php artisan serve --host=0.0.0.0 --port=8080 --no-reload` as root (no USER directive) and relies on regional mirror liara.ir during Composer/npm image builds",
+    "bale_working_group": "repo:admin-panel (github-bale-router/kv-seed.json)"
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-AP-01",
+      "severity": "high",
+      "location": "resources/js/utils/api.ts:45-47, 123; resources/js/store/authStore.js:46-48; resources/js/router/index.js:541-563",
+      "summary": "Stores privileged admin bearer token (`admin_token`) in `localStorage` (`57` references across the SPA) and injects `Authorization: Bearer` alongside Sanctum cookies/XSRF headers; any XSS or compromised third-party dependency (e.g. legacy jQuery/Select2 or CKEditor plugin) can exfiltrate `super-admin` tokens."
+    },
+    {
+      "id": "SEC-AP-02",
+      "severity": "high",
+      "location": "app/Http/Middleware/SecurityHeaders.php:21-26",
+      "summary": "Sets HSTS, `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, and `Permissions-Policy`, but emits **no `Content-Security-Policy` header** on the high-privilege administrative portal (`frame-ancestors 'none'`, `script-src`, `object-src 'none'`, `base-uri 'self'` all missing)."
+    },
+    {
+      "id": "SEC-AP-03",
+      "severity": "high",
+      "location": "docker/php/Dockerfile:76-177",
+      "summary": "Production container executes Laravel's single-threaded development server (`php artisan serve --host=0.0.0.0 --port=8080 --no-reload`) as `root` (no `USER www-data`), causing head-of-line blocking under concurrent admin/webhook traffic and elevated container privilege."
+    },
+    {
+      "id": "SEC-AP-04",
+      "severity": "medium",
+      "location": ".env.example:91; resources/views/app.blade.php:18; composer.json:2,6",
+      "summary": "`.env.example:91` commits a live self-hosted Sentry DSN (`https://<redacted-dsn>@sentry.irpsc.com/11`); `app.blade.php:18` calls `env('FRONT_END_URL')` directly (returns empty under `php artisan config:cache`); `composer.json:2,6` still declares placeholder `laravel/laravel` and `MIT` license despite repository `LICENSE` being `GNU AGPL-3.0-only`."
+    },
+    {
+      "id": "SEC-AP-05",
+      "severity": "medium",
+      "location": ".github/workflows/metarang-core.yml:37; resources/js/router/menuConfig.js:34,38",
+      "summary": "`ai-spec-gate` declares `needs: [governance]` instead of `[governance, security-gate]`; `menuConfig.js:34` omits `super-admin` from the `admins` menu roles (drifting from `routes/api.php:296`), and line 38 has a permission typo (`respond-to-citziens-safety-tickets`)."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "PERF-AP-01",
+      "severity": "medium",
+      "location": "vite.config.js:51-53,107-120; package.json:29,32,38",
+      "summary": "Bundles legacy `jquery@3.7.1` + `select2` (`161.39 kB` chunk) and `ckeditor5@47.6.2` (`1,009.20 kB` chunk, conflicting with the comment in `vite.config.js:117-120` warning that CKEditor 47.x rejects GPL licenseKey); aliases `pinia` to a custom `pinia-lite.js` wrapper despite `pinia@^3.0.4` being installed."
+    },
+    {
+      "id": "TEST-AP-01",
+      "severity": "medium",
+      "location": "tests/ & package.json",
+      "summary": "Outstanding PHPUnit coverage (`1,865` cases across `108` Feature/Unit test files, `98%` CI coverage gate), but `0` automated frontend Vitest/Playwright tests and no `lint`/`typecheck` npm scripts for the 105-component Vue 3 SPA."
+    },
+    {
+      "id": "I18N-AP-01",
+      "severity": "low",
+      "location": "resources/views/app.blade.php:2 & resources/js/",
+      "summary": "Admin SPA UI is monolingual Persian-only (`0/7` `i18n-engine` integration, `0` `@world-of-metarang/shared-sdk` imports), limiting international open-source maintainers from operating the portal in English or other official locales."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-AP-01-COOKIE-ONLY-AUTH-AND-CSP",
+    "MR-AP-02-PRODUCTION-PHP-FPM-NONROOT",
+    "MR-AP-03-FRONTEND-TESTS-CI-QUEUE-AND-RBAC-SYNC",
+    "MR-AP-04-DROP-JQUERY-AND-7LANG-ADMIN-UI"
+  ]
+}

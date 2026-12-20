@@ -1,0 +1,650 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage6-backend",
+  "generated_at": "2026-12-20T10:18:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "0e66b3540b94a59cdce52fe5ea94067404e1f8f3",
+  "metadata": {
+    "repo_id": "REPO-019",
+    "operational_alias_id": "REPO-019",
+    "repo_slug": "core-microservices",
+    "full_name": "WORLD-OF-METARANG/core-microservices",
+    "package_name": "metarang-core-microservices (go.work: 16 services + shared)",
+    "package_version": "go1.26.0",
+    "license": "AGPL-3.0-only",
+    "science_branch": "backend-distributed",
+    "execution_plane": "Backend-Go-Laravel",
+    "dna_deployment_plane": "go-grpc-rest-kong-istio-mesh",
+    "criticality_tier": "Tier-0-Constitutional",
+    "audit_readiness_pct": 95,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "wave_task_uid": "MR-README-03-WAVE3",
+    "bale_working_group_chat_id": "kv-seed:repo:core-microservices",
+    "atomic_lock_peers": [
+      "shared-contracts",
+      "sso-core",
+      "security-http3-api",
+      "ai-mcp-server",
+      "app-reactjs",
+      "web-nextjs",
+      "ci-actions"
+    ],
+    "consumed_domains": [
+      "api.metarang.com",
+      "world.metarang.com",
+      "metarang.com",
+      "admin.metarang.com"
+    ],
+    "primary_stack_detected": ".go(1027), (noext)(47), .yaml(38), .sum(36), .mod(35), .md(25), .sql(25)",
+    "ci_workflows": [
+      "metarang-core.yml"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 1335,
+    "committed_pyc_binaries": 0,
+    "non_test_module_count": 645,
+    "source_and_workflow_loc": 169896,
+    "test_file_count": 504,
+    "test_case_count": 2388,
+    "test_loc": 95768,
+    "total_code_loc": 265664,
+    "exported_symbol_count": 3773,
+    "runtime_dependencies": {
+      "go.work": "1.26.0 (16 service modules + shared)",
+      "google.golang.org/grpc": "gRPC inter-service mesh",
+      "google.golang.org/protobuf": "14 core .proto contracts (27 generated .pb.go)",
+      "github.com/go-sql-driver/mysql": "MySQL 8 shared relational persistence",
+      "github.com/redis/go-redis/v9": "Redis caching, pub/sub & Kong rate limiting",
+      "github.com/zishang520/socket.io/v2": "Real-time websocket-gateway (:3002)"
+    },
+    "dev_dependencies": {
+      "tests/<service>": "16 mirrored test modules + tests/database (GOWORK=off)"
+    },
+    "modules": [
+      {
+        "path": "shared/pb/auth/auth.pb.go",
+        "loc": 9447,
+        "kind": "go-generated",
+        "exports": []
+      },
+      {
+        "path": "shared/pb/features/features.pb.go",
+        "loc": 8961,
+        "kind": "go-generated",
+        "exports": []
+      },
+      {
+        "path": "openapi/openapi.yaml",
+        "loc": 7946,
+        "kind": "yaml",
+        "exports": []
+      },
+      {
+        "path": "shared/pb/levels/levels.pb.go",
+        "loc": 3235,
+        "kind": "go-generated",
+        "exports": []
+      },
+      {
+        "path": "shared/pb/auth/auth_grpc.pb.go",
+        "loc": 3018,
+        "kind": "go-generated",
+        "exports": []
+      },
+      {
+        "path": "shared/pb/support/support.pb.go",
+        "loc": 2800,
+        "kind": "go-generated",
+        "exports": []
+      },
+      {
+        "path": "shared/pb/dynasty/dynasty.pb.go",
+        "loc": 2799,
+        "kind": "go-generated",
+        "exports": []
+      },
+      {
+        "path": "shared/pb/training/training.pb.go",
+        "loc": 2588,
+        "kind": "go-generated",
+        "exports": []
+      },
+      {
+        "path": "shared/pb/features/features_grpc.pb.go",
+        "loc": 2555,
+        "kind": "go-generated",
+        "exports": []
+      },
+      {
+        "path": "shared/pb/commercial/commercial.pb.go",
+        "loc": 2480,
+        "kind": "go-generated",
+        "exports": []
+      },
+      {
+        "path": "scripts/schema.sql",
+        "loc": 2476,
+        "kind": "sql",
+        "exports": []
+      },
+      {
+        "path": "openapi/routes.yaml",
+        "loc": 2358,
+        "kind": "yaml",
+        "exports": []
+      },
+      {
+        "path": "services/features-service/internal/service/marketplace_service.go",
+        "loc": 1524,
+        "kind": "go",
+        "exports": [
+          "MarketplaceService",
+          "NewMarketplaceService",
+          "BuyFeature",
+          "SendBuyRequest",
+          "AcceptBuyRequest",
+          "CreateSellRequest",
+          "ListSellRequests",
+          "ListFeatureSellRequests",
+          "DeleteSellRequest",
+          "RequestGracePeriod",
+          "ListBuyRequests",
+          "ListReceivedBuyRequests"
+        ]
+      },
+      {
+        "path": "shared/pb/social/social.pb.go",
+        "loc": 1466,
+        "kind": "go-generated",
+        "exports": []
+      },
+      {
+        "path": "services/health-check-service/main.go",
+        "loc": 1287,
+        "kind": "go",
+        "exports": [
+          "ServiceStatus",
+          "DependencyHealth",
+          "DBConnectionStatus",
+          "CacheMetrics",
+          "ExternalAPIStatus",
+          "ThirdPartyService",
+          "ServiceUptime",
+          "DowntimeIncident",
+          "HealthResponse",
+          "ServiceAvailabilityInfo"
+        ]
+      },
+      {
+        "path": "shared/pb/storage/storage.pb.go",
+        "loc": 1274,
+        "kind": "go-generated",
+        "exports": []
+      },
+      {
+        "path": "docker-compose.yml",
+        "loc": 1170,
+        "kind": "yml",
+        "exports": []
+      },
+      {
+        "path": "services/support-service/internal/handler/http_support_handler.go",
+        "loc": 1168,
+        "kind": "go",
+        "exports": [
+          "HTTPSupportHandler",
+          "NewHTTPSupportHandler",
+          "RegisterHTTPRoutes",
+          "StartHTTPServer",
+          "ListTickets",
+          "CreateTicket",
+          "GetTicket",
+          "UpdateTicket",
+          "AddTicketResponse",
+          "CloseTicket",
+          "ListReports",
+          "CreateReport"
+        ]
+      },
+      {
+        "path": "shared/pb/training/training_grpc.pb.go",
+        "loc": 1090,
+        "kind": "go-generated",
+        "exports": []
+      },
+      {
+        "path": "services/training-service/internal/handler/http_training_handler.go",
+        "loc": 1081,
+        "kind": "go",
+        "exports": [
+          "HTTPTrainingHandler",
+          "NewHTTPTrainingHandler",
+          "RegisterHTTPRoutes",
+          "StartHTTPServer",
+          "GetVideos",
+          "GetVideo",
+          "SearchVideos",
+          "AddInteraction",
+          "GetVideoByFileName",
+          "GetCategories",
+          "GetCategory",
+          "GetCategoryVideos"
+        ]
+      },
+      {
+        "path": "shared/pb/support/support_grpc.pb.go",
+        "loc": 1053,
+        "kind": "go-generated",
+        "exports": []
+      },
+      {
+        "path": "shared/pb/notifications/notifications.pb.go",
+        "loc": 1049,
+        "kind": "go-generated",
+        "exports": []
+      },
+      {
+        "path": "shared/pb/dynasty/dynasty_grpc.pb.go",
+        "loc": 1014,
+        "kind": "go-generated",
+        "exports": []
+      },
+      {
+        "path": "shared/proto/auth.proto",
+        "loc": 997,
+        "kind": "proto",
+        "exports": [
+          "AuthService",
+          "Register",
+          "Redirect",
+          "Callback",
+          "GetMe",
+          "Logout",
+          "ValidateToken",
+          "RequestAccountSecurity",
+          "VerifyAccountSecurity",
+          "CheckAccountSecurity",
+          "SendMobileChangeCode",
+          "VerifyMobileChange"
+        ]
+      },
+      {
+        "path": "services/features-service/internal/handler/http_features_handler.go",
+        "loc": 984,
+        "kind": "go",
+        "exports": [
+          "HTTPFeaturesHandler",
+          "NewHTTPFeaturesHandler",
+          "SearchFeatures",
+          "ListFeatures",
+          "GetFeature",
+          "HandleFeaturesRoutes",
+          "BuyFeature",
+          "TradeHistory",
+          "FeatureSellRequests",
+          "HandleBuyRequestsRoutes",
+          "ListBuyRequests",
+          "ListReceivedBuyRequests"
+        ]
+      },
+      {
+        "path": "services/buildings-service/internal/repository/building_repository.go",
+        "loc": 973,
+        "kind": "go",
+        "exports": [
+          "BuildingRepository",
+          "NewBuildingRepository",
+          "UpsertBuildingModel",
+          "FindBuildingModelByModelID",
+          "HasBuilding",
+          "CreateBuilding",
+          "FindByFeatureID",
+          "FindByFeatureIDs",
+          "UpdateBuilding",
+          "UpdateBuildingInformation",
+          "FindBuildingByFeatureAndModel",
+          "DeleteBuilding"
+        ]
+      },
+      {
+        "path": "shared/proto/features.proto",
+        "loc": 917,
+        "kind": "proto",
+        "exports": [
+          "FeatureService",
+          "ListFeatures",
+          "GetFeature",
+          "UpdateFeature",
+          "AddFeatureImages",
+          "GetMyFeatures",
+          "ListMyFeatures",
+          "GetMyFeature",
+          "AddMyFeatureImages",
+          "RemoveMyFeatureImage",
+          "UpdateMyFeature",
+          "GetFeatureTradeHistory"
+        ]
+      },
+      {
+        "path": "shared/pb/financial/financial.pb.go",
+        "loc": 897,
+        "kind": "go-generated",
+        "exports": []
+      },
+      {
+        "path": "shared/pb/commercial/commercial_grpc.pb.go",
+        "loc": 896,
+        "kind": "go-generated",
+        "exports": []
+      },
+      {
+        "path": "shared/pb/calendar/calendar.pb.go",
+        "loc": 876,
+        "kind": "go-generated",
+        "exports": []
+      },
+      {
+        "path": "services/auth-service/internal/repository/user_repository.go",
+        "loc": 863,
+        "kind": "go",
+        "exports": [
+          "UserRepository",
+          "UserLevel",
+          "UserWithRelations",
+          "UserListLevel",
+          "UserListLevels",
+          "LinkWalletResult",
+          "NewUserRepository",
+          "Create",
+          "FindByEmail",
+          "FindByID",
+          "Update",
+          "UpdateLastSeen"
+        ]
+      },
+      {
+        "path": "services/dynasty-service/internal/handler/http_dynasty_handler.go",
+        "loc": 847,
+        "kind": "go",
+        "exports": [
+          "HTTPDynastyHandler",
+          "NewHTTPDynastyHandler",
+          "RegisterHTTPRoutes",
+          "StartHTTPServer",
+          "GetDynasty",
+          "CreateDynasty",
+          "UpdateDynastyFeature",
+          "GetFamily",
+          "GetSentRequests",
+          "GetReceivedRequests",
+          "SendJoinRequest",
+          "AcceptJoinRequest"
+        ]
+      },
+      {
+        "path": "services/buildings-service/internal/service/building_entry_service.go",
+        "loc": 842,
+        "kind": "go",
+        "exports": [
+          "BuildingEntryService",
+          "NewBuildingEntryService",
+          "SetConfig",
+          "GetConfig",
+          "CreateCoupon",
+          "ListCoupons",
+          "Enter",
+          "Exit"
+        ]
+      },
+      {
+        "path": "services/levels-service/internal/repository/level_repository.go",
+        "loc": 810,
+        "kind": "go",
+        "exports": [
+          "LevelRepository",
+          "LevelRepositoryInterface",
+          "NewLevelRepository",
+          "GetUserLatestLevel",
+          "GetLevelsBelowScore",
+          "GetNextLevel",
+          "GetAllLevels",
+          "FindByID",
+          "FindBySlug",
+          "GetLevelGeneralInfo",
+          "GetLevelPrize",
+          "GetLevelGem"
+        ]
+      },
+      {
+        "path": "shared/pb/levels/levels_grpc.pb.go",
+        "loc": 763,
+        "kind": "go-generated",
+        "exports": []
+      },
+      {
+        "path": "services/buildings-service/internal/service/building_service.go",
+        "loc": 742,
+        "kind": "go",
+        "exports": [
+          "BuildingService",
+          "NewBuildingService",
+          "SetCommercialClient",
+          "GetBuildPackage",
+          "BuildFeature",
+          "ExtractAttributeValue",
+          "CalculateBubbleDiameter",
+          "ValidateBuildingInformation",
+          "GetBuildings",
+          "UpdateBuilding",
+          "UpdateBuildingInformation",
+          "DestroyBuilding"
+        ]
+      },
+      {
+        "path": "services/dynasty-service/internal/service/join_request_service.go",
+        "loc": 740,
+        "kind": "go",
+        "exports": [
+          "NotificationPort",
+          "JoinRequestService",
+          "NewJoinRequestService",
+          "SendJoinRequest",
+          "GetSentRequests",
+          "GetReceivedRequests",
+          "GetJoinRequest",
+          "AcceptJoinRequest",
+          "RejectJoinRequest",
+          "DeleteJoinRequest",
+          "GetUserBasicInfo",
+          "FormatRelationshipMessage"
+        ]
+      },
+      {
+        "path": "services/features-service/internal/service/feature_service.go",
+        "loc": 712,
+        "kind": "go",
+        "exports": [
+          "FeatureService",
+          "NewFeatureService",
+          "ListFeatures",
+          "GetFeature",
+          "UpdateFeature",
+          "AddFeatureImages",
+          "GetMyFeatures",
+          "ListMyFeatures",
+          "GetMyFeature",
+          "AddMyFeatureImages",
+          "RemoveMyFeatureImage",
+          "UpdateMyFeature"
+        ]
+      },
+      {
+        "path": "services/support-service/internal/handler/file_upload.go",
+        "loc": 703,
+        "kind": "go",
+        "exports": []
+      },
+      {
+        "path": "scripts/gen-openapi/main.go",
+        "loc": 676,
+        "kind": "go",
+        "exports": []
+      },
+      {
+        "path": "kong/kong.yml",
+        "loc": 674,
+        "kind": "yml",
+        "exports": []
+      },
+      {
+        "path": "services/sitemap-generator-service/internal/service/sitemap_service.go",
+        "loc": 660,
+        "kind": "go",
+        "exports": [
+          "Repository",
+          "Writer",
+          "Config",
+          "SitemapService",
+          "NewSitemapService",
+          "WithLogger",
+          "GenerateAll",
+          "GenerateTarget",
+          "StartScheduler"
+        ]
+      },
+      {
+        "path": "services/auth-service/internal/service/auth_service.go",
+        "loc": 637,
+        "kind": "go",
+        "exports": [
+          "AuthService",
+          "CallbackResult",
+          "UserDetails",
+          "LevelInfo",
+          "AuthServiceOption",
+          "WithResetRepository",
+          "NewAuthService",
+          "IsProductionEnv",
+          "Register",
+          "Redirect",
+          "Callback",
+          "GetMe"
+        ]
+      },
+      {
+        "path": "services/buildings-service/internal/handler/http_buildings_handler.go",
+        "loc": 636,
+        "kind": "go",
+        "exports": [
+          "HTTPBuildingsHandler",
+          "NewHTTPBuildingsHandler",
+          "SetEntry",
+          "HandleFeaturesBuildRoutes",
+          "BuildPackage",
+          "BuildFeature",
+          "GetBuildings",
+          "BuildingMutation",
+          "ListCompletedBuildings",
+          "SetEntryConfig",
+          "GetEntryConfig",
+          "CreateEntryCoupon"
+        ]
+      },
+      {
+        "path": "shared/pb/common/common.pb.go",
+        "loc": 622,
+        "kind": "go-generated",
+        "exports": []
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "core_proto_parity": "14/14 .proto files in shared/proto/*.proto are byte-for-byte IDENTICAL to shared-contracts/proto/core/*.proto (0 drift)",
+    "openapi_contract_parity": "openapi/openapi.yaml (7,946 lines, 148 paths, 193 operations, OpenAPI 3.0.3) is byte-for-byte IDENTICAL to shared-contracts/openapi/core-microservices/openapi.yaml (target: OpenAPI 3.1)",
+    "canonical_auth_bridge_gap": "0% IMPLEMENTED: auth.proto exposes legacy auth.AuthService (ValidateToken returning opaque Sanctum token user_id) with zero implementation of metarang.canonical.v1.CanonicalAuthBridgeService (VerifyAccessToken, IntrospectCitizenSession, required_scope, CitizenIdentityRef)",
+    "security_http3_mtls_alignment": "NON-COMPLIANT across all 3 pillars of security-http3-api (METARANG-HTTP3-ZERO-OVERRIDE v2.2.0): plaintext HTTP/1.1 over TCP on all 16 services & Kong, GRPC_TLS_ENABLED defaults false (insecure.NewCredentials()) in shared/pkg/grpc/tls.go:15-32, TLS 1.2 floor when enabled (tls.go:47,73), optional client cert verification, and zero HTTP Idempotency-Key enforcement",
+    "grpc_auth_interceptor_coverage": "8 of 13 gRPC servers omit auth.UnaryServerInterceptor completely; 4 fail-open on startup dial failure (buildings, commercial, features, financial); 0/13 register StreamServerInterceptor; single static INTERNAL_SERVICE_SECRET bypasses user auth across all RPCs",
+    "transactional_outbox_and_locking": "11 SELECT ... FOR UPDATE sites, 0 Transactional Outbox implementations; RejectBuyRequest/DeleteBuyRequest/handleLimitedFeature/buyFromRGB execute without transactions or idempotency keys; commercial-service UnlockBalance ignores RowsAffected()",
+    "k8s_istio_kong_parity": "k8s/kong/kong-config.yaml omits 7 of 13 core services and sets origins:['*'] with credentials:true; k8s/istio/virtual-services.yaml misroutes 7 services to port 50051 and websocket-gateway to 3000; 0/15 deployments set securityContext; sitemap-generator-service has no k8s deployment",
+    "license_and_readme_drift": "LICENSE is GNU AGPL-3.0, contradicted by origin/main README.md:288 ('Proprietary - metarang Platform'), which also omits 3 services (buildings, social, health-check) and cites Go 1.21+ vs go.work 1.26.0",
+    "bale_working_group": "repo:core-microservices (team_chat_id: 5703121948, github-bale-router/kv-seed.json)"
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-CORE-01",
+      "severity": "critical",
+      "location": "services/auth-service/internal/repository/token_repository.go:9,84-98,173-183; services/auth-service/internal/handler/http_auth_account.go:225-255; kong/kong.yml:528; shared/pkg/helpers/id_generator.go:59-66",
+      "summary": "Predictable bearer access tokens generated with math/rand seeded from time.Now().UnixNano() instead of crypto/rand, combined with publicly exposed unauthenticated POST /api/auth/validate via Kong acting as a live token oracle; shared/pkg/helpers/id_generator.go also uses non-cryptographic math/rand."
+    },
+    {
+      "id": "SEC-CORE-02",
+      "severity": "critical",
+      "location": "services/storage-service/internal/handler/http_handler.go:57-74,109-202,258-285; services/storage-service/internal/service/chunk_manager.go:112-154,223-240; kong/kong.yml:160-191",
+      "summary": "Unauthenticated, unthrottled arbitrary file upload on POST /api/upload with unbounded io.ReadAll(file), zero MIME/magic-byte or extension validation, preserved .html/.svg/.js extensions, and inline http.ServeFile serving on /uploads/ without nosniff or Content-Disposition: attachment (Stored XSS + OOM/disk DoS)."
+    },
+    {
+      "id": "SEC-CORE-03",
+      "severity": "critical",
+      "location": "services/features-service/internal/service/marketplace_service.go:180-211,306-330,1261-1355",
+      "summary": "Double-refund and double-spend race conditions: RejectBuyRequest and DeleteBuyRequest credit buyer wallets via AddBalance without DB transactions, FOR UPDATE locks, or idempotency keys before deleting locked_assets/buy_requests; handleLimitedFeature and buyFromRGB also execute without transactions or rollback refunds."
+    },
+    {
+      "id": "SEC-CORE-04",
+      "severity": "critical",
+      "location": "services/commercial-service/internal/repository/wallet_repository.go:258-378; services/commercial-service/internal/service/wallet_service.go:127-187",
+      "summary": "commercial-service UnlockBalance credits wallets before DELETE FROM locked_assets LIMIT 1 and ignores RowsAffected() (phantom balance minting); LockBalance/UnlockBalance skip decimalFromAmount sign/NaN checks (negative LockBalance credits wallet), and legacy repo methods interpolate asset via fmt.Sprintf without validWalletAsset()."
+    },
+    {
+      "id": "SEC-CORE-05",
+      "severity": "high",
+      "location": "services/{calendar,dynasty,levels,notifications,social,storage,support,training}-service/cmd/server/main.go; services/{buildings,commercial,features,financial}-service/cmd/server/main.go; shared/pkg/auth/interceptor.go:64-67",
+      "summary": "8 of 13 gRPC servers omit auth.UnaryServerInterceptor completely, 4 fail-open if auth-service dial fails at boot, 0/13 attach StreamServerInterceptor, and a single static INTERNAL_SERVICE_SECRET grants unrestricted impersonation across every RPC."
+    },
+    {
+      "id": "SEC-CORE-06",
+      "severity": "high",
+      "location": "shared/pkg/grpc/tls.go:15-32,45-75; services/financial-service/internal/service/order_payment.go:159-182; services/financial-service/internal/sadad/client.go:358-364; services/auth-service/internal/service/auth_service.go:392-395; services/websocket-gateway/internal/hub/hub.go:173-176",
+      "summary": "Default plaintext gRPC (GRPC_TLS_ENABLED=false, TLS 1.2 floor) and plaintext HTTP/1.1 non-compliant with security-http3-api; unauthenticated Sadad /api/order/callback allows cancelling any pending order via sequential OrderId + dumps raw payment PII/SignData to logs; bearer tokens passed in URL query strings (?token=) on OAuth redirect & WebSocket handshake + credentialed CORS reflection in websocket-gateway & k8s Kong config."
+    },
+    {
+      "id": "SEC-CORE-07",
+      "severity": "medium",
+      "location": "services/*/Dockerfile (all 16: GOSUMDB=off); services/storage-service/{Dockerfile,docker-entrypoint.sh,internal/ftp/client.go}; k8s/istio/virtual-services.yaml; .github/workflows/metarang-core.yml:37; query; .gopls/settings.json",
+      "summary": "Supply-chain & infra gaps: GOSUMDB=off in all 16 Dockerfiles, root storage-service entrypoint with chmod 777 fallback and plaintext FTP without mutex, 0/15 k8s securityContext, missing HTTP server timeouts in 13/16 services, broken Istio VirtualService ports (50051/3000), ai-spec-gate missing security-gate dependency, and stray committed artifacts (query, .gopls/settings.json)."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "PERF-CORE-01",
+      "severity": "high",
+      "location": "services/auth-service/internal/repository/token_repository.go:129,164-170; services/storage-service/internal/ftp/client.go:16,33-85; services/financial-service/internal/grpcclients/adapters.go:33-60",
+      "summary": "Every authenticated API request across all 16 services spawns an unbounded goroutine issuing a MySQL UPDATE personal_access_tokens (severe write amplification at scale); storage-service FTPClient.conn lacks mutex synchronization; financial-service WalletAdapter omits IdempotencyKey and cross-service mutations lack a Transactional Outbox."
+    },
+    {
+      "id": "TEST-CORE-01",
+      "severity": "high",
+      "location": "services/{commercial,social,training}-service (0 unit tests); tests/database/ (2 files, 582 LOC); services/features-service/internal/service/buy_request_service.go (617 LOC dead code)",
+      "summary": "Three core services lack source-adjacent unit tests, tests/database lacks concurrency regression tests for RejectBuyRequest/DeleteBuyRequest/UnlockBalance races, and 617-LOC buy_request_service.go is unwired dead duplicate code."
+    },
+    {
+      "id": "DEBT-CORE-01",
+      "severity": "medium",
+      "location": "README.md:9-26,35,288; GEMINI.md (missing); metarang.dna.json (missing)",
+      "summary": "Missing GEMINI.md and metarang.dna.json, zero CanonicalAuthBridgeService adoption, and drifted English-only README contradicting AGPL-3.0 LICENSE and omitting 3 services."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-CORE-01-AUTH-CRYPTO-AND-GRPC-HARDENING",
+    "MR-CORE-02-FINANCIAL-CONCURRENCY-AND-OUTBOX",
+    "MR-CORE-03-STORAGE-UPLOAD-SECURITY",
+    "MR-CORE-04-CANONICAL-AUTH-AND-MTLS-HTTP3",
+    "MR-CORE-05-CI-GOVERNANCE-AND-DOC-PARITY"
+  ]
+}

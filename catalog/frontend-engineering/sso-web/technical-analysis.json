@@ -1,0 +1,464 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage5a-portals",
+  "generated_at": "2026-12-20T05:50:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "24f44ac2864a242b66cfdb33eba5234284b0e704",
+  "metadata": {
+    "repo_id": "REPO-014",
+    "operational_alias_id": "REPO-014",
+    "repo_slug": "sso-web",
+    "full_name": "WORLD-OF-METARANG/sso-web",
+    "package_name": "paradise-sso-web",
+    "package_version": "0.1.0",
+    "license": "AGPL-3.0-only",
+    "science_branch": "frontend-engineering",
+    "execution_plane": "Web-Portal-SSR-SPA",
+    "dna_deployment_plane": "nextjs-standalone-bff-proxy",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "audit_readiness_pct": 91,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "wave_task_uid": "MR-README-02-WAVE2",
+    "bale_working_group_chat_id": "5893559597",
+    "atomic_lock_peers": [
+      "sso-core",
+      "shared-sdk",
+      "web-nextjs",
+      "app-reactjs",
+      "i18n-engine",
+      "ui-ux",
+      "ci-actions"
+    ],
+    "consumed_domains": [
+      "accounts.irpsc.com",
+      "metarang.com"
+    ],
+    "primary_stack_detected": ".tsx(37), .ts(22), .md(10), .json(3), .yml(2), .mjs(1)",
+    "ci_workflows": [
+      "metarang-core.yml"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 113,
+    "committed_pyc_binaries": 0,
+    "non_test_module_count": 49,
+    "source_and_workflow_loc": 4256,
+    "test_file_count": 12,
+    "test_case_count": 23,
+    "test_loc": 724,
+    "total_code_loc": 4980,
+    "exported_symbol_count": 63,
+    "runtime_dependencies": {
+      "@walletconnect/ethereum-provider": "2.26.0",
+      "next": "16.4.6",
+      "react": "19.3.0",
+      "react-dom": "19.3.0"
+    },
+    "dev_dependencies": {
+      "@playwright/test": "1.63.0",
+      "@tailwindcss/postcss": "4.3.3",
+      "@types/node": "^22.0.0",
+      "@types/react": "^19.0.0",
+      "@types/react-dom": "^19.0.0",
+      "prettier": "3.6.2",
+      "tailwindcss": "4.3.3",
+      "typescript": "^5.9.0"
+    },
+    "modules": [
+      {
+        "path": ".github/workflows/metarang-core.yml",
+        "loc": 60,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Unified Governance & CI"
+        ]
+      },
+      {
+        "path": "next.config.ts",
+        "loc": 38,
+        "kind": "ts",
+        "exports": []
+      },
+      {
+        "path": "src/app/account/page.tsx",
+        "loc": 13,
+        "kind": "tsx",
+        "exports": [
+          "Page"
+        ]
+      },
+      {
+        "path": "src/app/authorize/page.tsx",
+        "loc": 5,
+        "kind": "tsx",
+        "exports": [
+          "AuthorizePage"
+        ]
+      },
+      {
+        "path": "src/app/layout.tsx",
+        "loc": 22,
+        "kind": "tsx",
+        "exports": [
+          "metadata",
+          "RootLayout"
+        ]
+      },
+      {
+        "path": "src/app/login/page.tsx",
+        "loc": 10,
+        "kind": "tsx",
+        "exports": [
+          "metadata",
+          "Page"
+        ]
+      },
+      {
+        "path": "src/app/personal-info/page.tsx",
+        "loc": 10,
+        "kind": "tsx",
+        "exports": [
+          "Page"
+        ]
+      },
+      {
+        "path": "src/app/register/page.tsx",
+        "loc": 9,
+        "kind": "tsx",
+        "exports": [
+          "Page"
+        ]
+      },
+      {
+        "path": "src/components/auth/session-provider.tsx",
+        "loc": 63,
+        "kind": "tsx",
+        "exports": [
+          "SessionProvider",
+          "useSession"
+        ]
+      },
+      {
+        "path": "src/features/auth/oauth-consent.tsx",
+        "loc": 122,
+        "kind": "tsx",
+        "exports": [
+          "OAuthConsent"
+        ]
+      },
+      {
+        "path": "src/lib/api.ts",
+        "loc": 100,
+        "kind": "ts",
+        "exports": [
+          "User",
+          "PersonalInfo",
+          "ApiError",
+          "apiForm",
+          "api",
+          "message"
+        ]
+      },
+      {
+        "path": "src/lib/navigation.ts",
+        "loc": 18,
+        "kind": "ts",
+        "exports": [
+          "verificationTarget"
+        ]
+      },
+      {
+        "path": "src/lib/wallet.ts",
+        "loc": 27,
+        "kind": "ts",
+        "exports": [
+          "WalletKind",
+          "authenticateWallet"
+        ]
+      },
+      {
+        "path": "src/proxy.ts",
+        "loc": 49,
+        "kind": "ts",
+        "exports": [
+          "proxy",
+          "config"
+        ]
+      },
+      {
+        "path": "src/components/layout/legacy-header.tsx",
+        "loc": 722,
+        "kind": "tsx",
+        "exports": [
+          "LegacyHeader"
+        ]
+      },
+      {
+        "path": "src/features/auth/auth-form.tsx",
+        "loc": 459,
+        "kind": "tsx",
+        "exports": [
+          "AuthForm"
+        ]
+      },
+      {
+        "path": "src/features/profile/personal-info-form.tsx",
+        "loc": 281,
+        "kind": "tsx",
+        "exports": [
+          "PersonalInfoForm"
+        ]
+      },
+      {
+        "path": "src/components/layout/footer-details.tsx",
+        "loc": 142,
+        "kind": "tsx",
+        "exports": [
+          "FooterDetails"
+        ]
+      },
+      {
+        "path": "src/features/account/account-form.tsx",
+        "loc": 138,
+        "kind": "tsx",
+        "exports": [
+          "AccountForm"
+        ]
+      },
+      {
+        "path": "src/features/auth/verify-email.tsx",
+        "loc": 121,
+        "kind": "tsx",
+        "exports": [
+          "VerifyEmail"
+        ]
+      },
+      {
+        "path": "src/features/account/dashboard.tsx",
+        "loc": 114,
+        "kind": "tsx",
+        "exports": [
+          "Dashboard"
+        ]
+      },
+      {
+        "path": "src/components/layout/app-shell.tsx",
+        "loc": 111,
+        "kind": "tsx",
+        "exports": [
+          "AppShell"
+        ]
+      },
+      {
+        "path": "src/features/auth/registration-validation.ts",
+        "loc": 96,
+        "kind": "ts",
+        "exports": [
+          "RegistrationValues",
+          "passwordRules",
+          "emailError",
+          "loginErrors",
+          "registrationErrors"
+        ]
+      },
+      {
+        "path": "src/components/layout/session-controls.tsx",
+        "loc": 69,
+        "kind": "tsx",
+        "exports": [
+          "AccountMenu",
+          "SessionControl"
+        ]
+      },
+      {
+        "path": "src/features/account/avatar-form.tsx",
+        "loc": 68,
+        "kind": "tsx",
+        "exports": [
+          "AvatarForm"
+        ]
+      },
+      {
+        "path": "src/lib/persian-messages.ts",
+        "loc": 54,
+        "kind": "ts",
+        "exports": [
+          "persianMessage",
+          "errorMessage",
+          "responseMessage"
+        ]
+      },
+      {
+        "path": "playwright.config.ts",
+        "loc": 51,
+        "kind": "ts",
+        "exports": []
+      },
+      {
+        "path": "src/components/auth/require-session.tsx",
+        "loc": 51,
+        "kind": "tsx",
+        "exports": [
+          "RequireSession"
+        ]
+      },
+      {
+        "path": "src/features/auth/wallet-options.tsx",
+        "loc": 44,
+        "kind": "tsx",
+        "exports": [
+          "WalletOptions"
+        ]
+      },
+      {
+        "path": "src/components/ui/field.tsx",
+        "loc": 41,
+        "kind": "tsx",
+        "exports": [
+          "Field"
+        ]
+      },
+      {
+        "path": "src/features/auth/password-checklist.tsx",
+        "loc": 35,
+        "kind": "tsx",
+        "exports": [
+          "PasswordChecklist"
+        ]
+      },
+      {
+        "path": "src/app/page.tsx",
+        "loc": 32,
+        "kind": "tsx",
+        "exports": [
+          "Page"
+        ]
+      },
+      {
+        "path": "src/components/layout/legacy-flash.tsx",
+        "loc": 27,
+        "kind": "tsx",
+        "exports": [
+          "LegacyFlash"
+        ]
+      },
+      {
+        "path": "src/components/layout/ambient-particles.tsx",
+        "loc": 25,
+        "kind": "tsx",
+        "exports": [
+          "AmbientParticles"
+        ]
+      },
+      {
+        "path": "src/lib/persian-validation.ts",
+        "loc": 22,
+        "kind": "ts",
+        "exports": [
+          "localizeValidation",
+          "clearValidation"
+        ]
+      },
+      {
+        "path": "src/features/account/wallet-link.tsx",
+        "loc": 21,
+        "kind": "tsx",
+        "exports": [
+          "WalletLink"
+        ]
+      },
+      {
+        "path": "src/features/auth/confirm-password.tsx",
+        "loc": 19,
+        "kind": "tsx",
+        "exports": [
+          "ConfirmPassword"
+        ]
+      },
+      {
+        "path": "src/app/not-found.tsx",
+        "loc": 12,
+        "kind": "tsx",
+        "exports": [
+          "NotFound"
+        ]
+      },
+      {
+        "path": "src/app/error.tsx",
+        "loc": 11,
+        "kind": "tsx",
+        "exports": [
+          "ErrorPage"
+        ]
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "app_router_pages": 13,
+    "bff_proxy_boundary": "src/proxy.ts (Next.js 16 proxy convention; validates strict HTTP(S) API_ORIGIN, fails closed 503 in prod, rewrites /api/*, /oauth/*, /web3/*, /sanctum/csrf-cookie, /storage/*, /email/verify/* & POST/PUT auth forms)",
+    "oauth_consent_security": "src/features/auth/oauth-consent.tsx:37-51 validates backend redirect origin+pathname against consent.client.redirect_uris; src/lib/navigation.ts validates same-origin /oauth/authorize return_to",
+    "web3_wallet_auth": "src/lib/wallet.ts (MetaMask injected + WalletConnect v2.26.0 chains:[1] -> /web3/nonce -> personal_sign hex -> POST /web3/verify or /web3/link)",
+    "security_headers_csp": "next.config.ts:12-36 sets X-Content-Type-Options: nosniff, X-Frame-Options: DENY, Referrer-Policy, X-Permitted-Cross-Domain-Policies: none, conditional HSTS, and partial CSP (base-uri 'self'; object-src 'none'; frame-ancestors 'none' — missing default-src/script-src/connect-src)",
+    "i18n_and_theme": "Persian-only hardcoded UI (html lang='fa' dir='rtl' in src/app/layout.tsx:14, src/lib/persian-messages.ts); Light-Mode default in app-shell.tsx:29-30 (dark toggle stored in localStorage['dark-mode'])",
+    "shared_sdk_adoption": "0 imports (@world-of-metarang/shared-sdk not installed)",
+    "bale_working_group_chat_id": "5893559597 (repo:sso-web in github-bale-router/kv-seed.json:79-84, shared with sso-core)"
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-SW-01",
+      "severity": "high",
+      "location": "next.config.ts:21-24",
+      "summary": "Partial `Content-Security-Policy` sets only `base-uri 'self'; object-src 'none'; frame-ancestors 'none'`, omitting `default-src`, `script-src`, `style-src`, `img-src`, `connect-src`, and `form-action` on the ecosystem's Tier-1 Identity Provider frontend."
+    },
+    {
+      "id": "SEC-SW-02",
+      "severity": "high",
+      "location": "src/lib/wallet.ts:11-26 & .env.example:5",
+      "summary": "WalletConnect initializes `chains: [1]` (Ethereum Mainnet) instead of Arbitrum One (`42161`), signs raw nonce bytes via `personal_sign` instead of domain-bound EIP-4361 (SIWE) messages, and `.env.example:5` ships a live WalletConnect `projectId` (`1592...e31d (redacted 32-hex WalletConnect projectId)`) matching `app-reactjs`."
+    },
+    {
+      "id": "SEC-SW-03",
+      "severity": "medium",
+      "location": "src/features/auth/oauth-consent.tsx:48 & src/lib/navigation.ts:14",
+      "summary": "`oauth-consent.tsx:48` allows `http:` protocol callback URLs unconditionally (should restrict `http:` to non-production/loopback); `verificationTarget()` at `navigation.ts:14` hardcodes `target.host === 'metarang.com'` instead of reading an allowlisted domain policy."
+    },
+    {
+      "id": "SEC-SW-04",
+      "severity": "medium",
+      "location": "src/app/layout.tsx:14; src/components/layout/app-shell.tsx:28-31; package.json",
+      "summary": "Monolingual Persian-only UI (`0/7` `i18n-engine` locale integration — blocks global non-Persian citizens from Time-Tunnel SSO); defaults to Light Mode instead of MetaRang Dark-Mode baseline; lacks `lint` script and fast unit tests (all 23 Playwright specs require a live Go `sso-core` + MySQL backend)."
+    },
+    {
+      "id": "SEC-SW-05",
+      "severity": "medium",
+      "location": ".github/workflows/metarang-core.yml:35-56",
+      "summary": "`ai-spec-gate` declares `needs: [governance]` instead of `[governance, security-gate]`, and `@world-of-metarang/shared-sdk` is unused (`0` imports)."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "TEST-SW-01",
+      "severity": "medium",
+      "location": "tests/ & package.json",
+      "summary": "Strong E2E coverage (`23` Playwright integration tests), but `0` isolated unit tests for `src/proxy.ts`, `src/lib/navigation.ts`, `src/lib/persian-validation.ts`, and `src/features/auth/registration-validation.ts`, preventing fast CI regression checks when Go `sso-core` is absent."
+    },
+    {
+      "id": "PERF-SW-01",
+      "severity": "low",
+      "location": "src/components/layout/legacy-header.tsx",
+      "summary": "400+ LOC legacy header component preserves historical markup/CSS selectors alongside Tailwind v4 utilities, complicating multi-locale RTL/LTR switching and `ui-ux` token alignment."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-SW-01-FULL-CSP-AND-HTTPS-REDIRECTS",
+    "MR-SW-02-SIWE-ARBITRUM-AND-ENV-HYGIENE",
+    "MR-SW-03-7LANG-I18N-AND-DARK-DEFAULT",
+    "MR-SW-04-UNIT-TESTS-LINT-AND-CI-QUEUE"
+  ]
+}

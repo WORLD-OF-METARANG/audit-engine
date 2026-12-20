@@ -1,0 +1,797 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage3-ai-mcp",
+  "generated_at": "2026-12-19T20:30:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "d65cf3925e49a8708623a0b87eb704a528ff9e1d",
+  "metadata": {
+    "repo_id": "REPO-039",
+    "operational_alias_id": "REPO-039",
+    "repo_slug": "ai-npc-engine",
+    "full_name": "WORLD-OF-METARANG/ai-npc-engine",
+    "license": "AGPL-3.0-only",
+    "science_branch": "ai-mcp-graph",
+    "execution_plane": "Backend-Go-Laravel",
+    "dna_deployment_plane": "docker-compose-gpu-microservices",
+    "criticality_tier": "Tier-2-Core-Domain",
+    "audit_readiness_pct": 77,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "atomic_lock_peers": [
+      "world-3d-client",
+      "world-3d-server",
+      "sso-core",
+      "shared-contracts",
+      "ai-mcp-server"
+    ],
+    "consumed_domains": [
+      "accounts.irpsc.com",
+      "api.metarang.com"
+    ],
+    "primary_stack_detected": ".py(91), .js(20), .yaml(9), .md(8), .yml(4), .sh(4), .json(3)",
+    "ci_workflows": [
+      "metarang-core.yml"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 298,
+    "committed_pyc_binaries": 16,
+    "source_and_workflow_loc": 10777,
+    "test_file_count": 13,
+    "test_case_count": 18,
+    "test_loc": 625,
+    "total_code_loc": 11402,
+    "exported_symbol_count": 163,
+    "runtime_dependencies": {
+      "django": "5.2.15 + channels 4.0.0 + djangorestframework + drf-spectacular + celery 5.3.4",
+      "realtime-pipeline": "livekit-agents + httpx + fastapi + uvicorn + prometheus-client + opentelemetry",
+      "ai-ml-stack": "openai-whisper + langchain + faiss + ollama (dorna2) + Coqui TTS + FreeVC/WavLM (torch 2.4.0/2.6.0/1.13.1)"
+    },
+    "dev_dependencies": {
+      "unittest/pytest": "Django TestCase + FastAPI TestClient (18 active tests across 5 files)"
+    },
+    "modules": [
+      {
+        "path": ".github/workflows/metarang-core.yml",
+        "loc": 60,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Unified Governance & CI"
+        ]
+      },
+      {
+        "path": "AgentAPI/__init__.py",
+        "loc": 1,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "AgentAPI/admin.py",
+        "loc": 12,
+        "kind": "python",
+        "exports": [
+          "AgentSessionAdmin"
+        ]
+      },
+      {
+        "path": "AgentAPI/apps.py",
+        "loc": 8,
+        "kind": "python",
+        "exports": [
+          "AgentApiConfig"
+        ]
+      },
+      {
+        "path": "AgentAPI/livekit.py",
+        "loc": 79,
+        "kind": "python",
+        "exports": [
+          "create_participant_token",
+          "provision_room_and_agent",
+          "delete_room"
+        ]
+      },
+      {
+        "path": "AgentAPI/models.py",
+        "loc": 36,
+        "kind": "python",
+        "exports": [
+          "AgentSession"
+        ]
+      },
+      {
+        "path": "AgentAPI/serializers.py",
+        "loc": 48,
+        "kind": "python",
+        "exports": [
+          "AgentSessionCreateSerializer",
+          "AgentSessionResponseSerializer",
+          "ErrorSerializer",
+          "HealthSerializer"
+        ]
+      },
+      {
+        "path": "AgentAPI/urls.py",
+        "loc": 22,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "AgentAPI/views.py",
+        "loc": 233,
+        "kind": "python",
+        "exports": [
+          "AgentSessionCreateView",
+          "AgentSessionDeleteView",
+          "LiveHealthView",
+          "ReadyHealthView",
+          "MetricsView"
+        ]
+      },
+      {
+        "path": "LLM/__init__.py",
+        "loc": 0,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "LLM/admin.py",
+        "loc": 3,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "LLM/apps.py",
+        "loc": 11,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "LLM/config.py",
+        "loc": 38,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "LLM/consumers.py",
+        "loc": 14,
+        "kind": "python",
+        "exports": [
+          "RAGChatConsumer"
+        ]
+      },
+      {
+        "path": "LLM/management/__init__.py",
+        "loc": 2,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "LLM/management/commands/__init__.py",
+        "loc": 2,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "LLM/management/commands/rebuild_vectorstore.py",
+        "loc": 34,
+        "kind": "python",
+        "exports": [
+          "Command"
+        ]
+      },
+      {
+        "path": "LLM/models.py",
+        "loc": 37,
+        "kind": "python",
+        "exports": [
+          "voice_sample_path",
+          "VoiceSample"
+        ]
+      },
+      {
+        "path": "LLM/rag_service.py",
+        "loc": 313,
+        "kind": "python",
+        "exports": [
+          "RAGService"
+        ]
+      },
+      {
+        "path": "LLM/rag_system.py",
+        "loc": 493,
+        "kind": "python",
+        "exports": [
+          "VectorStoreManager",
+          "MemoryManager",
+          "RSSUpdater",
+          "RAGSession"
+        ]
+      },
+      {
+        "path": "LLM/routing.py",
+        "loc": 8,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "LLM/rss_ingestor.py",
+        "loc": 214,
+        "kind": "python",
+        "exports": [
+          "RSSIngestResult",
+          "RSSIngestor"
+        ]
+      },
+      {
+        "path": "LLM/urls.py",
+        "loc": 18,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "LLM/utils.py",
+        "loc": 35,
+        "kind": "python",
+        "exports": [
+          "extract_text_from_file"
+        ]
+      },
+      {
+        "path": "LLM/views.py",
+        "loc": 669,
+        "kind": "python",
+        "exports": [
+          "get_user_id",
+          "get_user_memory_path",
+          "get_user_vector_store_path",
+          "resolve_vector_store_path",
+          "list_available_vector_stores",
+          "chat_page",
+          "rag_chat_api",
+          "tts_api",
+          "upload_rss_feed",
+          "upload_single_url",
+          "upload_files",
+          "vector_store_rebuild_api",
+          "list_vector_stores_api",
+          "_voice_sample_dict",
+          "voice_samples_page",
+          "voice_samples_api",
+          "voice_sample_delete_api",
+          "vc_convert_api"
+        ]
+      },
+      {
+        "path": "LLM/warmup.py",
+        "loc": 90,
+        "kind": "python",
+        "exports": [
+          "_default_vector_store_path",
+          "_warmup",
+          "_keepalive_loop",
+          "_start_keepalive_thread",
+          "schedule_rag_warmup"
+        ]
+      },
+      {
+        "path": "MetaRangNPC/__init__.py",
+        "loc": 4,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "MetaRangNPC/asgi.py",
+        "loc": 23,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "MetaRangNPC/celery.py",
+        "loc": 14,
+        "kind": "python",
+        "exports": [
+          "debug_task"
+        ]
+      },
+      {
+        "path": "MetaRangNPC/settings.py",
+        "loc": 170,
+        "kind": "python",
+        "exports": [
+          "env_bool",
+          "env_list"
+        ]
+      },
+      {
+        "path": "MetaRangNPC/urls.py",
+        "loc": 31,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "MetaRangNPC/wsgi.py",
+        "loc": 20,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "STT/__init__.py",
+        "loc": 0,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "STT/admin.py",
+        "loc": 15,
+        "kind": "python",
+        "exports": [
+          "Admin"
+        ]
+      },
+      {
+        "path": "STT/apps.py",
+        "loc": 6,
+        "kind": "python",
+        "exports": [
+          "SttConfig"
+        ]
+      },
+      {
+        "path": "STT/consumers.py",
+        "loc": 356,
+        "kind": "python",
+        "exports": [
+          "AudioTranscriptionConsumer"
+        ]
+      },
+      {
+        "path": "STT/forms.py",
+        "loc": 92,
+        "kind": "python",
+        "exports": [
+          "WhisperTrainingForm"
+        ]
+      },
+      {
+        "path": "STT/models.py",
+        "loc": 34,
+        "kind": "python",
+        "exports": [
+          "random_name",
+          "AudioRecording",
+          "FineTuningJob"
+        ]
+      },
+      {
+        "path": "STT/routing.py",
+        "loc": 6,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "STT/tasks.py",
+        "loc": 36,
+        "kind": "python",
+        "exports": [
+          "run_training_sequence"
+        ]
+      },
+      {
+        "path": "STT/urls.py",
+        "loc": 15,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "STT/utils.py",
+        "loc": 234,
+        "kind": "python",
+        "exports": [
+          "training_sequence"
+        ]
+      },
+      {
+        "path": "STT/views.py",
+        "loc": 539,
+        "kind": "python",
+        "exports": [
+          "home",
+          "_resolve_model_key",
+          "get_whisper_model",
+          "get_user_id_for_llm",
+          "get_user_memory_path_for_llm",
+          "record_audio",
+          "delete_recording",
+          "WhisperTrainingView",
+          "training_status",
+          "create_sample_dataset",
+          "websocket_test"
+        ]
+      },
+      {
+        "path": "TTS/main.py",
+        "loc": 29,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "TTS/tts_server.py",
+        "loc": 172,
+        "kind": "python",
+        "exports": [
+          "clean_text",
+          "synthesize_wav_bytes",
+          "Handler"
+        ]
+      },
+      {
+        "path": "UnityWebSocketClient.cs",
+        "loc": 368,
+        "kind": "csharp",
+        "exports": [
+          "UnityWebSocketClient"
+        ]
+      },
+      {
+        "path": "VC/commons.py",
+        "loc": 171,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "VC/mel_processing.py",
+        "loc": 112,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "VC/models.py",
+        "loc": 351,
+        "kind": "python",
+        "exports": [
+          "ResidualCouplingBlock",
+          "Encoder",
+          "Generator",
+          "DiscriminatorP",
+          "DiscriminatorS",
+          "MultiPeriodDiscriminator",
+          "SpeakerEncoder",
+          "SynthesizerTrn"
+        ]
+      },
+      {
+        "path": "VC/modules.py",
+        "loc": 342,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "VC/speaker_encoder/__init__.py",
+        "loc": 0,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "VC/speaker_encoder/audio.py",
+        "loc": 107,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "VC/speaker_encoder/hparams.py",
+        "loc": 31,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "VC/speaker_encoder/voice_encoder.py",
+        "loc": 173,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "VC/utils.py",
+        "loc": 297,
+        "kind": "python",
+        "exports": [
+          "get_cmodel",
+          "get_content",
+          "transform",
+          "stretch",
+          "load_checkpoint",
+          "save_checkpoint",
+          "summarize",
+          "latest_checkpoint_path",
+          "plot_spectrogram_to_numpy",
+          "plot_alignment_to_numpy",
+          "load_wav_to_torch",
+          "load_filepaths_and_text",
+          "get_hparams",
+          "get_hparams_from_dir",
+          "get_hparams_from_file",
+          "check_git_hash",
+          "get_logger",
+          "HParams"
+        ]
+      },
+      {
+        "path": "VC/vc_server.py",
+        "loc": 269,
+        "kind": "python",
+        "exports": [
+          "_resolve_sample",
+          "_target_repr",
+          "convert",
+          "Handler"
+        ]
+      },
+      {
+        "path": "VC/wavlm/WavLM.py",
+        "loc": 742,
+        "kind": "python",
+        "exports": [
+          "WavLMConfig",
+          "WavLM"
+        ]
+      },
+      {
+        "path": "VC/wavlm/__init__.py",
+        "loc": 1,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "VC/wavlm/modules.py",
+        "loc": 827,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "manage.py",
+        "loc": 22,
+        "kind": "python",
+        "exports": [
+          "main"
+        ]
+      },
+      {
+        "path": "pipeline_core/__init__.py",
+        "loc": 2,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "pipeline_core/config.py",
+        "loc": 142,
+        "kind": "python",
+        "exports": [
+          "ConfigurationError",
+          "env_bool",
+          "env_int",
+          "env_float",
+          "require_env",
+          "validate_url",
+          "safe_identifier",
+          "AgentSettings",
+          "data_root"
+        ]
+      },
+      {
+        "path": "pipeline_core/contracts.py",
+        "loc": 106,
+        "kind": "python",
+        "exports": [
+          "TranscriptionEvent",
+          "PipelineStateEvent",
+          "PipelineErrorEvent"
+        ]
+      },
+      {
+        "path": "pipeline_core/observability.py",
+        "loc": 140,
+        "kind": "python",
+        "exports": [
+          "JsonFormatter",
+          "configure_observability",
+          "get_tracer",
+          "inject_trace_headers",
+          "extract_trace_context",
+          "_NoopSpan",
+          "_NoopTracer"
+        ]
+      },
+      {
+        "path": "realtime_agent/__init__.py",
+        "loc": 1,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "realtime_agent/audio.py",
+        "loc": 124,
+        "kind": "python",
+        "exports": [
+          "EndpointConfig",
+          "EnergyEndpointDetector",
+          "wav_to_pcm16_mono",
+          "pcm_frames"
+        ]
+      },
+      {
+        "path": "realtime_agent/client.py",
+        "loc": 136,
+        "kind": "python",
+        "exports": [
+          "PipelineServiceError",
+          "PipelineClient"
+        ]
+      },
+      {
+        "path": "realtime_agent/worker.py",
+        "loc": 499,
+        "kind": "python",
+        "exports": [
+          "SentenceBuffer",
+          "accept_request",
+          "send_event",
+          "play_wav",
+          "handle_turn",
+          "realtime_session"
+        ]
+      },
+      {
+        "path": "scripts/healthcheck.py",
+        "loc": 46,
+        "kind": "python",
+        "exports": [
+          "http_check",
+          "tcp_check",
+          "main"
+        ]
+      },
+      {
+        "path": "scripts/livekit_smoke.py",
+        "loc": 177,
+        "kind": "python",
+        "exports": [
+          "run",
+          "main"
+        ]
+      },
+      {
+        "path": "services/__init__.py",
+        "loc": 1,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "services/llm_server.py",
+        "loc": 227,
+        "kind": "python",
+        "exports": [
+          "ChatRequest",
+          "Runtime",
+          "lifespan",
+          "live",
+          "ready",
+          "metrics",
+          "_resolve_store",
+          "_user_memory_path",
+          "chat_stream"
+        ]
+      },
+      {
+        "path": "services/stt_server.py",
+        "loc": 190,
+        "kind": "python",
+        "exports": [
+          "TranscriptionJob",
+          "WhisperRuntime",
+          "lifespan",
+          "live",
+          "ready",
+          "metrics",
+          "transcribe"
+        ]
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "livekit_event_topic": "metarang.events.v1 (EVENT_VERSION=1: TranscriptionEvent, PipelineStateEvent, PipelineErrorEvent)",
+    "session_api_endpoints": [
+      "POST /api/v1/agent/sessions/",
+      "DELETE /api/v1/agent/sessions/<uuid>/",
+      "GET /api/v1/health/live/",
+      "GET /api/v1/health/ready/",
+      "GET /api/v1/metrics/",
+      "GET /api/schema/",
+      "GET /api/docs/"
+    ],
+    "internal_service_endpoints": [
+      "POST stt:5001/v1/transcriptions",
+      "POST llm:5004/v1/chat/stream",
+      "POST tts:5002/synthesize",
+      "POST vc:5003/convert"
+    ],
+    "legacy_endpoints_surface": "10 @csrf_exempt endpoints in LLM/views.py, 6 views in STT/views.py, 2 unauthenticated WebSockets (ws/audio-transcription/, ws/rag-chat/)",
+    "shared_contracts_drift": "Zero OpenAPI/AsyncAPI/Protobuf specs registered in WORLD-OF-METARANG/shared-contracts; UnityWebSocketClient.cs implements deprecated raw-PCM WS instead of LiveKit WebRTC",
+    "governance_files_missing": [
+      "metarang.dna.json",
+      "AGENTS.md",
+      "GEMINI.md"
+    ],
+    "committed_artifacts_drift": "16 .pyc files, celerybeat-schedule (16KB), TTS/tts_serverlog (host path leak), 127 staticfiles/ files, concrete LIVEKIT_API_SECRET in .env.example:5"
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-NPC-01",
+      "severity": "critical",
+      "location": "LLM/views.py:134-168, LLM/rag_system.py:77, STT/views.py:105-119, VC/utils.py:23,57, VC/wavlm/WavLM.py:229",
+      "summary": "Unauthenticated Remote Code Execution (RCE) via unsafe deserialization: `@csrf_exempt` `rag_chat_api` passes caller-controlled `vector_store_path` (no root containment) to `FAISS.load_local(..., allow_dangerous_deserialization=True)` (chainable with unauthenticated file uploads); `STT/views.py:105-119` passes arbitrary `model` paths to `whisper.load_model()`; `VC/` calls `torch.load` without `weights_only=True` and `eval(cfg.conv_feature_layers)` on EOL `pytorch:1.13.1`, while `requirements.txt:172` pins `torch==2.4.0` (CVE-2025-32434)."
+    },
+    {
+      "id": "SEC-NPC-02",
+      "severity": "critical",
+      "location": "LLM/views.py:56,62,488-538, LLM/rag_system.py:53-54, STT/views.py:356-393",
+      "summary": "Unauthenticated arbitrary directory deletion (`shutil.rmtree(vs_path)`) via `POST /api/vector-store/rebuild/` with untrusted `vector_store_path`/`dataset_path`, plus `user_id` path traversal across legacy `LLM/views.py` and `LLM/rss_ingestor.py:65` and `WhisperTrainingView` (`STT/views.py:356-393`)."
+    },
+    {
+      "id": "SEC-NPC-03",
+      "severity": "critical",
+      "location": "MetaRangNPC/settings.py:23-26,64,152-155, AgentAPI/views.py:42-43,150-151, MetaRangNPC/asgi.py:21",
+      "summary": "Zero authentication, authorization, CSRF, or rate limiting: `AgentSessionCreateView`/`DeleteView` hardcode `AllowAny` (unbounded LiveKit room/GPU minting + IDOR delete), 10 `LLM/views.py` APIs are `@csrf_exempt`, `DEBUG=True` and `CORS_ALLOW_ALL_ORIGINS=True` by default, bare WebSocket `URLRouter` lacks `AllowedHostsOriginValidator` (CSWSH), internal services & Redis lack auth/mTLS, and `.env.example:5` ships a concrete 64-hex `LIVEKIT_API_SECRET`."
+    },
+    {
+      "id": "SEC-NPC-04",
+      "severity": "high",
+      "location": "LLM/views.py:295-408, LLM/rag_system.py:210,234,314-412, LLM/templates/rag_chat.html:959",
+      "summary": "Unrestricted SSRF via `feedparser`/`trafilatura` (no private-IP/metadata/internal-Docker block), indirect prompt injection & persistent multi-turn memory poisoning via raw RSS chunks interpolated into `PromptTemplate`, and OWASP LLM05 Stored/DOM XSS via unsanitized `marked.parse()` assigned to `.innerHTML` (`rag_chat.html:959`, `voice_samples.html:366,412`)."
+    },
+    {
+      "id": "SEC-NPC-05",
+      "severity": "high",
+      "location": "LLM/models.py:13, STT/views.py:168-178,427-530, VC/utils.py:241",
+      "summary": "Unrestricted upload extensions served under `/media/`, fixed `temp_optimized.wav` concurrent race condition, `Content-Disposition` header injection & ZIP path traversal + unbounded `num_samples` memory DoS in `create_sample_dataset`, `subprocess.getoutput` in `VC/utils.py:241`, and broken `process_uploaded_files` / unimported `traceback` (`LLM/views.py:454,480`)."
+    },
+    {
+      "id": "SEC-NPC-06",
+      "severity": "high",
+      "location": ".github/workflows/metarang-core.yml:16-20,37, .github/add-to-project.yml:15-17, git tree",
+      "summary": "`ai-spec-gate` omits `security-gate` from `needs: [governance]`; orphaned `.github/add-to-project.yml` uses unpinned `actions/add-to-project@v1.0.2` targeting legacy `iranpsc`; 16 `.pyc` binaries, `celerybeat-schedule`, `TTS/tts_serverlog` (leaking host paths), and 127 `staticfiles/` files are committed to git; `metarang.dna.json`, `AGENTS.md`, and `GEMINI.md` are missing."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "PERF-NPC-01",
+      "severity": "high",
+      "location": "TTS/tts_server.py:63,170, VC/vc_server.py:103,267, STT/consumers.py:32,53-77",
+      "summary": "Unbounded stdlib `ThreadingHTTPServer` threads serialized behind global `SYNTH_LOCK`/`INFER_LOCK` (no bounded queue or `429` shedding), plus legacy `AudioTranscriptionConsumer` loads a full Whisper model into VRAM per WebSocket connection (GPU OOM at ~5-10 clients)."
+    },
+    {
+      "id": "PERF-NPC-02",
+      "severity": "high",
+      "location": "MetaRangNPC/settings.py:88, LLM/rag_system.py:82-103,353, services/llm_server.py:106",
+      "summary": "Single-host SQLite & local-disk FAISS/memories/media preclude horizontal scaling; `RAGSession` reloads and unpickles FAISS from disk on every turn; `services/llm_server.py:106` runs `rglob('index.faiss')` per request; `append_documents` lacks `FileLock`."
+    },
+    {
+      "id": "DEBT-NPC-01",
+      "severity": "medium",
+      "location": "realtime_agent/audio.py:26-113, worker.py:423-425, UnityWebSocketClient.cs, tests/",
+      "summary": "Energy-only VAD drops barge-in audio and uses un-filtered `np.interp` resampling; `UnityWebSocketClient.cs` calls Unity APIs off main thread and uses removed `WWW`; 202-package bloated `requirements.txt` + 3-way OTel drift; `LLM/tests.py` and `STT/tests.py` are empty stubs."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-NPC-01",
+    "MR-NPC-02",
+    "MR-NPC-03",
+    "MR-NPC-04",
+    "MR-NPC-05",
+    "MR-NPC-06"
+  ]
+}
