@@ -1,4 +1,4 @@
-# MR-README-00-INTEL-MESH — Staged Forensic Catalog Vault (`33/40` Repositories · Stages 0–6 + `MR-XP-BALE-NOTIFY-01`)
+# MR-README-00-INTEL-MESH — Staged Forensic Catalog Vault (`37/40` Repositories · Stages 0–6 + `MR-XP-BALE-NOTIFY-01`)
 
 ## English Architecture & Handoff Summary
 
@@ -7,7 +7,7 @@
 - **Linked Sub-Issue:** `WORLD-OF-METARANG/audit-engine#5`
 - **Audit Release:** `AUDIT-v2026.12.19-R3` · **Schema Version:** `2.3.0`
 
-### Incremental Staged Deliverables Archived in PR #10 (`33/40` Repositories)
+### Incremental Staged Deliverables Archived in PR #10 (`37/40` Repositories)
 1. **`stage0-pilot` (`frontend-engineering`, 1 repo):** `shared-sdk` (`REPO-007`).
 2. **`stage1-devops` (`devops-cybersecurity`, 5 repos):** `audit-engine`, `ci-actions`, `github-bale-router`, `security-http3-api`, `.github`.
 3. **`stage2-arch` (`architecture-topology`, 5 repos):** `task-hub`, `repo-topology`, `core-algorithms`, `shared-contracts`, `executive-specs`.
@@ -44,7 +44,7 @@ find catalog -name 'FORENSIC_DOSSIER.md' | wc -l
 - **ایشوی والد:** `WORLD-OF-METARANG/task-hub#100`
 - **زیر‌ایشوی مرتبط:** `WORLD-OF-METARANG/audit-engine#5`
 
-### اقلام تحویلی مرحله‌ای در PR #10 (`۳۳ از ۴۰` مخزن)
+### اقلام تحویلی مرحله‌ای در PR #10 (`۳۷ از ۴۰` مخزن)
 پرونده‌های کالبدشکافی دوزبانه (`FORENSIC_DOSSIER.md`) و تحلیل ماشین‌خوان نسخه `2.3.0` (`technical-analysis.json`) برای مراحل صفر تا ۶ (`stage6-backend`: مخازن `sso-core`، `core-microservices`، `shop-3d-api` و `faqhub-api` تحت موج ۳ `task-hub#106`) بایگانی و با تست‌های واحد تایید شدند.
 
 </div>
@@ -55,3 +55,7 @@ find catalog -name 'FORENSIC_DOSSIER.md' | wc -l
 ### Stage `stage7b-gis` Append (`33/40` — `map-web`, `map-api`, `geo-maps`)
 - Added `catalog/3d-spatial-unity/{map-web,map-api,geo-maps}/FORENSIC_DOSSIER.md` and `technical-analysis.json` (`schema_version: "2.3.0"`, `AUDIT-v2026.12.19-R3`).
 - Recorded offline-sovereignty GIS readiness and `git log` commit attributions for all `CRITICAL`/`HIGH`/`MEDIUM` findings.
+
+### Stage `stage8a-web3` Append (`37/40` — `token-psc`, `token-psd`, `defi-uniswap-liquidity`, `blockchain-abi`)
+- Added `catalog/blockchain-cryptography/{token-psc,token-psd,defi-uniswap-liquidity,blockchain-abi}/FORENSIC_DOSSIER.md` and `technical-analysis.json` (`schema_version: "2.3.0"`, `AUDIT-v2026.12.19-R3`).
+- Applied Trail of Bits `sharp-edges` + `insecure-defaults`, Arbitrum One (`42161`) smart-contract forensics, 3-way ABI parity reconciliation (`19082e23...` vs `cf221a91...`, `PSCToken` = `StepVestingWallet`, `UniswapV3Liquidity` = `UniswapV2Factory`), and `git log` commit attributions.
