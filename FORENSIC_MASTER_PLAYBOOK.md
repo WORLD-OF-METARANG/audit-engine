@@ -3,7 +3,7 @@
 > **Governance Authority:** `WORLD-OF-METARANG/audit-engine` (`REPO-040`)  
 > **Audit Baseline:** `AUDIT-v2026.12.19-R3` · **Schema Version:** `2.3.0`  
 > **Maintainer:** Principal Enterprise Architect & Chief Systems Auditor (`hosseinqadiri`, Citizen-ID `HM-2000001`)  
-> **Parent Hub Program:** `MR-README-00-INTEL-MESH` (`task-hub#100`) · `MR-README-01-WAVE1` (`task-hub#98`) · `MR-README-02-WAVE2` (`task-hub#101`) · Epic `EP-README-SYNC-00` (`task-hub#97`)
+> **Parent Hub Program:** `MR-README-00-INTEL-MESH` (`task-hub#100`) · `MR-README-01-WAVE1` (`task-hub#98`) · `MR-README-02-WAVE2` (`task-hub#101`) · `MR-README-03-WAVE3` (`task-hub#106`) · Epic `EP-README-SYNC-00` (`task-hub#97`)
 
 This playbook codifies the permanent, repeatable operating procedure for deep AST-grounded forensic auditing, 5-Vault governance archiving, full-depth 7-language `README.md` authoring, 12-stage rollout execution (`stage0-pilot` through `stage8b-web3`), incremental `pr-delta` maintenance, and zero-failure `ci-actions@v2` ordering across all 40 `WORLD-OF-METARANG` repositories.
 
@@ -139,7 +139,7 @@ Strict workspace scope fence: each stage operates **ONLY** on its target reposit
 | **5** | `stage4-ui-i18n` | `ui-ux-design-systems` | 2 | `REPO-024:i18n-engine`, `REPO-018:ui-ux` | **Complete (7 PRs OPEN)** |
 | **6** | `stage5a-frontend-core` | `frontend-engineering` (Part A) | 3 | `REPO-012:web-nextjs`, `REPO-013:app-reactjs`, `REPO-014:sso-web` | **Complete (8 PRs OPEN)** |
 | **7** | `stage5b-portals` (`stage5b-frontend-domain`) | `frontend-engineering` (Part B) | 3 | `REPO-015:shop-3d-web`, `REPO-016:faqhub-web`, `REPO-021:admin-panel` | **Complete (8 PRs OPEN — Hold pending MR-XP-BALE-NOTIFY-01)** |
-| **8** | `stage6-backend` | `backend-distributed` | 4 | `REPO-019:core-microservices`, `REPO-020:sso-core`, `REPO-022:shop-3d-api`, `REPO-023:faqhub-api` | Queued |
+| **8** | `stage6-backend` | `backend-distributed` | 4 | `REPO-019:core-microservices`, `REPO-020:sso-core`, `REPO-022:shop-3d-api`, `REPO-023:faqhub-api` | **Complete (Wave 3 `task-hub#106`, 27/40)** |
 | **9** | `stage7a-spatial-gis` | `3d-spatial-unity` (Part A) | 3 | `REPO-017:map-web`, `REPO-026:map-api`, `REPO-027:geo-maps` | Queued |
 | **10** | `stage7b-spatial-3d` | `3d-spatial-unity` (Part B) | 3 | `REPO-028:world-3d-client`, `REPO-029:world-3d-server`, `REPO-030:assets-3d-models` | Queued |
 | **11** | `stage8a-web3` | `blockchain-cryptography` (Part A) | 4 | `REPO-031:token-psc`, `REPO-032:token-psd`, `REPO-035:defi-uniswap-liquidity`, `REPO-036:blockchain-abi` | Queued |
