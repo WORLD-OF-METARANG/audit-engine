@@ -48,8 +48,14 @@ def _http_json(url: str, method: str = "GET", payload: dict | None = None) -> tu
         return 0, {"network_error": str(ex)}
 
 
-def run_eight_operational_flow_probes(org_base: Path, total_repos_expected: int = 40) -> dict:
+def run_eight_operational_flow_probes(org_base: Path, total_repos_expected: int | None = None) -> dict:
     hub_dir = org_base / "task-hub"
+    if total_repos_expected is None:
+        reg_fp = hub_dir / "schema/repo-registry.json"
+        if reg_fp.is_file():
+            total_repos_expected = len(json.loads(reg_fp.read_text(encoding="utf-8")).get("repositories", []))
+        else:
+            total_repos_expected = 0
     probes = []
 
     f01_score, f01_gaps = 18, []

@@ -21,9 +21,10 @@ def generate_all_badges(report: dict, badges_dir: Path, include_per_repo: bool =
     badges_dir.mkdir(parents=True, exist_ok=True)
     avg = report["organization_avg_stability_pct"]
     op_pct = report.get("operational_flows", {}).get("operational_health_pct", 100)
+    total_repos = int(report.get("total_repositories") or len(report.get("repositories", [])) or 0)
     core = [
         ("org-audit-version.svg", "Audit Version", report["audit_version"], "#0969da"),
-        ("org-stability.svg", "40-Repo Readiness", f"{avg}%", "#2ea44f" if avg >= 85 else "#d29922"),
+        ("org-stability.svg", f"{total_repos}-Repo Readiness", f"{avg}%", "#2ea44f" if avg >= 85 else "#d29922"),
         ("org-operational-flows.svg", "8 Operational Flows", f"{op_pct}%", "#2ea44f" if op_pct >= 90 else "#d29922"),
         ("org-defects.svg", "Active Defects", str(report["total_defects_detected"]), "#2ea44f" if report["total_defects_detected"] == 0 else "#cf222e"),
         ("audit-engine.svg", "audit-engine", f"95% | {report['audit_version']}", "#2ea44f"),

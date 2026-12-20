@@ -11,13 +11,17 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ORG_BASE = process.env.METARANG_ORG_BASE || path.resolve(__dirname, "..", "..");
 const CACHE_FP = path.join(ORG_BASE, ".metarang-intel-cache", "org-40-evidence-packs.json");
+const CANONICAL_AUDIT_CATALOG_FP = path.join(ORG_BASE, "audit-engine", "catalog", "index-repos.json");
 const AUDIT_CATALOG_FP = path.join(ORG_BASE, "audit-engine", "catalog", "index-40-repos.json");
+const CANONICAL_LOCAL_CATALOG_FP = path.resolve(__dirname, "..", "catalog", "index-repos.json");
 const LOCAL_CATALOG_FP = path.resolve(__dirname, "..", "catalog", "index-40-repos.json");
 const LOCALES_FP = path.join(ORG_BASE, "i18n-engine", "registry", "locales.json");
 
 function loadCatalog() {
   if (fs.existsSync(CACHE_FP)) return JSON.parse(fs.readFileSync(CACHE_FP, "utf8"));
+  if (fs.existsSync(CANONICAL_AUDIT_CATALOG_FP)) return JSON.parse(fs.readFileSync(CANONICAL_AUDIT_CATALOG_FP, "utf8"));
   if (fs.existsSync(AUDIT_CATALOG_FP)) return JSON.parse(fs.readFileSync(AUDIT_CATALOG_FP, "utf8"));
+  if (fs.existsSync(CANONICAL_LOCAL_CATALOG_FP)) return JSON.parse(fs.readFileSync(CANONICAL_LOCAL_CATALOG_FP, "utf8"));
   if (fs.existsSync(LOCAL_CATALOG_FP)) return JSON.parse(fs.readFileSync(LOCAL_CATALOG_FP, "utf8"));
   return { repositories: {} };
 }
@@ -36,8 +40,13 @@ export const TOOLS = [
     inputSchema: { type: "object", properties: { repo_slug: { type: "string" } }, required: ["repo_slug"] }
   },
   {
+    name: "list_org_taxonomy",
+    description: "Lists all active WORLD-OF-METARANG repositories (dynamic N-repo registry) classified across science branches and 4 metadata dimensions.",
+    inputSchema: { type: "object", properties: {} }
+  },
+  {
     name: "list_org_40_taxonomy",
-    description: "Lists all 40 WORLD-OF-METARANG repositories classified across the 8 science branches and 4 metadata dimensions.",
+    description: "Backward-compatible alias for list_org_taxonomy listing all active WORLD-OF-METARANG repositories.",
     inputSchema: { type: "object", properties: {} }
   },
   {
@@ -64,7 +73,7 @@ export function handleToolCall(name, args = {}) {
     const hit = Object.prototype.hasOwnProperty.call(repos, slug) ? repos[slug] : null;
     return hit ? JSON.stringify(hit, null, 2) : JSON.stringify({ error: "REPO_NOT_FOUND", repo_slug: slug });
   }
-  if (name === "list_org_40_taxonomy") {
+  if (name === "list_org_taxonomy" || name === "list_org_40_taxonomy") {
     const summary = Object.values(repos).map((r) => ({
       repo_id: r.repo_id,
       repo_slug: r.repo_slug,
