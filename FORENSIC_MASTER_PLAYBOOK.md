@@ -143,7 +143,7 @@ Strict workspace scope fence: each stage operates **ONLY** on its target reposit
 | **9** | `stage7a-spatial` | `3d-spatial-unity` (Unity 3D & Assets) | 3 | `REPO-028:world-3d-client`, `REPO-029:world-3d-server`, `REPO-030:assets-3d-models` | **Complete (Wave 3 `task-hub#106`, 30/40)** |
 | **10** | `stage7b-gis` | `3d-spatial-unity` (Spatial/GIS) | 3 | `REPO-017:map-web`, `REPO-026:map-api`, `REPO-027:geo-maps` | **Complete (Wave 3 `task-hub#106`, 33/40)** |
 | **11** | `stage8a-web3` | `blockchain-cryptography` (Part A) | 4 | `REPO-031:token-psc`, `REPO-032:token-psd`, `REPO-035:defi-uniswap-liquidity`, `REPO-036:blockchain-abi` | **Complete (Wave 3 `task-hub#106` & Wave 1 `blockchain-abi#15`, 37/40)** |
-| **12** | `stage8b-web3` | `blockchain-cryptography` (Part B) | 3 | `REPO-033:contracts-citizen-levels`, `REPO-034:contracts-sovereign-assets`, `REPO-037:dao-governance` | Queued |
+| **12** | `stage8b-web3` | `blockchain-cryptography` (Part B) | 3 | `REPO-033:contracts-citizen-levels`, `REPO-034:contracts-sovereign-assets`, `REPO-037:dao-governance` | **Complete (Wave 3 `task-hub#106`, 40/40 COMPLETE)** |
 
 **Total Coverage:** `1 + 5 + 5 + 4 + 2 + 3 + 3 + 4 + 3 + 3 + 4 + 3 = 40` audited repositories (`100%` of `WORLD-OF-METARANG`).
 

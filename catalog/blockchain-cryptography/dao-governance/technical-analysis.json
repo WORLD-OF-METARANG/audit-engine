@@ -1,0 +1,123 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage8b-web3",
+  "generated_at": "2026-12-20T13:20:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect, Lead Web3/Smart-Contract Auditor & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "6030b4f82649c7750b546b26472b195223c7fbce",
+  "metadata": {
+    "repo_id": "REPO-037",
+    "operational_alias_id": "REPO-037",
+    "repo_slug": "dao-governance",
+    "full_name": "WORLD-OF-METARANG/dao-governance",
+    "package_name": "metaverse-rang-public-decision-dao",
+    "package_version": "2.0.0 (Cloudflare Workers + Durable Objects SQLite + Workers AI · Off-Chain Had-e-Tasar Engine)",
+    "license": "AGPL-3.0-only (root LICENSE)",
+    "science_branch": "blockchain-cryptography",
+    "execution_plane": "OnChain-Web3-Arbitrum",
+    "dna_deployment_plane": "cloudflare-edge-worker",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "audit_readiness_pct": 76,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "wave_task_uid": "MR-README-03-WAVE3",
+    "bale_working_group_chat_id": "kv-seed:repo:dao-governance (team_chat_id:4861315173)",
+    "atomic_lock_peers": [
+      "contracts-citizen-levels",
+      "token-psc",
+      "token-psd",
+      "sso-core",
+      "github-bale-router",
+      "ci-actions"
+    ],
+    "primary_domains": [
+      "metarang.com",
+      "workers.cloudflare.com"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 9,
+    "committed_pyc_binaries": 0,
+    "non_test_module_count": 4,
+    "source_and_workflow_loc": 902,
+    "test_file_count": 0,
+    "test_case_count": 0,
+    "test_loc": 0,
+    "total_code_loc": 902,
+    "test_verification_summary": "0 automated unit/integration test files (`0` test cases; `package.json` defines only `dev`, `deploy`, `tail` with no `test`/`lint`/`typecheck` scripts, no `tsconfig.json`, and no `package-lock.json`). Verified `package.json` JSON validity, `0` CRLF endings across all 9 tracked files, and executed 4-layer static security, Trail of Bits `sharp-edges`/`insecure-defaults`, and cross-repo governance math reconciliation across `workers/index.ts` (`704` LOC), `wrangler.toml` (`25` LOC), `docs/DELEGATION_CHARTER.md`, and `.github/DISCUSSION_TEMPLATE/public-decisions.yml`.",
+    "exported_symbol_count": 14
+  },
+  "web3_security_and_abi_assessment": {
+    "status": "CRITICAL_AUTH_BYPASS_OFFCHAIN_ONLY_NO_ONCHAIN_GOVERNOR",
+    "target_network": "Arbitrum One (chainId: 42161)",
+    "solidity_pragma": "N/A (0 Solidity contracts on disk — Off-Chain Cloudflare Durable Object TypeScript Engine)",
+    "scope_or_supply": "13-Tier Off-Chain Had-e-Tasar Edge Consensus Engine (`ImpactEngineDO`, Tiers 1..13 `1..16,369` units, 24h..336h windows, 3-Layer Anti-Collusion) + GitHub Dispatch Bridge",
+    "abi_parity_pct": 0,
+    "summary": "CRITICAL complete authentication bypass (`Env.METARANG_SSO_SECRET` is declared and never verified; self-asserted `ssoConnected`, `citizenId`, `voterLevel: 13` allows anonymous unlimited Tier-13 vote forging), HIGH unauthenticated decision overwrite + `ipHash` spoofing + permanent creator deadlock on `FLAGGED_COLLUSION`, HIGH prompt-injectable fail-open AI guardrail, zero on-chain Governor/Timelock/ERC20Votes snapshot integration, and Tier-13 math divergence (`16,369` vs `16,896` in `HadETasarEngine.sol`)."
+  },
+  "cross_repo_contract_verification": {
+    "had_e_tasar_vs_contracts_citizen_levels": "DIVERGENT: `dao-governance/workers/index.ts` implements an off-chain JS floating-point Had-e-Tasar v2.0 engine (`GOVERNANCE_TIERS[13].intrinsicCapacity = 16369`, `burnRatio = 1 - 0.85^deltaL`, `decayDivisor = 2^floor(deltaL/2)`, 24h..336h windows, 100% creator stake), whereas `contracts-citizen-levels/HadETasarEngine.sol` implements an on-chain Solidity v2.4 kernel (`_tierMaxCapacity[13] = 16_896 * 1e6`, linear `Math.mulDiv`, no burn/decay, `MIN_TIMELOCK_DELAY = 1h`, zero creator stake).",
+    "governance_vs_token_psd_simple_dao_and_token_psc": "FRAGMENTED / NO ON-CHAIN EXECUTION: `dao-governance` contains 0 Solidity contracts, 0 OpenZeppelin `Governor`/`TimelockController`, and 0 `ERC20Votes`/block-snapshot protections; it relies on `repository_dispatch` (which has no active workflow listener after `b0c713c`). Meanwhile, `token-psd/PSD.sol:145-216` ships an independent `SimpleDAO` (centralized `onlyOwner` 1-address-1-vote with `token.balanceOf(msg.sender) > 0` — vulnerable to flash-transfer Sybil splitting), and `token-psc` references an external `TimelockController` that does not exist in `dao-governance`.",
+    "sso_core_and_bale_router_integration": "UNWIRED: `Env.METARANG_SSO_SECRET` is never verified against `sso-core` RS256 JWTs (`/.well-known/jwks.json` pending `MR-SSO-04`), `TELEGRAM_BOT_TOKEN`/`BALE_BOT_TOKEN` are declared unused, and `wrangler.toml:21-22` still targets legacy `iranpsc/Metaverse-Rang-Public-Decision-DAO` instead of `WORLD-OF-METARANG/dao-governance`."
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-DAO-01",
+      "severity": "CRITICAL",
+      "location": "workers/index.ts:15,243-292,362-418,632-703",
+      "commit_attribution": "4ccf2fb | 2026-10-18 | Hossein Ghadiri | Add core functionality for MetaRang DAO",
+      "title": "Complete authentication & tier bypass (`METARANG_SSO_SECRET` unused; self-asserted caller identity & Tier-13 forging)",
+      "detail": "`Env.METARANG_SSO_SECRET` (line 15) is never referenced anywhere in `workers/index.ts`. Both `POST /public-decision/register` (lines 243-260) and `POST /public-decision/vote` (lines 362-383) accept `ssoConnected`, `citizenId`, `walletAddress`, `creatorLevel`, and `voterLevel` directly from unauthenticated JSON request bodies without verifying an SSO JWT, HMAC signature, EIP-712 wallet signature, or on-chain citizen level. Any anonymous caller can mint unlimited Tier-13 Legislator (`16,369`-unit) votes on first request or crash the Durable Object (`500`) by passing out-of-range levels (`GOVERNANCE_TIERS[level]` unvalidated)."
+    },
+    {
+      "id": "SEC-DAO-02",
+      "severity": "HIGH",
+      "location": "workers/index.ts:211-214,311,342,373,479,549-614; wrangler.toml:21-22",
+      "commit_attribution": "4ccf2fb | 2026-10-18 | Hossein Ghadiri; 0e72210 | 2026-10-18 | Hossein Ghadiri; b0c713c | 2026-12-08 | Hossein Ghadiri",
+      "title": "Unauthenticated decision overwrite, untrusted `ipHash` anti-collusion bypass, `FLAGGED_COLLUSION` deadlock & dead dispatch target",
+      "detail": "`/public-decision/register` overwrites `decision:${decisionId}` unconditionally without checking whether the decision already exists; `/public-decision/vote` trusts client-supplied `ipHash` instead of hashing `CF-Connecting-IP` (bypassing `maxSameIp >= 5` Sybil detection) and maps any non-`POSITIVE` direction to `NEGATIVE`; `alarm()` leaves `creator.activeCreatedDecisionId` locked forever when `collusionRiskScore >= 0.75` (`FLAGGED_COLLUSION`) with no arbitration unlock endpoint; margin checks `>` (`0.0001`) instead of charter `>= 1` unit; and `repository_dispatch` ignores HTTP errors while posting to legacy `iranpsc/Metaverse-Rang-Public-Decision-DAO` whose listener workflow was deleted in `b0c713c`."
+    },
+    {
+      "id": "SEC-DAO-03",
+      "severity": "HIGH",
+      "location": "workers/index.ts:33-47,162-181,660-696 vs contracts-citizen-levels/HadETasarEngine.sol:302-317 & token-psd/PSD.sol:145-216",
+      "commit_attribution": "4ccf2fb | 2026-10-18 | Hossein Ghadiri | Add core functionality for MetaRang DAO",
+      "title": "Prompt-injectable fail-open AI guardrail & three-way governance split (zero on-chain Governor/Timelock/Snapshot)",
+      "detail": "Lines 667-695 interpolate raw user `title` and `specification` into `@cf/meta/llama-3.1-8b-instruct` (prompt-injection surface) and fail open on any exception or malformed JSON (`catch (aiErr) {}`). On-chain governance is fragmented with zero `TimelockController`, zero `ERC20Votes` snapshot protection, a global singleton DO bottleneck (`GLOBAL_METARANG_DAO_V2`), Tier-13 capacity drift (`16,369` vs `16,896` in `HadETasarEngine.sol`), and an incompatible `SimpleDAO` inside `token-psd/PSD.sol`."
+    },
+    {
+      "id": "SEC-DAO-04",
+      "severity": "MEDIUM",
+      "location": "package.json; wrangler.toml:4,21-22; docs/DELEGATION_CHARTER.md:51-86; .github/workflows/metarang-core.yml:34",
+      "commit_attribution": "e5cd8d2 | 2026-10-18 | Hossein Ghadiri; 4c52403 | 2026-10-18 | Hossein Ghadiri; 6030b4f | 2026-12-17 | hosseinqadiri",
+      "title": "Zero automated tests, missing `tsconfig.json`/`package-lock.json`, public `workers_dev = true`, broken charter links & CI queue drift",
+      "detail": "Zero unit/integration tests and no `lint`/`typecheck`/`test` scripts exist in `package.json` (no `tsconfig.json` or `package-lock.json`); `wrangler.toml:4` leaves `workers_dev = true` exposing the unauthenticated endpoint publicly; `docs/DELEGATION_CHARTER.md` contains raw citation markers and malformed markdown links inside JSON; and `.github/workflows/metarang-core.yml:34` sets `ai-spec-gate.needs: [governance]` instead of `[governance, security-gate]`."
+    }
+  ],
+  "engineering_roadmap": [
+    {
+      "task_uid": "MR-DAO-01-AUTH-DO-HARDEN",
+      "priority": "P0",
+      "target": "WORLD-OF-METARANG/dao-governance (atomic peers: sso-core, contracts-citizen-levels)",
+      "criteria": "Enforce RS256 SSO JWT verification (`sso-core` JWKS / `METARANG_SSO_SECRET`) + EIP-712 wallet signature & on-chain `ICitizenshipLevelProvider` role lookup on all state-mutating routes; validate `level in [1..13]` and `direction in {POSITIVE, NEGATIVE}`; forbid overwriting existing `decisionId`; derive `ipHash` server-side from `CF-Connecting-IP` with HMAC salt; add `FLAGGED_COLLUSION` Arbitrator resolution/unlock path; enforce `>= 1` unit margin; and disable `workers_dev` in production.",
+      "verification": "npm run typecheck && npm test"
+    },
+    {
+      "task_uid": "MR-DAO-02-TIMELOCK-SYNC-CI",
+      "priority": "P1",
+      "target": "WORLD-OF-METARANG/dao-governance (atomic peers: contracts-citizen-levels, token-psc, token-psd, ci-actions)",
+      "criteria": "Deploy or bind canonical Arbitrum One (`42161`) `TimelockController` + `HadETasarEngine` snapshot bridge (reconciling Tier-13 `16,896` vs `16,369` and progressive burn math), update `wrangler.toml` to `WORLD-OF-METARANG/dao-governance`, add `tsconfig.json` + `package-lock.json` + Vitest/Miniflare test suite covering recharge/burn/collusion/alarm, clean `docs/DELEGATION_CHARTER.md`, and update `metarang-core.yml` (`ai-spec-gate.needs: [governance, security-gate]`).",
+      "verification": "npm ci && npm run typecheck && npm test && ! grep -rn 'iranpsc' wrangler.toml"
+    }
+  ],
+  "applied_audit_skills": [
+    "trailofbits/sharp-edges",
+    "trailofbits/insecure-defaults",
+    "trailofbits/differential-review",
+    "4-layer-web3-forensics"
+  ]
+}
