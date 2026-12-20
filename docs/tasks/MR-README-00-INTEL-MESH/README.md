@@ -1,4 +1,4 @@
-# MR-README-00-INTEL-MESH — Staged Forensic Catalog Vault (`20/40` Repositories · Stages 0–5a + `MR-XP-BALE-NOTIFY-01`)
+# MR-README-00-INTEL-MESH — Staged Forensic Catalog Vault (`23/40` Repositories · Stages 0–5b + `MR-XP-BALE-NOTIFY-01`)
 
 ## English Architecture & Handoff Summary
 
@@ -7,7 +7,7 @@
 - **Linked Sub-Issue:** `WORLD-OF-METARANG/audit-engine#5`
 - **Audit Release:** `AUDIT-v2026.12.19-R3` · **Schema Version:** `2.3.0`
 
-### Incremental Staged Deliverables Archived in PR #10 (`20/40` Repositories)
+### Incremental Staged Deliverables Archived in PR #10 (`23/40` Repositories)
 1. **`stage0-pilot` (`frontend-engineering`, 1 repo):** `shared-sdk` (`REPO-007`).
 2. **`stage1-devops` (`devops-cybersecurity`, 5 repos):** `audit-engine`, `ci-actions`, `github-bale-router`, `security-http3-api`, `.github`.
 3. **`stage2-arch` (`architecture-topology`, 5 repos):** `task-hub`, `repo-topology`, `core-algorithms`, `shared-contracts`, `executive-specs`.
@@ -17,7 +17,11 @@
    - `web-nextjs` (`REPO-012`, baseline `2131b66eb100...`)
    - `app-reactjs` (`REPO-013`, baseline `87e3b0572173...`)
    - `sso-web` (`REPO-014`, baseline `24f44ac2864a...`)
-7. **Forensic Addendum (`MR-XP-BALE-NOTIFY-01`):** Line-level root-cause trace and signed HMAC-SHA256 `POST /api/xp-award` 6-field notification specification appended to both `catalog/architecture-topology/task-hub/{FORENSIC_DOSSIER.md,technical-analysis.json}` and `catalog/devops-cybersecurity/github-bale-router/{FORENSIC_DOSSIER.md,technical-analysis.json}`.
+7. **`stage5b-portals` (`frontend-engineering`, 3 repos):**
+   - `admin-panel` (`REPO-021`, baseline `3392406d7161...`)
+   - `shop-3d-web` (`REPO-015`, baseline `f30023c647be...`)
+   - `faqhub-web` (`REPO-016`, baseline `1f6465a87019...`)
+8. **Forensic Addendum (`MR-XP-BALE-NOTIFY-01`) & Tiered Auto-Merge Policy:** Recorded Section 6 (`Tiered Auto-Merge Policy & Operational Hold Rules`) in `FORENSIC_MASTER_PLAYBOOK.md` and preserved the `POST /api/xp-award` forensic addendum in `task-hub` and `github-bale-router`.
 
 ### Local Verification Commands
 ```bash
@@ -35,7 +39,7 @@ find catalog -name 'FORENSIC_DOSSIER.md' | wc -l
 - **ایشوی والد:** `WORLD-OF-METARANG/task-hub#100`
 - **زیر‌ایشوی مرتبط:** `WORLD-OF-METARANG/audit-engine#5`
 
-### اقلام تحویلی مرحله‌ای در PR #10 (`۲۰ از ۴۰` مخزن)
-پرونده‌های کالبدشکافی دوزبانه (`FORENSIC_DOSSIER.md`) و تحلیل ماشین‌خوان نسخه `2.3.0` (`technical-analysis.json`) برای مراحل صفر تا ۵الف (`stage5a-portals`: مخازن `web-nextjs`، `app-reactjs` و `sso-web`) به همراه ضمیمه کالبدشکافی و مشخصات فنی فراخوانی امضاشده HMAC در **`MR-XP-BALE-NOTIFY-01`** در پرونده‌های `task-hub` و `github-bale-router` بایگانی و با تست‌های واحد تایید شدند.
+### اقلام تحویلی مرحله‌ای در PR #10 (`۲۳ از ۴۰` مخزن)
+پرونده‌های کالبدشکافی دوزبانه (`FORENSIC_DOSSIER.md`) و تحلیل ماشین‌خوان نسخه `2.3.0` (`technical-analysis.json`) برای مراحل صفر تا ۵ب (`stage5b-portals`: مخازن `admin-panel`، `shop-3d-web` و `faqhub-web`) همراه با ثبت سیاست **ادغام خودکار لایه‌بندی‌شده (Tiered Auto-Merge Policy)** در `FORENSIC_MASTER_PLAYBOOK.md` بایگانی و با تست‌های واحد تایید شدند.
 
 </div>

@@ -73,7 +73,7 @@ git push -u origin "${BRANCH}"
 - Enforce **LF (`\n`) line endings** on every modified file (`! grep -q $'\r'`).
 - Never use `hashlib.sha1` or `hashlib.md5` in Python scripts — always use `hashlib.sha256` to pass Semgrep SAST (`python.lang.security.insecure-hash-algorithms`).
 - Never write inline SAST or secret-scanner suppression directive keywords anywhere in code or documentation diffs (Semgrep PR diff monitors trigger code-owner warnings on literal suppression strings).
-- Never merge PRs automatically during audit/documentation waves — keep all PRs **OPEN** for architect review.
+- Enforce the **Tiered Auto-Merge Policy** in Section 6 (keep Stage-5b and Vault PRs **OPEN** during this run pending `MR-XP-BALE-NOTIFY-01` Cloudflare deployment).
 
 ---
 
@@ -128,7 +128,7 @@ Strict workspace scope fence: each stage operates **ONLY** on its target reposit
 | **4** | `stage3-ai-mcp` | `ai-agents-mcp` (`ai-mcp-graph`) | 4 | `REPO-009:code-graph`, `REPO-011:metarang-media`, `REPO-038:ai-mcp-server`, `REPO-039:ai-npc-engine` | **Complete (9 PRs OPEN)** |
 | **5** | `stage4-ui-i18n` | `ui-ux-design-systems` | 2 | `REPO-024:i18n-engine`, `REPO-018:ui-ux` | **Complete (7 PRs OPEN)** |
 | **6** | `stage5a-frontend-core` | `frontend-engineering` (Part A) | 3 | `REPO-012:web-nextjs`, `REPO-013:app-reactjs`, `REPO-014:sso-web` | **Complete (8 PRs OPEN)** |
-| **7** | `stage5b-frontend-domain` | `frontend-engineering` (Part B) | 3 | `REPO-015:shop-3d-web`, `REPO-016:faqhub-web`, `REPO-021:admin-panel` | Queued |
+| **7** | `stage5b-portals` (`stage5b-frontend-domain`) | `frontend-engineering` (Part B) | 3 | `REPO-015:shop-3d-web`, `REPO-016:faqhub-web`, `REPO-021:admin-panel` | **Complete (8 PRs OPEN — Hold pending MR-XP-BALE-NOTIFY-01)** |
 | **8** | `stage6-backend` | `backend-distributed` | 4 | `REPO-019:core-microservices`, `REPO-020:sso-core`, `REPO-022:shop-3d-api`, `REPO-023:faqhub-api` | Queued |
 | **9** | `stage7a-spatial-gis` | `3d-spatial-unity` (Part A) | 3 | `REPO-017:map-web`, `REPO-026:map-api`, `REPO-027:geo-maps` | Queued |
 | **10** | `stage7b-spatial-3d` | `3d-spatial-unity` (Part B) | 3 | `REPO-028:world-3d-client`, `REPO-029:world-3d-server`, `REPO-030:assets-3d-models` | Queued |
@@ -151,4 +151,27 @@ Once a repository completes its baseline forensic stage, subsequent engineering 
    - Update `repo-topology/topology/agents-guides/<repo>.GEMINI.md` and target `<repo>/GEMINI.md` if guardrails, commands, or atomic-lock peers changed.
    - Update `executive-specs` charter scorecard and `metarang-media/geo-dossiers/<repo>.md` if public APIs or readiness scores changed.
    - Sync modified sections across root `README.md` and all 6 `docs/i18n/README.{fa,ar,ru,zh,tr,ja}.md` files so zero translation drift accumulates.
-4. **Verify & Keep Governance Green:** Follow Section 1 (Pre-Push CI Ordering Rule), run native unit tests + JSON/LF checks, verify `gh pr checks` passes 100%, and keep PRs open for architect sign-off.
+4. **Verify & Keep Governance Green:** Follow Section 1 (Pre-Push CI Ordering Rule), run native unit tests + JSON/LF checks, verify `gh pr checks` passes 100%, and apply the Tiered Auto-Merge Policy in Section 6.
+
+---
+
+## 6. Tiered Auto-Merge Policy & Operational Hold Rules
+
+To maximize velocity across 40 repositories while enforcing strict blast-radius safety on Tier-0/Tier-1 production runtimes, `WORLD-OF-METARANG` enforces a two-tier merge policy:
+
+### 6.1 Low-Sensitivity PRs (Eligible for Auto-Merge Post-Deployment)
+- **Scope:** Documentation-only PRs — specifically full-depth 7-language `README.md` bundles (`README.md` + `docs/i18n/README.{fa,ar,ru,zh,tr,ja}.md`), canonical `GEMINI.md` agent guides, `docs/tasks/<TASK-UID>/README.md` handoffs, and incremental Governance Vault catalog updates across `audit-engine`, `code-graph`, `repo-topology`, `executive-specs`, and `metarang-media`.
+- **Mandatory Preconditions:**
+  1. Authored by `hosseinqadiri` (Citizen-ID `HM-2000001`) with DCO sign-off (`git commit -s`).
+  2. Linked to an active, verified `WORLD-OF-METARANG/task-hub` sub-issue (`Closes WORLD-OF-METARANG/<repo>#<num>`).
+  3. All required `ci-actions@v2` checks passing (`0 fail`, `0 pending`).
+  4. Zero production runtime code, CI workflow, or schema mutations.
+- **Activation Gate:** Eligible for auto-merge **only after `MR-XP-BALE-NOTIFY-01` is deployed live on Cloudflare** so merged PRs emit the verified 11-field Bale XP notification cards.
+
+### 6.2 High-Sensitivity PRs (Explicit Architect Confirmation Required)
+- **Scope:** Production runtime code, Cloudflare Workers (`github-bale-router`, `task-hub`, `code-graph`, `ai-mcp-server`), backend microservices (`core-microservices`, `sso-core`, `shop-3d-api`, `faqhub-api`, `map-api`), smart contracts / DeFi / tokenomics, CI workflow gates (`ci-actions`, `.github/workflows/*`), database/contract schemas (`shared-contracts`, `blockchain-abi`), or any PR with failing baseline checks.
+- **Mandatory Gate:** Requires explicit Principal Enterprise Architect confirmation before both code mutation and PR merge. Open high-sensitivity PRs (such as `github-bale-router#16` and `task-hub#103`) remain untouched until explicit merge and Cloudflare deploy sign-off.
+
+### 6.3 Temporary Operational Hold (Stage `stage5b-portals`)
+- During Stage `stage5b-portals` (`admin-panel`, `shop-3d-web`, `faqhub-web`), **keep all 3 Stage-5b target PRs and all 5 Governance Vault PRs (`audit-engine#10`, `code-graph#8`, `repo-topology#7`, `executive-specs#4`, `metarang-media#109`) OPEN** solely so `MR-XP-BALE-NOTIFY-01` can be deployed to Cloudflare first and emit the new 11-field Bale XP cards when documentation PRs are merged.
+

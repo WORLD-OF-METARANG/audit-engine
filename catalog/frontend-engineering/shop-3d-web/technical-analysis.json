@@ -1,0 +1,593 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage5b-portals",
+  "generated_at": "2026-12-20T07:00:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "f30023c647be6fef5e41de82a727929baaafe7f8",
+  "metadata": {
+    "repo_id": "REPO-015",
+    "operational_alias_id": "REPO-015",
+    "repo_slug": "shop-3d-web",
+    "full_name": "WORLD-OF-METARANG/shop-3d-web",
+    "package_name": "3drgb-frontend",
+    "package_version": "0.1.0",
+    "license": "AGPL-3.0-only",
+    "science_branch": "frontend-engineering",
+    "execution_plane": "Web-Portal-SSR-SPA",
+    "dna_deployment_plane": "nextjs16-standalone-threejs-storefront",
+    "criticality_tier": "Tier-2-Core-Domain",
+    "audit_readiness_pct": 85,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "wave_task_uid": "MR-README-02-WAVE2",
+    "bale_working_group_chat_id": "kv-seed:repo:shop-3d-web",
+    "atomic_lock_peers": [
+      "shop-3d-api",
+      "sso-core",
+      "assets-3d-models",
+      "shared-sdk",
+      "i18n-engine",
+      "ui-ux",
+      "ci-actions"
+    ],
+    "consumed_domains": [
+      "3dmeta.irpsc.com",
+      "api.3dmeta.irpsc.com",
+      "accounts.irpsc.com"
+    ],
+    "primary_stack_detected": ".tsx(113), .ts(46), .png(20), .svg(8), .md(7), .ttf(7), (noext)(6)",
+    "ci_workflows": [
+      "metarang-core.yml"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 238,
+    "committed_pyc_binaries": 0,
+    "non_test_module_count": 152,
+    "source_and_workflow_loc": 15133,
+    "test_file_count": 12,
+    "test_case_count": 23,
+    "test_loc": 342,
+    "total_code_loc": 15475,
+    "exported_symbol_count": 357,
+    "runtime_dependencies": {
+      "@sentry/nextjs": "^10.72.0",
+      "next": "16.3.8",
+      "react": "19.2.4",
+      "react-dom": "19.2.4",
+      "sweetalert2": "^11.26.25",
+      "swiper": "^14.0.6",
+      "three": "^0.185.1"
+    },
+    "dev_dependencies": {
+      "@playwright/test": "^1.62.0",
+      "@tailwindcss/postcss": "^4",
+      "@types/node": "^20",
+      "@types/react": "^19",
+      "@types/react-dom": "^19",
+      "@types/three": "^0.185.1",
+      "eslint": "^9",
+      "eslint-config-next": "16.3.8",
+      "tailwindcss": "^4",
+      "typescript": "^5"
+    },
+    "modules": [
+      {
+        "path": ".github/workflows/metarang-core.yml",
+        "loc": 60,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Unified Governance & CI"
+        ]
+      },
+      {
+        "path": "next.config.ts",
+        "loc": 54,
+        "kind": "ts",
+        "exports": []
+      },
+      {
+        "path": "proxy.ts",
+        "loc": 24,
+        "kind": "ts",
+        "exports": [
+          "proxy",
+          "config"
+        ]
+      },
+      {
+        "path": "app/layout.tsx",
+        "loc": 57,
+        "kind": "tsx",
+        "exports": [
+          "generateMetadata",
+          "RootLayout"
+        ]
+      },
+      {
+        "path": "app/page.tsx",
+        "loc": 215,
+        "kind": "tsx",
+        "exports": [
+          "metadata",
+          "HomePage"
+        ]
+      },
+      {
+        "path": "app/products/page.tsx",
+        "loc": 132,
+        "kind": "tsx",
+        "exports": [
+          "metadata",
+          "ProductsPage"
+        ]
+      },
+      {
+        "path": "app/products/[sku]/page.tsx",
+        "loc": 126,
+        "kind": "tsx",
+        "exports": [
+          "generateMetadata",
+          "ProductDetailsPage"
+        ]
+      },
+      {
+        "path": "app/cart/page.tsx",
+        "loc": 10,
+        "kind": "tsx",
+        "exports": [
+          "metadata",
+          "Page"
+        ]
+      },
+      {
+        "path": "app/checkout/page.tsx",
+        "loc": 10,
+        "kind": "tsx",
+        "exports": [
+          "metadata",
+          "CheckoutPage"
+        ]
+      },
+      {
+        "path": "app/admin/dashboard/page.tsx",
+        "loc": 15,
+        "kind": "tsx",
+        "exports": [
+          "metadata",
+          "AdminDashboardPage"
+        ]
+      },
+      {
+        "path": "app/api/health/route.ts",
+        "loc": 19,
+        "kind": "ts",
+        "exports": [
+          "dynamic",
+          "GET"
+        ]
+      },
+      {
+        "path": "app/api/sentry-test/route.ts",
+        "loc": 21,
+        "kind": "ts",
+        "exports": [
+          "dynamic",
+          "GET"
+        ]
+      },
+      {
+        "path": "lib/api-client.ts",
+        "loc": 131,
+        "kind": "ts",
+        "exports": [
+          "ApiEnvelope",
+          "ApiError",
+          "apiFetch",
+          "getApiBaseUrl",
+          "prepareCsrfForUpload"
+        ]
+      },
+      {
+        "path": "lib/auth.ts",
+        "loc": 69,
+        "kind": "ts",
+        "exports": [
+          "AuthUser",
+          "getUser",
+          "logout",
+          "loginRedirect",
+          "registerRedirect"
+        ]
+      },
+      {
+        "path": "lib/auth-context.tsx",
+        "loc": 88,
+        "kind": "tsx",
+        "exports": [
+          "AuthProvider",
+          "useAuth"
+        ]
+      },
+      {
+        "path": "lib/sanitize-html.ts",
+        "loc": 147,
+        "kind": "ts",
+        "exports": [
+          "sanitizeHtml"
+        ]
+      },
+      {
+        "path": "components/auth/RequireAuth.tsx",
+        "loc": 44,
+        "kind": "tsx",
+        "exports": [
+          "RequireAuth"
+        ]
+      },
+      {
+        "path": "components/home/AvatarViewer.tsx",
+        "loc": 162,
+        "kind": "tsx",
+        "exports": [
+          "AvatarViewer"
+        ]
+      },
+      {
+        "path": "components/layout/AppShell.tsx",
+        "loc": 113,
+        "kind": "tsx",
+        "exports": [
+          "AppShell"
+        ]
+      },
+      {
+        "path": "components/admin/ProductForm.tsx",
+        "loc": 647,
+        "kind": "tsx",
+        "exports": [
+          "ProductForm"
+        ]
+      },
+      {
+        "path": "components/layout/SideNav.tsx",
+        "loc": 593,
+        "kind": "tsx",
+        "exports": [
+          "SideNav"
+        ]
+      },
+      {
+        "path": "components/product/ProductGalleryActions.tsx",
+        "loc": 475,
+        "kind": "tsx",
+        "exports": [
+          "ProductGalleryActions"
+        ]
+      },
+      {
+        "path": "components/admin/ProductFileUpload.tsx",
+        "loc": 442,
+        "kind": "tsx",
+        "exports": [
+          "ProductFileUpload"
+        ]
+      },
+      {
+        "path": "lib/seo.ts",
+        "loc": 419,
+        "kind": "ts",
+        "exports": [
+          "getSiteUrl",
+          "organizationId",
+          "websiteId",
+          "absoluteUrl",
+          "publicAssetUrl",
+          "createOrganizationSchema",
+          "createWebsiteSchema",
+          "createBreadcrumbSchema",
+          "createProductSchema",
+          "createCollectionPageSchema"
+        ]
+      },
+      {
+        "path": "components/product/Reviews.tsx",
+        "loc": 411,
+        "kind": "tsx",
+        "exports": [
+          "Reviews"
+        ]
+      },
+      {
+        "path": "app/tickets/[ticket]/ShowTicketPageClient.tsx",
+        "loc": 360,
+        "kind": "tsx",
+        "exports": [
+          "ShowTicketPageClient"
+        ]
+      },
+      {
+        "path": "components/store/StoreFilters.tsx",
+        "loc": 351,
+        "kind": "tsx",
+        "exports": [
+          "StoreFilters",
+          "StoreSearchSort"
+        ]
+      },
+      {
+        "path": "lib/types.ts",
+        "loc": 344,
+        "kind": "ts",
+        "exports": [
+          "ProductImage",
+          "CategorySummary",
+          "TagSummary",
+          "ProductCard",
+          "ProductDetail",
+          "PaginationMeta",
+          "ReviewItem",
+          "CartItem",
+          "CartSnapshot",
+          "CheckoutStep",
+          "CheckoutState",
+          "VerifyPaymentResult",
+          "DashboardStats",
+          "DashboardSummary",
+          "OrderSummary",
+          "OrderDetail",
+          "UserProfile",
+          "AvatarItem",
+          "TicketItem",
+          "Paginated",
+          "PaginatedEnvelope",
+          "AdminDashboardStats",
+          "AdminProduct",
+          "AdminProductFormData",
+          "ChunkUploadedFile",
+          "AdminReview",
+          "AdminReviewReply",
+          "AdminUser",
+          "AdminSubmitOrder",
+          "AdminContactMessage",
+          "AdminAttribute"
+        ]
+      },
+      {
+        "path": "lib/admin-api.ts",
+        "loc": 285,
+        "kind": "ts",
+        "exports": [
+          "fetchAdminDashboard",
+          "fetchAdminProducts",
+          "fetchAdminProductFormData",
+          "fetchAdminProduct",
+          "createAdminProduct",
+          "discardAdminTempUpload",
+          "getAdminProductUploadUrl",
+          "updateAdminProduct",
+          "deleteAdminProduct",
+          "deleteAdminProductImage",
+          "deleteAdminProductFile",
+          "importAdminProducts",
+          "fetchAdminCategories",
+          "fetchAdminCategoryFormData",
+          "fetchAdminCategory",
+          "createAdminCategory",
+          "updateAdminCategory",
+          "deleteAdminCategory",
+          "fetchAdminTags",
+          "createAdminTag",
+          "deleteAdminTag",
+          "fetchAdminAttributes",
+          "createAdminAttribute",
+          "updateAdminAttribute",
+          "deleteAdminAttribute",
+          "fetchAdminReviews",
+          "approveAdminReview",
+          "updateAdminReview",
+          "deleteAdminReview",
+          "fetchAdminReviewReplies",
+          "createAdminReviewReply",
+          "approveAdminReviewReply",
+          "updateAdminReviewReply",
+          "deleteAdminReviewReply",
+          "fetchAdminUsers",
+          "fetchAdminSubmitOrders",
+          "fetchAdminSubmitOrder",
+          "fetchAdminContactMessages"
+        ]
+      },
+      {
+        "path": "components/layout/icons.tsx",
+        "loc": 278,
+        "kind": "tsx",
+        "exports": [
+          "HamburgerIcon",
+          "ProfileIcon",
+          "CartIcon",
+          "ChevronDownIcon",
+          "LoginIcon",
+          "MoonIcon",
+          "SunIcon",
+          "SubmitOrderIcon",
+          "ContactIcon",
+          "AboutIcon",
+          "ModelsBankIcon",
+          "GuestAvatarIcon",
+          "TicketIcon",
+          "LanguageIcon"
+        ]
+      },
+      {
+        "path": "app/avatars/AvatarsPageClient.tsx",
+        "loc": 266,
+        "kind": "tsx",
+        "exports": [
+          "AvatarsPageClient"
+        ]
+      },
+      {
+        "path": "app/cart/CartPageClient.tsx",
+        "loc": 254,
+        "kind": "tsx",
+        "exports": [
+          "CartPageClient"
+        ]
+      },
+      {
+        "path": "components/checkout/CheckoutFlow.tsx",
+        "loc": 250,
+        "kind": "tsx",
+        "exports": [
+          "CheckoutFlow"
+        ]
+      },
+      {
+        "path": "components/ui/button.tsx",
+        "loc": 236,
+        "kind": "tsx",
+        "exports": [
+          "ButtonVariant",
+          "ButtonSize",
+          "ButtonProps",
+          "Button"
+        ]
+      },
+      {
+        "path": "components/ui/navigation-progress.tsx",
+        "loc": 221,
+        "kind": "tsx",
+        "exports": [
+          "NavigationProgress"
+        ]
+      },
+      {
+        "path": "app/admin/reviews/[id]/replies/AdminReviewRepliesPageClient.tsx",
+        "loc": 212,
+        "kind": "tsx",
+        "exports": [
+          "AdminReviewRepliesPageClient"
+        ]
+      },
+      {
+        "path": "app/admin/reviews/AdminReviewsPageClient.tsx",
+        "loc": 211,
+        "kind": "tsx",
+        "exports": [
+          "AdminReviewsPageClient"
+        ]
+      },
+      {
+        "path": "app/categories/[...slug]/page.tsx",
+        "loc": 194,
+        "kind": "tsx",
+        "exports": [
+          "generateMetadata",
+          "CategoryShowPage"
+        ]
+      },
+      {
+        "path": "app/admin/attributes/AdminAttributesPageClient.tsx",
+        "loc": 193,
+        "kind": "tsx",
+        "exports": [
+          "AdminAttributesPageClient"
+        ]
+      },
+      {
+        "path": "components/submit-order/SubmitOrderForm.tsx",
+        "loc": 162,
+        "kind": "tsx",
+        "exports": [
+          "SubmitOrderForm"
+        ]
+      },
+      {
+        "path": "components/checkout/VerifyPayment.tsx",
+        "loc": 155,
+        "kind": "tsx",
+        "exports": [
+          "VerifyPayment"
+        ]
+      },
+      {
+        "path": "components/layout/AppFooter.tsx",
+        "loc": 152,
+        "kind": "tsx",
+        "exports": [
+          "AppFooter"
+        ]
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "app_router_pages": "38 App Router pages (22 storefront/user pages + 16 /admin/* pages) + 2 Route Handlers (/api/health, /api/sentry-test)",
+    "backend_openapi_alignment": "Consumes shop-3d-api OpenAPI 3.1.0 (/api/v1/* + /sanctum/csrf-cookie + /auth/redirect + /sitemap/* rewrite in next.config.ts:11-23) via credentials:'include' and X-XSRF-TOKEN header",
+    "webgl_3d_viewer": "components/home/AvatarViewer.tsx dynamically imports three@0.185.1, GLTFLoader, OrbitControls; lazy-loads /home-page/3dfiles/avatar.glb via IntersectionObserver at 24fps, but omits BufferGeometry/Material/Texture disposal on unmount and keeps rAF ticking while document.hidden",
+    "auth_and_admin_boundary": "proxy.ts:1-24 is a no-op (`NextResponse.next()`); /admin/* and user routes rely solely on client-side RequireAuth (`user.role !== 'admin'`) because Sanctum cookies live on cross-origin API host rather than same-origin BFF proxy",
+    "xss_and_sanitization": "components/product/ProductDetailTabs.tsx:60 passes hand-rolled regex sanitizer (`lib/sanitize-html.ts:134-147`) into dangerouslySetInnerHTML; components/seo/JsonLd.tsx:13 properly escapes `<` as `\\u003c`",
+    "security_headers_csp": "next.config.ts:4-40 defines ZERO security headers (no CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy) and allows `https://**.example.com/storage/**` in images.remotePatterns",
+    "lockfile_supply_chain": "package-lock.json contains 202 third-party mirror URLs (`https://package-mirror.liara.ir/artifactory/api/npm/npm/...`) causing `npm ci` to fail with `EALLOWREMOTE` on npm v12 / standard CI runners",
+    "i18n_and_theme": "Monolingual Persian-only (`<html lang='fa-IR' dir='rtl'>` in app/layout.tsx:45; 0/7 i18n-engine integration); AppShell.tsx:18 initializes Light Mode (`useState(false)`) before client effect toggles dark class (flash of light mode vs Dark-Mode baseline)",
+    "shared_sdk_adoption": "0 imports (@world-of-metarang/shared-sdk not installed)",
+    "bale_working_group": "repo:shop-3d-web (github-bale-router/kv-seed.json)"
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-S3W-01",
+      "severity": "high",
+      "location": "next.config.ts:4-40",
+      "summary": "Emits **zero HTTP security headers** (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` are all absent), and `images.remotePatterns:33-36` allows placeholder wildcard `https://**.example.com/storage/**`."
+    },
+    {
+      "id": "SEC-S3W-02",
+      "severity": "high",
+      "location": "lib/sanitize-html.ts:134-147; components/product/ProductDetailTabs.tsx:60",
+      "summary": "Uses a hand-rolled regex HTML sanitizer (`decodeEscapedMarkup` + single-pass `.replace()`) before rendering rich product descriptions via `dangerouslySetInnerHTML`, which is susceptible to nested-tag / mXSS bypasses compared to a parser-backed sanitizer (`DOMPurify` / `sanitize-html`)."
+    },
+    {
+      "id": "SEC-S3W-03",
+      "severity": "high",
+      "location": "package-lock.json (202 occurrences)",
+      "summary": "Supply-chain & CI reproducibility defect: `package-lock.json` pins `202` package tarballs to third-party mirror `https://package-mirror.liara.ir/artifactory/api/npm/npm/...`, causing standard `npm ci` on npm v12 / GitHub Actions to fail deterministically with `EALLOWREMOTE`."
+    },
+    {
+      "id": "SEC-S3W-04",
+      "severity": "medium",
+      "location": "proxy.ts:1-24; components/auth/RequireAuth.tsx:19-44",
+      "summary": "Next.js 16 `proxy.ts` is an empty pass-through (`NextResponse.next()`); `/admin/*` and authenticated routes rely solely on client-side `RequireAuth` because Sanctum cookies remain cross-origin instead of proxied via a same-origin BFF (unlike `sso-web`)."
+    },
+    {
+      "id": "SEC-S3W-05",
+      "severity": "medium",
+      "location": ".github/workflows/metarang-core.yml:37; app/layout.tsx:45; components/layout/AppShell.tsx:18",
+      "summary": "`ai-spec-gate` declares `needs: [governance]` instead of `[governance, security-gate]`; UI is Persian-only (`0/7` `i18n-engine`), initializes in Light Mode (`useState(false)`) before hydration, and has `0` `@world-of-metarang/shared-sdk` imports."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "PERF-S3W-01",
+      "severity": "medium",
+      "location": "components/home/AvatarViewer.tsx:59-74, 139-150",
+      "summary": "WebGL unmount cleanup disposes `controls` and `renderer` but never traverses `model` to dispose Three.js `BufferGeometry`, `Material`, and `Texture` GPU allocations (VRAM leak across navigations), and keeps scheduling `requestAnimationFrame` while `document.hidden === true`."
+    },
+    {
+      "id": "TEST-S3W-01",
+      "severity": "medium",
+      "location": "package.json & e2e/",
+      "summary": "Has `23` Playwright E2E cases across `11` spec files (requiring a live `shop-3d-api` backend), but `0` isolated unit tests (e.g. for `sanitize-html.ts`, `api-client.ts`, `formatters.ts`) and lacks a `typecheck` script in `package.json`."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-S3W-01-SECURITY-HEADERS-AND-DOMPURIFY",
+    "MR-S3W-02-NPMJS-LOCKFILE-AND-BFF-ADMIN-PROXY",
+    "MR-S3W-03-WEBGL-DISPOSAL-UNIT-TESTS-AND-CI-QUEUE",
+    "MR-S3W-04-7LANG-I18N-DARK-DEFAULT-AND-SDK"
+  ]
+}
