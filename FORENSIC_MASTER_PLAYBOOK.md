@@ -24,7 +24,11 @@ Before creating any repository sub-issue for a documentation or audit wave (`MR-
 1. **Exact Issue Title Format:** Every Hub Issue and repository sub-issue MUST follow:
    `[<TASK-UID>] <Persian Title> | رزومه بین الملل متن باز`
 2. **Immediate Assignment:** Assign `hosseinqadiri` immediately upon creation (`PATCH /repos/WORLD-OF-METARANG/<repo>/issues/<num>`).
-3. **Pre-Push Sub-Issue Attachment:** Attach the newly created repository sub-issue via GitHub's native Sub-Issues API (`POST /repos/WORLD-OF-METARANG/task-hub/issues/<WAVE_HUB_NUM>/sub_issues`) **BEFORE** pushing any feature branch or opening a PR so `governance` and `ai-spec-gate` (`gemini-spec-hard-gate`) pass on the first run.
+3. **Mandatory Pre-Creation Taxonomy Label Resolution (`MR-GOV-OPS-HARDEN-01`):** Before creating ANY `WORLD-OF-METARANG/task-hub` Hub Issue or target-repository sub-issue, agents MUST resolve and pass the full canonical taxonomy label set via `--label ...` (or `-f 'labels[]=...'` on `gh api`):
+   - **Required `task-hub` labels:** `domain:<domain>`, `target:<repo_slug>` (auto-provisioning missing `target:<repo_slug>` with `#1D4ED8` if absent), `tier:<L1-starter|L2-standard|L3-advanced|L4-architect>`, `track:open-source`, `tech:aligned`, `stage:<in-progress|scheduled|blocked>`, plus `cross:dual-repo` / `cross:multi-repo` (and `epic:cross-repo` for Epics) when spanning multiple repositories.
+   - **Required sub-issue labels:** Always pass `--label documentation` (for 7-lang/forensic docs) or `--label enhancement` / `--label bug` matching the target repository's taxonomy.
+   - Zero unlabeled Hub or sub-issues may ever be created; the `task-hub` worker (`worker/src/taxonomy-labels.js`) and CI (`scripts/enforce_issue_taxonomy_labels.py`) serve as deterministic enforcement backstops.
+4. **Pre-Push Sub-Issue Attachment:** Attach the newly created repository sub-issue via GitHub's native Sub-Issues API (`POST /repos/WORLD-OF-METARANG/task-hub/issues/<WAVE_HUB_NUM>/sub_issues`) **BEFORE** pushing any feature branch or opening a PR so `governance` and `ai-spec-gate` (`gemini-spec-hard-gate`) pass on the first run.
 
 ### 1.3 Mandatory `task-hub` XP Ledger PR Metadata & Bilingual 4-Section PR Template
 Every Pull Request across target repositories and Governance Vaults MUST include:
@@ -45,26 +49,32 @@ Section 6 (`Prioritized Engineering Evolution Roadmap`) of every `catalog/<scien
 
 ### Canonical Pre-Push Sequence
 ```bash
-# Step A — Resolve Wave Hub Issue under Epic #97 (EP-README-SYNC-00)
+# Step A — Resolve Wave Hub Issue under Epic #97 (EP-README-SYNC-00) & verify canonical taxonomy labels
 gh issue list -R WORLD-OF-METARANG/task-hub --state all --search "${TASK_UID} in:title"
 gh api repos/WORLD-OF-METARANG/task-hub/issues/97/sub_issues --paginate
 
-# Step B — Create the repository sub-issue BEFORE pushing any branch
+# Step A2 — (When opening a new task-hub Hub Issue) Always resolve & pass full taxonomy labels (--label ...)
+# gh issue create -R WORLD-OF-METARANG/task-hub \
+#   --title "[${TASK_UID}] <Persian Title> | رزومه بین الملل متن باز" \
+#   --body "${HUB_BODY}" --assignee hosseinqadiri \
+#   --label "domain:${DOMAIN}" --label "target:${TARGET_REPO}" --label "tier:${TIER}" \
+#   --label "track:open-source" --label "tech:aligned" --label "stage:in-progress" \
+#   --label "cross:multi-repo"
+
+# Step B — Create the repository sub-issue WITH explicit taxonomy --label BEFORE pushing any branch
 ISSUE_JSON=$(gh api -X POST "repos/WORLD-OF-METARANG/${REPO}/issues" \
   -f title="[${TASK_UID}] <Persian Title> | رزومه بین الملل متن باز" \
-  -f body="${ISSUE_BODY}")
+  -f body="${ISSUE_BODY}" \
+  -f 'assignees[]=hosseinqadiri' \
+  -f "labels[]=${SUB_LABEL:-documentation}")
 ISSUE_NUM=$(jq -r '.number' <<< "$ISSUE_JSON")
 ISSUE_ID=$(jq -r '.id' <<< "$ISSUE_JSON")
 
-# Step C — Assign hosseinqadiri immediately
-gh api -X PATCH "repos/WORLD-OF-METARANG/${REPO}/issues/${ISSUE_NUM}" \
-  -f 'assignees[]=hosseinqadiri'
-
-# Step D — Link as native GitHub Sub-Issue of the resolved Wave Hub Issue (e.g. #98, #100, #101)
+# Step C — Link as native GitHub Sub-Issue of the resolved Wave Hub Issue (e.g. #98, #100, #101)
 gh api -X POST "repos/WORLD-OF-METARANG/task-hub/issues/${WAVE_HUB_NUM}/sub_issues" \
   -F "sub_issue_id=${ISSUE_ID}"
 
-# Step E — Commit with DCO (-s), verify SAST/tests/LF locally, THEN push and open PR
+# Step D — Commit with DCO (-s), verify SAST/tests/LF locally, THEN push and open PR
 git commit -s -m "docs(forensic-catalog): ... (${TASK_UID})"
 git push -u origin "${BRANCH}"
 ```
