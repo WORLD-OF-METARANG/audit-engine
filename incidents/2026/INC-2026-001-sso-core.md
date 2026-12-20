@@ -66,8 +66,9 @@ All 9 intentional DDL schema/migration files MUST retain byte-for-byte identical
 
 ## 4. Surgical History Rewrite Checkpoints (`git filter-repo`)
 
-- **Pre-Purge `origin/main` HEAD SHA:** `480d7e955265fd3e793bde48ddfc09fde9a6720a`
-- **Post-Purge `origin/main` HEAD SHA:** `PENDING_SURGICAL_PUSH` *(updated immediately after verified surgical force-push and branch protection restoration)*
+- **Pre-PR Original `origin/main` HEAD SHA:** `480d7e955265fd3e793bde48ddfc09fde9a6720a`
+- **Pre-Purge Post-PR-#56 `origin/main` HEAD SHA:** `05574197d7aa9266315c8a1e44d858127581fa1c` (`WORLD-OF-METARANG/sso-core#56` squash-merged with `0` CI failures)
+- **Post-Purge Cleaned `origin/main` HEAD SHA:** `0b94492e769cc2e1ae3839707b14a549df552d22` (`74/74` commits preserved, `0` dump objects in `main` history, `9/9` schema `.sql` SHA-256 digests verified identical, `go test ./...` `PASS`, `main` branch protection restored & verified)
 
 ---
 

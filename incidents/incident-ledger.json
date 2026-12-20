@@ -13,7 +13,7 @@
       "visibility": "PUBLIC",
       "category": "sensitive-database-dump-exposure",
       "severity": "CRITICAL",
-      "status": "PURGE_AUTHORIZED_IN_PROGRESS",
+      "status": "SURGICAL_PURGE_COMPLETED_MAIN",
       "report_path": "incidents/2026/INC-2026-001-sso-core.md",
       "purge_authorized_by": {
         "name": "Hossein Qadiri",
@@ -179,7 +179,10 @@
         "tool": "git-filter-repo",
         "mode": "surgical-invert-paths",
         "pre_purge_main_sha": "480d7e955265fd3e793bde48ddfc09fde9a6720a",
-        "post_purge_main_sha": "PENDING_SURGICAL_PUSH"
+        "pre_purge_post_pr_56_main_sha": "05574197d7aa9266315c8a1e44d858127581fa1c",
+        "post_purge_main_sha": "0b94492e769cc2e1ae3839707b14a549df552d22",
+        "commits_preserved": 74,
+        "branch_protection_restored": true
       },
       "resume_binding": {
         "resume_sync_status": "STAGED_FOR_PROFILE_ENGINE",
