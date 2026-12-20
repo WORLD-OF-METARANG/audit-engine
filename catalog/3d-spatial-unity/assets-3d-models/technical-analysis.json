@@ -1,0 +1,110 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage7a-spatial",
+  "generated_at": "2026-12-20T11:05:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "d777125652905c296981bf145a59dcf4d2b540c7",
+  "metadata": {
+    "repo_id": "REPO-030",
+    "operational_alias_id": "REPO-030",
+    "repo_slug": "assets-3d-models",
+    "full_name": "WORLD-OF-METARANG/assets-3d-models",
+    "package_name": "Model3d-Metaverse-Rang (MR-3D-EXEC-V5.0)",
+    "package_version": "5.0.0 (Python 3.12 + Git LFS)",
+    "license": "Dual (CC BY-NC-SA 4.0 + 3DMeta-Shop Commercial)",
+    "science_branch": "3d-spatial-unity",
+    "execution_plane": "Spatial-Unity-GIS",
+    "dna_deployment_plane": "python-glb-validator-gitops-lfs",
+    "criticality_tier": "Tier-2-Core-Domain",
+    "audit_readiness_pct": 91,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "wave_task_uid": "MR-README-03-WAVE3",
+    "bale_working_group_chat_id": "kv-seed:repo:assets-3d-models (team_chat_id:4478637823)",
+    "atomic_lock_peers": [
+      "world-3d-client",
+      "shop-3d-api",
+      "shop-3d-web",
+      "ci-actions"
+    ],
+    "primary_domains": [
+      "api.model3d.ir",
+      "3d.metarang.com",
+      "world.metarang.com"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 41,
+    "committed_pyc_binaries": 0,
+    "non_test_module_count": 9,
+    "source_and_workflow_loc": 1432,
+    "test_file_count": 0,
+    "test_case_count": 0,
+    "test_loc": 0,
+    "total_code_loc": 1432,
+    "exported_symbol_count": 35,
+    "test_verification_summary": "0 automated pytest/unittest tests (`0` test files); all 9 Python scripts (`1,432` LOC) pass `python3 -m py_compile` with `0` syntax errors, and `analyze_3d_model.py --help` / `deploy_webhook.py --help` exit `0`."
+  },
+  "cross_repo_contract_verification": {
+    "shop_3d_api_webhook_contract": "`scripts/deploy_webhook.py` dispatches `event: \"model.published\"` with `X-MetaRang-Signature-256: sha256=<hmac>`, `X-MetaRang-Idempotency-Key: <commit_sha>`, `X-MetaRang-Schema-Version: 5.0.0`, and `product-detail.json` using 3x exponential backoff into `WORLD-OF-METARANG/shop-3d-api`.",
+    "world_3d_client_asset_contract": "Vehicle node naming (`Wheel_FL/FR/RL/RR`, `SteeringWheel`, `Seat_Driver`, `Rotor_Main`, `Hull`, `Deck_Main`) and Ready Player Me humanoid bones (`validators/avatar.py`, `validators/vehicle.py`, `schemas/category-registry.json`) directly mirror Unity 6 prefabs in `world-3d-client`.",
+    "ci_actions_3d_gate_contract": "`ci-actions@v2` `domain-pr-gates / gate-3d-v5-analysis` invokes `scripts/analyze_3d_model.py` on 3D asset Pull Requests; `catalog/catalog.json` currently records `0` published entries on `main`."
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-A3D-01",
+      "severity": "HIGH",
+      "location": "schemas/category-registry.json:175-270; scripts/validators/",
+      "title": "Schema-to-implementation plugin drift for 9 of 12 asset categories",
+      "detail": "`schemas/category-registry.json` declares dedicated validator module paths (`scripts/validators/wearable.py`, `urban_prop.py`, `interior_decor.py`, `foliage_nature.py`, `tech_gadget.py`, `art_sculpture.py`, `modular_kit.py`, `animation_pack.py`, `environment_vfx.py`) that do not exist on disk; runtime silently routes them to `scripts/validators/generic.py`."
+    },
+    {
+      "id": "SEC-A3D-02",
+      "severity": "HIGH",
+      "location": "scripts/analyze_3d_model.py:340-356",
+      "title": "KTX2 / Basis Universal texture validation blindness",
+      "detail": "`inspect_textures()` whitelists `.ktx2`, `.exr`, and `.hdr` in `valid_exts`, but line 349 only decodes dimensions via Pillow for `.png/.jpg/.jpeg/.webp`. Consequently, `.ktx2` textures bypass resolution caps (`max_dim` stays `0` -> `N/A`) and 7-tier Basis Universal/UASTC/ETC1S header verification."
+    },
+    {
+      "id": "SEC-A3D-03",
+      "severity": "HIGH",
+      "location": "scripts/deploy_webhook.py:37,65,68; scripts/apply-branch-protection.sh:4-5",
+      "title": "Unvalidated webhook URL scheme (`urllib.request.urlopen`) & legacy `iranpsc/Model3d-Metaverse-Rang` references",
+      "detail": "`send_webhook()` passes `THREEDMETA_WEBHOOK_URL` directly to `urllib.request.urlopen()` without enforcing `https://` scheme or host allowlist (SSRF / `file://` scheme risk in misconfigured environments); `apply-branch-protection.sh:4-5` and `deploy_webhook.py:65` still default to legacy `iranpsc/Model3d-Metaverse-Rang`."
+    },
+    {
+      "id": "SEC-A3D-04",
+      "severity": "MEDIUM",
+      "location": "requirements.txt:1; .github/workflows/metarang-core.yml:16-36; scripts/generate_catalog.py",
+      "title": "Zero automated pytest tests, unpinned `pillow>=10.0.0`, and CI `ai-spec-gate` missing `security-gate`",
+      "detail": "Zero unit tests cover GLB binary parsing, Delta-E color tolerances, validator plugins, or webhook HMAC signatures; `generate_catalog.py` lacks `--help`/`argparse` guards (executing write side effects immediately on `--help`); `.github/workflows/metarang-core.yml` sets `ai-spec-gate.needs: [governance]` instead of `[governance, security-gate]`."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    "Schema-to-implementation plugin drift for 9 of 12 asset categories",
+    "KTX2 / Basis Universal texture validation blindness",
+    "Unvalidated webhook URL scheme (`urllib.request.urlopen`) & legacy `iranpsc/Model3d-Metaverse-Rang` references",
+    "Zero automated pytest tests, unpinned `pillow>=10.0.0`, and CI `ai-spec-gate` missing `security-gate`"
+  ],
+  "task_hub_roadmap": [
+    {
+      "task_uid": "MR-A3D-01-KTX2-VALIDATOR",
+      "priority": "P0",
+      "target_repo": "WORLD-OF-METARANG/assets-3d-models (atomic peer: world-3d-client)",
+      "criteria": "Implement pure-Python KTX2 binary header parser (`\\xABKTX 20\\xBB\\r\\n\\x1A\\n`, `pixelWidth`, `pixelHeight`, `supercompressionScheme`, `vkFormat`) in `scripts/analyze_3d_model.py:340-356` to enforce 7-tier KTX2/Basis Universal resolution budgets, and reconcile `schemas/category-registry.json` `validator_module` paths with `scripts/validators/generic.py`.",
+      "verification": "python3 -m pytest -v tests/test_ktx2_and_validators.py"
+    },
+    {
+      "task_uid": "MR-A3D-02-WEBHOOK-TESTS-CI",
+      "priority": "P1",
+      "target_repo": "WORLD-OF-METARANG/assets-3d-models (atomic peer: shop-3d-api, ci-actions)",
+      "criteria": "Enforce strict `https://` URL validation in `scripts/deploy_webhook.py`, migrate legacy `iranpsc/Model3d-Metaverse-Rang` defaults to `WORLD-OF-METARANG/assets-3d-models`, add `argparse` to `generate_catalog.py`, pin `requirements.txt`, add unit tests for all 4 validator modules + webhook HMAC signing, and fix `.github/workflows/metarang-core.yml` (`needs: [governance, security-gate]`).",
+      "verification": "python3 -m unittest discover -s tests -v && ! grep -q 'iranpsc/Model3d-Metaverse-Rang' scripts/apply-branch-protection.sh scripts/deploy_webhook.py"
+    }
+  ]
+}

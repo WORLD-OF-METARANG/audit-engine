@@ -140,8 +140,8 @@ Strict workspace scope fence: each stage operates **ONLY** on its target reposit
 | **6** | `stage5a-frontend-core` | `frontend-engineering` (Part A) | 3 | `REPO-012:web-nextjs`, `REPO-013:app-reactjs`, `REPO-014:sso-web` | **Complete (8 PRs OPEN)** |
 | **7** | `stage5b-portals` (`stage5b-frontend-domain`) | `frontend-engineering` (Part B) | 3 | `REPO-015:shop-3d-web`, `REPO-016:faqhub-web`, `REPO-021:admin-panel` | **Complete (8 PRs OPEN — Hold pending MR-XP-BALE-NOTIFY-01)** |
 | **8** | `stage6-backend` | `backend-distributed` | 4 | `REPO-019:core-microservices`, `REPO-020:sso-core`, `REPO-022:shop-3d-api`, `REPO-023:faqhub-api` | **Complete (Wave 3 `task-hub#106`, 27/40)** |
-| **9** | `stage7a-spatial-gis` | `3d-spatial-unity` (Part A) | 3 | `REPO-017:map-web`, `REPO-026:map-api`, `REPO-027:geo-maps` | Queued |
-| **10** | `stage7b-spatial-3d` | `3d-spatial-unity` (Part B) | 3 | `REPO-028:world-3d-client`, `REPO-029:world-3d-server`, `REPO-030:assets-3d-models` | Queued |
+| **9** | `stage7a-spatial` | `3d-spatial-unity` (Unity 3D & Assets) | 3 | `REPO-028:world-3d-client`, `REPO-029:world-3d-server`, `REPO-030:assets-3d-models` | **Complete (Wave 3 `task-hub#106`, 30/40)** |
+| **10** | `stage7b-gis` | `3d-spatial-unity` (Spatial/GIS) | 3 | `REPO-017:map-web`, `REPO-026:map-api`, `REPO-027:geo-maps` | Queued |
 | **11** | `stage8a-web3` | `blockchain-cryptography` (Part A) | 4 | `REPO-031:token-psc`, `REPO-032:token-psd`, `REPO-035:defi-uniswap-liquidity`, `REPO-036:blockchain-abi` | Queued |
 | **12** | `stage8b-web3` | `blockchain-cryptography` (Part B) | 3 | `REPO-033:contracts-citizen-levels`, `REPO-034:contracts-sovereign-assets`, `REPO-037:dao-governance` | Queued |
 

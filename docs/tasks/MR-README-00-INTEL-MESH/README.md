@@ -1,4 +1,4 @@
-# MR-README-00-INTEL-MESH — Staged Forensic Catalog Vault (`27/40` Repositories · Stages 0–6 + `MR-XP-BALE-NOTIFY-01`)
+# MR-README-00-INTEL-MESH — Staged Forensic Catalog Vault (`30/40` Repositories · Stages 0–6 + `MR-XP-BALE-NOTIFY-01`)
 
 ## English Architecture & Handoff Summary
 
@@ -7,7 +7,7 @@
 - **Linked Sub-Issue:** `WORLD-OF-METARANG/audit-engine#5`
 - **Audit Release:** `AUDIT-v2026.12.19-R3` · **Schema Version:** `2.3.0`
 
-### Incremental Staged Deliverables Archived in PR #10 (`27/40` Repositories)
+### Incremental Staged Deliverables Archived in PR #10 (`30/40` Repositories)
 1. **`stage0-pilot` (`frontend-engineering`, 1 repo):** `shared-sdk` (`REPO-007`).
 2. **`stage1-devops` (`devops-cybersecurity`, 5 repos):** `audit-engine`, `ci-actions`, `github-bale-router`, `security-http3-api`, `.github`.
 3. **`stage2-arch` (`architecture-topology`, 5 repos):** `task-hub`, `repo-topology`, `core-algorithms`, `shared-contracts`, `executive-specs`.
@@ -44,7 +44,10 @@ find catalog -name 'FORENSIC_DOSSIER.md' | wc -l
 - **ایشوی والد:** `WORLD-OF-METARANG/task-hub#100`
 - **زیر‌ایشوی مرتبط:** `WORLD-OF-METARANG/audit-engine#5`
 
-### اقلام تحویلی مرحله‌ای در PR #10 (`۲۷ از ۴۰` مخزن)
+### اقلام تحویلی مرحله‌ای در PR #10 (`۳۰ از ۴۰` مخزن)
 پرونده‌های کالبدشکافی دوزبانه (`FORENSIC_DOSSIER.md`) و تحلیل ماشین‌خوان نسخه `2.3.0` (`technical-analysis.json`) برای مراحل صفر تا ۶ (`stage6-backend`: مخازن `sso-core`، `core-microservices`، `shop-3d-api` و `faqhub-api` تحت موج ۳ `task-hub#106`) بایگانی و با تست‌های واحد تایید شدند.
 
 </div>
+
+### Stage `stage7a-spatial` Append (`30/40` — `world-3d-client`, `world-3d-server`, `assets-3d-models`)
+- Added `catalog/3d-spatial-unity/{world-3d-client,world-3d-server,assets-3d-models}/FORENSIC_DOSSIER.md` and `technical-analysis.json` (`schema_version: "2.3.0"`, `AUDIT-v2026.12.19-R3`).
