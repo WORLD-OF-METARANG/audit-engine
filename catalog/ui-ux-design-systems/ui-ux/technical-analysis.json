@@ -1,0 +1,237 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage4-ui-i18n",
+  "generated_at": "2026-12-20T05:05:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "83a0c9e74d475974c7270535ecc4d067c0ca9e25",
+  "metadata": {
+    "repo_id": "REPO-018",
+    "operational_alias_id": "REPO-018",
+    "repo_slug": "ui-ux",
+    "full_name": "WORLD-OF-METARANG/ui-ux",
+    "license": "AGPL-3.0-only",
+    "science_branch": "ui-ux-design-systems",
+    "execution_plane": "Web-Portal-SSR-SPA",
+    "dna_deployment_plane": "design-tokens-and-designops-registry",
+    "criticality_tier": "Tier-2-Core-Domain",
+    "audit_readiness_pct": 88,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "wave_task_uid": "MR-README-02-WAVE2",
+    "atomic_lock_peers": [
+      "i18n-engine",
+      "web-nextjs",
+      "app-reactjs",
+      "sso-web",
+      "admin-panel",
+      "shop-3d-web",
+      "faqhub-web",
+      "world-3d-client",
+      "ci-actions",
+      "task-hub"
+    ],
+    "consumed_domains": [
+      "metarang.com",
+      "world.metarang.com",
+      "accounts.irpsc.com",
+      "model3d.ir",
+      "faqhub.ir"
+    ],
+    "primary_stack_detected": ".png(107), .md(53), .gitkeep(27), .jpg(12), .yml(6), .json(5)",
+    "ci_workflows": [
+      "metarang-core.yml"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 218,
+    "committed_pyc_binaries": 0,
+    "source_and_workflow_loc": 358,
+    "test_file_count": 0,
+    "test_case_count": 0,
+    "test_loc": 0,
+    "total_code_loc": 358,
+    "exported_symbol_count": 11,
+    "design_token_files": 3,
+    "design_token_leaf_count": 23,
+    "visual_asset_files": 119,
+    "visual_asset_bytes": 13707308,
+    "dark_rtl_visual_assets": 0,
+    "dark_ltr_visual_assets": 0,
+    "light_rtl_visual_assets": 0,
+    "light_ltr_visual_assets": 119,
+    "scaffolded_spec_readmes_empty": 48,
+    "filename_typos_count": 7,
+    "runtime_dependencies": {},
+    "dev_dependencies": {},
+    "modules": [
+      {
+        "path": ".github/workflows/metarang-core.yml",
+        "loc": 61,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Unified Governance & CI"
+        ]
+      },
+      {
+        "path": "00-design-system/tokens/colors-dark.json",
+        "loc": 23,
+        "kind": "design-tokens-dtcg",
+        "exports": [
+          "meta.theme:dark",
+          "meta.base_standard:true",
+          "color.brand.*",
+          "color.surface.*",
+          "color.text.*"
+        ]
+      },
+      {
+        "path": "00-design-system/tokens/colors-light.json",
+        "loc": 23,
+        "kind": "design-tokens-dtcg",
+        "exports": [
+          "meta.theme:light",
+          "meta.base_standard:false",
+          "color.brand.*",
+          "color.surface.*",
+          "color.text.*"
+        ]
+      },
+      {
+        "path": "00-design-system/tokens/typography.json",
+        "loc": 10,
+        "kind": "design-tokens-json",
+        "exports": [
+          "typography.families.rtl_persian_arabic",
+          "typography.families.ltr_latin_cyrillic",
+          "typography.families.ltr_cjk"
+        ]
+      },
+      {
+        "path": "05-contributors/TEMPLATE-contributor.json",
+        "loc": 22,
+        "kind": "json-schema-template",
+        "exports": [
+          "citizen_id",
+          "github_username",
+          "figma_profile",
+          "contributions[]"
+        ]
+      },
+      {
+        "path": ".github/ISSUE_TEMPLATE/ui-task.yml",
+        "loc": 100,
+        "kind": "github-issue-form",
+        "exports": [
+          "ui-task"
+        ]
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "primary_ui_baseline_standard": "Dark Mode (colors-dark.json base_standard=true, #090D16) + RTL Persian (fa-IR, Vazirmatn/IRANSansX), cleanly localized/themed to Light Mode (#F8FAFC) and LTR locales",
+    "baseline_asset_compliance_pct": 0.0,
+    "theme_direction_asset_matrix": {
+      "dark_rtl_fa": 0,
+      "dark_ltr_en": 0,
+      "light_rtl_fa": 0,
+      "light_ltr_en": 119
+    },
+    "advertised_designops_workflows_missing": [
+      ".github/workflows/issue-scaffold.yml",
+      ".github/workflows/pr-guard.yml"
+    ],
+    "wcag_2_1_aa_contrast_audit": {
+      "dark_bg_#090D16": {
+        "text.primary_#F8FAFC": "18.57:1 (PASS AAA)",
+        "text.secondary_#94A3B8": "7.58:1 (PASS AAA)",
+        "brand.cyan_#00D2FF": "10.79:1 (PASS AAA)",
+        "brand.sky_#38BDF8": "9.07:1 (PASS AAA)",
+        "brand.turquoise_#14B8A6": "7.81:1 (PASS AAA)",
+        "brand.deep_purple_#4C1D95": "1.77:1 (FAIL AA & Non-Text)",
+        "brand.champagne_gold_#F3E5AB": "15.37:1 (PASS AAA)"
+      },
+      "light_bg_#F8FAFC": {
+        "text.primary_#0F172A": "17.06:1 (PASS AAA)",
+        "text.secondary_#475569": "7.24:1 (PASS AAA)",
+        "brand.cyan_#0284C7": "3.91:1 (FAIL Normal AA; Large-Only)",
+        "brand.sky_#0EA5E9": "2.65:1 (FAIL AA & Non-Text)",
+        "brand.turquoise_#0D9488": "3.58:1 (FAIL Normal AA; Large-Only)",
+        "brand.deep_purple_#5B21B6": "8.59:1 (PASS AAA)",
+        "brand.champagne_gold_#D97706": "3.04:1 (FAIL Normal AA; Large-Only)"
+      }
+    },
+    "frontend_consumer_contract_status": {
+      "web-nextjs": "No npm/CSS/Tailwind token package exported; 01-external-index/ has 0 visual assets",
+      "app-reactjs": "No npm/CSS/Tailwind token package exported; 02-internal-index/ has 0 visual assets",
+      "sso-web": "No shared auth UI tokens or Tailwind preset exported",
+      "admin-panel": "No Vue/PrimeVue/Tailwind v4 theme tokens exported",
+      "shop-3d-web": "No 3D storefront design tokens or component specs exported",
+      "faqhub-web": "No Q&A knowledge portal theme tokens or component specs exported"
+    },
+    "typography_7_locale_gap": "typography.json defines 3 families (Persian/Arabic, Latin/Cyrillic, Simplified Chinese Noto Sans SC) omitting Japanese (ja-JP / Noto Sans JP) and Turkish/diacritic metrics; 00-design-system/CHANGELOG.md:5 still states '6 languages'"
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-UI-01",
+      "severity": "critical",
+      "location": ".github/workflows/ & scaffold_result.json",
+      "summary": "Advertised DesignOps merge-protection gatekeeper (.github/workflows/pr-guard.yml) and auto-scaffolder (.github/workflows/issue-scaffold.yml) are completely absent from .github/workflows/, leaving main unprotected against unauthorized directories, asset deletions, oversized binaries, or invalid JSON; orphaned scaffold_result.json (1,275 B) is committed in repo root."
+    },
+    {
+      "id": "SEC-UI-02",
+      "severity": "high",
+      "location": "03-3d-environments/ & 01-external-index/ & 02-internal-index/",
+      "summary": "Complete inversion of MetaRang's Dark Mode + RTL Persian (fa-IR) reference baseline: 0/119 visual assets exist in dark/rtl/fa (0% baseline compliance), while 119/119 assets (13.07 MB) reside solely in light/ltr/en; 01-external-index/ and 02-internal-index/ have zero deliverables and all 48 scaffolded README.md files contain blank specification sections."
+    },
+    {
+      "id": "SEC-UI-03",
+      "severity": "high",
+      "location": "00-design-system/tokens/{colors-dark.json,colors-light.json,typography.json}",
+      "summary": "WCAG 2.1 AA contrast failures and missing a11y/RTL/7-locale tokens: dark brand.deep_purple (#4C1D95) is 1.77:1 on #090D16; light brand.sky (#0EA5E9) is 2.65:1 and cyan/turquoise/gold fail normal-text 4.5:1 on #F8FAFC; zero semantic status/focus-ring/reduced-motion/spacing/elevation tokens; typography.json omits Japanese (ja-JP) font stack and logical RTL CSS properties."
+    },
+    {
+      "id": "SEC-UI-04",
+      "severity": "high",
+      "location": ".github/workflows/metarang-core.yml:16-20,37, .github/CODEOWNERS:11, README.md, CONTRIBUTING.md",
+      "summary": "ai-spec-gate declares needs: [governance] omitting security-gate (violating ci-actions@v2 sequential AI queueing guardrail); global write permissions; .github/CODEOWNERS:11 points to non-existent /CODEOWNERS; docs and 48 sub-READMEs reference legacy @iranpsc/ui-ux-manager and github.com/iranpsc/Metaverse-Rang-UI-UX."
+    },
+    {
+      "id": "SEC-UI-05",
+      "severity": "medium",
+      "location": "00-design-system/ & repository root",
+      "summary": "Zero machine-consumable token package (no package.json, CSS custom properties, Tailwind CSS v4 @theme preset, or TypeScript token exports) for the 6 frontend consumers (web-nextjs, app-reactjs, sso-web, admin-panel, shop-3d-web, faqhub-web); GEMINI.md, AGENTS.md, SECURITY.md, and metarang.dna.json are absent on origin/main."
+    },
+    {
+      "id": "SEC-UI-06",
+      "severity": "medium",
+      "location": ".gitattributes & 03-3d-environments/.../en/ (7 typos, 13.07 MB)",
+      "summary": ".gitattributes lacks * text=auto eol=lf and raster Git LFS policies (13.07 MB uncompressed PNG/JPG up to 1.71 MB each committed directly); 7 image filenames contain permanent typos ('jepg' x2, 'lable' x4, 'joysyick' x1); 05-contributors/ has 0 real HM-xxxx.json citizen profiles."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "PERF-UI-01",
+      "severity": "high",
+      "location": "03-3d-environments/ (119 raster assets, 13.07 MB)",
+      "summary": "Storing duplicate uncompressed PNG and JPG screen captures (up to 1.71 MB each) directly in Git history without WebP/AVIF optimization, CDN/object-storage offloading, or Git LFS causes exponential repository bloat across multi-theme, multi-platform, and 7-locale expansion."
+    },
+    {
+      "id": "DEBT-UI-01",
+      "severity": "high",
+      "location": "00-design-system/{components,foundations,icons-and-assets} & test suite (0 tests)",
+      "summary": "Component library, foundations, and icons-and-assets folders are empty .gitkeep shells; zero DTCG JSON schema validator, zero WCAG contrast test suite, zero Storybook/visual regression harness, and zero automated CI tests exist."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-UI-01",
+    "MR-UI-02",
+    "MR-UI-03",
+    "MR-UI-04",
+    "MR-UI-05"
+  ]
+}

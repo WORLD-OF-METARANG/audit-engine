@@ -1,0 +1,161 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage1-devops",
+  "generated_at": "2026-12-19T19:15:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "e39489b1d27219dcc76edb7fe9e910e31d2a0701",
+  "metadata": {
+    "repo_id": "REPO-002",
+    "operational_alias_id": "REPO-037",
+    "repo_slug": ".github",
+    "full_name": "WORLD-OF-METARANG/.github",
+    "license": "AGPL-3.0-only",
+    "science_branch": "devops-cybersecurity",
+    "execution_plane": "AI-Governance-Specs",
+    "dna_deployment_plane": "declarative-schema-or-ci",
+    "criticality_tier": "Tier-0-Constitutional",
+    "audit_readiness_pct": 85,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "atomic_lock_peers": [
+      "ci-actions",
+      "task-hub",
+      "repo-topology",
+      "audit-engine"
+    ],
+    "consumed_domains": [
+      "metarang.com",
+      "mcp.metarang.com",
+      "world-of-metarang.github.io"
+    ],
+    "primary_stack_detected": ".md(13), .yml(3), .py(3), .json(2)",
+    "ci_workflows": []
+  },
+  "ast_metrics": {
+    "total_repository_files": 16,
+    "committed_pyc_binaries": 0,
+    "source_and_workflow_loc": 350,
+    "test_file_count": 0,
+    "test_case_count": 0,
+    "test_loc": 0,
+    "total_code_loc": 350,
+    "exported_symbol_count": 16,
+    "runtime_dependencies": {
+      "python": "3.12+ (`requests` library — unpinned, missing requirements.txt)"
+    },
+    "dev_dependencies": {
+      "tests": "None on origin/main (finding SEC-GH-02)"
+    },
+    "modules": [
+      {
+        "path": "scripts/bootstrap_org_teams.py",
+        "loc": 75,
+        "kind": "python",
+        "exports": [
+          "ORG",
+          "TOKEN",
+          "HEADERS",
+          "ensure_team",
+          "main"
+        ]
+      },
+      {
+        "path": "scripts/configure_repo_standards.py",
+        "loc": 146,
+        "kind": "python",
+        "exports": [
+          "TOKEN",
+          "HEADERS",
+          "REQUIRED_CHECKS",
+          "configure_one",
+          "main"
+        ]
+      },
+      {
+        "path": "scripts/verify_releases_after_transfer.py",
+        "loc": 81,
+        "kind": "python",
+        "exports": [
+          "TOKEN",
+          "HEADERS",
+          "SNAP_FILE",
+          "fetch_releases",
+          "main"
+        ]
+      },
+      {
+        "path": "templates/metarang-core.yml",
+        "loc": 48,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Unified Governance & CI"
+        ]
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "org_teams_parent_divisions": 6,
+    "migration_map_repositories": 29,
+    "active_org_repositories": 40,
+    "profile_readme_path": "profile/README.md",
+    "self_ci_workflow_present": false,
+    "template_drift": "templates/metarang-core.yml references 4 deprecated @main workflows under WORLD-OF-METARANG/.github instead of ci-actions@v2 and has broken `${ secrets.GEMINI_API_KEY }` on line 45"
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-GH-01",
+      "severity": "critical",
+      "location": "templates/metarang-core.yml:20-45",
+      "summary": "4 reusable jobs point to mutable deprecated `@main` paths under `WORLD-OF-METARANG/.github/.github/workflows/reusable-*.yml@main` instead of `ci-actions@v2`, `ai-spec-gate` omits `security-gate` from `needs`, and line 45 has broken single-brace `${ secrets.GEMINI_API_KEY }`."
+    },
+    {
+      "id": "SEC-GH-02",
+      "severity": "high",
+      "location": ".github/workflows/",
+      "summary": "Repository lacks its own `.github/workflows/metarang-core.yml` CI caller on `origin/main` and has `0` unit tests for its `302` LOC of privileged org-admin Python scripts."
+    },
+    {
+      "id": "SEC-GH-03",
+      "severity": "high",
+      "location": "scripts/configure_repo_standards.py:32-36,59-127",
+      "summary": "`REQUIRED_CHECKS` omits `security-gate / security-summary-gate`, branch protection disables `enforce_admins` and `require_code_owner_reviews`, and mutating GitHub API calls (`post`/`patch`/`put`) do not check `raise_for_status()`."
+    },
+    {
+      "id": "SEC-GH-04",
+      "severity": "medium",
+      "location": "profile/README.md & SECURITY.md & governance/repo-migration-map.json",
+      "summary": "`profile/README.md` cites stale '35 Repositories' (actual: 40), `SECURITY.md` cites deprecated `WORLD-OF-METARANG/security-gate` instead of `ci-actions@v2`, and `scripts/*.py` lack pinned `requirements.txt`."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "PERF-GH-01",
+      "severity": "medium",
+      "location": "scripts/bootstrap_org_teams.py:28-41",
+      "summary": "`ensure_team()` re-fetches paginated `GET /orgs/WORLD-OF-METARANG/teams` on every single parent and child team call instead of caching once per run."
+    },
+    {
+      "id": "DEBT-GH-01",
+      "severity": "medium",
+      "location": "governance/repo-migration-map.json",
+      "summary": "Covers only 29 transferred repositories; 11 newer repositories (including `audit-engine`, `code-graph`, `shared-sdk`, `github-bale-router`) are missing from `configure_repo_standards.py` scope."
+    },
+    {
+      "id": "TEST-GH-01",
+      "severity": "high",
+      "location": "scripts/",
+      "summary": "Zero automated tests or JSON schema validation for `org-teams.json`, `repo-migration-map.json`, or the 3 Python provisioning scripts."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-GH-01-FIX-CORE-TEMPLATE",
+    "MR-GH-02-HARDEN-REPO-STD-SCRIPT",
+    "MR-GH-03-SECURITY-MD-SYNC",
+    "MR-GH-04-PYTHON-TESTS"
+  ]
+}

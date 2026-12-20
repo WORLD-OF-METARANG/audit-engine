@@ -1,0 +1,123 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage8b-web3",
+  "generated_at": "2026-12-20T13:20:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect, Lead Web3/Smart-Contract Auditor & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "7be5e8525612dd4a166a6a148ada5d25a2b5ebb1",
+  "metadata": {
+    "repo_id": "REPO-033",
+    "operational_alias_id": "REPO-033",
+    "repo_slug": "contracts-citizen-levels",
+    "full_name": "WORLD-OF-METARANG/contracts-citizen-levels",
+    "package_name": "Metaverse-Rang-Citizen-Levels",
+    "package_version": "2.4.0 (Solidity ^0.8.24 · 14 Core Contracts · HadETasarEngine v2.4 + 13-Level Suite)",
+    "license": "AGPL-3.0-only (root LICENSE; .sol headers declare MIT)",
+    "science_branch": "blockchain-cryptography",
+    "execution_plane": "OnChain-Web3-Arbitrum",
+    "dna_deployment_plane": "arbitrum-one-smart-contract",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "audit_readiness_pct": 84,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "wave_task_uid": "MR-README-03-WAVE3",
+    "bale_working_group_chat_id": "kv-seed:repo:contracts-citizen-levels (team_chat_id:5726846086)",
+    "atomic_lock_peers": [
+      "blockchain-abi",
+      "dao-governance",
+      "token-psd",
+      "shared-contracts",
+      "shared-sdk",
+      "ci-actions"
+    ],
+    "primary_domains": [
+      "metarang.com",
+      "arbiscan.io (Arbitrum One 42161)"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 34,
+    "committed_pyc_binaries": 0,
+    "non_test_module_count": 23,
+    "source_and_workflow_loc": 4063,
+    "test_file_count": 6,
+    "test_case_count": 32,
+    "test_loc": 775,
+    "total_code_loc": 4838,
+    "test_verification_summary": "5 automated JS/Solidity test suites (`test/HadETasarEngine.CoreAndPlugins.test.js`, `test/PSDToken.test.js`, `testHadETasarEngine.test.js`, `mocks/test/citizenship-mocks.test.js`, `testPSCSystem.t.sol`; `775` LOC) plus `test/Slither.sh` exist on `origin/main`, but cannot execute in a clean clone because root `package.json`, `package-lock.json`, and root `hardhat.config.js` are missing (only `hardhat/hardhat.config.js` is present). Local `node --check` passes on `scripts/deploy-core.js`, `scripts/deploy-liquidity-v3.js`, and `hardhat/hardhat.config.js`; 4-layer Solidity, Trail of Bits `sharp-edges`/`insecure-defaults`, and 3-way ABI parity audits completed across all 14 production contracts (`4,063` non-test LOC).",
+    "exported_symbol_count": 42
+  },
+  "web3_security_and_abi_assessment": {
+    "status": "REQUIRES_HIGH_GOVERNANCE_AND_CONTRACT_HARDENING",
+    "target_network": "Arbitrum One (chainId: 42161)",
+    "solidity_pragma": "^0.8.24",
+    "scope_or_supply": "13-Level Citizen Access Suite + HadETasarEngine v2.4 (`1e6` fixed-point, Levels 0..13) + `LevelAssets1155` + `PSDToken` (2B cap conflict)",
+    "abi_parity_pct": 43,
+    "summary": "6 of 14 production contracts (`BatchUserStorage`, `UserStorage`, `LevelKeyNFT`, `LevelRewardNFT`, `LevelAssets1155`, `WhitelistWithLevelsAdvanced`) match `blockchain-abi` with 100% function/event/error parity, while `HadETasarEngine` v2.4, `ThirteenLevelAccess`, `ProductionLevelSystem`, and `PSDToken` have 0 published ABIs. 3 HIGH defects (proposer-controlled quorum/multiplier & 60x lease inflation in `HadETasarEngine`, permanent ETH lock + ERC-721 reentrancy + unreachable XP in `ProductionLevelSystem`, and 10,000x `PSDToken` supply conflict vs `token-psd`) block mainnet launch."
+  },
+  "cross_repo_contract_verification": {
+    "blockchain_abi_and_shared_sdk_parity": "PARTIAL (6/14 CONTRACTS AT 100% PARITY): Exact function/event/error parity verified in `blockchain-abi/dist/abis/` for `BatchUserStorage` (7/3/5), `UserStorage` (8/4/5), `LevelKeyNFT` (24/7/14), `LevelRewardNFT` (24/7/13), `LevelAssets1155` (23/9/15), and `WhitelistWithLevelsAdvanced` (13/4/8). However, `shared-sdk/src/contracts/abis.ts` omits `LevelAssets1155` (exporting only 8/11 ABIs), `CitizenLevelCore` (`levelABI.json.txt`) and `CitizenLevelsPele` (`Pele.jason.txt`) are 1-function stubs, and `HadETasarEngine`, `ThirteenLevelAccess`, `ThirteenLevelAccessKeyDeployable`, `ProductionLevelSystem`, `MerkleWhitelist`, `WhitelistWithLevelsP`, and `tokens/PSDToken.sol` have 0 published ABIs.",
+    "had_e_tasar_math_vs_dao_governance_and_core_algorithms": "DIVERGENT: `core-algorithms/03-governance-had-e-tasar/README.md` is a 4-line Persian stub lacking formal equations (`05-governance-had-e-tasar` does not exist; directory 05 is `05-family-dynasty-minors`). `HadETasarEngine.sol:302-317` sets Tier-13 (`Dadgozar`) max capacity to `16_896 * 1e6` (`16,896` units) with linear `Math.mulDiv` weighting and no cross-tier burn/decay, whereas `dao-governance/workers/index.ts:33-47,162-181` sets Tier-13 (`Legislator`) to `16,369` (`527`-unit mismatch) and applies `burnRatio = 1 - 0.85^deltaL` plus `decayDivisor = 2^floor(deltaL/2)`.",
+    "psd_tokenomics_vs_token_psd": "CONFLICTING (10,000x CAP DRIFT): `contracts-citizen-levels/tokens/PSDToken.sol:18` declares `MAX_SUPPLY = 2_000_000_000 * 1e18` (2B PSD, RBAC `MINTER_ROLE`, zero initial mint) and is deployed by `scripts/deploy-core.js`, directly contradicting `WORLD-OF-METARANG/token-psd/PSD.sol:15` (`MAX_SUPPLY = 200_000 * 1e18`)."
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-CLV-01",
+      "severity": "HIGH",
+      "location": "HadETasarEngine.sol:316,585-635,648-686,745-776,1013-1030,1049-1076",
+      "commit_attribution": "2641ef3 | 2026-12-06 | Parsa.Rad | fix: HadETasarEngine.sol (#41)",
+      "title": "Proposer-controlled quorum/multiplier bypass, self-voting, 60x lease-recharge amplification & Tier-13 drift",
+      "detail": "`createProposal()` accepts untrusted `baseQuorumScaled` (as low as `1` = `0.000001` units when `quorumCalculator == address(0)`) and `multiplierBps` (up to `50_000` = `5.0x`) with zero proposal stake, and `castVote()` permits proposers to vote on their own proposals and allows Level-0 guests (`1 * SCALE` every 24h) unlimited Sybil voting. In `marketLeaseCapacity()`, deducting leased capacity from `lessor` immediately triggers a 24h native recharge (`RECHARGE_CYCLE_SECONDS = 86_400`) while the lessee holds the lease up to `MAX_LEASE_DURATION = 60 days` (up to `60x` voting-power inflation per lessor). `_recordVote()` omits cross-tier burn/decay and ignores `calculateQuadraticWeight()`, and `_tierMaxCapacity[13]` (`16,896`) diverges from `dao-governance` (`16,369`)."
+    },
+    {
+      "id": "SEC-CLV-02",
+      "severity": "HIGH",
+      "location": "ProductionLevelSystem.sol:56-97; WhitelistWithLevelsAdvanced.sol:66-78; LevelAssets1155.sol:139-166",
+      "commit_attribution": "2966a9b | 2026-11-18 | Parsa.Rad | citizen level contract Add files via upload (#6)",
+      "title": "Permanent ETH lock, ERC-721 CEI reentrancy & stranded XP in `ProductionLevelSystem`; wallet overwrite in `WhitelistWithLevelsAdvanced`",
+      "detail": "`ProductionLevelSystem.buyNextLevelKeyAndAdvance()` collects ETH (`payable`) with zero `withdraw()` function (locking all funds permanently), performs external `rewardNFT.mintLevelReward(msg.sender, nextLevel)` (`_safeMint` callback) before mutating `p.level`/`p.step` without `nonReentrant` (CEI reentrancy), and lacks any `addXP()` function (stranding all users at `WELCOME_XP = 50`). `WhitelistWithLevelsAdvanced.assignWallet()` never checks `usersByWallet[wallet].wallet != address(0)`, allowing a second user ID to overwrite an existing wallet mapping. `LevelAssets1155.mintAsset()` allows `amount == 0` mints and ignores `config.claimAmount`, while `configureAsset()` can retroactively flip `Transferable` assets to `Soulbound`."
+    },
+    {
+      "id": "SEC-CLV-03",
+      "severity": "HIGH",
+      "location": "tokens/PSDToken.sol:18 vs token-psd/PSD.sol:15; blockchain-abi/dist/index.json; shared-sdk/src/contracts/abis.ts",
+      "commit_attribution": "f36f2ae | 2026-11-28 | Parsa.Rad | Create PSDToken.sol (#16); 2966a9b | 2026-11-18 | Parsa.Rad",
+      "title": "10,000x `PSDToken` supply cap conflict vs `token-psd` & missing ABIs for `HadETasarEngine` + 7 contracts",
+      "detail": "`tokens/PSDToken.sol:18` sets `MAX_SUPPLY = 2_000_000_000 * 1e18` (2B PSD), conflicting `10,000x` with canonical `token-psd/PSD.sol:15` (`200_000 * 1e18`). Meanwhile, only `6/14` production contracts have matching ABIs in `blockchain-abi` (`BatchUserStorage`, `UserStorage`, `LevelKeyNFT`, `LevelRewardNFT`, `LevelAssets1155`, `WhitelistWithLevelsAdvanced`), `shared-sdk` omits `LevelAssets1155`, `CitizenLevelCore`/`CitizenLevelsPele` remain 1-function stubs, and `HadETasarEngine` v2.4 has zero published ABI."
+    },
+    {
+      "id": "SEC-CLV-04",
+      "severity": "MEDIUM",
+      "location": "HadETasarEngine.sol:1065; hardhat/hardhat.config.js; Root (missing package.json); .github/workflows/metarang-core.yml:34",
+      "commit_attribution": "2641ef3 | 2026-12-06 | Parsa.Rad; c6369be | 2026-11-28 | Parsa.Rad; 7be5e85 | 2026-12-17 | hosseinqadiri",
+      "title": "Inline static-analysis suppression comment, unrunnable Hardhat suite, 12 CRLF contracts & CI queue drift",
+      "detail": "`HadETasarEngine.sol:1065` contains a banned inline Slither divide-before-multiply suppression comment violating `ci-actions@v2` Zero-Override rules; missing root `package.json`/`package-lock.json` and misplaced `hardhat/hardhat.config.js` prevent CI execution of all 5 test suites (`775` LOC); all `12` root `.sol` files retain `CRLF` endings and `SPDX-License-Identifier: MIT` vs root `AGPL-3.0`; and `.github/workflows/metarang-core.yml:34` declares `ai-spec-gate.needs: [governance]` instead of `[governance, security-gate]`."
+    }
+  ],
+  "engineering_roadmap": [
+    {
+      "task_uid": "MR-CLV-01-GOVERNANCE-HARDEN",
+      "priority": "P0",
+      "target": "WORLD-OF-METARANG/contracts-citizen-levels (atomic peers: dao-governance, core-algorithms)",
+      "criteria": "Enforce minimum protocol quorum floor & admin-controlled multipliers in `HadETasarEngine.sol`, block proposer self-voting & Level-0 Sybil voting, track locked leased capacity against lessor recharge to eliminate 60x inflation, reconcile Tier-13 capacity (`16,896` vs `16,369`) across `HadETasarEngine`/`dao-governance`/`core-algorithms`, and remove the inline Slither suppression comment at line 1065.",
+      "verification": "npx hardhat test test/HadETasarEngine.CoreAndPlugins.test.js && slither HadETasarEngine.sol --fail-high"
+    },
+    {
+      "task_uid": "MR-CLV-02-LEVELS-CEI-ABI",
+      "priority": "P1",
+      "target": "WORLD-OF-METARANG/contracts-citizen-levels (atomic peers: blockchain-abi, shared-sdk, token-psd, ci-actions)",
+      "criteria": "Deprecate or fix `ProductionLevelSystem.sol` (add `nonReentrant`, CEI ordering, `withdraw()`, `addXP()`), guard duplicate wallet assignment in `WhitelistWithLevelsAdvanced.assignWallet()`, resolve `tokens/PSDToken.sol` vs `token-psd/PSD.sol` supply cap authority, add root `package.json`/`hardhat.config.js`, normalize 12 CRLF `.sol` files to LF, publish `HadETasarEngine` + `ThirteenLevelAccess` ABIs to `blockchain-abi` & `LevelAssets1155` to `shared-sdk`, and update `metarang-core.yml` (`ai-spec-gate.needs: [governance, security-gate]`).",
+      "verification": "npx hardhat compile && npx hardhat test && ! grep -rn $'\\r' *.sol interfaces/ tokens/"
+    }
+  ],
+  "applied_audit_skills": [
+    "trailofbits/sharp-edges",
+    "trailofbits/insecure-defaults",
+    "trailofbits/differential-review",
+    "4-layer-web3-forensics"
+  ]
+}

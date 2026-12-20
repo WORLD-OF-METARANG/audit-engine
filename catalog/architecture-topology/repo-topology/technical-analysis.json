@@ -1,0 +1,173 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage2-arch",
+  "generated_at": "2026-12-19T19:55:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "c0d510d55e0f1adcbfae1fe094567ced57c843f5",
+  "metadata": {
+    "repo_id": "REPO-004",
+    "operational_alias_id": "REPO-004",
+    "repo_slug": "repo-topology",
+    "full_name": "WORLD-OF-METARANG/repo-topology",
+    "license": "AGPL-3.0-only",
+    "science_branch": "architecture-topology",
+    "execution_plane": "AI-Governance-Specs",
+    "dna_deployment_plane": "declarative-schema-or-ci",
+    "criticality_tier": "Tier-0-Constitutional",
+    "audit_readiness_pct": 97,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "atomic_lock_peers": [
+      "task-hub",
+      "code-graph",
+      "ai-mcp-server",
+      "audit-engine",
+      "executive-specs"
+    ],
+    "consumed_domains": [
+      "api.github.com"
+    ],
+    "primary_stack_detected": ".json(85), .md(42), .py(4), .yml(1)",
+    "ci_workflows": [
+      "metarang-core.yml"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 135,
+    "committed_pyc_binaries": 0,
+    "source_and_workflow_loc": 490,
+    "test_file_count": 0,
+    "test_case_count": 0,
+    "test_loc": 0,
+    "total_code_loc": 490,
+    "exported_symbol_count": 11,
+    "runtime_dependencies": {
+      "python": "Python 3.12 (stdlib + gh CLI subprocesses)"
+    },
+    "dev_dependencies": {},
+    "modules": [
+      {
+        "path": ".github/workflows/metarang-core.yml",
+        "loc": 58,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Unified Governance & CI"
+        ]
+      },
+      {
+        "path": "schemas/edges.schema.json",
+        "loc": 30,
+        "kind": "json_schema",
+        "exports": [
+          "Repository Topology Edges"
+        ]
+      },
+      {
+        "path": "scripts/analyze_snapshots.py",
+        "loc": 205,
+        "kind": "python",
+        "exports": [
+          "detect_stack_and_role",
+          "extract_edges",
+          "main"
+        ]
+      },
+      {
+        "path": "scripts/distribute_dna_wave.py",
+        "loc": 38,
+        "kind": "python",
+        "exports": [
+          "main"
+        ]
+      },
+      {
+        "path": "scripts/init_repo_list.py",
+        "loc": 58,
+        "kind": "python",
+        "exports": []
+      },
+      {
+        "path": "scripts/scan_repo_batch.py",
+        "loc": 101,
+        "kind": "python",
+        "exports": [
+          "gh_json",
+          "get_file_text",
+          "list_tree",
+          "scan_one",
+          "main"
+        ]
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "topology_spec_version": "2.2.0",
+    "repos_json_count": 39,
+    "org_actual_active_repos": 40,
+    "missing_repo_in_topology": "audit-engine (REPO-040)",
+    "dna_profiles_count": 39,
+    "snapshots_count": 39,
+    "edges_count": 104,
+    "analyze_snapshots_org_repos_set_size": 35,
+    "schema_key_mismatch": "topology/repos.json uses 'repositories', whereas init_repo_list.py, scan_repo_batch.py, and analyze_snapshots.py read/write 'repos'",
+    "hash_algorithm_defect": "scripts/analyze_snapshots.py:93,117 uses hashlib.sha1 instead of hashlib.sha256"
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-RT-01",
+      "severity": "critical",
+      "location": ".github/workflows/metarang-core.yml:34, 55",
+      "summary": "`security-gate` passes malformed single-brace `GEMINI_API_KEY: ${ secrets.GEMINI_API_KEY }` instead of `${{ secrets.GEMINI_API_KEY }}`, breaking AI Redteam secret resolution; `ai-spec-gate` also omits `security-gate` from `needs:`."
+    },
+    {
+      "id": "SEC-RT-02",
+      "severity": "high",
+      "location": "scripts/analyze_snapshots.py:9-17, 93, 117",
+      "summary": "Edge ID generation calls `hashlib.sha1(...)` (violating Semgrep SAST `python.lang.security.insecure-hash-algorithms` and `FORENSIC_MASTER_PLAYBOOK.md` SHA-256 mandate); hardcoded `ORG_REPOS` contains only 35 repos (missing `audit-engine`, `code-graph`, `executive-specs`, `shared-contracts`, `shared-sdk`)."
+    },
+    {
+      "id": "SEC-RT-03",
+      "severity": "high",
+      "location": "topology/repos.json, topology/state.json, topology/dna/index.json",
+      "summary": "39-to-40 Repository Sync Drift: all canonical registries, snapshots, DNA profiles, and `state.json` report `total_repositories: 39` and completely omit `WORLD-OF-METARANG/audit-engine` (`REPO-040`)."
+    },
+    {
+      "id": "SEC-RT-04",
+      "severity": "high",
+      "location": "scripts/init_repo_list.py:32,52; scripts/scan_repo_batch.py:90; scripts/analyze_snapshots.py:147,183",
+      "summary": "Schema key mismatch bug: all 3 pipeline scripts read/write `repos_doc['repos']`, while `topology/repos.json` stores the canonical list under `repos_doc['repositories']`, causing silent data loss or duplicate top-level keys on execution."
+    },
+    {
+      "id": "SEC-RT-05",
+      "severity": "medium",
+      "location": "scripts/scan_repo_batch.py:72, scripts/distribute_dna_wave.py:10,30 & metarang.dna.json",
+      "summary": "Hardcoded Windows local path `D:/WORLD-OF-METARANG/{name}`, automated `--force-with-lease` push with stale `task-hub#9` default, zero automated unit tests on `origin/main`, and inaccurate `metarang.dna.json` (`has_agents_md: false`, `abi_json: 1`)."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "PERF-RT-01",
+      "severity": "medium",
+      "location": "scripts/scan_repo_batch.py:36-70",
+      "summary": "Sequential `subprocess.check_output(['gh', 'api', ...])` per key file/workflow across 40 repos incurs O(R*F) CLI process-spawn overhead and GitHub REST rate-limit burn without GraphQL batching or ETag caching."
+    },
+    {
+      "id": "TEST-RT-01",
+      "severity": "high",
+      "location": "tests/ (absent on origin/main)",
+      "summary": "Zero automated tests verify `topology/edges.json` against `schemas/edges.schema.json`, check 40/40 parity between `repos.json`, `state.json`, `dna/index.json`, and `snapshots/`, or guard `analyze_snapshots.py` edge extraction."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-RT-01-FIX-SECRET-EXPR-AND-SHA256",
+    "MR-RT-02-SYNC-40TH-REPO-AUDIT-ENGINE",
+    "MR-RT-03-FIX-REPOSITORIES-KEY-BUG",
+    "MR-RT-04-PYTEST-TOPOLOGY-VALIDATOR",
+    "MR-RT-05-GRAPHQL-BATCH-SCANNER"
+  ]
+}

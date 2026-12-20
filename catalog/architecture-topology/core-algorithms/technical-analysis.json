@@ -1,0 +1,142 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage2-arch",
+  "generated_at": "2026-12-19T19:55:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "126e54228b8edb656e26012802c41fe26980580c",
+  "metadata": {
+    "repo_id": "REPO-005",
+    "operational_alias_id": "REPO-015",
+    "repo_slug": "core-algorithms",
+    "full_name": "WORLD-OF-METARANG/core-algorithms",
+    "license": "AGPL-3.0-only (LICENSE file missing on origin/main — finding SEC-CA-04)",
+    "science_branch": "architecture-topology",
+    "execution_plane": "AI-Governance-Specs",
+    "dna_deployment_plane": "declarative-schema-or-ci",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "audit_readiness_pct": 88,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "atomic_lock_peers": [
+      "core-microservices",
+      "dao-governance",
+      "token-psc",
+      "token-psd",
+      "contracts-citizen-levels",
+      "world-3d-server"
+    ],
+    "consumed_domains": [],
+    "primary_stack_detected": ".md(10), .yml(3)",
+    "ci_workflows": [
+      "metarang-core.yml"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 15,
+    "committed_pyc_binaries": 0,
+    "source_and_workflow_loc": 58,
+    "test_file_count": 0,
+    "test_case_count": 0,
+    "test_loc": 0,
+    "total_code_loc": 58,
+    "exported_symbol_count": 1,
+    "runtime_dependencies": {
+      "none": "Pure Markdown specification repository on origin/main (0 runtime binaries; PR #3 proposes TS implementations for ALG-02/04/05)"
+    },
+    "dev_dependencies": {},
+    "modules": [
+      {
+        "path": ".github/workflows/metarang-core.yml",
+        "loc": 58,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Unified Governance & CI"
+        ]
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "algorithm_domains_defined": 8,
+    "domain_slugs": [
+      "01-tokenomics-economy",
+      "02-real-estate-vod",
+      "03-governance-had-e-tasar",
+      "04-citizen-levels-reputation",
+      "05-family-dynasty-minors",
+      "06-ai-npc-automation",
+      "07-security-compliance",
+      "08-spatial-3d-ecosystem"
+    ],
+    "executable_reference_implementations_on_main": 0,
+    "deterministic_property_tests_on_main": 0,
+    "had_e_tasar_formal_spec_present": false,
+    "fixed_point_or_bigint_spec_present": false,
+    "open_pr_in_flight": "PR #3 (12 files, +1982 LOC: TypeScript drafts for ALG-02, ALG-04, ALG-05)",
+    "missing_constitutional_files": [
+      "LICENSE",
+      "AGENTS.md",
+      "GEMINI.md",
+      "metarang.dna.json",
+      ".gitattributes"
+    ],
+    "workflow_trigger_defect": ".github/workflows/metarang-core.yml omits 'issues' trigger while defining issue-guard job"
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-CA-01",
+      "severity": "high",
+      "location": "01-tokenomics-economy/README.md .. 08-spatial-3d-ecosystem/README.md",
+      "summary": "All 8 domain folders on `origin/main` hold only 3-line Persian stubs with zero formal equations, zero BigInt / fixed-point numerical precision bounds (critical to prevent IEEE-754 rounding drift in PSC/PSD tokenomics and VOD pricing), and zero asymptotic complexity (`Big-O`) proofs."
+    },
+    {
+      "id": "SEC-CA-02",
+      "severity": "high",
+      "location": "03-governance-had-e-tasar/README.md & 08-spatial-3d-ecosystem/README.md",
+      "summary": "The flagship `Had-e-Tasar` (Threshold of Influence) governance algorithm and 3D spatial/alliance algorithms lack formal anti-collusion, Sybil-resistance, quorum/veto convergence, and deterministic tie-breaking specifications required before on-chain `dao-governance` or Go backend implementation."
+    },
+    {
+      "id": "SEC-CA-03",
+      "severity": "high",
+      "location": ".github/workflows/metarang-core.yml:6-58",
+      "summary": "`on:` omits `issues: types: [opened, reopened]`, leaving the declared `issue-guard` job unreachable (contradicting bug-only-locked governance); `ai-spec-gate` also runs with `needs: [governance]` only (missing `security-gate`), risking Gemini 429 collisions."
+    },
+    {
+      "id": "SEC-CA-04",
+      "severity": "medium",
+      "location": "Repository root (missing LICENSE, .gitattributes, AGENTS.md, GEMINI.md, metarang.dna.json)",
+      "summary": "Constitutional `GNU AGPL-3.0` `LICENSE`, LF-enforcing `.gitattributes`, `AGENTS.md`, `GEMINI.md`, and `metarang.dna.json` are all absent from `origin/main`, and zero automated test suite exists to verify deterministic reference vectors."
+    },
+    {
+      "id": "SEC-CA-05",
+      "severity": "medium",
+      "location": "E2E_HEALTHCHECK.md & catalog ID aliasing",
+      "summary": "Scratch probe artifact `E2E_HEALTHCHECK.md` (`2026-12-09T17:21:08Z`) remains committed on `origin/main`; catalog ID `REPO-005` aliases operational ID `REPO-015` across tracking sheets."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "PERF-CA-01",
+      "severity": "high",
+      "location": "01..08 algorithm domains",
+      "summary": "Without canonical `O(1)`/`O(log N)` complexity budgets and deterministic golden test vectors (JSON input -> exact fixed-point output), independent Go (`core-microservices`), Solidity (`contracts-*`), and TypeScript (`web-nextjs`) implementations risk silent numerical divergence at 100M+ citizen scale."
+    },
+    {
+      "id": "TEST-CA-01",
+      "severity": "high",
+      "location": "tests/ (absent on origin/main)",
+      "summary": "Zero executable verification suite or fuzz/property-based invariance checks (`conservation of value`, `monotonicity`, `anti-overflow`) exist on `origin/main`."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-CA-01-HAD-E-TASAR-FORMAL-SPEC",
+    "MR-CA-02-FIXED-POINT-DETERMINISM-HARNESS",
+    "MR-CA-03-MERGE-PR3-WITH-CI-GATES",
+    "MR-CA-04-FIX-WORKFLOW-AND-LICENSE",
+    "MR-CA-05-CLEAN-HEALTHCHECK-AND-SPATIAL"
+  ]
+}

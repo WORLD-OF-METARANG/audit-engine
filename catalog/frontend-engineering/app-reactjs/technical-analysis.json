@@ -1,0 +1,433 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage5a-portals",
+  "generated_at": "2026-12-20T05:50:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "87e3b0572173d32959a24dd37bfa6c1c478a9098",
+  "metadata": {
+    "repo_id": "REPO-013",
+    "operational_alias_id": "REPO-013",
+    "repo_slug": "app-reactjs",
+    "full_name": "WORLD-OF-METARANG/app-reactjs",
+    "package_name": "metaverse-rang",
+    "package_version": "1.1.119",
+    "license": "AGPL-3.0-only",
+    "science_branch": "frontend-engineering",
+    "execution_plane": "Web-Portal-SSR-SPA",
+    "dna_deployment_plane": "vite-spa-nginx-container",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "audit_readiness_pct": 83,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "wave_task_uid": "MR-README-02-WAVE2",
+    "bale_working_group_chat_id": "5619503559",
+    "atomic_lock_peers": [
+      "shared-sdk",
+      "core-microservices",
+      "sso-web",
+      "sso-core",
+      "i18n-engine",
+      "ui-ux",
+      "map-api",
+      "ci-actions"
+    ],
+    "consumed_domains": [
+      "world.metarang.com",
+      "api.metarang.com",
+      "ws.metarang.com",
+      "dev-ws.metarang.com",
+      "admin.metarang.com",
+      "accounts.irpsc.com"
+    ],
+    "primary_stack_detected": ".jsx(325), .js(33), .json(15), .md(6), .yml(3)",
+    "ci_workflows": [
+      "metarang-core.yml"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 509,
+    "committed_pyc_binaries": 0,
+    "non_test_module_count": 359,
+    "source_and_workflow_loc": 38355,
+    "test_file_count": 0,
+    "test_case_count": 0,
+    "test_loc": 0,
+    "total_code_loc": 38355,
+    "exported_symbol_count": 190,
+    "runtime_dependencies": {
+      "@persian-tools/persian-tools": "^3.4.1",
+      "@react-three/drei": "^10.0.0",
+      "@react-three/fiber": "^9.7.0",
+      "@sentry/react": "^8.55.2",
+      "@turf/turf": "^6.5.0",
+      "@walletconnect/ethereum-provider": "^2.26.0",
+      "axios": "^1.18.0",
+      "compressorjs": "^1.2.1",
+      "dompurify": "^3.3.0",
+      "i18next": "^27.2.10",
+      "jalaali-js": "^2.0.1",
+      "jscpd": "^5.4.3",
+      "keen-slider": "^6.8.6",
+      "knip": "^6.45.0",
+      "lodash.debounce": "^4.0.8",
+      "lottie-react": "^2.4.0",
+      "maplibre-gl": "^6.9.0",
+      "moment-jalaali": "^0.10.4",
+      "react": "^19.0.0",
+      "react-confetti-explosion": "^3.0.3",
+      "react-date-object": "^2.1.9",
+      "react-dom": "^19.0.0",
+      "react-easy-crop": "^6.2.3",
+      "react-hot-toast": "^2.4.0",
+      "react-i18next": "^13.2.2",
+      "react-icons": "^5.7.0",
+      "react-map-gl": "^8.1.3",
+      "react-multi-date-picker": "^3.3.4",
+      "react-quill-new": "^3.8.3",
+      "react-rnd": "^10.4.12",
+      "react-router": "^8.5.3",
+      "react-share-kit": "^1.1.0",
+      "react-spinners": "^0.13.7",
+      "react-three-map": "^1.0.1",
+      "react-tooltip": "^6.0.8",
+      "resumablejs": "^1.1.0",
+      "socket.io-client": "^4.8.3",
+      "styled-components": "^5.3.6",
+      "swiper": "^12.1.2",
+      "three": "^0.159.0"
+    },
+    "dev_dependencies": {
+      "@types/react": "^19.0.0",
+      "@types/react-dom": "^19.0.0",
+      "@vitejs/plugin-react": "^4.0.0",
+      "eslint": "^9.39.5",
+      "eslint-plugin-react": "^7.37.5",
+      "eslint-plugin-unused-imports": "^4.4.1",
+      "globals": "^17.11.0",
+      "vite": "^7.3.1",
+      "vite-plugin-svgr": "^4.5.0"
+    },
+    "modules": [
+      {
+        "path": ".github/workflows/metarang-core.yml",
+        "loc": 60,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Unified Governance & CI"
+        ]
+      },
+      {
+        "path": "src/App.jsx",
+        "loc": 85,
+        "kind": "jsx",
+        "exports": []
+      },
+      {
+        "path": "src/hooks/useAuth.js",
+        "loc": 171,
+        "kind": "js",
+        "exports": [
+          "useAuth"
+        ]
+      },
+      {
+        "path": "src/hooks/useRequest.js",
+        "loc": 103,
+        "kind": "js",
+        "exports": [
+          "BASE_URL",
+          "useRequest"
+        ]
+      },
+      {
+        "path": "src/hooks/useWalletLink.js",
+        "loc": 134,
+        "kind": "js",
+        "exports": []
+      },
+      {
+        "path": "src/i18n/i18n.js",
+        "loc": 117,
+        "kind": "js",
+        "exports": [
+          "getLanguagesMeta",
+          "subscribeLanguagesMeta"
+        ]
+      },
+      {
+        "path": "src/layouts/map/Routers.jsx",
+        "loc": 353,
+        "kind": "jsx",
+        "exports": [
+          "Routers"
+        ]
+      },
+      {
+        "path": "src/main.jsx",
+        "loc": 21,
+        "kind": "jsx",
+        "exports": []
+      },
+      {
+        "path": "src/middleware/AuthMiddleware.jsx",
+        "loc": 159,
+        "kind": "jsx",
+        "exports": []
+      },
+      {
+        "path": "src/services/socket.js",
+        "loc": 148,
+        "kind": "js",
+        "exports": [
+          "connectSocket",
+          "connectPublicSocket",
+          "onSocketEvent"
+        ]
+      },
+      {
+        "path": "vite.config.js",
+        "loc": 31,
+        "kind": "js",
+        "exports": []
+      },
+      {
+        "path": "src/services/Utility/index.jsx",
+        "loc": 610,
+        "kind": "jsx",
+        "exports": [
+          "SanitizeHTML",
+          "ConvertJalali",
+          "TimeAgo",
+          "parseServerDate",
+          "GetTimeElapsed",
+          "formatNumber",
+          "calculateFee",
+          "convertToPersian",
+          "convertToEnglish",
+          "ToastError",
+          "ToastSuccess",
+          "formatAmount"
+        ]
+      },
+      {
+        "path": "src/components/GenericList/GenericList.jsx",
+        "loc": 600,
+        "kind": "jsx",
+        "exports": [
+          "filterListRows"
+        ]
+      },
+      {
+        "path": "src/pages/Documents/Tabs/writeWodTab/SelectInputs.jsx",
+        "loc": 574,
+        "kind": "jsx",
+        "exports": [
+          "options"
+        ]
+      },
+      {
+        "path": "src/components/FileUploader/FileUploader.jsx",
+        "loc": 468,
+        "kind": "jsx",
+        "exports": []
+      },
+      {
+        "path": "src/pages/Profile/Tabs/dynasty/dynasty-members/CitizenCard.jsx",
+        "loc": 397,
+        "kind": "jsx",
+        "exports": []
+      },
+      {
+        "path": "src/pages/AccountSecurity/SecondStep.jsx",
+        "loc": 354,
+        "kind": "jsx",
+        "exports": []
+      },
+      {
+        "path": "src/pages/Profile/Tabs/property-tab/houses/Houses.jsx",
+        "loc": 354,
+        "kind": "jsx",
+        "exports": []
+      },
+      {
+        "path": "src/pages/Settings/Tabs/account-tab/ChangeCard.jsx",
+        "loc": 348,
+        "kind": "jsx",
+        "exports": []
+      },
+      {
+        "path": "src/pages/HourMeterProfit/components/ProfitView.jsx",
+        "loc": 338,
+        "kind": "jsx",
+        "exports": []
+      },
+      {
+        "path": "src/pages/Feature/Tabs/PropertyConstruction/Tabs/components/AngleControl.jsx",
+        "loc": 328,
+        "kind": "jsx",
+        "exports": []
+      },
+      {
+        "path": "src/pages/Profile/Tabs/transactions-tab/PrintModal.jsx",
+        "loc": 323,
+        "kind": "jsx",
+        "exports": []
+      },
+      {
+        "path": "src/pages/Verification/Tabs/identity-tab/VideoRecord.jsx",
+        "loc": 323,
+        "kind": "jsx",
+        "exports": []
+      },
+      {
+        "path": "src/pages/Challenges/challenge/questions/Questions.jsx",
+        "loc": 321,
+        "kind": "jsx",
+        "exports": []
+      },
+      {
+        "path": "src/layouts/map/MapPolygons.jsx",
+        "loc": 312,
+        "kind": "jsx",
+        "exports": []
+      },
+      {
+        "path": "src/pages/Profile/Tabs/total-tab/Slider.jsx",
+        "loc": 302,
+        "kind": "jsx",
+        "exports": [
+          "Slider"
+        ]
+      },
+      {
+        "path": "src/components/Button.jsx",
+        "loc": 301,
+        "kind": "jsx",
+        "exports": []
+      },
+      {
+        "path": "src/components/IsicCode/TagsSelect.jsx",
+        "loc": 300,
+        "kind": "jsx",
+        "exports": []
+      },
+      {
+        "path": "src/layouts/menu/Profile.jsx",
+        "loc": 296,
+        "kind": "jsx",
+        "exports": []
+      },
+      {
+        "path": "src/pages/Profile/Tabs/suggestion-tab/recieved/Proposer.jsx",
+        "loc": 290,
+        "kind": "jsx",
+        "exports": []
+      },
+      {
+        "path": "src/components/Common/CustomEditor.jsx",
+        "loc": 284,
+        "kind": "jsx",
+        "exports": []
+      },
+      {
+        "path": "src/pages/Challenges/challenge/organizers/Content.jsx",
+        "loc": 283,
+        "kind": "jsx",
+        "exports": []
+      },
+      {
+        "path": "src/layouts/menu/BtnsMenu.jsx",
+        "loc": 280,
+        "kind": "jsx",
+        "exports": []
+      },
+      {
+        "path": "src/components/ConversationDetails/ConversationDetails.jsx",
+        "loc": 279,
+        "kind": "jsx",
+        "exports": []
+      },
+      {
+        "path": "src/pages/Verification/Tabs/bank-tab/BankTab.jsx",
+        "loc": 275,
+        "kind": "jsx",
+        "exports": []
+      },
+      {
+        "path": "src/pages/Verification/Tabs/identity-tab/IdentityInputs.jsx",
+        "loc": 274,
+        "kind": "jsx",
+        "exports": []
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "react_context_providers": 12,
+    "feature_page_domains": 15,
+    "realtime_transport": "Socket.IO v4 (src/services/socket.js -> wss://ws.metarang.com / dev-ws.metarang.com; public rooms pre-login, Sanctum bearer upgrade post-login)",
+    "sso_auth_flow": "Legacy query-param token handoff (?token=...&expires_at=...) stripped via history.replaceState (src/middleware/AuthMiddleware.jsx:9-25) -> localStorage['user'] -> Bearer header; NO OAuth 2.1/PKCE",
+    "web3_wallet_flow": "window.ethereum personal_sign + @walletconnect/ethereum-provider v2.26.0 (src/hooks/useWalletLink.js:14-15 hardcoded projectId & CHAIN_IDS=[1], NOT Arbitrum 42161)",
+    "shared_sdk_adoption": "0 imports (@world-of-metarang/shared-sdk not installed)",
+    "i18n_and_theme": "i18next custom backend fetching https://admin.metarang.com/api/translations?active=true into localStorage; ThemeProviderContext defaults to 'light' (ThemeContext.jsx:17); index.html sets lang='fa' dir='rtl'",
+    "security_headers_csp": "NONE configured in nginx.conf:1-65 (port 80 plain HTTP, zero CSP/HSTS/X-Frame-Options/nosniff)",
+    "bale_working_group_chat_id": "5619503559 (repo:app-reactjs in github-bale-router/kv-seed.json:67-72)"
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-AR-01",
+      "severity": "critical",
+      "location": "src/middleware/AuthMiddleware.jsx:9-25; src/hooks/useAuth.js:119; src/hooks/useRequest.js:62-66",
+      "summary": "Bearer tokens are accepted via URL query string (`?token=...&expires_at=...`), leaking credentials into browser history, Referer headers, and proxy logs before `history.replaceState`, and stored in plaintext `localStorage['user']` (vulnerable to any XSS) instead of OAuth 2.1 Authorization Code + PKCE (`shared-sdk/sso`) with HttpOnly cookies."
+    },
+    {
+      "id": "SEC-AR-02",
+      "severity": "high",
+      "location": "src/hooks/useRequest.js:10-13 & src/hooks/useWalletLink.js:14-15",
+      "summary": "`DEV_BASE_URL` and `PROD_BASE_URL` both hardcode `'https://api.metarang.com/api/'` (routing dev/staging sessions directly to production API); `WALLETCONNECT_PROJECT_ID = '1592...e31d (redacted 32-hex WalletConnect projectId)'` is hardcoded in source; `CHAIN_IDS = [1]` targets Ethereum Mainnet instead of Arbitrum One (`42161`)."
+    },
+    {
+      "id": "SEC-AR-03",
+      "severity": "high",
+      "location": "nginx.conf:1-65",
+      "summary": "Production Nginx container serves SPA on HTTP port 80 with zero HTTP security headers (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`), amplifying `localStorage` session token exposure."
+    },
+    {
+      "id": "SEC-AR-04",
+      "severity": "high",
+      "location": "package.json & .github/workflows/metarang-core.yml:35-56",
+      "summary": "Zero automated tests (`0` unit tests, `0` E2E specs, no `test` script in `package.json`) across `38,355` LOC of financial/real-estate/KYC citizen UI; `ai-spec-gate` omits `security-gate` from `needs:`."
+    },
+    {
+      "id": "SEC-AR-05",
+      "severity": "medium",
+      "location": "src/services/reducers/ThemeContext.jsx:17; index.html:7-10; src/layouts/map/Routers.jsx:265,327; package.json",
+      "summary": "`ThemeProviderContext` defaults to `'light'` instead of MetaRang Dark-Mode baseline; `index.html:9` ships Persian placeholder `<meta description>`; `Routers.jsx` duplicates `<Route path='verification'>` at lines `265` and `327`; `jscpd` and `knip` sit in runtime `dependencies`; `@world-of-metarang/shared-sdk` has `0` adoption."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "PERF-AR-01",
+      "severity": "high",
+      "location": "src/App.jsx:47-81 & package.json",
+      "summary": "12-deep nested React Context pyramid in `App.jsx` causes broad re-render cascades across MapLibre/Three.js scenes; Vite production build requires `--max-old-space-size=4096` (`package.json:build`) and bundles `three@0.159` + `maplibre-gl@6.9` + `@turf/turf` without manual chunk splitting."
+    },
+    {
+      "id": "DEBT-AR-01",
+      "severity": "medium",
+      "location": "src/ & package.json",
+      "summary": "100% untyped JavaScript/JSX (`0` TypeScript files) despite `@types/react` in `devDependencies`; lowercase `dockerfile` and Windows-only `git-sync-dev.ps1` (`npm run sync`)."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-AR-01-PKCE-SSO-AND-TOKEN-HARDENING",
+    "MR-AR-02-NGINX-CSP-AND-ENV-CONFIG",
+    "MR-AR-03-VITEST-PLAYWRIGHT-TEST-SUITE",
+    "MR-AR-04-DARK-DEFAULT-METADATA-AND-CLEANUP",
+    "MR-AR-05-TS-MIGRATION-AND-BUNDLE-CHUNKING"
+  ]
+}

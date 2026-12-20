@@ -1,0 +1,554 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage5b-portals",
+  "generated_at": "2026-12-20T07:00:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "1f6465a870198f54b0d421998d09656f7f2a7933",
+  "metadata": {
+    "repo_id": "REPO-016",
+    "operational_alias_id": "REPO-016",
+    "repo_slug": "faqhub-web",
+    "full_name": "WORLD-OF-METARANG/faqhub-web",
+    "package_name": "faq-frontend",
+    "package_version": "0.1.0",
+    "license": "AGPL-3.0-only",
+    "science_branch": "frontend-engineering",
+    "execution_plane": "Web-Portal-SSR-SPA",
+    "dna_deployment_plane": "nextjs15-standalone-qa-portal",
+    "criticality_tier": "Tier-3-Experience-Edge",
+    "audit_readiness_pct": 83,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "wave_task_uid": "MR-README-02-WAVE2",
+    "bale_working_group_chat_id": "kv-seed:repo:faqhub-web",
+    "atomic_lock_peers": [
+      "faqhub-api",
+      "sso-core",
+      "shared-sdk",
+      "i18n-engine",
+      "ui-ux",
+      "ci-actions"
+    ],
+    "consumed_domains": [
+      "faqhub.ir",
+      "api.faqhub.ir",
+      "accounts.irpsc.com",
+      "sentry.irpsc.com"
+    ],
+    "primary_stack_detected": ".tsx(69), .ts(27), .woff2(16), (noext)(6), .svg(5), .js(4), .md(4)",
+    "ci_workflows": [
+      "metarang-core.yml"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 149,
+    "committed_pyc_binaries": 0,
+    "non_test_module_count": 104,
+    "source_and_workflow_loc": 17349,
+    "test_file_count": 0,
+    "test_case_count": 0,
+    "test_loc": 0,
+    "total_code_loc": 17349,
+    "exported_symbol_count": 181,
+    "runtime_dependencies": {
+      "@ckeditor/ckeditor5-react": "^12.0.0",
+      "@sentry/nextjs": "^10.71.0",
+      "ckeditor5": "49.0.0",
+      "clsx": "^2.1.1",
+      "lucide-react": "^0.468.0",
+      "next": "15.5.27",
+      "react": "19.1.0",
+      "react-dom": "19.1.0",
+      "sweetalert2": "^11.23.0",
+      "swiper": "^14.2.0",
+      "typescript": "^5",
+      "xss": "^1.0.15"
+    },
+    "dev_dependencies": {
+      "@eslint/eslintrc": "^3",
+      "@types/node": "^20",
+      "@types/react": "^19",
+      "@types/react-dom": "^19",
+      "autoprefixer": "^10.4.20",
+      "eslint": "^9",
+      "eslint-config-next": "15.5.27",
+      "postcss": "^8.5.29",
+      "tailwindcss": "^3.4.17"
+    },
+    "modules": [
+      {
+        "path": ".github/workflows/metarang-core.yml",
+        "loc": 60,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Unified Governance & CI"
+        ]
+      },
+      {
+        "path": "next.config.ts",
+        "loc": 176,
+        "kind": "ts",
+        "exports": []
+      },
+      {
+        "path": "src/app/layout.tsx",
+        "loc": 37,
+        "kind": "tsx",
+        "exports": [
+          "metadata",
+          "RootLayout"
+        ]
+      },
+      {
+        "path": "src/app/page.tsx",
+        "loc": 91,
+        "kind": "tsx",
+        "exports": [
+          "dynamic",
+          "revalidate",
+          "generateMetadata",
+          "HomePage"
+        ]
+      },
+      {
+        "path": "src/app/questions/[slug]/page.tsx",
+        "loc": 129,
+        "kind": "tsx",
+        "exports": [
+          "revalidate",
+          "generateMetadata",
+          "QuestionDetailsPage"
+        ]
+      },
+      {
+        "path": "src/app/categories/[slug]/page.tsx",
+        "loc": 99,
+        "kind": "tsx",
+        "exports": [
+          "dynamic",
+          "generateMetadata",
+          "CategoryPage"
+        ]
+      },
+      {
+        "path": "src/app/tags/[slug]/page.tsx",
+        "loc": 99,
+        "kind": "tsx",
+        "exports": [
+          "dynamic",
+          "generateMetadata",
+          "TagPage"
+        ]
+      },
+      {
+        "path": "src/app/authors/[username]/page.tsx",
+        "loc": 153,
+        "kind": "tsx",
+        "exports": [
+          "generateMetadata",
+          "AuthorDetailPage"
+        ]
+      },
+      {
+        "path": "src/app/activities/page.tsx",
+        "loc": 137,
+        "kind": "tsx",
+        "exports": [
+          "dynamic",
+          "revalidate",
+          "generateMetadata",
+          "ActivityPage"
+        ]
+      },
+      {
+        "path": "src/app/profile/page.tsx",
+        "loc": 682,
+        "kind": "tsx",
+        "exports": [
+          "ProfilePage"
+        ]
+      },
+      {
+        "path": "src/app/api/auth/session/route.ts",
+        "loc": 57,
+        "kind": "ts",
+        "exports": [
+          "POST",
+          "DELETE"
+        ]
+      },
+      {
+        "path": "src/app/sentry-test/page.tsx",
+        "loc": 33,
+        "kind": "tsx",
+        "exports": [
+          "metadata",
+          "SentryTestPage"
+        ]
+      },
+      {
+        "path": "src/contexts/AuthContext.tsx",
+        "loc": 451,
+        "kind": "tsx",
+        "exports": [
+          "AuthProvider",
+          "useAuth"
+        ]
+      },
+      {
+        "path": "src/services/api.ts",
+        "loc": 1189,
+        "kind": "ts",
+        "exports": [
+          "API_ERROR_MESSAGES",
+          "isAuthError",
+          "apiService"
+        ]
+      },
+      {
+        "path": "src/lib/serverAuth.ts",
+        "loc": 45,
+        "kind": "ts",
+        "exports": [
+          "getServerAuth"
+        ]
+      },
+      {
+        "path": "src/lib/sanitize.ts",
+        "loc": 300,
+        "kind": "ts",
+        "exports": [
+          "sanitizeHtml",
+          "sanitizeContent",
+          "escapeHtml",
+          "stripHtmlTags",
+          "decodeHtmlEntities",
+          "htmlToPlainText",
+          "sanitizeUrl"
+        ]
+      },
+      {
+        "path": "src/lib/schema.ts",
+        "loc": 414,
+        "kind": "ts",
+        "exports": [
+          "SITE_URL",
+          "SITE_NAME",
+          "LOGO_URL",
+          "JsonLdNode",
+          "serializeJsonLd",
+          "absoluteUrl",
+          "toIsoDate",
+          "nonNegativeInt",
+          "schemaText",
+          "organizationSchema",
+          "websiteSchema",
+          "personNode",
+          "buildListItems",
+          "buildCollectionPage",
+          "QaPageComments",
+          "buildQaPageSchema",
+          "buildProfilePageSchema"
+        ]
+      },
+      {
+        "path": "src/components/layout/AppLayout.tsx",
+        "loc": 181,
+        "kind": "tsx",
+        "exports": [
+          "AppLayout"
+        ]
+      },
+      {
+        "path": "src/components/ui/SanitizedContent.tsx",
+        "loc": 27,
+        "kind": "tsx",
+        "exports": [
+          "SanitizedContent"
+        ]
+      },
+      {
+        "path": "src/components/question/AnswersSection.tsx",
+        "loc": 666,
+        "kind": "tsx",
+        "exports": [
+          "AnswersSection"
+        ]
+      },
+      {
+        "path": "src/components/layout/Sidebar.tsx",
+        "loc": 574,
+        "kind": "tsx",
+        "exports": [
+          "Sidebar"
+        ]
+      },
+      {
+        "path": "src/components/question/QuestionContent.tsx",
+        "loc": 563,
+        "kind": "tsx",
+        "exports": [
+          "QuestionContent"
+        ]
+      },
+      {
+        "path": "src/components/SearchComponent.tsx",
+        "loc": 503,
+        "kind": "tsx",
+        "exports": [
+          "SearchComponent"
+        ]
+      },
+      {
+        "path": "src/components/question/CommentsSection.tsx",
+        "loc": 475,
+        "kind": "tsx",
+        "exports": [
+          "CommentsSection"
+        ]
+      },
+      {
+        "path": "src/components/QuestionModal.tsx",
+        "loc": 474,
+        "kind": "tsx",
+        "exports": [
+          "QuestionModal"
+        ]
+      },
+      {
+        "path": "src/components/layout/Footer.tsx",
+        "loc": 470,
+        "kind": "tsx",
+        "exports": [
+          "Footer"
+        ]
+      },
+      {
+        "path": "src/app/activities/ActivityPageContent.tsx",
+        "loc": 392,
+        "kind": "tsx",
+        "exports": [
+          "ActivityPageContent"
+        ]
+      },
+      {
+        "path": "src/components/FilterQuestion.tsx",
+        "loc": 385,
+        "kind": "tsx",
+        "exports": [
+          "FilterQuestion"
+        ]
+      },
+      {
+        "path": "src/components/ui/BaseSelect.tsx",
+        "loc": 349,
+        "kind": "tsx",
+        "exports": [
+          "BaseSelect"
+        ]
+      },
+      {
+        "path": "src/components/ui/BaseEditor.tsx",
+        "loc": 340,
+        "kind": "tsx",
+        "exports": [
+          "BaseEditor"
+        ]
+      },
+      {
+        "path": "src/app/authors/AuthorsPageContent.tsx",
+        "loc": 334,
+        "kind": "tsx",
+        "exports": [
+          "AuthorsPageContent"
+        ]
+      },
+      {
+        "path": "src/services/types.ts",
+        "loc": 327,
+        "kind": "ts",
+        "exports": [
+          "Question",
+          "User",
+          "Category",
+          "Tag",
+          "PaginatedResponse",
+          "Answer",
+          "Comment",
+          "DailyActivity",
+          "ActivityPeriod",
+          "ActivityLimits",
+          "ActivityPagination",
+          "ActivityGroupedData",
+          "ActivityApiResponse",
+          "ApiResponse",
+          "VoteData",
+          "VoteChangedData",
+          "AnswerCorrectnessData",
+          "CommentData",
+          "PaginationMeta",
+          "CKEditorLoader",
+          "CKEditorInstance",
+          "CKEditorUploadAdapter",
+          "CKEditorEvent",
+          "ApiParams",
+          "VoteResponse",
+          "ApiError",
+          "QuestionActionResponse"
+        ]
+      },
+      {
+        "path": "src/components/QuestionDetailsContent.tsx",
+        "loc": 314,
+        "kind": "tsx",
+        "exports": [
+          "QuestionDetailsContent"
+        ]
+      },
+      {
+        "path": "src/components/ui/VoteButtons.tsx",
+        "loc": 289,
+        "kind": "tsx",
+        "exports": [
+          "VoteButtons"
+        ]
+      },
+      {
+        "path": "src/components/QuestionCard.tsx",
+        "loc": 273,
+        "kind": "tsx",
+        "exports": [
+          "QuestionCard"
+        ]
+      },
+      {
+        "path": "src/components/CategoryContent.tsx",
+        "loc": 251,
+        "kind": "tsx",
+        "exports": [
+          "CategoryContent"
+        ]
+      },
+      {
+        "path": "src/components/HomeContent.tsx",
+        "loc": 247,
+        "kind": "tsx",
+        "exports": [
+          "HomeContent"
+        ]
+      },
+      {
+        "path": "src/components/TagContent.tsx",
+        "loc": 211,
+        "kind": "tsx",
+        "exports": [
+          "TagContent"
+        ]
+      },
+      {
+        "path": "src/app/about/components/list.tsx",
+        "loc": 200,
+        "kind": "tsx",
+        "exports": [
+          "AboutList"
+        ]
+      },
+      {
+        "path": "src/components/ContentArea.tsx",
+        "loc": 199,
+        "kind": "tsx",
+        "exports": [
+          "ContentArea"
+        ]
+      },
+      {
+        "path": "src/app/categories/page.tsx",
+        "loc": 194,
+        "kind": "tsx",
+        "exports": [
+          "revalidate",
+          "metadata",
+          "dynamic",
+          "CategoriesPage"
+        ]
+      },
+      {
+        "path": "src/app/authors/[username]/AuthorDetailPageContent.tsx",
+        "loc": 184,
+        "kind": "tsx",
+        "exports": [
+          "AuthorDetailPageContent"
+        ]
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "app_router_pages": "13 App Router pages (Home, Questions/[slug], Categories, Tags, Authors, Activities, Profile, About, Contact, Sentry-Test) + 1 Route Handler (/api/auth/session) + 42 UI components",
+    "backend_api_alignment": "Consumes faqhub-api (/api/auth/redirect, /api/auth/me, /api/auth/logout, /api/questions/*, /api/categories/*, /api/tags/*, /api/authors/*) via next.config.ts /api/:path* rewrite and src/services/api.ts (1,190 LOC)",
+    "ssr_csr_token_boundary": "src/app/layout.tsx:24,30 reads HttpOnly auth_token cookie via getServerAuth() and serializes raw `initialToken` into client RSC props (`<AuthProvider initialToken={initialToken}>`), which writes it back to localStorage['auth_token'] (AuthContext.tsx:88,211) — defeating HttpOnly isolation",
+    "session_endpoint_validation": "POST /api/auth/session (src/app/api/auth/session/route.ts:11-41) accepts any arbitrary string token in JSON body without verifying it against faqhub-api /auth/me or enforcing CSRF origin checks",
+    "security_headers_csp": "next.config.ts:95-146 sets X-Frame-Options: DENY, nosniff, Referrer-Policy, Permissions-Policy, and CSP (default-src 'self', frame-ancestors 'none', object-src 'none'), but omits Strict-Transport-Security (HSTS), permits script-src 'unsafe-inline', and emits deprecated X-XSS-Protection",
+    "ugc_sanitization_and_seo": "SanitizedContent.tsx sanitizes CKEditor HTML via xss@1.0.15 (src/lib/sanitize.ts:11-80); JsonLd.tsx uses serializeJsonLd escaping `<` as `\\u003c`",
+    "lockfile_supply_chain": "package-lock.json contains 279 third-party mirror URLs (`https://package-mirror.liara.ir/repository/npm/api/npm/npm/...`) causing `npm ci` to fail with `EALLOWREMOTE` on npm v12 / standard CI runners",
+    "i18n_and_theme": "Monolingual Persian-only (`<html lang='fa' dir='rtl'>` in src/app/layout.tsx:27; 0/7 i18n-engine); AppLayout.tsx:14-41 initializes `useState('light')` before hydration (flash of light mode vs Dark-Mode baseline)",
+    "shared_sdk_adoption": "0 imports (@world-of-metarang/shared-sdk not installed)",
+    "bale_working_group": "repo:faqhub-web (github-bale-router/kv-seed.json)"
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-FHW-01",
+      "severity": "high",
+      "location": "src/app/layout.tsx:24,30; src/contexts/AuthContext.tsx:88,211-223; src/app/api/auth/session/route.ts:22-38",
+      "summary": "Defeats `HttpOnly` cookie protection by serializing the raw bearer token (`initialToken`) from server-side `getServerAuth()` into the client RSC payload and mirroring it into `localStorage['auth_token']` (`20` references); `POST /api/auth/session` also sets the `HttpOnly` cookie for any unverified token string without checking `faqhub-api /auth/me` or CSRF origin."
+    },
+    {
+      "id": "SEC-FHW-02",
+      "severity": "high",
+      "location": "package-lock.json (279 occurrences)",
+      "summary": "Supply-chain & CI reproducibility defect: `package-lock.json` pins `279` package tarballs to third-party mirror `https://package-mirror.liara.ir/repository/npm/api/npm/npm/...`, causing standard `npm ci` on npm v12 / GitHub Actions to fail deterministically with `EALLOWREMOTE`."
+    },
+    {
+      "id": "SEC-FHW-03",
+      "severity": "medium",
+      "location": "next.config.ts:103, 118-145",
+      "summary": "Omits `Strict-Transport-Security` (HSTS) header, permits `script-src 'self' 'unsafe-inline'` in production (weakening XSS defense on a rich CKEditor UGC Q&A site), and sends deprecated `X-XSS-Protection: 1; mode=block`."
+    },
+    {
+      "id": "SEC-FHW-04",
+      "severity": "medium",
+      "location": "Repository root (missing .env.example & AGENTS.md); README.md (origin/main); ecosystem.config.js:8,12,46",
+      "summary": "Missing `.env.example` template; `ecosystem.config.js:8,12,46` contradicts its own comment (`instances: 'max'` cluster mode, `PORT: 3000` vs `Dockerfile` `3005`, legacy `iranpsc/faq-frontend.git` URL); `origin/main` `README.md` erroneously documented a legacy Laravel + Vue 3 app."
+    },
+    {
+      "id": "SEC-FHW-05",
+      "severity": "medium",
+      "location": ".github/workflows/metarang-core.yml:37; package.json:14,27; src/app/layout.tsx:27",
+      "summary": "`ai-spec-gate` declares `needs: [governance]` instead of `[governance, security-gate]`; `package.json` includes removed `next export` script and lists `typescript` under runtime `dependencies`; monolingual Persian-only (`0/7` `i18n-engine`, `0` `@world-of-metarang/shared-sdk` imports)."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "TEST-FHW-01",
+      "severity": "high",
+      "location": "Repository-wide (0 test files / 17,349 LOC)",
+      "summary": "Zero automated unit, component, or E2E tests exist for `17,349` LOC of production code — including critical XSS sanitization (`src/lib/sanitize.ts`), auth session sync (`AuthContext.tsx`, `/api/auth/session`), and API error/deduplication logic (`src/services/api.ts`, `1,190` LOC)."
+    },
+    {
+      "id": "PERF-FHW-01",
+      "severity": "low",
+      "location": "src/services/api.ts (1,190 LOC) & src/components/layout/AppLayout.tsx:14-41",
+      "summary": "Monolithic `1,190`-LOC API client module mixes client/server fetch, caching, and domain methods; `AppLayout.tsx` initializes Light Mode (`useState('light')`) before hydration and `tailwindcss@3.4.17` lags behind Tailwind v4 used by `sso-web`, `shop-3d-web`, and `admin-panel`."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-FHW-01-BFF-SESSION-AND-NO-LOCALSTORAGE-TOKEN",
+    "MR-FHW-02-NPMJS-LOCKFILE-HSTS-AND-ENV-EXAMPLE",
+    "MR-FHW-03-UNIT-E2E-TEST-SUITE-AND-CI-QUEUE",
+    "MR-FHW-04-7LANG-I18N-DARK-DEFAULT-AND-SDK"
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage8b-web3",
+  "generated_at": "2026-12-20T13:20:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect, Lead Web3/Smart-Contract Auditor & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "409bdce0c0269b638b48a78f3b227bca1479dc94",
+  "metadata": {
+    "repo_id": "REPO-034",
+    "operational_alias_id": "REPO-034",
+    "repo_slug": "contracts-sovereign-assets",
+    "full_name": "WORLD-OF-METARANG/contracts-sovereign-assets",
+    "package_name": "Metaverse-Rang-Sovereign-Assets-NFT",
+    "package_version": "1.0.0 (Solidity ^0.8.20 / ^0.8.27 · 8 ERC-721 Land/Island/Tower Contracts · 3 Foundry Workspaces)",
+    "license": "AGPL-3.0-only (root LICENSE; .sol headers declare MIT)",
+    "science_branch": "blockchain-cryptography",
+    "execution_plane": "OnChain-Web3-Arbitrum",
+    "dna_deployment_plane": "arbitrum-one-smart-contract",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "audit_readiness_pct": 78,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "wave_task_uid": "MR-README-03-WAVE3",
+    "bale_working_group_chat_id": "kv-seed:repo:contracts-sovereign-assets (team_chat_id:6398858040)",
+    "atomic_lock_peers": [
+      "blockchain-abi",
+      "contracts-citizen-levels",
+      "geo-maps",
+      "shared-contracts",
+      "shared-sdk",
+      "ci-actions"
+    ],
+    "primary_domains": [
+      "metarang.com",
+      "arbiscan.io (Arbitrum One 42161)"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 1879,
+    "committed_pyc_binaries": 0,
+    "non_test_module_count": 15,
+    "source_and_workflow_loc": 1471,
+    "test_file_count": 3,
+    "test_case_count": 10,
+    "test_loc": 220,
+    "total_code_loc": 1691,
+    "test_verification_summary": "1 Foundry test file (`The Middle Tower/test/MiddleTower.t.sol`, `10` `test_*` functions, `144` LOC) covers only `MiddleTower.sol`, while the other `7` sovereign-asset contracts have `0` automated tests; `forge` is not preinstalled in the audit container, so full static Solidity, Trail of Bits `sharp-edges`/`insecure-defaults`, metadata JSON (`python3 -m json.tool`), and 3-way ABI parity audits were performed across all `8` contracts (`1,471` non-vendor LOC). `1,802` vendored `lib/openzeppelin-contracts` and `lib/forge-std` files are committed directly, generating 10 open Dependabot PRs (`#44–#53`).",
+    "exported_symbol_count": 31
+  },
+  "web3_security_and_abi_assessment": {
+    "status": "REQUIRES_CRITICAL_RENTAL_AND_ARB_MIGRATION",
+    "target_network": "Arbitrum One (chainId: 42161)",
+    "solidity_pragma": "^0.8.20 / ^0.8.27",
+    "scope_or_supply": "8 ERC-721 Sovereign Real-Estate & Regional NFTs (`TheEarth` x2, `AryanaIsland`, `MiddleTower`, `AriyanaTower`, `AriyanaF1`, `AriyanaF1U1`, `greateTunb`); `0` ERC-1155 contracts (`LevelAssets1155.sol` resides in `contracts-citizen-levels`)",
+    "abi_parity_pct": 0,
+    "summary": "CRITICAL unauthenticated `0 wei` lease hijacking & permanent ETH lock in `AryanaIsland.rentIsland()`, HIGH zero-day overwrite/overpayment trap & CEI violation in `MiddleTower.sol`, HIGH immutable `initialOwner` metadata/royalty lock-in across 5 ERC-721 contracts, Polygon Amoy (`80002`) network drift instead of Arbitrum One (`42161`), misplaced `README.md` documenting `ThirteenLevelAccessKeyDeployable`, and `0/8` ABI presence in `blockchain-abi`/`shared-sdk` block production deployment."
+  },
+  "cross_repo_contract_verification": {
+    "blockchain_abi_and_shared_sdk_parity": "BROKEN (`0/8` CONTRACTS PUBLISHED): None of the 8 ERC-721 contracts in `contracts-sovereign-assets` appear in `blockchain-abi/dist/index.json` or `shared-sdk/src/contracts/abis.ts`. Conversely, `LevelAssets1155.abi` (23 fns / 9 events / 15 errors) matches `contracts-citizen-levels/LevelAssets1155.sol` (100% parity) rather than any contract in `contracts-sovereign-assets`, yet `shared-sdk/src/contracts/abis.ts` omits `LevelAssets1155` entirely.",
+    "arbitrum_one_vs_polygon_amoy_network_drift": "MISALIGNED: All 3 Foundry deployment scripts (`DeployAryana.s.sol`, `DeployMiddleTower.s.sol`, `DeployEarth.s.sol`) and committed `broadcast/*/80002/run-*.json` receipts target Polygon Amoy Testnet (`chainId: 80002`) with hardcoded `islandAddress = 0x0476985334f93524DE24743D028e6E257498C1ef`, rather than canonical Arbitrum One (`42161`) / Arbitrum Sepolia (`421614`).",
+    "geo_maps_spatial_binding": "PARTIAL / UNLINKED: `AryanaIsland`, `MiddleTower`, `AriyanaTower`, and `AriyanaF1` correspond to spatial parcels in `WORLD-OF-METARANG/geo-maps` (`Earh/AryanaIsland/{ArianaTower,MiddleTower}`), but on-chain `RegionDetails`/`FloorInfo` structs store unvalidated free-text strings with no deterministic link to GeoJSON parcel IDs or RFC 7946 coordinates."
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-SOV-01",
+      "severity": "CRITICAL",
+      "location": "The Aryana Island/src/AryanaIsland.sol:62-65,100-106",
+      "commit_attribution": "b050226 | 2026-05-05 | alinasirlou2020 | Final fix: cleanup embedded git and restructure as monorepo",
+      "title": "Unauthenticated `0 wei` island lease hijacking & permanent ETH lock (zero `withdraw()`)",
+      "detail": "`AryanaIsland.rentIsland(uint256 _days)` is `external payable` with zero payment verification (`msg.value` completely unchecked), zero occupancy check (`block.timestamp > islandRental.expiresAt` absent), zero upper bound on `_days`, and zero `withdraw()` function in the entire contract. Any anonymous caller can invoke `rentIsland(3650000)` with `0 wei` to overwrite an active tenant and lock the island indefinitely (or trigger arithmetic overflow DoS), while any ETH sent to `rentIsland()` is permanently irrecoverable."
+    },
+    {
+      "id": "SEC-SOV-02",
+      "severity": "HIGH",
+      "location": "The Middle Tower/src/MiddleTower.sol:36-41,60-74,90-99,111-117",
+      "commit_attribution": "b050226 | 2026-05-05 | alinasirlou2020; 21dcab8 | 2026-05-06 | Ali Nasirlou",
+      "title": "Zero-day rental overwrite, excess-ETH trap, missing `ReentrancyGuard`, CEI violation & misrouted rent in `MiddleTower`",
+      "detail": "`MiddleTower.rentFloor(uint256 _tokenId, uint256 _days)` omits `require(_days > 0)` (permitting `0 wei` calls with `_days = 0` to hijack `currentTenant` and emit spurious `FloorRented` events), omits refunding excess `msg.value > rentalPrice * _days`, lacks `ReentrancyGuard`, and credits all rental revenue to contract `owner()` rather than `ownerOf(_tokenId)` after NFT transfer. `mintFloor()` invokes `_safeMint(msg.sender, tokenId)` before setting `floors[tokenId]` and incrementing `nextTokenId++` (CEI violation), and the constructor does not validate `_island != address(0)`."
+    },
+    {
+      "id": "SEC-SOV-03",
+      "severity": "HIGH",
+      "location": "Ariyana F1/AriyanaF1.sol:22-32,152-173; Ariyana F1-U1/Ariyana-floor1-u1.sol:22-32,64-85; Ariyana tower/AriyanaTower.sol:22-32,152-173; greate tunb/great Tunb.sol:22-32,152-173; the Earth/The Earth.sol:22-32,151-172",
+      "commit_attribution": "4dc2a3f | 2026-06-21 | abfzlw | first commit",
+      "title": "Immutable EOA metadata/royalty lock-in (`onlyInitialOwner`), single-step `Ownable`, duplicate `TheEarth` & Polygon `80002` / `0/8` ABI drift",
+      "detail": "All 5 `^0.8.27` ERC-721 collections hardcode `immutable initialOwner` with `onlyInitialOwner` gating `updateTokenURI()` and lock `_setDefaultRoyalty(_initialOwner, 600)` (6%) in the constructor with no rotation setter—so even after transferring single-step `Ownable` ownership to a Gnosis Safe, the original deployer EOA retains permanent unilateral metadata overwrite power and royalty capture. `updateTokenURI()` omits token-existence checks (`_ownerOf(tokenId) != address(0)`); two conflicting `TheEarth` contracts coexist; Foundry deployments target Polygon Amoy (`80002`) instead of Arbitrum One (`42161`); and `0/8` sovereign-asset ABIs are published in `blockchain-abi` or `shared-sdk`."
+    },
+    {
+      "id": "SEC-SOV-04",
+      "severity": "MEDIUM",
+      "location": "README.md:1-30; The Aryana Island/lib/ & The Middle Tower/lib/; The Earth NFT/; .github/workflows/metarang-core.yml:34",
+      "commit_attribution": "f2ce89d | 2026-05-30 | Parsa.Rad; b050226 | 2026-05-05 | alinasirlou2020; 3f74c08 | 2026-05-15 | Ali Nasirlou; 409bdce | 2026-12-17 | hosseinqadiri",
+      "title": "Misplaced `README.md`, 1,802 vendored dependency files (10 Dependabot alerts), 7/8 untested contracts, CRLF & CI queue drift",
+      "detail": "Root `README.md` erroneously documents `ThirteenLevelAccessKeyDeployable` (from `contracts-citizen-levels`). Two vendored copies of `lib/openzeppelin-contracts` + `lib/forge-std` (`1,802` tracked files) trigger 10 open Dependabot PRs (`#44–#53`), `The Middle Tower/assets/desktop.ini` is tracked, `7/8` contracts lack unit tests, `The Earth NFT/` retains `13` CRLF files + copied `DeployAryana.s.sol` receipts, and `.github/workflows/metarang-core.yml:34` sets `ai-spec-gate.needs: [governance]` instead of `[governance, security-gate]`."
+    }
+  ],
+  "engineering_roadmap": [
+    {
+      "task_uid": "MR-SOV-01-RENTAL-ROYALTY-HARDEN",
+      "priority": "P0",
+      "target": "WORLD-OF-METARANG/contracts-sovereign-assets (atomic peers: blockchain-abi, shared-sdk)",
+      "criteria": "Fix `AryanaIsland.rentIsland()` (enforce price, occupancy, `_days` bounds, `ReentrancyGuard`, pull-payment `withdraw()`), fix `MiddleTower` (`_days > 0`, exact payment or excess refund, CEI ordering in `mintFloor()`, `ownerOf` rent routing, `Ownable2Step`), replace `immutable initialOwner` + hardcoded 6% royalty in all 5 `^0.8.27` ERC-721 collections with `AccessControl`/`Ownable2Step` + Safe-governed royalty/URI rotation, and consolidate duplicate `TheEarth` into a single canonical Arbitrum One (`42161`) contract suite.",
+      "verification": "forge test -vvv && slither src/ --fail-high"
+    },
+    {
+      "task_uid": "MR-SOV-02-MONOREPO-SUBMODULES-ABI",
+      "priority": "P1",
+      "target": "WORLD-OF-METARANG/contracts-sovereign-assets (atomic peers: blockchain-abi, shared-contracts, shared-sdk, geo-maps, ci-actions)",
+      "criteria": "Replace 1,802 vendored `lib/` files with a unified root Foundry workspace + pinned git submodules (closing 10 Dependabot alerts), remove `desktop.ini` and stale Polygon Amoy `80002` receipts, normalize CRLF to LF, write Foundry test suites for all 8 contracts, export compiled Arbitrum One ABIs to `blockchain-abi` & `shared-sdk`, and update `metarang-core.yml` (`ai-spec-gate.needs: [governance, security-gate]`).",
+      "verification": "forge build --sizes && forge test --gas-report && ! grep -rn $'\\r' src/ test/"
+    }
+  ],
+  "applied_audit_skills": [
+    "trailofbits/sharp-edges",
+    "trailofbits/insecure-defaults",
+    "trailofbits/differential-review",
+    "4-layer-web3-forensics"
+  ]
+}

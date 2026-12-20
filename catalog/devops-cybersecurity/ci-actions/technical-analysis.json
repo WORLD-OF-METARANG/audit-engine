@@ -1,0 +1,384 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage1-devops",
+  "generated_at": "2026-12-19T19:15:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "fab0cb9a3b7ce9c0eab16b868247a1d2af7e8708",
+  "metadata": {
+    "repo_id": "REPO-003",
+    "operational_alias_id": "REPO-038",
+    "repo_slug": "ci-actions",
+    "full_name": "WORLD-OF-METARANG/ci-actions",
+    "license": "AGPL-3.0-only",
+    "science_branch": "devops-cybersecurity",
+    "execution_plane": "AI-Governance-Specs",
+    "dna_deployment_plane": "declarative-schema-or-ci",
+    "criticality_tier": "Tier-0-Constitutional",
+    "audit_readiness_pct": 81,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "atomic_lock_peers": [
+      "task-hub",
+      "github-bale-router",
+      "security-http3-api",
+      "audit-engine",
+      ".github",
+      "code-graph"
+    ],
+    "consumed_domains": [
+      "generativelanguage.googleapis.com"
+    ],
+    "primary_stack_detected": ".yml(26), .md(22), .py(5), .json(3), .yaml(2)",
+    "ci_workflows": [
+      "ci-and-floating-tag.yml",
+      "daily-matrix-audit.yml",
+      "metarang-core.yml",
+      "reusable-ai-spec-gate.yml",
+      "reusable-auto-ci.yml",
+      "reusable-domain-pr-gates.yml",
+      "reusable-issue-guard.yml",
+      "reusable-nextjs-code-quality.yml",
+      "reusable-nextjs-google-rich-results.yml",
+      "reusable-nextjs-isolated-tests.yml",
+      "reusable-nextjs-lighthouse.yml",
+      "reusable-pr-governance.yml",
+      "reusable-security-gate.yml",
+      "reusable-semantic-release.yml"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 56,
+    "committed_pyc_binaries": 0,
+    "source_and_workflow_loc": 3009,
+    "test_file_count": 2,
+    "test_case_count": 5,
+    "test_loc": 201,
+    "total_code_loc": 3210,
+    "exported_symbol_count": 44,
+    "runtime_dependencies": {
+      "python": "3.12+ (stdlib for redteam/context_collector; PyYAML for CI tests)",
+      "scanners": "Gitleaks 8.21.2, Semgrep, Trivy, Nuclei, govulncheck/gosec, npm/composer/pip audit, Foundry/Slither"
+    },
+    "dev_dependencies": {
+      "pytest": "CI-for-CI runner",
+      "pyyaml": "YAML schema & SHA-pin validation"
+    },
+    "modules": [
+      {
+        "path": ".github/workflows/ci-and-floating-tag.yml",
+        "loc": 38,
+        "kind": "workflow",
+        "exports": [
+          "CI-for-CI Tests & Floating Major Tag (@v2)"
+        ]
+      },
+      {
+        "path": ".github/workflows/daily-matrix-audit.yml",
+        "loc": 145,
+        "kind": "workflow",
+        "exports": [
+          "Daily Org CI Matrix Audit, Retry & Auto-Issue"
+        ]
+      },
+      {
+        "path": ".github/workflows/metarang-core.yml",
+        "loc": 60,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Unified Governance & CI"
+        ]
+      },
+      {
+        "path": ".github/workflows/reusable-ai-spec-gate.yml",
+        "loc": 238,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Core: Gemini AI Spec Hard Gate & KPI Evaluator"
+        ]
+      },
+      {
+        "path": ".github/workflows/reusable-auto-ci.yml",
+        "loc": 181,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Core: Zero-Touch Auto-Detect Stack CI"
+        ]
+      },
+      {
+        "path": ".github/workflows/reusable-domain-pr-gates.yml",
+        "loc": 240,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Core: Domain-Specific PR Gates (3D V5.0 & UI/UX Guard)"
+        ]
+      },
+      {
+        "path": ".github/workflows/reusable-issue-guard.yml",
+        "loc": 33,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Bug-Only Issue Guard"
+        ]
+      },
+      {
+        "path": ".github/workflows/reusable-nextjs-code-quality.yml",
+        "loc": 135,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Reusable: Next.js Code Quality (ESLint, Knip, jscpd & Mocked Build)"
+        ]
+      },
+      {
+        "path": ".github/workflows/reusable-nextjs-google-rich-results.yml",
+        "loc": 63,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Reusable: Google Search Console Rich Results Inspection"
+        ]
+      },
+      {
+        "path": ".github/workflows/reusable-nextjs-isolated-tests.yml",
+        "loc": 302,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Reusable: Next.js Isolated Test Suite"
+        ]
+      },
+      {
+        "path": ".github/workflows/reusable-nextjs-lighthouse.yml",
+        "loc": 131,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Reusable: Next.js Lighthouse Performance Tests"
+        ]
+      },
+      {
+        "path": ".github/workflows/reusable-pr-governance.yml",
+        "loc": 156,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Core: PR Governance & Mandatory Policy Gate"
+        ]
+      },
+      {
+        "path": ".github/workflows/reusable-security-gate.yml",
+        "loc": 207,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Reusable Security Gate"
+        ]
+      },
+      {
+        "path": ".github/workflows/reusable-semantic-release.yml",
+        "loc": 49,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Core: Automated Semantic Release"
+        ]
+      },
+      {
+        "path": "actions/agent-redteam/action.yml",
+        "loc": 38,
+        "kind": "composite_action",
+        "exports": [
+          "MetaRang Context-Aware AI Red Team Agent"
+        ]
+      },
+      {
+        "path": "actions/dast-nuclei/action.yml",
+        "loc": 72,
+        "kind": "composite_action",
+        "exports": [
+          "MetaRang DAST Scanner (Nuclei on Staging)"
+        ]
+      },
+      {
+        "path": "actions/detect-stack/action.yml",
+        "loc": 62,
+        "kind": "composite_action",
+        "exports": [
+          "MetaRang Detect Project Stack"
+        ]
+      },
+      {
+        "path": "actions/governance/pr-policy-check/action.yml",
+        "loc": 36,
+        "kind": "composite_action",
+        "exports": [
+          "MetaRang PR Governance Policy Check"
+        ]
+      },
+      {
+        "path": "actions/scan-deps/action.yml",
+        "loc": 13,
+        "kind": "composite_action",
+        "exports": [
+          "MetaRang Dependency & Misconfig Scanner (Trivy)"
+        ]
+      },
+      {
+        "path": "actions/scan-sast/action.yml",
+        "loc": 165,
+        "kind": "composite_action",
+        "exports": [
+          "MetaRang SAST Scanner (Semgrep + SARIF)"
+        ]
+      },
+      {
+        "path": "actions/scan-secrets/action.yml",
+        "loc": 58,
+        "kind": "composite_action",
+        "exports": [
+          "MetaRang Secret Scanner (Gitleaks CLI)"
+        ]
+      },
+      {
+        "path": "actions/stack-go/action.yml",
+        "loc": 151,
+        "kind": "composite_action",
+        "exports": [
+          "MetaRang Go Security Stack (govulncheck + gosec)"
+        ]
+      },
+      {
+        "path": "actions/stack-go/scan-modules.py",
+        "loc": 48,
+        "kind": "python",
+        "exports": [
+          "workspace_members",
+          "main"
+        ]
+      },
+      {
+        "path": "actions/stack-laravel/action.yml",
+        "loc": 14,
+        "kind": "composite_action",
+        "exports": [
+          "MetaRang PHP / Laravel Security Stack"
+        ]
+      },
+      {
+        "path": "actions/stack-node/action.yml",
+        "loc": 18,
+        "kind": "composite_action",
+        "exports": [
+          "MetaRang Node / Next.js Security Stack"
+        ]
+      },
+      {
+        "path": "actions/stack-solidity/action.yml",
+        "loc": 19,
+        "kind": "composite_action",
+        "exports": [
+          "MetaRang Solidity Security Stack (Slither + Foundry Fuzzing)"
+        ]
+      },
+      {
+        "path": "agents/context_collector.py",
+        "loc": 79,
+        "kind": "python",
+        "exports": [
+          "SENSITIVE_KEYWORDS",
+          "ALLOWED_EXTS",
+          "MAX_DIFF_CHARS",
+          "MAX_CONTEXT_FILES",
+          "MAX_FILE_CHARS",
+          "get_pr_diff",
+          "collect_sensitive_context"
+        ]
+      },
+      {
+        "path": "agents/redteam_agent.py",
+        "loc": 258,
+        "kind": "python",
+        "exports": [
+          "BLOCKING_SEVERITIES",
+          "QuotaExhaustedError",
+          "load_prompts",
+          "call_gemini",
+          "gh_api",
+          "find_existing_pr_issue",
+          "upsert_security_issue",
+          "close_pr_issue_if_open",
+          "format_bilingual_report",
+          "main"
+        ]
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "reusable_workflows_count": 11,
+    "total_workflows_count": 14,
+    "composite_actions_count": 12,
+    "third_party_sha40_pinning_pct": 100.0,
+    "lf_line_endings_enforced": true,
+    "secrets_inherit_occurrences": 0,
+    "gate_status_repo_count": 39,
+    "actual_org_repo_count": 40,
+    "policy_drift": "configs/gate-status.json still declares total_enforced_repositories=39 (missing audit-engine REPO-040); semgrep-custom-rules.yml marks unpinned external actions as WARNING instead of ERROR"
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-CI-01",
+      "severity": "high",
+      "location": "actions/scan-secrets/action.yml:13-17",
+      "summary": "Downloads `gitleaks_8.21.2_linux_x64.tar.gz` via `curl -sSL` and installs it to `/usr/local/bin/gitleaks` without verifying its SHA-256 tarball checksum."
+    },
+    {
+      "id": "SEC-CI-02",
+      "severity": "high",
+      "location": "configs/gitleaks.toml:20-25",
+      "summary": "Global allowlist exempts `^\\.github/workflows/` and `^docs/` across all 40 repositories, creating a blind spot if secrets are leaked in workflow YAML or documentation files."
+    },
+    {
+      "id": "SEC-CI-03",
+      "severity": "medium",
+      "location": "configs/semgrep-custom-rules.yml:52",
+      "summary": "Rule `metarang-github-actions-unpinned-external-action` uses `severity: WARNING` instead of `ERROR`, allowing mutable third-party tags in consumer workflows to avoid hard-failing Semgrep."
+    },
+    {
+      "id": "SEC-CI-04",
+      "severity": "medium",
+      "location": ".github/workflows/metarang-core.yml:16-20",
+      "summary": "Top-level `permissions` grants broad `write` scopes (`contents`, `pull-requests`, `issues`, `security-events`) globally instead of least-privilege per-job permissions."
+    },
+    {
+      "id": "SEC-CI-05",
+      "severity": "low",
+      "location": "configs/gate-status.json:4",
+      "summary": "`total_enforced_repositories` is stale at `39` instead of the current `40` active repositories (`audit-engine` REPO-040 omitted)."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "PERF-CI-01",
+      "severity": "medium",
+      "location": "actions/scan-secrets/action.yml:13",
+      "summary": "Re-downloads Gitleaks binary from GitHub Releases on every PR job across 40 repos instead of caching via `actions/cache` or tool-cache, risking GitHub Release rate throttling during multi-repo waves."
+    },
+    {
+      "id": "PERF-CI-02",
+      "severity": "medium",
+      "location": "agents/redteam_agent.py:90,186-187",
+      "summary": "Gemini Red Team calls `urllib.request.urlopen(..., timeout=30)` with primary `gemini-2.5-flash` and fallback `gemini-2.5-pro`; concurrent PR storms across 40 repos require exponential jitter and token-budget truncation verification."
+    },
+    {
+      "id": "TEST-CI-01",
+      "severity": "high",
+      "location": "tests/",
+      "summary": "5 pytest cases validate workflow YAML/SHA pinning, Go scanner, Next.js workflows, and gate-status lock, but `agents/redteam_agent.py` (258 LOC) and `agents/context_collector.py` (79 LOC) have 0 unit tests."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-CI-01-GITLEAKS-SHA256",
+    "MR-CI-02-GITLEAKS-ALLOWLIST-TIGHTEN",
+    "MR-CI-03-SEMGREP-ERROR-AND-40REPOS",
+    "MR-CI-04-REDTEAM-UNIT-TESTS",
+    "MR-CI-05-SCANNER-CACHE"
+  ]
+}

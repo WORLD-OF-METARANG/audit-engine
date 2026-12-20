@@ -1,0 +1,282 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage3-ai-mcp",
+  "generated_at": "2026-12-19T20:30:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "bf4e5852bec5d7e04da860f152ba90aa9a71b286",
+  "metadata": {
+    "repo_id": "REPO-038",
+    "operational_alias_id": "REPO-038",
+    "repo_slug": "ai-mcp-server",
+    "full_name": "WORLD-OF-METARANG/ai-mcp-server",
+    "license": "AGPL-3.0-only",
+    "science_branch": "ai-mcp-graph",
+    "execution_plane": "Edge-Worker",
+    "dna_deployment_plane": "cloudflare-edge-worker",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "audit_readiness_pct": 93,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "atomic_lock_peers": [
+      "code-graph",
+      "shared-contracts",
+      "task-hub",
+      "repo-topology",
+      "github-bale-router",
+      "core-microservices",
+      "sso-core"
+    ],
+    "consumed_domains": [
+      "accounts.irpsc.com",
+      "api.metarang.com",
+      "faqhub.ir",
+      "map.metarang.com",
+      "mcp.metarang.com",
+      "model3d.ir",
+      "raw.githubusercontent.com"
+    ],
+    "primary_stack_detected": ".ts(10), .md(6), .json(5), .yml(2), .mjs(2), .sh(1)",
+    "ci_workflows": [
+      "deploy-edge-worker.yml",
+      "metarang-core.yml"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 31,
+    "committed_pyc_binaries": 0,
+    "source_and_workflow_loc": 1338,
+    "test_file_count": 1,
+    "test_case_count": 4,
+    "test_loc": 243,
+    "total_code_loc": 1581,
+    "exported_symbol_count": 31,
+    "runtime_dependencies": {
+      "cloudflare-workers": "compatibility_date=2026-12-01 (zero npm runtime deps)",
+      "service_bindings": "CODE_GRAPH (CodeGraphRPC), BALE_ROUTER (BaleRouterRPC)",
+      "kv_binding": "MCP_EDGE_CACHE (declared in Env, missing from wrangler.toml)"
+    },
+    "dev_dependencies": {
+      "@cloudflare/workers-types": "^4.20250214.0",
+      "typescript": "^5.8.2",
+      "node:test": "Node.js 22 built-in test runner"
+    },
+    "modules": [
+      {
+        "path": ".github/workflows/deploy-edge-worker.yml",
+        "loc": 32,
+        "kind": "workflow",
+        "exports": [
+          "Deploy Cloudflare Edge Dual-MCP Gateway"
+        ]
+      },
+      {
+        "path": ".github/workflows/metarang-core.yml",
+        "loc": 60,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Unified Governance & CI"
+        ]
+      },
+      {
+        "path": "scripts/copy-data.mjs",
+        "loc": 7,
+        "kind": "javascript",
+        "exports": []
+      },
+      {
+        "path": "src/core/config.ts",
+        "loc": 31,
+        "kind": "typescript",
+        "exports": [
+          "ResolvedGatewayConfig",
+          "resolveConfig"
+        ]
+      },
+      {
+        "path": "src/core/server.ts",
+        "loc": 226,
+        "kind": "typescript",
+        "exports": [
+          "jsonResponse",
+          "dispatchJsonRpc",
+          "handleEdgeRequest"
+        ]
+      },
+      {
+        "path": "src/edge/cache.ts",
+        "loc": 74,
+        "kind": "typescript",
+        "exports": [
+          "sha256Hex",
+          "withEdgeCache"
+        ]
+      },
+      {
+        "path": "src/index.ts",
+        "loc": 11,
+        "kind": "typescript",
+        "exports": []
+      },
+      {
+        "path": "src/middleware/auth.ts",
+        "loc": 63,
+        "kind": "typescript",
+        "exports": [
+          "CallerContext",
+          "verifyEdgeCaller"
+        ]
+      },
+      {
+        "path": "src/middleware/rateLimit.ts",
+        "loc": 39,
+        "kind": "typescript",
+        "exports": [
+          "RateLimitVerdict",
+          "evaluateEdgeRateLimit"
+        ]
+      },
+      {
+        "path": "src/prompts/index.ts",
+        "loc": 45,
+        "kind": "typescript",
+        "exports": [
+          "McpPromptDescriptor",
+          "PUBLIC_PROMPTS",
+          "getMcpPrompt"
+        ]
+      },
+      {
+        "path": "src/resources/index.ts",
+        "loc": 93,
+        "kind": "typescript",
+        "exports": [
+          "McpResourceDescriptor",
+          "PUBLIC_RESOURCES",
+          "readMcpResource"
+        ]
+      },
+      {
+        "path": "src/tools/index.ts",
+        "loc": 562,
+        "kind": "typescript",
+        "exports": [
+          "McpToolDescriptor",
+          "PUBLIC_MCP_TOOLS",
+          "DEV_MCP_TOOLS",
+          "wrapTextResult",
+          "fetchGitHubJson",
+          "executePublicTool",
+          "executeDevTool"
+        ]
+      },
+      {
+        "path": "src/types/env.ts",
+        "loc": 78,
+        "kind": "typescript",
+        "exports": [
+          "CodeGraphRPC",
+          "BaleRouterRPC",
+          "Env",
+          "JsonRpcRequest",
+          "JsonRpcResponse"
+        ]
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "mcp_protocol_version": "2025-03-26",
+    "http_endpoints": [
+      "OPTIONS *",
+      "GET /",
+      "GET /health",
+      "GET /mcp",
+      "POST /mcp",
+      "GET /mcp/dev",
+      "POST /mcp/dev"
+    ],
+    "public_tools_count": 5,
+    "dev_tools_count": 10,
+    "resources_count": 3,
+    "prompts_count": 2,
+    "code_graph_binding_mismatch": "wrangler.toml:22 targets service 'metarang-code-graph-gateway' while code-graph/gateway/wrangler.toml:1 deploys 'metarang-code-graph'",
+    "code_graph_signature_mismatches": [
+      "traceCallChain: sends 5 args (repo, symbol, direction, maxHops, rpcCaller) vs code-graph 3 args (symbol, depth?, caller?)",
+      "findSymbolReferences: sends 3 args (symbol, limit, rpcCaller) vs code-graph 2 args (symbol, caller?)",
+      "searchSymbols: sends 4 args (query, repo, limit, rpcCaller) vs code-graph 3 args (query, repo?, caller?)",
+      "caller shape: sends { sub, tier: 'internal_agent' } vs code-graph expecting { subject, tier: 'internal' }"
+    ],
+    "tokenomics_drift": "src/data/tokenomics.json reports PSC=20M (actual token-psc=200M, 10x drift), PSD=2B (actual token-psd=200K, 10,000x drift), and legacy github.com/iranpsc URL",
+    "bale_router_binding_status": "Declared in wrangler.toml:26-29 (metarang-github-bale-router/BaleRouterRPC) but unused in src/",
+    "dna_metadata_drift": "metarang.dna.json declares MIT license (actual AGPL-3.0-only), has_agents_md=false (AGENTS.md exists), and omits code-graph/task-hub/shared-contracts from atomic_lock_peers"
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-MCP-01",
+      "severity": "critical",
+      "location": "src/middleware/auth.ts:19-51",
+      "summary": "Fail-open `/mcp/dev` authentication: when `MCP_DEV_TOKEN` is unset or empty, `verifyEdgeCaller()` returns `authorized: true` and promotes any arbitrary `Authorization: Bearer <any>` header to `authenticated: true, tier: 'internal_agent'`."
+    },
+    {
+      "id": "SEC-MCP-02",
+      "severity": "critical",
+      "location": "src/middleware/auth.ts:10-63, wrangler.toml:9",
+      "summary": "Zero Time-Tunnel SSO / OAuth 2.1 / JWKS verification: `TIME_TUNNEL_ISSUER` (`https://accounts.irpsc.com`) is never validated against JWKS or JWT claims (`iss`, `aud`, `exp`, `nbf`); bearer comparison (`bearer !== env.MCP_DEV_TOKEN` at `:21`) is non-constant-time and `X-MetaRang-Citizen-ID` is blindly trusted as `caller.sub`."
+    },
+    {
+      "id": "SEC-MCP-03",
+      "severity": "critical",
+      "location": "wrangler.toml:22, src/tools/index.ts:336-388,545-556",
+      "summary": "Broken `CodeGraphRPC` cross-repo contract: wrong service binding name (`metarang-code-graph-gateway` vs `metarang-code-graph`), shifted positional arguments on 3/5 RPC methods (`traceCallChain`, `findSymbolReferences`, `searchSymbols`), and `{ sub, tier: 'internal_agent' }` vs `{ subject, tier: 'internal' }` mismatch collapsing all dev callers into a single `30/min` public KV bucket."
+    },
+    {
+      "id": "SEC-MCP-04",
+      "severity": "high",
+      "location": "src/core/server.ts:37-43,80-95,163-170,206-216",
+      "summary": "Unhandled 500 Worker crash on non-object JSON-RPC payloads (`rpc.id` / `rpc.method.startsWith` outside `try`); unbounded JSON-RPC batch `Promise.all` bypasses per-HTTP-request rate limiting; `GET /mcp/dev` bypasses auth/rate-limit; unknown public tools fall through to `executeDevTool()` leaking dev errors; wildcard CORS applies to `/mcp/dev`."
+    },
+    {
+      "id": "SEC-MCP-05",
+      "severity": "high",
+      "location": "src/tools/index.ts:221-234,236-562",
+      "summary": "Zero runtime validation of MCP tool `inputSchema` (`max_hops`, `limit`, enums, `repo`, `contract_name`, `locale`); `fetchGitHubJson` lacks `AbortSignal.timeout`, response byte cap, and `redirect: 'error'` while sending `GITHUB_READ_TOKEN`; `dev_analyze_task_spec` interpolates untrusted `task_uid`/`issue_body` into `requiredDocArtifact` (`:490`) with prompt/path-injection risk."
+    },
+    {
+      "id": "SEC-MCP-06",
+      "severity": "high",
+      "location": ".github/workflows/metarang-core.yml:16-20,37 & deploy-edge-worker.yml:29",
+      "summary": "`ai-spec-gate` declares `needs: [governance]` omitting `security-gate` (violating `ci-actions` sequential AI queueing guardrail), top-level workflow permissions grant broad write scopes to all jobs, and `deploy-edge-worker.yml:29` runs floating `npx wrangler@4 deploy` with no concurrency lock and silent exit-0 on missing `CLOUDFLARE_API_TOKEN`."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "PERF-MCP-01",
+      "severity": "high",
+      "location": "src/middleware/rateLimit.ts:1-39",
+      "summary": "Isolate-local unbounded `windowCounters` `Map` leaks memory under high IP cardinality, does not share state across Cloudflare PoPs, and trusts spoofable `X-Forwarded-For` fallback."
+    },
+    {
+      "id": "PERF-MCP-02",
+      "severity": "medium",
+      "location": "src/edge/cache.ts:38-74, src/index.ts:8, wrangler.toml",
+      "summary": "`MCP_EDGE_CACHE` KV namespace is omitted from `wrangler.toml`; Cache API/KV `put()` calls are synchronously `await`ed instead of `ctx.waitUntil(...)` (`_ctx` ignored), lacking `try/catch` and hashing unbounded user queries into KV keys."
+    },
+    {
+      "id": "DEBT-MCP-01",
+      "severity": "high",
+      "location": "src/data/tokenomics.json:6-22, src/tools/index.ts:269-326",
+      "summary": "10x PSC and 10,000x PSD supply discrepancies vs on-chain contracts (`token-psc`, `token-psd`), legacy `iranpsc` URL, 4 stubbed tools (`search_metarang_docs`, `query_spatial_map`, `browse_3d_assets_catalog`, `dev_get_dao_public_decisions`), and only 4 tests leaving 10/15 tools untested."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-MCP-01",
+    "MR-MCP-02",
+    "MR-MCP-03",
+    "MR-MCP-04",
+    "MR-MCP-05"
+  ]
+}

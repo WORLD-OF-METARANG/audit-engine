@@ -1,0 +1,152 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage3-ai-mcp",
+  "generated_at": "2026-12-19T20:30:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "5e358511c219b2df9dbf875371a435de7d4ebe87",
+  "metadata": {
+    "repo_id": "REPO-011",
+    "operational_alias_id": "REPO-035",
+    "repo_slug": "metarang-media",
+    "full_name": "WORLD-OF-METARANG/metarang-media",
+    "license": "AGPL-3.0-only (declared MIT in package.json:6 — drift)",
+    "science_branch": "ai-mcp-graph",
+    "execution_plane": "AI-Governance-Specs",
+    "dna_deployment_plane": "declarative-schema-or-ci",
+    "criticality_tier": "Tier-2-Core-Domain",
+    "audit_readiness_pct": 86,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "atomic_lock_peers": [
+      "task-hub",
+      "github-bale-router",
+      "audit-engine",
+      "repo-topology",
+      "i18n-engine"
+    ],
+    "consumed_domains": [
+      "api.metarang.com",
+      "github.com"
+    ],
+    "primary_stack_detected": ".json(28), .md(3), .mjs(2), .yml(1)",
+    "ci_workflows": [
+      "metarang-core.yml"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 42,
+    "committed_pyc_binaries": 0,
+    "source_and_workflow_loc": 220,
+    "test_file_count": 1,
+    "test_case_count": 1,
+    "test_loc": 43,
+    "total_code_loc": 263,
+    "exported_symbol_count": 6,
+    "runtime_dependencies": {
+      "node": ">=22.0.0 (zero external npm dependencies)"
+    },
+    "dev_dependencies": {
+      "node:test": "Node.js 22 built-in test runner"
+    },
+    "modules": [
+      {
+        "path": ".github/workflows/metarang-core.yml",
+        "loc": 60,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Unified Governance & CI"
+        ]
+      },
+      {
+        "path": "scripts/build-seo-geo-index.mjs",
+        "loc": 160,
+        "kind": "javascript",
+        "exports": [
+          "MIN_PROSE_WORDS_PER_LANG",
+          "countPureProseWords",
+          "validateLongFormDepth",
+          "buildBilingualSeoGeoRecord",
+          "main"
+        ]
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "exported_functions": [
+      "MIN_PROSE_WORDS_PER_LANG",
+      "countPureProseWords",
+      "validateLongFormDepth",
+      "buildBilingualSeoGeoRecord"
+    ],
+    "discussion_categories_count": 16,
+    "media_channels_count": 6,
+    "scoring_weights_count": 9,
+    "crawler_artifacts": [
+      "llms.txt",
+      "llms-full.txt",
+      "sitemap-discussions.xml"
+    ],
+    "repo_count_drift": "3-way drift: README.md:15 states 29 repos (10/16 categories), config/discussion-categories.json:4 & llms.txt state 39 repos, audit-engine registry has 40 active repos",
+    "bale_regex_contract_drift": "github-bale-router/worker.js:982 expects 'pure prose words' while task-hub staged-publication-queue.js:166 emits 'words (Uncapped Standard)' (silent null match)",
+    "reading_time_drift": "metarang-media computes ceil((en+fa)/190) while staged-publication-queue.js sums ceil(en/190)+ceil(fa/190) (+-1 min drift)",
+    "license_and_constitutional_drift": "package.json:6 declares MIT vs topology AGPL-3.0; missing LICENSE, SECURITY.md, metarang.dna.json, GEMINI.md, AGENTS.md, .gitattributes"
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-MED-01",
+      "severity": "high",
+      "location": "scripts/build-seo-geo-index.mjs:44-97",
+      "summary": "Stored XSS & HTML attribute injection in `buildBilingualSeoGeoRecord`: `microdataHtml` interpolates `uid`, `titleEn`, `titleFa`, `publishedAt`, `discussionUrl`, `specialistGithub`, `summaryEn`, and `summaryFa` completely unescaped with no `https://` protocol allowlist (`javascript:`/`data:` accepted), and `jsonLd` omits `<` -> `\\u003c` escaping against `</script>` breakout."
+    },
+    {
+      "id": "SEC-MED-02",
+      "severity": "medium",
+      "location": "scripts/build-seo-geo-index.mjs:8-16,107-138",
+      "summary": "Unescaped XML & Markdown/prompt-injection in `llms.txt`, `llms-full.txt`, and `sitemap-discussions.xml` (category slugs and channel URLs interpolated raw without XML entity escaping or slug regex); `L125` ignores `c.enabled` publishing disabled channels; `countPureProseWords` does not strip inline HTML tags or invisible Unicode tag/bidi characters."
+    },
+    {
+      "id": "SEC-MED-03",
+      "severity": "high",
+      "location": ".github/workflows/metarang-core.yml:11-20,37,48-50 & .github/CODEOWNERS:11",
+      "summary": "`ai-spec-gate` declares `needs: [governance]` omitting `security-gate` (violating `ci-actions` sequential AI queueing guardrail); workflow grants global `contents/pull-requests/issues/security-events: write`; missing `paths-ignore: ['archives/**']` triggers `semantic-release` up to ~144 times/day on bot archive pushes; `.github/CODEOWNERS:11` references non-existent `/CODEOWNERS`."
+    },
+    {
+      "id": "SEC-MED-04",
+      "severity": "high",
+      "location": "scripts/build-seo-geo-index.mjs:140-147 & package.json:6-11",
+      "summary": "No-op `--check` mode (`npm run lint` / `typecheck`) only tests `fs.existsSync` without verifying content parity or XML validity, while `pretest: 'npm run build'` silently mutates crawler files before tests; `package.json:6` declares `MIT` contradicting `AGPL-3.0`, and `LICENSE`, `SECURITY.md`, `metarang.dna.json`, `GEMINI.md`, and `.gitattributes` are missing."
+    },
+    {
+      "id": "SEC-MED-05",
+      "severity": "medium",
+      "location": "archives/state.json:52-60 & archives/2026/12/W51/19/specialist-rankings.json:18-22",
+      "summary": "`last_archive_hash` (`state.json:60`) stores raw stringified JSON (~2.3 KB) instead of a SHA-256 hex digest; `world-of-metarang-governance-app[bot]` pollutes Specialist Rankings at Rank #3 (`80` pts); `sitemap-discussions.xml` mixes org/repo URL prefixes, omits `<lastmod>`, and indexes 0 individual discussions."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "PERF-MED-01",
+      "severity": "high",
+      "location": "archives/2026/** & archives/state.json",
+      "summary": "Unbounded 3-commit/30-min git bloat from transient `429`/`999` media channel flaps (~144 commits/day, ~52,560 commits/year) with non-atomic sequential commits racing webhook updates (`409 Conflict`); unbounded `activity_events` in `state.json` will hit GitHub's 1 MB Contents API cap at ~2K-5K contributors."
+    },
+    {
+      "id": "DEBT-MED-01",
+      "severity": "medium",
+      "location": "tests/media-seo-geo.test.mjs:1-43, README.md:11-22, llms-full.txt:1-39",
+      "summary": "Only 1 test case (missing XSS/XML/CLI/`--check`/error-path tests); `llms-full.txt` adds only 2 lines over `llms.txt`; JSON-LD vs Microdata field divergence (duplicate `itemprop='articleBody'`, missing `publisher`/`isPartOf`); unused config keys (`external_api_base`, 3/9 scoring weights)."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-MED-01",
+    "MR-MED-02",
+    "MR-MED-03",
+    "MR-MED-04",
+    "MR-MED-05"
+  ]
+}

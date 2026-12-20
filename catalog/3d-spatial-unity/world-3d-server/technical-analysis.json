@@ -1,0 +1,113 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage7a-spatial",
+  "generated_at": "2026-12-20T11:05:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "d9c507b86296a2f5469cfc8c12427370d3596cd1",
+  "metadata": {
+    "repo_id": "REPO-029",
+    "operational_alias_id": "REPO-029",
+    "repo_slug": "world-3d-server",
+    "full_name": "WORLD-OF-METARANG/world-3d-server",
+    "package_name": "metaverse-grpc-server",
+    "package_version": "1.0.0 (Node.js 22.22.3 ESM)",
+    "license": "AGPL-3.0-only",
+    "science_branch": "3d-spatial-unity",
+    "execution_plane": "Spatial-Unity-GIS",
+    "dna_deployment_plane": "nodejs-grpc-envoy-dedicated-gameserver",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "audit_readiness_pct": 95,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "wave_task_uid": "MR-README-03-WAVE3",
+    "bale_working_group_chat_id": "kv-seed:repo:world-3d-server (team_chat_id:4662887635)",
+    "atomic_lock_peers": [
+      "world-3d-client",
+      "shared-contracts",
+      "core-microservices",
+      "sso-core",
+      "ai-npc-engine",
+      "ci-actions"
+    ],
+    "primary_domains": [
+      "dev-world-3d.metarang.com",
+      "accounts.irpsc.com",
+      "world.metarang.com"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 300,
+    "committed_pyc_binaries": 0,
+    "non_test_module_count": 211,
+    "source_and_workflow_loc": 53392,
+    "test_file_count": 24,
+    "test_case_count": 9,
+    "test_loc": 3884,
+    "total_code_loc": 57276,
+    "exported_symbol_count": 785,
+    "test_verification_summary": "24 test/selftest JS scripts across voice & gameServerControl: 2/2 Voice suites (`runVoiceProtocolV1Tests.js`, `runVoiceCompleteRoadmapTests.js`) PASS (`rc=0`), while 7/7 `gameServerControl/*.selftest.js` scripts FAIL (`rc=1`) because `gameServerServiceToken.js` enforces `serviceSecret >= 64 chars` whereas selftest fixtures still pass 26-char secrets; `server/package.json` omits a `test` script entirely."
+  },
+  "cross_repo_contract_verification": {
+    "shared_contracts_world3d_parity": "100% BYTE-FOR-BYTE SHA-256 PARITY verified across all 7 `.proto` files (`auth.proto` `dbb26f24e4979c3f`, `common.proto` `4193d2082d527b41`, `user.proto` `a99814c6567768b9`, `health.proto` `5d2345cee1f5a742`, `realtime.proto` `810307fb889d83b7`, `realtime_stream.proto` `fcdb4be38b274794`, `voiceNpcPublisher.proto` `19010f8031b7ff9e`) against `WORLD-OF-METARANG/shared-contracts/proto/world3d/**`.",
+    "ai_npc_engine_voice_bridge": "`server/src/voice/npc/voiceNpcPublisher.proto` (`metaverse.voice.npc.v1.VoiceNpcPublisher`: `AuthorizeSession`, `Publish`, `SetRecordingConsent`, `CloseSession`) defines the Opus streaming ingress contract for `ai-npc-engine` LiveKit/voice agents.",
+    "sso_and_core_microservices_bridge": "`server/src/integrations/microservice/microservice.config.js` integrates with `accounts.irpsc.com` (`/oauth/token`, `/api/me`, `/api/features/build/completed`) encrypting cached OAuth tokens at rest via `scryptSync` + `AES-256-GCM` (`microserviceToken.crypto.js`).",
+    "world_3d_client_edge_bridge": "Nginx (`infrastructure/nginx/sites-available/metaverse-server`) terminates TLS for `dev-world-3d.metarang.com`, serves Unity WebGL Brotli assets (`/game/*.wasm.br`, `*.data.br`, `*.js.br`), proxies `/metaverse.v1.*` through Envoy (`127.0.0.1:8081`), and proxies `/health` + WebSocket to Node.js (`127.0.0.1:8080`)."
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-W3S-01",
+      "severity": "HIGH",
+      "location": "infrastructure/envoy/envoy.vps.yaml:24-30; infrastructure/nginx/sites-available/metaverse-server:7-13",
+      "title": "Production Envoy CORS allows plaintext `http://localhost:3000/3001` & Nginx serves `/completed-buildings.json` with wildcard `*`",
+      "detail": "The production VPS Envoy configuration whitelists four local HTTP origins (`http://localhost:3000`, `http://127.0.0.1:3000`, `http://localhost:3001`, `http://127.0.0.1:3001`) alongside `https://dev-world-3d.metarang.com`, while Nginx exposes `/completed-buildings.json` with `Access-Control-Allow-Origin \"*\"`."
+    },
+    {
+      "id": "SEC-W3S-02",
+      "severity": "HIGH",
+      "location": "server/src/gameServerControl/gameServerControlConfig.js:9,98,132; server/src/gameServerControl/*.selftest.js",
+      "title": "7/7 `gameServerControl` selftests fail due to 64-char secret policy drift & missing `npm test` script in `server/package.json`",
+      "detail": "`gameServerServiceToken.js` enforces `serviceSecret >= 64 chars`, breaking all 7 committed `gameServerControl/*.selftest.js` suites (which pass 26-char secrets like `phase1_selftest_secret_123`). Furthermore, `server/package.json:7-9` defines only `\"start\": \"nodemon src/index.js\"` with no `test` script, so `ci-actions@v2` `ci-node` cannot execute either the passing voice suites or the broken control-plane selftests."
+    },
+    {
+      "id": "SEC-W3S-03",
+      "severity": "MEDIUM",
+      "location": "server/src/integrations/microservice/microservice.config.js:24-30; infrastructure/nginx/sites-available/metaverse-server:3",
+      "title": "Hardcoded staging/legacy host defaults (`dev-world-3d.metarang.com`, `accounts.irpsc.com`) and single static JWKS key without key-ring rotation",
+      "detail": "Nginx server config targets `dev-world-3d.metarang.com` and microservice defaults point to `accounts.irpsc.com`; `server/src/http/jwks.js` exposes a single static RSA public key from disk without dual-key zero-downtime rotation."
+    },
+    {
+      "id": "SEC-W3S-04",
+      "severity": "HIGH",
+      "location": ".github/workflows/metarang-core.yml:16-36",
+      "title": "CI workflow `ai-spec-gate` missing `security-gate` dependency & overly broad top-level `write` permissions",
+      "detail": "`ai-spec-gate` declares `needs: [governance]` instead of `[governance, security-gate]`, risking concurrent Gemini `429` rate-limit collisions with `security-gate/ai-redteam`, and top-level permissions grant `contents/pull-requests/issues/security-events: write` across all jobs."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    "Production Envoy CORS allows plaintext `http://localhost:3000/3001` & Nginx serves `/completed-buildings.json` with wildcard `*`",
+    "7/7 `gameServerControl` selftests fail due to 64-char secret policy drift & missing `npm test` script in `server/package.json`",
+    "Hardcoded staging/legacy host defaults (`dev-world-3d.metarang.com`, `accounts.irpsc.com`) and single static JWKS key without key-ring rotation",
+    "CI workflow `ai-spec-gate` missing `security-gate` dependency & overly broad top-level `write` permissions"
+  ],
+  "task_hub_roadmap": [
+    {
+      "task_uid": "MR-W3S-01-TEST-RUNNER",
+      "priority": "P0",
+      "target_repo": "WORLD-OF-METARANG/world-3d-server",
+      "criteria": "Update all 7 `server/src/gameServerControl/*.selftest.js` test fixtures to >=64-char test secrets and wire `npm test` in `server/package.json` to execute both `gameServerControl` selftests and `src/voice/tests/runVoice*Tests.js` cleanly in CI.",
+      "verification": "cd server && npm test"
+    },
+    {
+      "task_uid": "MR-W3S-02-EDGE-HARDEN",
+      "priority": "P1",
+      "target_repo": "WORLD-OF-METARANG/world-3d-server (atomic peer: world-3d-client, ci-actions)",
+      "criteria": "Remove `http://localhost:*` / `127.0.0.1:*` CORS origins from `infrastructure/envoy/envoy.vps.yaml`, restrict Nginx `/completed-buildings.json` CORS to MetaRang origins, implement multi-key JWKS rotation in `server/src/http/jwks.js`, and fix `.github/workflows/metarang-core.yml` (`needs: [governance, security-gate]`).",
+      "verification": "! grep -q 'http://localhost' infrastructure/envoy/envoy.vps.yaml && grep -q 'needs: \\[governance, security-gate\\]' .github/workflows/metarang-core.yml"
+    }
+  ]
+}

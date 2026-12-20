@@ -1,0 +1,122 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage8a-web3",
+  "generated_at": "2026-12-20T12:40:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect, Lead Web3/Smart-Contract Auditor & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "5b2b79c7cc4670b5a64c820a3aba0e73e5348601",
+  "metadata": {
+    "repo_id": "REPO-035",
+    "operational_alias_id": "REPO-035",
+    "repo_slug": "defi-uniswap-liquidity",
+    "full_name": "WORLD-OF-METARANG/defi-uniswap-liquidity",
+    "package_name": "Metaverse-Rang-UNISWAP",
+    "package_version": "1.0.0 (Arbitrum One 42161 · Uniswap V3 PSC/WETH · 4M PSC : 3.0 ETH)",
+    "license": "AGPL-3.0-only (root LICENSE; mocks/MockPSC.sol declares MIT)",
+    "science_branch": "blockchain-cryptography",
+    "execution_plane": "OnChain-Web3-Arbitrum",
+    "dna_deployment_plane": "arbitrum-one-defi-script",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "audit_readiness_pct": 83,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "wave_task_uid": "MR-README-03-WAVE3",
+    "bale_working_group_chat_id": "kv-seed:repo:defi-uniswap-liquidity (team_chat_id:5274171944)",
+    "atomic_lock_peers": [
+      "token-psc",
+      "blockchain-abi",
+      "shared-contracts",
+      "shared-sdk",
+      "ci-actions"
+    ],
+    "primary_domains": [
+      "metarang.com",
+      "arbiscan.io (Arbitrum One 42161)"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 17,
+    "committed_pyc_binaries": 0,
+    "non_test_module_count": 5,
+    "source_and_workflow_loc": 966,
+    "test_file_count": 3,
+    "test_case_count": 3,
+    "test_loc": 314,
+    "total_code_loc": 1280,
+    "test_verification_summary": "`python3 -m unittest discover -s tests -v` passes (`1/1 OK`, file-existence check only); all `6` JS files pass `node --check`; Hardhat fork suite (`test/testuniswap-pool.fork.test.js`, `2` Mocha cases) cannot execute in a clean clone because `package.json`, `package-lock.json`, and `hardhat.config.js` are absent (`SEC-DEFI-03`), and root `testuniswap-pool.fork.test.js` references an obsolete config schema (`SEC-DEFI-01`).",
+    "exported_symbol_count": 15
+  },
+  "web3_security_and_abi_assessment": {
+    "status": "REQUIRES_HIGH_DEFI_HARDENING_AND_DEDUP",
+    "target_network": "Arbitrum One (chainId: 42161) / Arbitrum Sepolia (421614)",
+    "pool_ratio": "4,000,000 PSC : 3.0 ETH (0.30% fee, tickSpacing 60, [-887220, 887220])",
+    "sqrt_price_x96_psc_token0": "68613601432514898801242805",
+    "sqrt_price_x96_weth_token0": "91484801910019865068323741258981",
+    "abi_parity_pct": 0,
+    "summary": "Canonical scripts/deploy-uniswap-pool.js implements exact BigInt Q64.96 math and atomic multicall, but stale root duplicates (4x mispriced), unbounded SLIPPAGE_BPS/Safe-threshold sharp edges, missing package.json/hardhat.config.js, and Uniswap V2 ABI drift in blockchain-abi require P0 remediation."
+  },
+  "cross_repo_contract_verification": {
+    "arbitrum_one_canonical_addresses": "VERIFIED: WETH `0x82aF49447D8a07e3bd95BD0d56f35241523fBab1`, UniswapV3Factory `0x1F98431c8aD98523631AE4a59f267346ea31F984`, NonfungiblePositionManager `0xC36442b4a4522E871399CD717aBDD847Ab11FE88`, SwapRouter02 `0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45`, QuoterV2 `0x61fFE014bA17989E743c5F6cB21bF9697530B21e` match official Arbitrum One deployments.",
+    "token_psc_alignment": "ALIGNED IN `scripts/uniswap-config.js` (`200,000,000` PSC cap, `4,000,000` PSC Year-1 IPO allocation matching `PSCTreasury.PUBLIC_OFFERING_AMOUNT`); DIVERGENT IN ROOT `uniswap-config.js` (`20,000,000` cap, `1,000,000` PSC).",
+    "blockchain_abi_parity": "BROKEN (`0/7` V3 METHODS MATCH): `blockchain-abi/dist/abis/UniswapV3Liquidity.abi.json` (`LqABI.json.txt`) is a Uniswap V2 Factory ABI (`createPair`, `getPair`), forcing inline human-readable ABI arrays inside `scripts/deploy-uniswap-pool.js`."
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-DEFI-01",
+      "severity": "HIGH",
+      "location": "uniswap-config.js:44,52,71; deploy-uniswap-pool.js:90-105; testuniswap-pool.fork.test.js:1-167",
+      "commit_attribution": "5a0c856d | 2026-11-27 | Parsa.Rad; 6dc33fbb | 2026-11-27 | Parsa.Rad; 06083827 | 2026-11-18 | Parsa.Rad",
+      "title": "Divergent stale root duplicate scripts with 4x mispriced pool (`1,000,000 PSC : 3 ETH`) & omitted Safe bytecode guard",
+      "detail": "Root `uniswap-config.js` retains outdated `pscMaxSupply: '20000000'` (`10x` off) and `initialPscLiquidity: '1000000'` (`4x` mispriced vs canonical `4,000,000 PSC : 3.0 ETH` in `scripts/uniswap-config.js`), silently falls back invalid `UNISWAP_V3_FEE_TIER` to `FEE_TIERS.MEDIUM` (`sharp-edges`), and root `deploy-uniswap-pool.js` omits both the `pscAddress === wethAddress` check and `getCode(safeRecipient)` Gnosis Safe contract verification. Root `testuniswap-pool.fork.test.js` crashes immediately against the current config API."
+    },
+    {
+      "id": "SEC-DEFI-02",
+      "severity": "HIGH",
+      "location": "scripts/uniswap-config.js:49-50; scripts/deploy-uniswap-pool.js:94-104,170-182,211-215",
+      "commit_attribution": "3e9ea5d3 | 2026-12-02 | Parsa.Rad; 1b87efd6 | 2026-12-02 | Parsa.Rad",
+      "title": "Unbounded `SLIPPAGE_BPS`/`TX_DEADLINE_SECONDS` sharp-edges, shallow Safe bytecode check & pre-init front-run TOCTOU window",
+      "detail": "`SLIPPAGE_BPS` has zero `[1..500]` bounds validation (`SLIPPAGE_BPS=10000` yields `amount0Min=0, amount1Min=0`, eliminating MEV sandwich protection, while `SLIPPAGE_BPS=0` silently falls back to `100` via falsy `||`); `TX_DEADLINE_SECONDS` lacks an upper cap. On Arbitrum One (`42161`), `getCode(safeRecipient) !== '0x'` never verifies `IGnosisSafe.getThreshold() >= 2`, `getOwners().length === 3`, or ERC-721 receiver safety (any arbitrary contract passes, risking permanent LP NFT lock). Furthermore, off-chain `factory.getPool()` check (line 170) precedes broadcast (line 264), leaving a TOCTOU pool pre-initialization race unless wrapped in an atomic on-chain bootstrapper verifying `slot0.sqrtPriceX96`."
+    },
+    {
+      "id": "SEC-DEFI-03",
+      "severity": "HIGH",
+      "location": "Repository Root (missing package.json, package-lock.json, hardhat.config.js); mocks/MockPSC.sol:1",
+      "commit_attribution": "5b2b79c7 | 2026-12-19 | Hossein Ghadiri (#7); 76103c75 | 2026-12-02 | Parsa.Rad",
+      "title": "Missing `package.json`, lockfile & `hardhat.config.js` — Hardhat fork suite unexecutable in CI",
+      "detail": "Despite `README.md` documenting `npm install` and `npx hardhat test`, the repository commits no `package.json`, `package-lock.json`, or `hardhat.config.js`. Only the 10-line `tests/test_audit_baseline.py` file-existence check executes in CI, leaving the Uniswap V3 math, slippage, and custody fork test unverified."
+    },
+    {
+      "id": "SEC-DEFI-04",
+      "severity": "MEDIUM",
+      "location": "scripts/deploy-uniswap-pool.js:123-128,166-167,198-205; .github/workflows/metarang-core.yml:34",
+      "commit_attribution": "1b87efd6 | 2026-12-02 | Parsa.Rad; 78672ac9 | 2026-12-17 | hosseinqadiri",
+      "title": "Inline hardcoded Uniswap V3 ABIs due to V2 drift in `blockchain-abi` & CI `ai-spec-gate` queue drift",
+      "detail": "`blockchain-abi/LqABI.json.txt` exports Uniswap V2 (`createPair`/`getPair`) instead of Uniswap V3 (`INonfungiblePositionManager`, `IUniswapV3Factory`, `IUniswapV3Pool`), forcing inline ABI fragments in `deploy-uniswap-pool.js`. `.github/workflows/metarang-core.yml:34` sets `ai-spec-gate.needs: [governance]` instead of `[governance, security-gate]`."
+    }
+  ],
+  "engineering_roadmap": [
+    {
+      "task_uid": "MR-DEFI-01-DEDUP-SAFE-SLIPPAGE",
+      "priority": "P0",
+      "target": "WORLD-OF-METARANG/defi-uniswap-liquidity (atomic peers: token-psc, blockchain-abi)",
+      "criteria": "Delete stale root duplicates (`uniswap-config.js`, `deploy-uniswap-pool.js`, `testuniswap-pool.fork.test.js`); enforce strict `1 <= slippageBps <= 300` and `60 <= deadlineSeconds <= 1800` using nullish coalescing (`??`) with explicit NaN/range rejection; verify `IGnosisSafe.getThreshold() >= 2` and `getOwners().length >= 3` on Arbitrum One (`42161`); add on-chain atomic `slot0` price-assertion bootstrapper or strict `sqrtPriceX96` check.",
+      "verification": "npm ci && npx hardhat test && node --test tests/config-bounds.test.mjs"
+    },
+    {
+      "task_uid": "MR-DEFI-02-HARDHAT-ABI-CI",
+      "priority": "P1",
+      "target": "WORLD-OF-METARANG/defi-uniswap-liquidity (atomic peers: blockchain-abi, ci-actions)",
+      "criteria": "Add reproducible `package.json`, `package-lock.json`, and `hardhat.config.js` (Arbitrum One `42161` + Sepolia `421614` + fork), consume canonical Uniswap V3 ABIs from `@world-of-metarang/blockchain-abi` once V3 ABIs replace V2 `LqABI.json.txt`, and update `metarang-core.yml` (`ai-spec-gate.needs: [governance, security-gate]`).",
+      "verification": "npm ci && npx hardhat compile && npx hardhat test"
+    }
+  ],
+  "applied_audit_skills": [
+    "trailofbits/sharp-edges",
+    "trailofbits/insecure-defaults",
+    "4-layer-web3-forensics"
+  ]
+}
