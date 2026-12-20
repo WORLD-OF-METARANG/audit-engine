@@ -185,3 +185,14 @@ To maximize velocity across 40 repositories while enforcing strict blast-radius 
 ### 6.3 Temporary Operational Hold (Stage `stage5b-portals`)
 - During Stage `stage5b-portals` (`admin-panel`, `shop-3d-web`, `faqhub-web`), **keep all 3 Stage-5b target PRs and all 5 Governance Vault PRs (`audit-engine#10`, `code-graph#8`, `repo-topology#7`, `executive-specs#4`, `metarang-media#109`) OPEN** solely so `MR-XP-BALE-NOTIFY-01` can be deployed to Cloudflare first and emit the new 11-field Bale XP cards when documentation PRs are merged.
 
+---
+
+## 7. Ratified 6-Part Engineering Accountability, Finder Bounty & Surgical Purge Protocol (`GOV-PROTO-2026-001`)
+
+Whenever a forensic audit uncovers a `CRITICAL`, `HIGH`, or `MEDIUM` security or architectural incident requiring history excision (`[MR-PURGE-*]`) or contributor resume accountability tracking, auditors MUST follow **`WORLD-OF-METARANG/executive-specs/governance/ACCOUNTABILITY_AND_SURGICAL_PURGE_PROTOCOL.md` (`GOV-PROTO-2026-001`)** (ratified by `Hossein Qadiri / @hosseinqadiri / HM-2000001`):
+
+1. **Pre-Purge Attribution & Redaction First:** Capture exact byte sizes, SHA-256 digests, introducing commit SHAs, GitHub logins, PR numbers, approving reviewers/mergers (`33%` `Preview Miss` shared liability), and baseline SHA-256 digests of preserved adjacent files — with **zero** raw PII, emails, password hashes, or secrets copied from exposed blobs.
+2. **Dual-Ledger Archival:** Record the structured incident in `audit-engine/incidents/incident-ledger.json` (schema `1.0.0`), author the bilingual forensic deletion report at `audit-engine/incidents/<YYYY>/<INC-ID>-<repo>.md`, and stage the resume-binding entry in `task-hub/ledger/accountability-log.json` (`resume_sync_status: "STAGED_FOR_PROFILE_ENGINE"`).
+3. **Surgical Blob Excision Only:** After explicit `Purge-Authorized-By` executive sign-off and merging a `.gitignore` + automated regression-guard PR, excise **only** the targeted sensitive blob paths with `git filter-repo --invert-paths`, preserve the commit history graph and legitimate files, immediately restore exact branch protection rules, and log pre-purge vs. post-purge HEAD SHAs. First binding enforcement case: **`INC-2026-001`** (`incidents/2026/INC-2026-001-sso-core.md`).
+
+

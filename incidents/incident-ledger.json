@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_reference": "WORLD-OF-METARANG/executive-specs/governance/ACCOUNTABILITY_AND_SURGICAL_PURGE_PROTOCOL.md",
+  "protocol_id": "GOV-PROTO-2026-001",
+  "updated_at": "2026-12-20T12:12:00Z",
+  "incidents": [
+    {
+      "incident_id": "INC-2026-001",
+      "task_uid": "MR-SSO-SEC-01",
+      "hub_issue": "WORLD-OF-METARANG/task-hub#108",
+      "repo_issue": "WORLD-OF-METARANG/sso-core#55",
+      "repository": "WORLD-OF-METARANG/sso-core",
+      "visibility": "PUBLIC",
+      "category": "sensitive-database-dump-exposure",
+      "severity": "CRITICAL",
+      "status": "PURGE_AUTHORIZED_IN_PROGRESS",
+      "report_path": "incidents/2026/INC-2026-001-sso-core.md",
+      "purge_authorized_by": {
+        "name": "Hossein Qadiri",
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001",
+        "authorization_header": "Purge-Authorized-By: Hossein Qadiri | @hosseinqadiri | Citizen-ID: HM-2000001"
+      },
+      "finder": {
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001",
+        "bounty_multiplier": 2.5,
+        "bounty_xp": 2000,
+        "badge": "Verified Security/Architecture Researcher",
+        "audit_baseline": "AUDIT-v2026.12.19-R3"
+      },
+      "attribution": {
+        "primary_author": {
+          "git_name": "mraura-dev",
+          "git_email": "mrauradev@gmail.com",
+          "github_login": "@mraura-dev",
+          "github_user_id": 333263825,
+          "citizen_id": "PENDING_CITIZEN_BINDING",
+          "occurrence_in_category": 1,
+          "repeat_escalation_multiplier": 1.0,
+          "base_xp_penalty": -800,
+          "effective_xp_penalty": -800,
+          "self_remediation_forgiveness_pct": 75,
+          "self_remediated": false
+        },
+        "preview_miss_reviewers": [
+          {
+            "pr_number": 29,
+            "role": "merger",
+            "github_login": "@hosseinqadiri",
+            "citizen_id": "HM-2000001",
+            "shared_liability_pct": 33,
+            "xp_penalty": -264,
+            "classification": "Preview Miss",
+            "notes": "Merged PR #29 (fix: user code assignment) with 0 formal PR reviews; introduced mysql_backup_2026-11-06_10-21-27.sql."
+          }
+        ],
+        "introducing_commits": [
+          {
+            "sha": "9e562ea0b743c6a64e0ee1e5895888afc9a748b1",
+            "author_name": "mraura-dev",
+            "author_email": "mrauradev@gmail.com",
+            "author_github_login": "@mraura-dev",
+            "authored_at": "2026-11-05T17:26:11+03:30",
+            "committed_at": "2026-11-05T13:56:11Z",
+            "subject": "fix: oauth-return (#27)",
+            "pr_number": 27,
+            "pr_author": "@mraura-dev",
+            "pr_merged_by": "@mraura-dev",
+            "self_merged": true,
+            "approving_reviewers": [],
+            "files_introduced": [
+              "ssogo-backup.sql",
+              "ssogo-backup.sql.gz"
+            ]
+          },
+          {
+            "sha": "2e104bb1f34db13479b7d00139e491dd034d26f4",
+            "author_name": "mraura-dev",
+            "author_email": "mrauradev@gmail.com",
+            "author_github_login": "@mraura-dev",
+            "authored_at": "2026-11-13T18:15:33+03:30",
+            "committed_at": "2026-11-13T14:45:33Z",
+            "subject": "fix: user code assignment (#29)",
+            "pr_number": 29,
+            "pr_author": "@mraura-dev",
+            "pr_merged_by": "@hosseinqadiri",
+            "self_merged": false,
+            "approving_reviewers": [],
+            "files_introduced": [
+              "mysql_backup_2026-11-06_10-21-27.sql"
+            ]
+          }
+        ]
+      },
+      "purged_blobs": [
+        {
+          "path": "mysql_backup_2026-11-06_10-21-27.sql",
+          "size_bytes": 8964090,
+          "sha256": "de92041698c9186a45cbc2bba9756641fb292a7cc41312ffdc28baa14e1e68de",
+          "introducing_commit": "2e104bb1f34db13479b7d00139e491dd034d26f4",
+          "pr_number": 29,
+          "redacted_aggregates": {
+            "lines": 1573,
+            "databases": 2,
+            "create_tables": 46,
+            "insert_tables": 24,
+            "approx_total_rows": 171418
+          }
+        },
+        {
+          "path": "ssogo-backup.sql",
+          "size_bytes": 5001398,
+          "sha256": "eb5847c14c004f30e6eba9e5a47ef090024ec5ab45c131870d25a2650b90c235",
+          "introducing_commit": "9e562ea0b743c6a64e0ee1e5895888afc9a748b1",
+          "pr_number": 27,
+          "redacted_aggregates": {
+            "lines": 2401,
+            "databases": 2,
+            "create_tables": 56,
+            "insert_tables": 31,
+            "approx_total_rows": 151116
+          }
+        },
+        {
+          "path": "ssogo-backup.sql.gz",
+          "size_bytes": 1338307,
+          "sha256": "3384fae5b916f79f405d7d41102669edb6870076ec7f2362d2f71ec6074691e2",
+          "introducing_commit": "9e562ea0b743c6a64e0ee1e5895888afc9a748b1",
+          "pr_number": 27,
+          "redacted_aggregates": {
+            "decompressed_lines": 2401,
+            "databases": 2,
+            "create_tables": 56,
+            "insert_tables": 31,
+            "approx_total_rows": 151116
+          }
+        }
+      ],
+      "preserved_schema_manifest": [
+        {
+          "path": "internal/infrastructure/mysql/features.sql",
+          "sha256": "32a9f61bc1fdfc672678e6135d5a883d95cc2ff789a72fd6560e3b61272c9f78"
+        },
+        {
+          "path": "internal/infrastructure/mysql/legacy_sessions.sql",
+          "sha256": "87e7f938ea6f4163d979ef9b0d79c4d15f618dbd8748562042ef6c5388bc6c26c"
+        },
+        {
+          "path": "internal/infrastructure/mysql/migrations/001_features.sql",
+          "sha256": "cbcfd7448b2f92ff1ac700976f3560e877fe98127149282569e488f326a3d8d7"
+        },
+        {
+          "path": "internal/infrastructure/mysql/migrations/001_schema.sql",
+          "sha256": "ed0c410099857696d685af747962f966114b89c0ccb9dfb2bc707ef3230822ef"
+        },
+        {
+          "path": "internal/infrastructure/mysql/oauth.sql",
+          "sha256": "430c3340d1da214744b0345d821592df0d726f7350d15c4dc3169b9ef69b3fd3"
+        },
+        {
+          "path": "internal/infrastructure/mysql/operations.sql",
+          "sha256": "8bef349c5e8b6a4b895c0469206be8f372763ea051f557212c22ee90f934b55c"
+        },
+        {
+          "path": "internal/infrastructure/mysql/schema.sql",
+          "sha256": "acaf5c2e2bb2b195152e311508bf3b3389d22f5d691abf5e5a412cf160dcc427"
+        },
+        {
+          "path": "internal/infrastructure/sqlite/features.sql",
+          "sha256": "781ff9c83cc22767bedb6c90f9ea1e9769a2fbcb207f6dd104a0fb198061a240"
+        },
+        {
+          "path": "internal/infrastructure/sqlite/schema.sql",
+          "sha256": "1a74e6c1f7ab2d94e86f083806cc8317fba52987e9f38407cdacf54939a67846"
+        }
+      ],
+      "git_history_rewrite": {
+        "tool": "git-filter-repo",
+        "mode": "surgical-invert-paths",
+        "pre_purge_main_sha": "480d7e955265fd3e793bde48ddfc09fde9a6720a",
+        "post_purge_main_sha": "PENDING_SURGICAL_PUSH"
+      },
+      "resume_binding": {
+        "resume_sync_status": "STAGED_FOR_PROFILE_ENGINE",
+        "task_hub_ledger_path": "ledger/accountability-log.json",
+        "redaction_verified": true
+      }
+    }
+  ]
+}
