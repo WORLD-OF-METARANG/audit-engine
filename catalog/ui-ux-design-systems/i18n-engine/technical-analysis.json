@@ -1,0 +1,227 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage4-ui-i18n",
+  "generated_at": "2026-12-20T05:05:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001",
+    "role": "Principal Enterprise Architect & Chief Systems Auditor"
+  },
+  "baseline_commit_sha": "6ad6bca3cdce71ce09eab2c80c6aa106544b5541",
+  "metadata": {
+    "repo_id": "REPO-024",
+    "operational_alias_id": "REPO-024",
+    "repo_slug": "i18n-engine",
+    "full_name": "WORLD-OF-METARANG/i18n-engine",
+    "license": "AGPL-3.0-only",
+    "science_branch": "ui-ux-design-systems",
+    "execution_plane": "AI-Governance-Specs",
+    "dna_deployment_plane": "npm-package-and-contract-registry",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "audit_readiness_pct": 89,
+    "target_scale": "100M+_concurrent_ecosystem",
+    "parent_task_uid": "MR-README-00-INTEL-MESH",
+    "wave_task_uid": "MR-README-02-WAVE2",
+    "atomic_lock_peers": [
+      "shared-contracts",
+      "shared-sdk",
+      "ui-ux",
+      "web-nextjs",
+      "app-reactjs",
+      "sso-web",
+      "admin-panel",
+      "shop-3d-web",
+      "faqhub-web",
+      "audit-engine",
+      "ci-actions"
+    ],
+    "consumed_domains": [
+      "metarang.com",
+      "world.metarang.com",
+      "accounts.irpsc.com",
+      "model3d.ir",
+      "faqhub.ir"
+    ],
+    "primary_stack_detected": ".svg(272), .json(10), .mjs(3), .md(2), .yml(1), .ts(1)",
+    "ci_workflows": [
+      "metarang-core.yml"
+    ]
+  },
+  "ast_metrics": {
+    "total_repository_files": 293,
+    "committed_pyc_binaries": 0,
+    "source_and_workflow_loc": 313,
+    "test_file_count": 1,
+    "test_case_count": 2,
+    "test_loc": 26,
+    "total_code_loc": 339,
+    "exported_symbol_count": 11,
+    "svg_flag_files": 272,
+    "referenced_svg_flags": 7,
+    "unreferenced_svg_flags": 265,
+    "svg_flags_total_bytes": 1932992,
+    "dictionary_total_bytes": 678970,
+    "runtime_dependencies": {
+      "node": ">=22.0.0 (zero external npm dependencies; uses node:crypto, node:fs, node:path, node:url)"
+    },
+    "dev_dependencies": {
+      "node:test": "Node.js 22 built-in test runner"
+    },
+    "modules": [
+      {
+        "path": ".github/workflows/metarang-core.yml",
+        "loc": 61,
+        "kind": "workflow",
+        "exports": [
+          "MetaRang Unified Governance & CI"
+        ]
+      },
+      {
+        "path": "scripts/sync-i18n-keys.mjs",
+        "loc": 149,
+        "kind": "javascript",
+        "exports": [
+          "ROOT",
+          "DIST_DIR",
+          "LOCALE_FILES",
+          "sha256Hex"
+        ]
+      },
+      {
+        "path": "dist/index.mjs",
+        "loc": 113,
+        "kind": "javascript-generated",
+        "exports": [
+          "I18N_MANIFEST",
+          "SUPPORTED_LOCALES",
+          "RTL_LOCALES",
+          "isRtlLocale",
+          "loadLocaleDictionary"
+        ]
+      },
+      {
+        "path": "dist/index.d.ts",
+        "loc": 30,
+        "kind": "typescript-declaration",
+        "exports": [
+          "LocaleCode",
+          "LocaleManifestEntry",
+          "I18nManifest"
+        ]
+      },
+      {
+        "path": "registry/locales.json",
+        "loc": 71,
+        "kind": "json-registry",
+        "exports": [
+          "schema_version:1.1.0",
+          "default_locale:fa",
+          "total_locales:7"
+        ]
+      },
+      {
+        "path": "tests/i18n-parity.test.mjs",
+        "loc": 26,
+        "kind": "test",
+        "exports": []
+      }
+    ]
+  },
+  "cross_repo_contract_verification": {
+    "registry_schema_version": "1.1.0",
+    "default_locale": "fa",
+    "supported_locales": [
+      "fa",
+      "en",
+      "ar",
+      "ru",
+      "zh",
+      "tr",
+      "ja"
+    ],
+    "rtl_locales": [
+      "fa",
+      "ar"
+    ],
+    "key_count_per_locale": 1819,
+    "numeric_key_range": "1..1929 (all 1819 keys numeric strings, zero empty key, zero raw duplicates)",
+    "computed_bundle_sha256": "dce100d2e74e3609a89bb7e4de4b044de8bc044cde9c78950c698ea9f91b06f9",
+    "shared_contracts_manifest_path": "shared-contracts/i18n/locales-manifest.json",
+    "shared_contracts_bundle_sha256_match": true,
+    "shared_contracts_per_locale_sha256_parity": {
+      "fa": "5a15534b574d107817e48adf4497d05f0c5dd407d141e84349d415df3c141738",
+      "en": "5870d8bd04d149865d73f830be0c26aa65519da1fd9b97cd2156b2b4d1d53e5d",
+      "ar": "90cc31a3238e6d0d4b8f1c16c45a7c793198a1280898328826bb274f02b2baa3",
+      "ru": "d0d1aac5c2af076f0840e20481d711ef4a541f6aad3c996384633d9750f44825",
+      "zh": "fd921d439c6de4c0dea06dfdb2e2aa59a7a29fe0d4f0a63c768c9dc2a7451ac9",
+      "tr": "4a4492edc69cf019d40c0e7a8d887bd0b2c20f51cef3a64a71ed2b161e44e3bf",
+      "ja": "bcb605a2612fc8d018be11d5aea7dac347098470c87614af527e2f91ff17a585"
+    },
+    "shared_sdk_locales_path": "shared-sdk/src/i18n/locales.ts",
+    "shared_sdk_bundle_sha256_match": true,
+    "icu_message_format_count": 0,
+    "html_or_xss_payload_count": 0,
+    "placeholder_interpolation_count": 0,
+    "topology_metadata_drift": "repo-topology/topology/repos.json classifies i18n-engine under science_branch 'backend-distributed' with outdated Redis V3 description (actual science_branch in audit-engine/catalog/index-40-repos.json is 'ui-ux-design-systems' and zero Redis code exists)"
+  },
+  "security_and_ci_findings": [
+    {
+      "id": "SEC-I18N-01",
+      "severity": "high",
+      "location": "scripts/sync-i18n-keys.mjs:9,101-113 & dist/index.mjs:101-112",
+      "summary": "Prototype-chain lookup vulnerability in loadLocaleDictionary(code): SAFE_PATHS uses Object.freeze({...}) with Object.prototype instead of Object.create(null) or Object.hasOwn(), so inputs like 'constructor' or 'toString' resolve to Function and crash path.join() with ERR_INVALID_ARG_TYPE. Moreover, sync-i18n-keys.mjs has zero XSS/HTML-tag sanitizer, zero ICU/placeholder parity validator, and zero SVG security scanner."
+    },
+    {
+      "id": "SEC-I18N-02",
+      "severity": "high",
+      "location": ".github/workflows/metarang-core.yml:16-20,37 & .github/CODEOWNERS:11",
+      "summary": "ai-spec-gate declares needs: [governance] omitting security-gate (violating ci-actions@v2 sequential AI queueing guardrail against Gemini 429 rate-limit collisions); global top-level permissions grant broad write scopes across all jobs; .github/CODEOWNERS:11 references non-existent /CODEOWNERS."
+    },
+    {
+      "id": "SEC-I18N-03",
+      "severity": "high",
+      "location": "scripts/sync-i18n-keys.mjs:75-88 & package.json:26-30",
+      "summary": "--check mode (npm run lint / typecheck) only compares dist/i18n-manifest.json bundle_sha256 without verifying dist/index.mjs or dist/index.d.ts byte integrity, value string types, non-empty strings, or registry/locales.json parity; pretest: 'npm run build' silently mutates tracked dist/ files before tests run."
+    },
+    {
+      "id": "SEC-I18N-04",
+      "severity": "medium",
+      "location": "flags/ (272 SVGs, 1.84 MB) & flags/svg.svg (1 byte)",
+      "summary": "265 of 272 committed flag SVGs (97.4%, ~1.83 MB, including flags/rs.svg at 181.6 KB) are unreferenced by registry/locales.json yet shipped in npm package.json files[], and flags/svg.svg is a corrupted 1-byte ('\\n') non-SVG file with no SVGO/XSS validation gate."
+    },
+    {
+      "id": "SEC-I18N-05",
+      "severity": "medium",
+      "location": "lang/{fa,en,ar,ru,zh,tr,ja}.json (key '1000' & keys '1859'..'1895')",
+      "summary": "Untranslated localization leakage passes CI undetected: key '1000' contains untranslated Persian 'انتخاب کنید' across all 6 non-Persian locales (en, ar, ru, zh, tr, ja); lang/fa.json contains 29 untranslated pure-Latin English strings (keys '1859'..'1895'); lang/en.json retains legacy 'MetaRGB' naming drift."
+    },
+    {
+      "id": "SEC-I18N-06",
+      "severity": "medium",
+      "location": "readme.md (root lowercase) & missing constitutional files",
+      "summary": "Root readme.md is lowercase and severely stale (claims 5 languages, 1,817 keys, legacy json-EN.json filenames, and legacy iranpsc org URLs); GEMINI.md, AGENTS.md, SECURITY.md, metarang.dna.json, and .gitattributes are absent on origin/main."
+    }
+  ],
+  "hyperscale_and_debt_findings": [
+    {
+      "id": "PERF-I18N-01",
+      "severity": "high",
+      "location": "dist/index.mjs:108-112 & lang/*.json (678.9 KB total)",
+      "summary": "loadLocaleDictionary() executes synchronous blocking fs.readFileSync() + JSON.parse() on every invocation with zero memoization and a hard node:fs import that breaks browser/Next.js client components and Cloudflare Edge Workers; flat numeric keys ('1'..'1929') block domain/route namespace code-splitting at 100M+ scale."
+    },
+    {
+      "id": "DEBT-I18N-01",
+      "severity": "high",
+      "location": "scripts/sync-i18n-keys.mjs:9-17 & tests/i18n-parity.test.mjs (26 LOC)",
+      "summary": "7+N locale extensibility is hardcoded in LOCALE_FILES, SUPPORTED_LOCALES, RTL_LOCALES, SAFE_PATHS, and index.d.ts instead of dynamically derived from registry/locales.json; zero ICU MessageFormat / pluralization / HTML-escape formatter exists; only 2 unit tests exist with zero negative-path security coverage."
+    }
+  ],
+  "task_hub_roadmap": [
+    "MR-I18N-01",
+    "MR-I18N-02",
+    "MR-I18N-03",
+    "MR-I18N-04",
+    "MR-I18N-05"
+  ]
+}

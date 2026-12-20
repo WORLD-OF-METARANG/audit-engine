@@ -3,41 +3,68 @@
 > **Governance Authority:** `WORLD-OF-METARANG/audit-engine` (`REPO-040`)  
 > **Audit Baseline:** `AUDIT-v2026.12.19-R3` · **Schema Version:** `2.3.0`  
 > **Maintainer:** Principal Enterprise Architect & Chief Systems Auditor (`hosseinqadiri`, Citizen-ID `HM-2000001`)  
-> **Parent Hub Program:** `MR-README-00-INTEL-MESH` (`task-hub#100`) · `MR-README-01-WAVE1` (`task-hub#98`)
+> **Parent Hub Program:** `MR-README-00-INTEL-MESH` (`task-hub#100`) · `MR-README-01-WAVE1` (`task-hub#98`) · `MR-README-02-WAVE2` (`task-hub#101`) · Epic `EP-README-SYNC-00` (`task-hub#97`)
 
 This playbook codifies the permanent, repeatable operating procedure for deep AST-grounded forensic auditing, 5-Vault governance archiving, full-depth 7-language `README.md` authoring, 12-stage rollout execution (`stage0-pilot` through `stage8b-web3`), incremental `pr-delta` maintenance, and zero-failure `ci-actions@v2` ordering across all 40 `WORLD-OF-METARANG` repositories.
 
 ---
 
-## 1. Mandatory Pre-Push CI Ordering Rule (Zero-Failure First Run)
+## 1. Mandatory Pre-Push CI Ordering & Strict `task-hub` Compliance Rules (Zero-Failure First Run)
 
 > **HARD OPERATIONAL INVARIANT — NEVER REVERSE THIS ORDER:**
 >
-> **Create the repository sub-issue, assign it to `hosseinqadiri`, and link it as a GitHub Sub-Issue of the parent `WORLD-OF-METARANG/task-hub` Issue BEFORE pushing a new branch or opening a Pull Request.**
+> **Resolve the exact Wave Hub Issue under `WORLD-OF-METARANG/task-hub#97` (`EP-README-SYNC-00`), create the repository sub-issue using the exact `task-hub` title standard, assign it to `hosseinqadiri`, and link it as a native GitHub Sub-Issue of that Wave Hub Issue BEFORE pushing a new branch or opening a Pull Request.**
 
-### Why This Ordering Is Mandatory
-1. Every repository invokes `WORLD-OF-METARANG/ci-actions@v2` (`governance`, `auto-ci`, `security-gate`, `ai-spec-gate`) immediately upon PR open / branch synchronize.
-2. `governance` and `ai-spec-gate` (`gemini-spec-hard-gate`) read the linked repository sub-issue, verify its assignee/parent hub linkage (`task-hub#100` / `task-hub#98`), and validate acceptance criteria on the very first run.
-3. Creating or linking the sub-issue *after* pushing causes avoidable governance metadata drift and re-runs.
+### 1.1 Wave Hub Resolution Under Epic `#97` (`EP-README-SYNC-00`)
+Before creating any repository sub-issue for a documentation or audit wave (`MR-README-01-WAVE1`, `MR-README-02-WAVE2`, `MR-README-03-WAVE3`), agents MUST:
+1. Query `WORLD-OF-METARANG/task-hub` issues and inspect sub-issues of Epic `#97` (`EP-README-SYNC-00`) to resolve the exact Wave Hub Issue for the target wave (`MR-README-01-WAVE1` -> `task-hub#98`, `MR-README-02-WAVE2` -> `task-hub#101`, `MR-README-03-WAVE3` -> its dedicated Wave-3 hub issue when present, or create one under `#97` if absent).
+2. Always link per-repository sub-issues to their specific **Wave Hub Issue** rather than bypassing the wave layer or linking directly to the root Epic `#97`.
+
+### 1.2 Mandatory `task-hub` Issue Title, Assignee & Sub-Issue API Standard
+1. **Exact Issue Title Format:** Every Hub Issue and repository sub-issue MUST follow:
+   `[<TASK-UID>] <Persian Title> | رزومه بین الملل متن باز`
+2. **Immediate Assignment:** Assign `hosseinqadiri` immediately upon creation (`PATCH /repos/WORLD-OF-METARANG/<repo>/issues/<num>`).
+3. **Pre-Push Sub-Issue Attachment:** Attach the newly created repository sub-issue via GitHub's native Sub-Issues API (`POST /repos/WORLD-OF-METARANG/task-hub/issues/<WAVE_HUB_NUM>/sub_issues`) **BEFORE** pushing any feature branch or opening a PR so `governance` and `ai-spec-gate` (`gemini-spec-hard-gate`) pass on the first run.
+
+### 1.3 Mandatory `task-hub` XP Ledger PR Metadata & Bilingual 4-Section PR Template
+Every Pull Request across target repositories and Governance Vaults MUST include:
+1. **Conventional Commit Title** referencing `(<TASK-UID>)`, paired with **DCO sign-off** (`git commit -s`) on every commit.
+2. **Bilingual Task Handoff Deliverable** at `docs/tasks/<TASK-UID>/README.md` (English + Persian architecture summary, exported contracts, and local verification commands).
+3. **Strict 4-Section Bilingual PR Body** with the `task-hub` XP Ledger metadata block and checked `[x]` legal checkboxes:
+   - `## شناسه و اتصال تسک | Task Metadata`: `Task-UID`, `Citizen-ID: HM-2000001`, `Parent Hub Issue` (exact Wave Hub URL), and `Closes WORLD-OF-METARANG/<repo>#<num>`.
+   - `## شرح تغییرات | Summary of Changes` (English + Persian).
+   - `## تست و اعتبارسنجی | Verification & Testing` (exact executed commands and results).
+   - `## تعهدنامه حقوقی و لایسنس متن‌باز | DCO & Open-Source License Agreement` with `[x] **DCO Sign-Off:**` and `[x] **License Agreement:**`.
+
+### 1.4 `task-hub`-Ready Work Packages in Section 6 of Every `FORENSIC_DOSSIER.md`
+Section 6 (`Prioritized Engineering Evolution Roadmap`) of every `catalog/<science_branch>/<repo>/FORENSIC_DOSSIER.md` MUST format every roadmap item as an immediately actionable `task-hub`-ready work package specifying:
+- **Proposed `Task-UID`** (e.g., `MR-I18N-01`, `MR-UI-01`) and **Priority** (`P0` / `P1` / `P2`)
+- **Target Repo** (`WORLD-OF-METARANG/<repo>` plus any atomic-lock peer)
+- **Concrete Acceptance Criteria** (testable, line-anchored deliverables)
+- **Exact Verification Command** (deterministic CLI/CI check proving completion)
 
 ### Canonical Pre-Push Sequence
 ```bash
-# Step A — Create the repository sub-issue BEFORE pushing any branch
+# Step A — Resolve Wave Hub Issue under Epic #97 (EP-README-SYNC-00)
+gh issue list -R WORLD-OF-METARANG/task-hub --state all --search "${TASK_UID} in:title"
+gh api repos/WORLD-OF-METARANG/task-hub/issues/97/sub_issues --paginate
+
+# Step B — Create the repository sub-issue BEFORE pushing any branch
 ISSUE_JSON=$(gh api -X POST "repos/WORLD-OF-METARANG/${REPO}/issues" \
-  -f title="[${TASK_UID}] ... | رزومه بین الملل متن باز" \
+  -f title="[${TASK_UID}] <Persian Title> | رزومه بین الملل متن باز" \
   -f body="${ISSUE_BODY}")
 ISSUE_NUM=$(jq -r '.number' <<< "$ISSUE_JSON")
 ISSUE_ID=$(jq -r '.id' <<< "$ISSUE_JSON")
 
-# Step B — Assign hosseinqadiri immediately
+# Step C — Assign hosseinqadiri immediately
 gh api -X PATCH "repos/WORLD-OF-METARANG/${REPO}/issues/${ISSUE_NUM}" \
   -f 'assignees[]=hosseinqadiri'
 
-# Step C — Link as native GitHub Sub-Issue of parent task-hub issue (e.g. #100 or #98)
-gh api -X POST "repos/WORLD-OF-METARANG/task-hub/issues/${HUB_ISSUE_NUM}/sub_issues" \
+# Step D — Link as native GitHub Sub-Issue of the resolved Wave Hub Issue (e.g. #98, #100, #101)
+gh api -X POST "repos/WORLD-OF-METARANG/task-hub/issues/${WAVE_HUB_NUM}/sub_issues" \
   -F "sub_issue_id=${ISSUE_ID}"
 
-# Step D — Commit with DCO (-s), verify SAST/tests/LF locally, THEN push and open PR
+# Step E — Commit with DCO (-s), verify SAST/tests/LF locally, THEN push and open PR
 git commit -s -m "docs(forensic-catalog): ... (${TASK_UID})"
 git push -u origin "${BRANCH}"
 ```
@@ -56,7 +83,7 @@ Every audited repository (`<repo>` under `<science_branch>`) produces synchroniz
 
 | Vault # | Governance Repository | Target Branch & Issue Linkage | Artifact Path(s) | Responsibility |
 | :---: | :--- | :--- | :--- | :--- |
-| **Vault 1** | `WORLD-OF-METARANG/audit-engine` | `feat/forensic-catalog-stages` · `audit-engine#5` (`task-hub#100`) | `catalog/<science_branch>/<repo>/FORENSIC_DOSSIER.md`<br>`catalog/<science_branch>/<repo>/technical-analysis.json` (`schema_version: "2.3.0"`)<br>`docs/tasks/MR-README-00-INTEL-MESH/README.md` | Authoritative 6-section bilingual (English + Persian) forensic dossier & machine-readable AST/security/roadmap JSON (`baseline_commit_sha`, `ast_metrics`, `metadata`). |
+| **Vault 1** | `WORLD-OF-METARANG/audit-engine` | `feat/forensic-catalog-stages` · `audit-engine#5` (`task-hub#100`) | `catalog/<science_branch>/<repo>/FORENSIC_DOSSIER.md`<br>`catalog/<science_branch>/<repo>/technical-analysis.json` (`schema_version: "2.3.0"`)<br>`docs/tasks/MR-README-00-INTEL-MESH/README.md` | Authoritative 6-section bilingual (English + Persian) forensic dossier (with `task-hub`-ready Section 6 work packages) & machine-readable AST/security/roadmap JSON (`baseline_commit_sha`, `ast_metrics`, `metadata`). |
 | **Vault 2** | `WORLD-OF-METARANG/code-graph` | `feat/mr-readme-00-intel-mesh` · `code-graph#7` (`task-hub#100`) | Preserve `snapshots/org-40-symbols-index.json`<br>Add `snapshots/repos/<repo>.symbols.json` | Exact exported symbols, file/line locations, signatures, subpath entrypoints, runtime dependencies, contract drift, and blast-radius edges. |
 | **Vault 3** | `WORLD-OF-METARANG/repo-topology` | `feat/mr-readme-00-intel-mesh` · `repo-topology#6` (`task-hub#100`) | `topology/agents-guides/<repo>.GEMINI.md`<br>`docs/tasks/MR-README-00-INTEL-MESH/README.md` | Canonical Gemini CLI & autonomous agent context guide grounded in verified AST/contract invariants. |
 | **Vault 4** | `WORLD-OF-METARANG/executive-specs` | `feat/mr-readme-00-intel-mesh` · `executive-specs#3` (`task-hub#100`) | Preserve `architecture/MASTER_ARCHITECTURE_INDEX.md`<br>Add `architecture/dossiers/<science_branch>/<repo>-charter.md` | Executive architectural charter, SLA baseline scorecard, non-negotiables, and prioritized `task-hub` remediation directives. |
@@ -98,8 +125,8 @@ Strict workspace scope fence: each stage operates **ONLY** on its target reposit
 | **1** | `stage0-pilot` | `frontend-engineering` (Pilot) | 1 | `REPO-007:shared-sdk` | **Complete (6 PRs OPEN)** |
 | **2** | `stage2-arch` | `architecture-topology` | 5 | `REPO-001:task-hub`, `REPO-004:repo-topology`, `REPO-005:core-algorithms` (`REPO-015`), `REPO-006:shared-contracts`, `REPO-008:executive-specs` (`REPO-035`) | **Complete (10 PRs OPEN)** |
 | **3** | `stage1-devops` | `devops-cybersecurity` | 5 | `REPO-002:.github`, `REPO-003:ci-actions`, `REPO-010:github-bale-router`, `REPO-025:security-http3-api`, `REPO-040:audit-engine` | **Complete (10 PRs OPEN)** |
-| **4** | `stage3-ai-mcp` | `ai-agents-mcp` | 4 | `REPO-009:code-graph`, `REPO-011:metarang-media`, `REPO-038:ai-mcp-server`, `REPO-039:ai-npc-engine` | Queued |
-| **5** | `stage4-design-i18n` | `ui-ux-design-systems` | 2 | `REPO-018:ui-ux`, `REPO-024:i18n-engine` | Queued |
+| **4** | `stage3-ai-mcp` | `ai-agents-mcp` (`ai-mcp-graph`) | 4 | `REPO-009:code-graph`, `REPO-011:metarang-media`, `REPO-038:ai-mcp-server`, `REPO-039:ai-npc-engine` | **Complete (9 PRs OPEN)** |
+| **5** | `stage4-ui-i18n` | `ui-ux-design-systems` | 2 | `REPO-024:i18n-engine`, `REPO-018:ui-ux` | **Complete (7 PRs OPEN)** |
 | **6** | `stage5a-frontend-core` | `frontend-engineering` (Part A) | 3 | `REPO-012:web-nextjs`, `REPO-013:app-reactjs`, `REPO-014:sso-web` | Queued |
 | **7** | `stage5b-frontend-domain` | `frontend-engineering` (Part B) | 3 | `REPO-015:shop-3d-web`, `REPO-016:faqhub-web`, `REPO-021:admin-panel` | Queued |
 | **8** | `stage6-backend` | `backend-distributed` | 4 | `REPO-019:core-microservices`, `REPO-020:sso-core`, `REPO-022:shop-3d-api`, `REPO-023:faqhub-api` | Queued |
