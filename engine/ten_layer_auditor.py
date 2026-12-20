@@ -13,6 +13,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from engine.badge_generator import generate_all_badges  # noqa: E402
+from engine.governance_metrics import compute_seven_governance_metrics  # noqa: E402
 from engine.operational_flow_probes import run_eight_operational_flow_probes  # noqa: E402
 from engine.readme_7lang_synchronizer import load_dynamic_locales  # noqa: E402
 
@@ -35,17 +36,37 @@ TEN_LAYER_WEIGHTS = {
 }
 
 
-def load_40_registry() -> list[dict]:
-    raw = json.loads((ROOT / "registry/repos-40.json").read_text(encoding="utf-8"))
+def load_dynamic_registry(org_base: Path = ORG_BASE) -> list[dict]:
+    """Resolves active repositories dynamically from task-hub/schema/repo-registry.json or local registry aliases."""
+    candidates = [
+        org_base / "task-hub/schema/repo-registry.json",
+        ROOT / "registry/repos-registry.json",
+        ROOT / "registry/repos-40.json",
+    ]
+    raw = None
+    for fp in candidates:
+        if fp.is_file():
+            raw = json.loads(fp.read_text(encoding="utf-8"))
+            break
+    if raw is None:
+        raise FileNotFoundError("No active repository registry found")
     return [
         {
             "repo_id": r.get("repo_id") or f"REPO-{idx:03d}",
             "slug": r.get("repo_slug") or r.get("name"),
-            "domain_category": r.get("domain_category") or "Core Platform",
-            "primary_stack": r.get("primary_stack") or "Multi-Stack",
+            "domain_category": r.get("domain_category") or r.get("science_branch") or "Core Platform",
+            "science_branch": r.get("science_branch") or r.get("domain_category") or "Core Platform",
+            "primary_stack": r.get("primary_stack") or r.get("ci_profile") or "Multi-Stack",
+            "ci_profile": r.get("ci_profile") or "multi-stack",
+            "layer": r.get("layer") or "core",
         }
         for idx, r in enumerate(raw.get("repositories", []), 1)
+        if str(r.get("status", "active")).lower() not in {"archived", "retired"}
     ]
+
+
+# Backward-compatible alias
+load_40_registry = load_dynamic_registry
 
 
 def audit_repo_10_layers(meta: dict, rdir: Path, locales: list[dict]) -> dict:
@@ -164,8 +185,8 @@ def audit_repo_10_layers(meta: dict, rdir: Path, locales: list[dict]) -> dict:
     }
 
 
-def run_two_plane_audit(audit_version: str = "AUDIT-v2026.12.19-R2") -> dict:
-    registry = load_40_registry()
+def run_two_plane_audit(audit_version: str = "AUDIT-v2026.12.19-R3") -> dict:
+    registry = load_dynamic_registry()
     locales = load_dynamic_locales(ORG_BASE)
     repo_results = [audit_repo_10_layers(m, ORG_BASE / m["slug"], locales) for m in registry]
     flow_results = run_eight_operational_flow_probes(ORG_BASE, len(repo_results))
@@ -178,8 +199,13 @@ def run_two_plane_audit(audit_version: str = "AUDIT-v2026.12.19-R2") -> dict:
     healed_cnt = sum(1 for x in sh_items if x.get("state") == "SELF_HEALED_VERIFIED")
     sec_held_cnt = sum(1 for x in sh_items if x.get("state") == "HALTED_BY_PREEXISTING_SECURITY_GATE")
 
+    gov_metrics = compute_seven_governance_metrics(
+        repo_results,
+        operational_health_pct=op_pct,
+    )
+
     report = {
-        "schema_version": "2.1.0",
+        "schema_version": "2.4.0",
         "audit_engine_repo": "WORLD-OF-METARANG/audit-engine",
         "infra_audit_bale_group_id": INFRA_AUDIT_BALE_GROUP_ID,
         "audit_version": audit_version,
@@ -197,6 +223,7 @@ def run_two_plane_audit(audit_version: str = "AUDIT-v2026.12.19-R2") -> dict:
         "total_enhancements_proposed": sum(len(r["enhancements"]) for r in repo_results),
         "self_healed_verified_count": healed_cnt,
         "security_gate_held_for_deep_remediation_count": sec_held_cnt,
+        "governance_metrics": gov_metrics,
         "operational_flows": flow_results,
         "repositories": repo_results,
     }
@@ -206,7 +233,7 @@ def run_two_plane_audit(audit_version: str = "AUDIT-v2026.12.19-R2") -> dict:
     (ROOT / "audits/history-timeseries.json").write_text(
         json.dumps(
             {
-                "schema_version": "2.1.0",
+                "schema_version": "2.4.0",
                 "infra_audit_bale_group_id": INFRA_AUDIT_BALE_GROUP_ID,
                 "snapshots": [
                     {"snapshot_id": "SNAP-001", "audit_version": "AUDIT-v2026.12.18-R1", "generated_at": "2026-12-18T17:15:00Z", "total_repositories": 39, "total_checks_executed": 312, "organization_avg_stability_pct": 82.3, "total_defects_detected": 7, "total_enhancements_proposed": 135},
@@ -226,15 +253,22 @@ def run_two_plane_audit(audit_version: str = "AUDIT-v2026.12.19-R2") -> dict:
 
 def validate_committed_snapshots() -> dict:
     rep = json.loads((ROOT / "audits/latest-audit-report.json").read_text(encoding="utf-8"))
-    if rep.get("total_repositories") != 40 or rep.get("total_combined_signals") != 408:
-        raise ValueError("Expected 40 repos and 408 combined signals")
+    active_registry = load_dynamic_registry()
+    expected_n = len(active_registry)
+    total_repos = int(rep.get("total_repositories", 0))
+    flows_probed = int(rep.get("total_operational_flows_probed", 8))
+    expected_signals = expected_n * len(TEN_LAYER_WEIGHTS) + flows_probed
+    if total_repos != expected_n or len(rep.get("repositories", [])) != expected_n or rep.get("total_combined_signals") != expected_signals:
+        raise ValueError(
+            f"Expected {expected_n} dynamic repos and {expected_signals} combined signals, got {total_repos} repos and {rep.get('total_combined_signals')} signals"
+        )
     return rep
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--validate-only", action="store_true")
-    ap.add_argument("--audit-version", default="AUDIT-v2026.12.19-R2")
+    ap.add_argument("--audit-version", default="AUDIT-v2026.12.19-R3")
     args = ap.parse_args()
     r = validate_committed_snapshots() if args.validate_only else run_two_plane_audit(args.audit_version)
-    print(f"[AUDIT-ENGINE] {r['audit_version']} | signals={r['total_combined_signals']} | struct={r['organization_avg_stability_pct']}% | flows={r['operational_flows_health_pct']}% | defects={r['total_defects_detected']}")
+    print(f"[AUDIT-ENGINE] {r['audit_version']} | repos={r['total_repositories']} | signals={r['total_combined_signals']} | struct={r['organization_avg_stability_pct']}% | flows={r['operational_flows_health_pct']}% | defects={r['total_defects_detected']}")

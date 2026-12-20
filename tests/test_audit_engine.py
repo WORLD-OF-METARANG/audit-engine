@@ -6,11 +6,15 @@ from engine.self_healing_orchestrator import compute_fault_fingerprint, evaluate
 
 
 class TestTwoPlaneAuditAndTitleGate(unittest.TestCase):
-    def test_408_signals_and_bilingual_title_detector(self):
+    def test_dynamic_signals_and_bilingual_title_detector(self):
         self.assertEqual(sum(TEN_LAYER_WEIGHTS.values()), 100)
         self.assertEqual(sum(FLOW_WEIGHTS.values()), 100)
         rep = validate_committed_snapshots()
-        self.assertEqual(rep["total_combined_signals"], 408)
+        expected_n = len(rep["repositories"])
+        expected_signals = expected_n * len(TEN_LAYER_WEIGHTS) + rep["total_operational_flows_probed"]
+        self.assertGreaterEqual(expected_n, 40)
+        self.assertEqual(rep["total_repositories"], expected_n)
+        self.assertEqual(rep["total_combined_signals"], expected_signals)
         self.assertIsInstance(rep["total_defects_detected"], int)
         self.assertGreaterEqual(rep["organization_avg_stability_pct"], 85.0)
 
