@@ -43,22 +43,22 @@ STACK_TTFG_MINUTES: dict[str, float] = {
 DEVICE_TIER_MAP: dict[str, dict[str, Any]] = {
     "tier1_iot_mcu": {
         "label": "Tier 1 — Ultra-Constrained IoT / MCU / Low-Bandwidth Telemetry",
-        "enabling_repos": {"security-http3-api", "shared-contracts", "core-algorithms", "map-api", "geo-maps", "github-bale-router"},
+        "enabling_repos": {"security-http3-api", "shared-contracts", "core-algorithms", "map-api", "geo-maps", "github-bale-router", "multiverse-foundation"},
         "weight": 0.20,
     },
     "tier2_edge_workers": {
         "label": "Tier 2 — Edge Workers & Serverless Compute (Cloudflare / MCP)",
-        "enabling_repos": {"task-hub", "github-bale-router", "ai-mcp-server", "code-graph", "dao-governance", "ci-actions", "audit-engine"},
+        "enabling_repos": {"task-hub", "github-bale-router", "ai-mcp-server", "code-graph", "dao-governance", "ci-actions", "audit-engine", "multiverse-foundation"},
         "weight": 0.25,
     },
     "tier3_web_mobile_portal": {
         "label": "Tier 3 — Standard Web / Mobile / Desktop Portals (Next.js / React / 7-Lang)",
-        "enabling_repos": {"web-nextjs", "app-reactjs", "sso-web", "shop-3d-web", "faqhub-web", "admin-panel", "map-web", "i18n-engine", "shared-sdk", "ui-ux"},
+        "enabling_repos": {"web-nextjs", "app-reactjs", "sso-web", "shop-3d-web", "faqhub-web", "admin-panel", "map-web", "i18n-engine", "shared-sdk", "ui-ux", "multiverse-foundation"},
         "weight": 0.30,
     },
     "tier4_spatial_3d_xr": {
         "label": "Tier 4 — Spatial 3D / Unity 6 / WebGL / XR Clients",
-        "enabling_repos": {"world-3d-client", "world-3d-server", "assets-3d-models", "geo-maps", "shop-3d-web", "shop-3d-api"},
+        "enabling_repos": {"world-3d-client", "world-3d-server", "assets-3d-models", "geo-maps", "shop-3d-web", "shop-3d-api", "multiverse-foundation"},
         "weight": 0.25,
     },
 }

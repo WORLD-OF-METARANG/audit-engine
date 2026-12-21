@@ -1,6 +1,6 @@
 {
   "schema_version": "2.3.0",
-  "total_repositories": 40,
+  "total_repositories": 41,
   "repositories": [
     {
       "name": "web-nextjs",
@@ -1015,6 +1015,27 @@
       "issue_guard_status": "Bug-Only-Locked",
       "status": "ACTIVE",
       "schema_version": "schema:v2.3"
+    },
+    {
+      "name": "multiverse-foundation",
+      "repo_id": "REPO-041",
+      "repo_slug": "multiverse-foundation",
+      "full_name": "WORLD-OF-METARANG/multiverse-foundation",
+      "url": "https://github.com/WORLD-OF-METARANG/multiverse-foundation",
+      "layer": "core",
+      "science_branch": "ai-mcp-graph",
+      "ci_profile": "python",
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "ai-agents-mcp",
+        "architecture-topology"
+      ],
+      "migration_status": "active",
+      "governance_mode": "Single-Point-Of-Entry (task-hub)",
+      "issue_guard": "bug-only-locked",
+      "status": "ACTIVE",
+      "schema_version": "schema:v2.3"
     }
-  ]
+  ],
+  "updated_at": "2026-12-21"
 }

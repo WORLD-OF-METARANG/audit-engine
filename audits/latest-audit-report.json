@@ -1,1 +1,1340 @@
-{"schema_version":"2.4.0","audit_engine_repo":"WORLD-OF-METARANG/audit-engine","infra_audit_bale_group_id":"6129972728","audit_version":"AUDIT-v2026.12.19-R3","generated_at":"2026-12-20T19:36:16Z","total_repositories":40,"total_layers":10,"total_checks_executed":400,"total_operational_flows_probed":8,"total_combined_signals":408,"organization_avg_stability_pct":89.0,"operational_flows_health_pct":100,"composite_org_health_pct":93.4,"delta_vs_r1_pct":6.7,"total_defects_detected":0,"total_enhancements_proposed":40,"self_healed_verified_count":2,"security_gate_held_for_deep_remediation_count":6,"governance_metrics":{"schema_version":"1.0.0","dynamic_n_repositories":40,"control_plane_weights_pct":{"task-hub":22.0,"ci-actions":14.0,"audit-engine":12.0,"executive-specs":10.0,"repo-topology":10.0,"github-bale-router":10.0,"code-graph":7.0,"ai-mcp-server":6.0,"metarang-media":5.0,".github":4.0},"control_plane_weights_sum_pct":100.0,"metrics":{"GPI":{"name":"Governance Participation Index","unit":"%","value":94.05,"formula":"sum(w_cp * readiness_cp) / 100 across 10 Control-Plane repos"},"CDR":{"name":"Commonality & Deduplication Ratio","unit":"%","value":100.0,"formula":"repos_using_shared_ci_and_contracts / N * 100"},"AOR":{"name":"Architectural Overlap Score","unit":"%","value":100.0,"formula":"clean_single_plane_boundary_ratio * branch_balance_factor * 100"},"TTFG":{"name":"Time-To-First-Green","unit":"minutes","value":3.81,"formula":"mean(expected_ci_first_green_minutes_by_stack) across N repos"},"BRI":{"name":"Blast-Radius Impact","unit":"score_0_100","value":36.25,"formula":"normalized Tier-0/Tier-1 control-plane centrality + defect amplification"},"CCR":{"name":"Cascade Convergence Rate","unit":"%","value":87.5,"formula":"0.40*OpFlows + 0.35*CDR + 0.25*Readme7LangCascade"},"DCR":{"name":"Device Compatibility Reach (Tier 1-4 IoT/Edge/Web/XR)","unit":"%","value":89.39,"formula":"weighted Tier1(20%)+Tier2(25%)+Tier3(30%)+Tier4(25%) reach"}},"control_plane_breakdown":[{"repo_slug":"task-hub","weight_pct":22.0,"readiness_pct":100.0,"weighted_contribution":22.0,"present":true},{"repo_slug":"ci-actions","weight_pct":14.0,"readiness_pct":86.0,"weighted_contribution":12.04,"present":true},{"repo_slug":"audit-engine","weight_pct":12.0,"readiness_pct":90.0,"weighted_contribution":10.8,"present":true},{"repo_slug":"executive-specs","weight_pct":10.0,"readiness_pct":98.0,"weighted_contribution":9.8,"present":true},{"repo_slug":"repo-topology","weight_pct":10.0,"readiness_pct":95.0,"weighted_contribution":9.5,"present":true},{"repo_slug":"github-bale-router","weight_pct":10.0,"readiness_pct":95.0,"weighted_contribution":9.5,"present":true},{"repo_slug":"code-graph","weight_pct":7.0,"readiness_pct":86.0,"weighted_contribution":6.02,"present":true},{"repo_slug":"ai-mcp-server","weight_pct":6.0,"readiness_pct":98.0,"weighted_contribution":5.88,"present":true},{"repo_slug":"metarang-media","weight_pct":5.0,"readiness_pct":95.0,"weighted_contribution":4.75,"present":true},{"repo_slug":".github","weight_pct":4.0,"readiness_pct":94.0,"weighted_contribution":3.76,"present":true}],"device_tier_breakdown":{"tier1_iot_mcu":{"label":"Tier 1 — Ultra-Constrained IoT / MCU / Low-Bandwidth Telemetry","matched_repos":6,"target_repos":6,"reach_pct":89.33},"tier2_edge_workers":{"label":"Tier 2 — Edge Workers & Serverless Compute (Cloudflare / MCP)","matched_repos":7,"target_repos":7,"reach_pct":90.71},"tier3_web_mobile_portal":{"label":"Tier 3 — Standard Web / Mobile / Desktop Portals (Next.js / React / 7-Lang)","matched_repos":10,"target_repos":10,"reach_pct":88.5},"tier4_spatial_3d_xr":{"label":"Tier 4 — Spatial 3D / Unity 6 / WebGL / XR Clients","matched_repos":6,"target_repos":6,"reach_pct":89.17}}},"operational_flows":{"total_flows_probed":8,"operational_health_pct":100,"infra_audit_bale_group_id":"6129972728","probes":[{"flow_id":"FLOW_01_task_hub_fanout_parity","max_points":18,"score":18,"status":"HEALTHY","findings":[]},{"flow_id":"FLOW_02_media_cron_sheet_bale_and_bilingual_titles","max_points":18,"score":18,"status":"HEALTHY","findings":[]},{"flow_id":"FLOW_03_pr_merge_xp_settlement","max_points":14,"score":14,"status":"HEALTHY","findings":[]},{"flow_id":"FLOW_04_ci_actions_40repo_drift","max_points":12,"score":12,"status":"HEALTHY","findings":[]},{"flow_id":"FLOW_05_workers_rpc_3bot_health","max_points":12,"score":12,"status":"HEALTHY","findings":[]},{"flow_id":"FLOW_06_contracts_abi_sdk_i18n","max_points":10,"score":10,"status":"HEALTHY","findings":[]},{"flow_id":"FLOW_07_topology_codegraph_mcp","max_points":8,"score":8,"status":"HEALTHY","findings":[]},{"flow_id":"FLOW_08_sheet_lock_and_http423","max_points":8,"score":8,"status":"HEALTHY","findings":[]}]},"repositories":[{"repo_id":"REPO-001","repo_slug":"web-nextjs","domain_category":"frontend-engineering","primary_stack":"node-nextjs","checked_out":true,"stability_score_pct":85,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":9,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":3,"L09_ai_native_readiness":4,"L10_operational_sla_hygiene":6},"locales_synced":"1/7","microdata_schema":false,"defects":[],"enhancements":["Add root executable unit/contract suite wired into ci-actions@v2","7-language README sync (1/7) queued in audit-engine"]},{"repo_id":"REPO-002","repo_slug":"app-reactjs","domain_category":"frontend-engineering","primary_stack":"node-react-vite","checked_out":true,"stability_score_pct":83,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":9,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":3,"L09_ai_native_readiness":2,"L10_operational_sla_hygiene":6},"locales_synced":"1/7","microdata_schema":false,"defects":[],"enhancements":["Add root executable unit/contract suite wired into ci-actions@v2","7-language README sync (1/7) queued in audit-engine"]},{"repo_id":"REPO-003","repo_slug":"sso-web","domain_category":"frontend-engineering","primary_stack":"node-nextjs","checked_out":true,"stability_score_pct":91,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":15,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":3,"L09_ai_native_readiness":4,"L10_operational_sla_hygiene":6},"locales_synced":"1/7","microdata_schema":false,"defects":[],"enhancements":["7-language README sync (1/7) queued in audit-engine"]},{"repo_id":"REPO-004","repo_slug":"shop-3d-web","domain_category":"frontend-engineering","primary_stack":"node-nextjs","checked_out":true,"stability_score_pct":85,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":9,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":3,"L09_ai_native_readiness":4,"L10_operational_sla_hygiene":6},"locales_synced":"1/7","microdata_schema":false,"defects":[],"enhancements":["Add root executable unit/contract suite wired into ci-actions@v2","7-language README sync (1/7) queued in audit-engine"]},{"repo_id":"REPO-005","repo_slug":"faqhub-web","domain_category":"frontend-engineering","primary_stack":"node-nextjs","checked_out":true,"stability_score_pct":83,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":9,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":3,"L09_ai_native_readiness":2,"L10_operational_sla_hygiene":6},"locales_synced":"1/7","microdata_schema":false,"defects":[],"enhancements":["Add root executable unit/contract suite wired into ci-actions@v2","7-language README sync (1/7) queued in audit-engine"]},{"repo_id":"REPO-006","repo_slug":"map-web","domain_category":"frontend-engineering","primary_stack":"node-vite","checked_out":true,"stability_score_pct":83,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":9,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":3,"L09_ai_native_readiness":2,"L10_operational_sla_hygiene":6},"locales_synced":"1/7","microdata_schema":false,"defects":[],"enhancements":["Add root executable unit/contract suite wired into ci-actions@v2","7-language README sync (1/7) queued in audit-engine"]},{"repo_id":"REPO-007","repo_slug":"core-microservices","domain_category":"backend-distributed","primary_stack":"golang","checked_out":true,"stability_score_pct":91,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":15,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":3,"L09_ai_native_readiness":4,"L10_operational_sla_hygiene":6},"locales_synced":"1/7","microdata_schema":false,"defects":[],"enhancements":["7-language README sync (1/7) queued in audit-engine"]},{"repo_id":"REPO-008","repo_slug":"sso-core","domain_category":"backend-distributed","primary_stack":"golang","checked_out":true,"stability_score_pct":92,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":9,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":8,"L09_ai_native_readiness":6,"L10_operational_sla_hygiene":6},"locales_synced":"7/7","microdata_schema":true,"defects":[],"enhancements":["Add root executable unit/contract suite wired into ci-actions@v2"]},{"repo_id":"REPO-009","repo_slug":"admin-panel","domain_category":"backend-distributed","primary_stack":"php-laravel","checked_out":true,"stability_score_pct":91,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":15,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":3,"L09_ai_native_readiness":4,"L10_operational_sla_hygiene":6},"locales_synced":"1/7","microdata_schema":false,"defects":[],"enhancements":["7-language README sync (1/7) queued in audit-engine"]},{"repo_id":"REPO-010","repo_slug":"shop-3d-api","domain_category":"backend-distributed","primary_stack":"php-laravel","checked_out":true,"stability_score_pct":89,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":15,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":3,"L09_ai_native_readiness":2,"L10_operational_sla_hygiene":6},"locales_synced":"1/7","microdata_schema":false,"defects":[],"enhancements":["7-language README sync (1/7) queued in audit-engine"]},{"repo_id":"REPO-011","repo_slug":"faqhub-api","domain_category":"backend-distributed","primary_stack":"php-laravel","checked_out":true,"stability_score_pct":89,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":15,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":3,"L09_ai_native_readiness":2,"L10_operational_sla_hygiene":6},"locales_synced":"1/7","microdata_schema":false,"defects":[],"enhancements":["7-language README sync (1/7) queued in audit-engine"]},{"repo_id":"REPO-012","repo_slug":"i18n-engine","domain_category":"backend-distributed","primary_stack":"i18n-json","checked_out":true,"stability_score_pct":98,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":15,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":8,"L09_ai_native_readiness":6,"L10_operational_sla_hygiene":6},"locales_synced":"7/7","microdata_schema":true,"defects":[],"enhancements":[]},{"repo_id":"REPO-013","repo_slug":"map-api","domain_category":"backend-distributed","primary_stack":"node-express","checked_out":true,"stability_score_pct":83,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":9,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":3,"L09_ai_native_readiness":2,"L10_operational_sla_hygiene":6},"locales_synced":"1/7","microdata_schema":false,"defects":[],"enhancements":["Add root executable unit/contract suite wired into ci-actions@v2","7-language README sync (1/7) queued in audit-engine"]},{"repo_id":"REPO-014","repo_slug":"world-3d-client","domain_category":"3d-spatial-unity","primary_stack":"unity6","checked_out":true,"stability_score_pct":83,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":9,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":3,"L09_ai_native_readiness":2,"L10_operational_sla_hygiene":6},"locales_synced":"1/7","microdata_schema":false,"defects":[],"enhancements":["Add root executable unit/contract suite wired into ci-actions@v2","7-language README sync (1/7) queued in audit-engine"]},{"repo_id":"REPO-015","repo_slug":"world-3d-server","domain_category":"3d-spatial-unity","primary_stack":"game-server","checked_out":true,"stability_score_pct":83,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":9,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":3,"L09_ai_native_readiness":2,"L10_operational_sla_hygiene":6},"locales_synced":"1/7","microdata_schema":false,"defects":[],"enhancements":["Add root executable unit/contract suite wired into ci-actions@v2","7-language README sync (1/7) queued in audit-engine"]},{"repo_id":"REPO-016","repo_slug":"assets-3d-models","domain_category":"3d-spatial-unity","primary_stack":"assets-3d-glb","checked_out":true,"stability_score_pct":100,"scores":{"L01_git_ci_governance":15,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":15,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":8,"L09_ai_native_readiness":6,"L10_operational_sla_hygiene":6},"locales_synced":"7/7","microdata_schema":true,"defects":[],"enhancements":[]},{"repo_id":"REPO-017","repo_slug":"geo-maps","domain_category":"3d-spatial-unity","primary_stack":"gis-geojson","checked_out":true,"stability_score_pct":95,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":15,"L06_sast_secret_hygiene":7,"L07_code_health_complexity":5,"L08_readme_7lang_seo":8,"L09_ai_native_readiness":6,"L10_operational_sla_hygiene":6},"locales_synced":"7/7","microdata_schema":true,"defects":[],"enhancements":[]},{"repo_id":"REPO-018","repo_slug":"token-psc","domain_category":"blockchain-cryptography","primary_stack":"solidity-foundry","checked_out":true,"stability_score_pct":83,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":9,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":3,"L09_ai_native_readiness":2,"L10_operational_sla_hygiene":6},"locales_synced":"1/7","microdata_schema":false,"defects":[],"enhancements":["Add root executable unit/contract suite wired into ci-actions@v2","7-language README sync (1/7) queued in audit-engine"]},{"repo_id":"REPO-019","repo_slug":"token-psd","domain_category":"blockchain-cryptography","primary_stack":"solidity-foundry","checked_out":true,"stability_score_pct":77,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":5,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":9,"L06_sast_secret_hygiene":7,"L07_code_health_complexity":5,"L08_readme_7lang_seo":3,"L09_ai_native_readiness":2,"L10_operational_sla_hygiene":6},"locales_synced":"1/7","microdata_schema":false,"defects":[],"enhancements":["Add root executable unit/contract suite wired into ci-actions@v2","7-language README sync (1/7) queued in audit-engine"]},{"repo_id":"REPO-020","repo_slug":"contracts-citizen-levels","domain_category":"blockchain-cryptography","primary_stack":"solidity-foundry","checked_out":true,"stability_score_pct":86,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":15,"L06_sast_secret_hygiene":7,"L07_code_health_complexity":5,"L08_readme_7lang_seo":3,"L09_ai_native_readiness":2,"L10_operational_sla_hygiene":6},"locales_synced":"1/7","microdata_schema":false,"defects":[],"enhancements":["7-language README sync (1/7) queued in audit-engine"]},{"repo_id":"REPO-021","repo_slug":"contracts-sovereign-assets","domain_category":"blockchain-cryptography","primary_stack":"solidity-foundry","checked_out":true,"stability_score_pct":80,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":9,"L06_sast_secret_hygiene":7,"L07_code_health_complexity":5,"L08_readme_7lang_seo":3,"L09_ai_native_readiness":2,"L10_operational_sla_hygiene":6},"locales_synced":"1/7","microdata_schema":false,"defects":[],"enhancements":["Add root executable unit/contract suite wired into ci-actions@v2","7-language README sync (1/7) queued in audit-engine"]},{"repo_id":"REPO-022","repo_slug":"defi-uniswap-liquidity","domain_category":"blockchain-cryptography","primary_stack":"solidity-js","checked_out":true,"stability_score_pct":88,"scores":{"L01_git_ci_governance":15,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":3,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":8,"L09_ai_native_readiness":6,"L10_operational_sla_hygiene":6},"locales_synced":"7/7","microdata_schema":true,"defects":[],"enhancements":["Add root executable unit/contract suite wired into ci-actions@v2"]},{"repo_id":"REPO-023","repo_slug":"blockchain-abi","domain_category":"blockchain-cryptography","primary_stack":"abi-json","checked_out":true,"stability_score_pct":98,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":15,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":8,"L09_ai_native_readiness":6,"L10_operational_sla_hygiene":6},"locales_synced":"7/7","microdata_schema":true,"defects":[],"enhancements":[]},{"repo_id":"REPO-024","repo_slug":"dao-governance","domain_category":"blockchain-cryptography","primary_stack":"cloudflare-worker","checked_out":true,"stability_score_pct":80,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":9,"L06_sast_secret_hygiene":7,"L07_code_health_complexity":5,"L08_readme_7lang_seo":3,"L09_ai_native_readiness":2,"L10_operational_sla_hygiene":6},"locales_synced":"1/7","microdata_schema":false,"defects":[],"enhancements":["Add root executable unit/contract suite wired into ci-actions@v2","7-language README sync (1/7) queued in audit-engine"]},{"repo_id":"REPO-025","repo_slug":"ai-mcp-server","domain_category":"ai-agents-mcp","primary_stack":"node-ts","checked_out":true,"stability_score_pct":98,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":15,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":8,"L09_ai_native_readiness":6,"L10_operational_sla_hygiene":6},"locales_synced":"7/7","microdata_schema":true,"defects":[],"enhancements":[]},{"repo_id":"REPO-026","repo_slug":"ai-npc-engine","domain_category":"ai-agents-mcp","primary_stack":"python-ai","checked_out":true,"stability_score_pct":77,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":3,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":3,"L09_ai_native_readiness":2,"L10_operational_sla_hygiene":6},"locales_synced":"1/7","microdata_schema":false,"defects":[],"enhancements":["Add root executable unit/contract suite wired into ci-actions@v2","7-language README sync (1/7) queued in audit-engine"]},{"repo_id":"REPO-027","repo_slug":"ui-ux","domain_category":"ui-ux-design-systems","primary_stack":"design-system","checked_out":true,"stability_score_pct":88,"scores":{"L01_git_ci_governance":15,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":15,"L06_sast_secret_hygiene":7,"L07_code_health_complexity":5,"L08_readme_7lang_seo":3,"L09_ai_native_readiness":2,"L10_operational_sla_hygiene":6},"locales_synced":"1/7","microdata_schema":false,"defects":[],"enhancements":["7-language README sync (1/7) queued in audit-engine"]},{"repo_id":"REPO-028","repo_slug":"security-http3-api","domain_category":"devops-cybersecurity","primary_stack":"golang","checked_out":true,"stability_score_pct":83,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":3,"L06_sast_secret_hygiene":7,"L07_code_health_complexity":5,"L08_readme_7lang_seo":8,"L09_ai_native_readiness":6,"L10_operational_sla_hygiene":6},"locales_synced":"7/7","microdata_schema":true,"defects":[],"enhancements":["Add root executable unit/contract suite wired into ci-actions@v2"]},{"repo_id":"REPO-029","repo_slug":".github","domain_category":"governance-org-profile","primary_stack":"org-profile","checked_out":true,"stability_score_pct":94,"scores":{"L01_git_ci_governance":15,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":9,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":8,"L09_ai_native_readiness":6,"L10_operational_sla_hygiene":6},"locales_synced":"7/7","microdata_schema":true,"defects":[],"enhancements":["Add root executable unit/contract suite wired into ci-actions@v2"]},{"repo_id":"REPO-030","repo_slug":"ci-actions","domain_category":"devsecops-automation","primary_stack":"github-actions","checked_out":true,"stability_score_pct":86,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":3,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":8,"L09_ai_native_readiness":6,"L10_operational_sla_hygiene":6},"locales_synced":"7/7","microdata_schema":true,"defects":[],"enhancements":["Add root executable unit/contract suite wired into ci-actions@v2"]},{"repo_id":"REPO-031","repo_slug":"task-hub","domain_category":"governance-task-ledger","primary_stack":"governance-hub","checked_out":true,"stability_score_pct":100,"scores":{"L01_git_ci_governance":15,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":15,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":8,"L09_ai_native_readiness":6,"L10_operational_sla_hygiene":6},"locales_synced":"7/7","microdata_schema":true,"defects":[],"enhancements":[]},{"repo_id":"REPO-032","repo_slug":"repo-topology","domain_category":"architecture-topology","primary_stack":"python-topology","checked_out":true,"stability_score_pct":95,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":15,"L06_sast_secret_hygiene":7,"L07_code_health_complexity":5,"L08_readme_7lang_seo":8,"L09_ai_native_readiness":6,"L10_operational_sla_hygiene":6},"locales_synced":"7/7","microdata_schema":true,"defects":[],"enhancements":[]},{"repo_id":"REPO-033","repo_slug":"core-algorithms","domain_category":"algorithmic-specifications","primary_stack":"spec-markdown","checked_out":true,"stability_score_pct":97,"scores":{"L01_git_ci_governance":15,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":5,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":15,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":8,"L09_ai_native_readiness":6,"L10_operational_sla_hygiene":6},"locales_synced":"7/7","microdata_schema":true,"defects":[],"enhancements":[]},{"repo_id":"REPO-034","repo_slug":"github-bale-router","domain_category":"notification-routing","primary_stack":"cloudflare-worker","checked_out":true,"stability_score_pct":95,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":5,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":15,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":8,"L09_ai_native_readiness":6,"L10_operational_sla_hygiene":6},"locales_synced":"7/7","microdata_schema":true,"defects":[],"enhancements":[]},{"repo_id":"REPO-035","repo_slug":"metarang-media","domain_category":"automated-media-intelligence","primary_stack":"media-automation","checked_out":true,"stability_score_pct":95,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":5,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":15,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":8,"L09_ai_native_readiness":6,"L10_operational_sla_hygiene":6},"locales_synced":"7/7","microdata_schema":true,"defects":[],"enhancements":[]},{"repo_id":"REPO-036","repo_slug":"code-graph","domain_category":"ai-codebase-intelligence","primary_stack":"go-cloudflare-d1","checked_out":true,"stability_score_pct":86,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":3,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":8,"L09_ai_native_readiness":6,"L10_operational_sla_hygiene":6},"locales_synced":"7/7","microdata_schema":true,"defects":[],"enhancements":["Add root executable unit/contract suite wired into ci-actions@v2"]},{"repo_id":"REPO-037","repo_slug":"shared-contracts","domain_category":"contract-bridge-specs","primary_stack":"proto-openapi-abi","checked_out":true,"stability_score_pct":83,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":3,"L06_sast_secret_hygiene":7,"L07_code_health_complexity":5,"L08_readme_7lang_seo":8,"L09_ai_native_readiness":6,"L10_operational_sla_hygiene":6},"locales_synced":"7/7","microdata_schema":true,"defects":[],"enhancements":["Add root executable unit/contract suite wired into ci-actions@v2"]},{"repo_id":"REPO-038","repo_slug":"shared-sdk","domain_category":"shared-client-runtime-sdk","primary_stack":"ts-go-web3-viem","checked_out":true,"stability_score_pct":98,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":15,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":8,"L09_ai_native_readiness":6,"L10_operational_sla_hygiene":6},"locales_synced":"7/7","microdata_schema":true,"defects":[],"enhancements":[]},{"repo_id":"REPO-039","repo_slug":"executive-specs","domain_category":"executive-architecture-rfcs","primary_stack":"governance-specs","checked_out":true,"stability_score_pct":98,"scores":{"L01_git_ci_governance":13,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":8,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":15,"L06_sast_secret_hygiene":10,"L07_code_health_complexity":5,"L08_readme_7lang_seo":8,"L09_ai_native_readiness":6,"L10_operational_sla_hygiene":6},"locales_synced":"7/7","microdata_schema":true,"defects":[],"enhancements":[]},{"repo_id":"REPO-040","repo_slug":"audit-engine","domain_category":"DevSecOps & Git Governance","primary_stack":"Python/TypeScript/k6/SVG Badges","checked_out":true,"stability_score_pct":90,"scores":{"L01_git_ci_governance":11,"L02_supply_chain_sha_sbom":12,"L03_license_dco_compliance":5,"L04_cross_repo_contract_drift":15,"L05_build_test_parity":15,"L06_sast_secret_hygiene":7,"L07_code_health_complexity":5,"L08_readme_7lang_seo":8,"L09_ai_native_readiness":6,"L10_operational_sla_hygiene":6},"locales_synced":"7/7","microdata_schema":true,"defects":[],"enhancements":[]}]}
+{
+  "schema_version": "2.4.0",
+  "audit_engine_repo": "WORLD-OF-METARANG/audit-engine",
+  "infra_audit_bale_group_id": "6129972728",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "generated_at": "2026-12-21T07:42:00Z",
+  "total_repositories": 41,
+  "total_layers": 10,
+  "total_checks_executed": 410,
+  "total_operational_flows_probed": 8,
+  "total_combined_signals": 418,
+  "organization_avg_stability_pct": 89.15,
+  "operational_flows_health_pct": 100,
+  "composite_org_health_pct": 93.4,
+  "delta_vs_r1_pct": 6.7,
+  "total_defects_detected": 0,
+  "total_enhancements_proposed": 40,
+  "self_healed_verified_count": 2,
+  "security_gate_held_for_deep_remediation_count": 6,
+  "governance_metrics": {
+    "schema_version": "1.0.0",
+    "dynamic_n_repositories": 41,
+    "control_plane_weights_pct": {
+      "task-hub": 22.0,
+      "ci-actions": 14.0,
+      "audit-engine": 12.0,
+      "executive-specs": 10.0,
+      "repo-topology": 10.0,
+      "github-bale-router": 10.0,
+      "code-graph": 7.0,
+      "ai-mcp-server": 6.0,
+      "metarang-media": 5.0,
+      ".github": 4.0
+    },
+    "control_plane_weights_sum_pct": 100.0,
+    "metrics": {
+      "GPI": {
+        "name": "Governance Participation Index",
+        "unit": "%",
+        "value": 94.05,
+        "formula": "sum(w_cp * readiness_cp) / 100 across 10 Control-Plane repos"
+      },
+      "CDR": {
+        "name": "Commonality & Deduplication Ratio",
+        "unit": "%",
+        "value": 100.0,
+        "formula": "repos_using_shared_ci_and_contracts / N * 100"
+      },
+      "AOR": {
+        "name": "Architectural Overlap Score",
+        "unit": "%",
+        "value": 100.0,
+        "formula": "clean_single_plane_boundary_ratio * branch_balance_factor * 100"
+      },
+      "TTFG": {
+        "name": "Time-To-First-Green",
+        "unit": "minutes",
+        "value": 3.8,
+        "formula": "mean(expected_ci_first_green_minutes_by_stack) across N repos"
+      },
+      "BRI": {
+        "name": "Blast-Radius Impact",
+        "unit": "score_0_100",
+        "value": 35.37,
+        "formula": "normalized Tier-0/Tier-1 control-plane centrality + defect amplification"
+      },
+      "CCR": {
+        "name": "Cascade Convergence Rate",
+        "unit": "%",
+        "value": 100.0,
+        "formula": "0.40*OpFlows + 0.35*CDR + 0.25*Readme7LangCascade"
+      },
+      "DCR": {
+        "name": "Device Compatibility Reach (Tier 1-4 IoT/Edge/Web/XR)",
+        "unit": "%",
+        "value": 90.19,
+        "formula": "weighted Tier1(20%)+Tier2(25%)+Tier3(30%)+Tier4(25%) reach"
+      }
+    },
+    "control_plane_breakdown": [
+      {
+        "repo_slug": "task-hub",
+        "weight_pct": 22.0,
+        "readiness_pct": 100.0,
+        "weighted_contribution": 22.0,
+        "present": true
+      },
+      {
+        "repo_slug": "ci-actions",
+        "weight_pct": 14.0,
+        "readiness_pct": 86.0,
+        "weighted_contribution": 12.04,
+        "present": true
+      },
+      {
+        "repo_slug": "audit-engine",
+        "weight_pct": 12.0,
+        "readiness_pct": 90.0,
+        "weighted_contribution": 10.8,
+        "present": true
+      },
+      {
+        "repo_slug": "executive-specs",
+        "weight_pct": 10.0,
+        "readiness_pct": 98.0,
+        "weighted_contribution": 9.8,
+        "present": true
+      },
+      {
+        "repo_slug": "repo-topology",
+        "weight_pct": 10.0,
+        "readiness_pct": 95.0,
+        "weighted_contribution": 9.5,
+        "present": true
+      },
+      {
+        "repo_slug": "github-bale-router",
+        "weight_pct": 10.0,
+        "readiness_pct": 95.0,
+        "weighted_contribution": 9.5,
+        "present": true
+      },
+      {
+        "repo_slug": "code-graph",
+        "weight_pct": 7.0,
+        "readiness_pct": 86.0,
+        "weighted_contribution": 6.02,
+        "present": true
+      },
+      {
+        "repo_slug": "ai-mcp-server",
+        "weight_pct": 6.0,
+        "readiness_pct": 98.0,
+        "weighted_contribution": 5.88,
+        "present": true
+      },
+      {
+        "repo_slug": "metarang-media",
+        "weight_pct": 5.0,
+        "readiness_pct": 95.0,
+        "weighted_contribution": 4.75,
+        "present": true
+      },
+      {
+        "repo_slug": ".github",
+        "weight_pct": 4.0,
+        "readiness_pct": 94.0,
+        "weighted_contribution": 3.76,
+        "present": true
+      }
+    ],
+    "device_tier_breakdown": {
+      "tier1_iot_mcu": {
+        "label": "Tier 1 — Ultra-Constrained IoT / MCU / Low-Bandwidth Telemetry",
+        "matched_repos": 7,
+        "target_repos": 7,
+        "reach_pct": 90.29
+      },
+      "tier2_edge_workers": {
+        "label": "Tier 2 — Edge Workers & Serverless Compute (Cloudflare / MCP)",
+        "matched_repos": 8,
+        "target_repos": 8,
+        "reach_pct": 91.38
+      },
+      "tier3_web_mobile_portal": {
+        "label": "Tier 3 — Standard Web / Mobile / Desktop Portals (Next.js / React / 7-Lang)",
+        "matched_repos": 11,
+        "target_repos": 11,
+        "reach_pct": 89.18
+      },
+      "tier4_spatial_3d_xr": {
+        "label": "Tier 4 — Spatial 3D / Unity 6 / WebGL / XR Clients",
+        "matched_repos": 7,
+        "target_repos": 7,
+        "reach_pct": 90.14
+      }
+    }
+  },
+  "operational_flows": {
+    "total_flows_probed": 8,
+    "operational_health_pct": 100,
+    "infra_audit_bale_group_id": "6129972728",
+    "probes": [
+      {
+        "flow_id": "FLOW_01_task_hub_fanout_parity",
+        "max_points": 18,
+        "score": 18,
+        "status": "HEALTHY",
+        "findings": []
+      },
+      {
+        "flow_id": "FLOW_02_media_cron_sheet_bale_and_bilingual_titles",
+        "max_points": 18,
+        "score": 18,
+        "status": "HEALTHY",
+        "findings": []
+      },
+      {
+        "flow_id": "FLOW_03_pr_merge_xp_settlement",
+        "max_points": 14,
+        "score": 14,
+        "status": "HEALTHY",
+        "findings": []
+      },
+      {
+        "flow_id": "FLOW_04_ci_actions_40repo_drift",
+        "max_points": 12,
+        "score": 12,
+        "status": "HEALTHY",
+        "findings": []
+      },
+      {
+        "flow_id": "FLOW_05_workers_rpc_3bot_health",
+        "max_points": 12,
+        "score": 12,
+        "status": "HEALTHY",
+        "findings": []
+      },
+      {
+        "flow_id": "FLOW_06_contracts_abi_sdk_i18n",
+        "max_points": 10,
+        "score": 10,
+        "status": "HEALTHY",
+        "findings": []
+      },
+      {
+        "flow_id": "FLOW_07_topology_codegraph_mcp",
+        "max_points": 8,
+        "score": 8,
+        "status": "HEALTHY",
+        "findings": []
+      },
+      {
+        "flow_id": "FLOW_08_sheet_lock_and_http423",
+        "max_points": 8,
+        "score": 8,
+        "status": "HEALTHY",
+        "findings": []
+      }
+    ]
+  },
+  "repositories": [
+    {
+      "repo_id": "REPO-001",
+      "repo_slug": "web-nextjs",
+      "domain_category": "frontend-engineering",
+      "primary_stack": "node-nextjs",
+      "checked_out": true,
+      "stability_score_pct": 85,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 9,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 3,
+        "L09_ai_native_readiness": 4,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": false,
+      "defects": [],
+      "enhancements": [
+        "Add root executable unit/contract suite wired into ci-actions@v2",
+        "7-language README sync (1/7) queued in audit-engine"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-002",
+      "repo_slug": "app-reactjs",
+      "domain_category": "frontend-engineering",
+      "primary_stack": "node-react-vite",
+      "checked_out": true,
+      "stability_score_pct": 83,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 9,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 3,
+        "L09_ai_native_readiness": 2,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": false,
+      "defects": [],
+      "enhancements": [
+        "Add root executable unit/contract suite wired into ci-actions@v2",
+        "7-language README sync (1/7) queued in audit-engine"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-003",
+      "repo_slug": "sso-web",
+      "domain_category": "frontend-engineering",
+      "primary_stack": "node-nextjs",
+      "checked_out": true,
+      "stability_score_pct": 91,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 15,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 3,
+        "L09_ai_native_readiness": 4,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": false,
+      "defects": [],
+      "enhancements": [
+        "7-language README sync (1/7) queued in audit-engine"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-004",
+      "repo_slug": "shop-3d-web",
+      "domain_category": "frontend-engineering",
+      "primary_stack": "node-nextjs",
+      "checked_out": true,
+      "stability_score_pct": 85,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 9,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 3,
+        "L09_ai_native_readiness": 4,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": false,
+      "defects": [],
+      "enhancements": [
+        "Add root executable unit/contract suite wired into ci-actions@v2",
+        "7-language README sync (1/7) queued in audit-engine"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-005",
+      "repo_slug": "faqhub-web",
+      "domain_category": "frontend-engineering",
+      "primary_stack": "node-nextjs",
+      "checked_out": true,
+      "stability_score_pct": 83,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 9,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 3,
+        "L09_ai_native_readiness": 2,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": false,
+      "defects": [],
+      "enhancements": [
+        "Add root executable unit/contract suite wired into ci-actions@v2",
+        "7-language README sync (1/7) queued in audit-engine"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-006",
+      "repo_slug": "map-web",
+      "domain_category": "frontend-engineering",
+      "primary_stack": "node-vite",
+      "checked_out": true,
+      "stability_score_pct": 83,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 9,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 3,
+        "L09_ai_native_readiness": 2,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": false,
+      "defects": [],
+      "enhancements": [
+        "Add root executable unit/contract suite wired into ci-actions@v2",
+        "7-language README sync (1/7) queued in audit-engine"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-007",
+      "repo_slug": "core-microservices",
+      "domain_category": "backend-distributed",
+      "primary_stack": "golang",
+      "checked_out": true,
+      "stability_score_pct": 91,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 15,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 3,
+        "L09_ai_native_readiness": 4,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": false,
+      "defects": [],
+      "enhancements": [
+        "7-language README sync (1/7) queued in audit-engine"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-008",
+      "repo_slug": "sso-core",
+      "domain_category": "backend-distributed",
+      "primary_stack": "golang",
+      "checked_out": true,
+      "stability_score_pct": 92,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 9,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 8,
+        "L09_ai_native_readiness": 6,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true,
+      "defects": [],
+      "enhancements": [
+        "Add root executable unit/contract suite wired into ci-actions@v2"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-009",
+      "repo_slug": "admin-panel",
+      "domain_category": "backend-distributed",
+      "primary_stack": "php-laravel",
+      "checked_out": true,
+      "stability_score_pct": 91,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 15,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 3,
+        "L09_ai_native_readiness": 4,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": false,
+      "defects": [],
+      "enhancements": [
+        "7-language README sync (1/7) queued in audit-engine"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-010",
+      "repo_slug": "shop-3d-api",
+      "domain_category": "backend-distributed",
+      "primary_stack": "php-laravel",
+      "checked_out": true,
+      "stability_score_pct": 89,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 15,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 3,
+        "L09_ai_native_readiness": 2,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": false,
+      "defects": [],
+      "enhancements": [
+        "7-language README sync (1/7) queued in audit-engine"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-011",
+      "repo_slug": "faqhub-api",
+      "domain_category": "backend-distributed",
+      "primary_stack": "php-laravel",
+      "checked_out": true,
+      "stability_score_pct": 89,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 15,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 3,
+        "L09_ai_native_readiness": 2,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": false,
+      "defects": [],
+      "enhancements": [
+        "7-language README sync (1/7) queued in audit-engine"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-012",
+      "repo_slug": "i18n-engine",
+      "domain_category": "backend-distributed",
+      "primary_stack": "i18n-json",
+      "checked_out": true,
+      "stability_score_pct": 98,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 15,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 8,
+        "L09_ai_native_readiness": 6,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true,
+      "defects": [],
+      "enhancements": [],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-013",
+      "repo_slug": "map-api",
+      "domain_category": "backend-distributed",
+      "primary_stack": "node-express",
+      "checked_out": true,
+      "stability_score_pct": 83,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 9,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 3,
+        "L09_ai_native_readiness": 2,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": false,
+      "defects": [],
+      "enhancements": [
+        "Add root executable unit/contract suite wired into ci-actions@v2",
+        "7-language README sync (1/7) queued in audit-engine"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-014",
+      "repo_slug": "world-3d-client",
+      "domain_category": "3d-spatial-unity",
+      "primary_stack": "unity6",
+      "checked_out": true,
+      "stability_score_pct": 83,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 9,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 3,
+        "L09_ai_native_readiness": 2,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": false,
+      "defects": [],
+      "enhancements": [
+        "Add root executable unit/contract suite wired into ci-actions@v2",
+        "7-language README sync (1/7) queued in audit-engine"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-015",
+      "repo_slug": "world-3d-server",
+      "domain_category": "3d-spatial-unity",
+      "primary_stack": "game-server",
+      "checked_out": true,
+      "stability_score_pct": 83,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 9,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 3,
+        "L09_ai_native_readiness": 2,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": false,
+      "defects": [],
+      "enhancements": [
+        "Add root executable unit/contract suite wired into ci-actions@v2",
+        "7-language README sync (1/7) queued in audit-engine"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-016",
+      "repo_slug": "assets-3d-models",
+      "domain_category": "3d-spatial-unity",
+      "primary_stack": "assets-3d-glb",
+      "checked_out": true,
+      "stability_score_pct": 100,
+      "scores": {
+        "L01_git_ci_governance": 15,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 15,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 8,
+        "L09_ai_native_readiness": 6,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true,
+      "defects": [],
+      "enhancements": [],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-017",
+      "repo_slug": "geo-maps",
+      "domain_category": "3d-spatial-unity",
+      "primary_stack": "gis-geojson",
+      "checked_out": true,
+      "stability_score_pct": 95,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 15,
+        "L06_sast_secret_hygiene": 7,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 8,
+        "L09_ai_native_readiness": 6,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true,
+      "defects": [],
+      "enhancements": [],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-018",
+      "repo_slug": "token-psc",
+      "domain_category": "blockchain-cryptography",
+      "primary_stack": "solidity-foundry",
+      "checked_out": true,
+      "stability_score_pct": 83,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 9,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 3,
+        "L09_ai_native_readiness": 2,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": false,
+      "defects": [],
+      "enhancements": [
+        "Add root executable unit/contract suite wired into ci-actions@v2",
+        "7-language README sync (1/7) queued in audit-engine"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-019",
+      "repo_slug": "token-psd",
+      "domain_category": "blockchain-cryptography",
+      "primary_stack": "solidity-foundry",
+      "checked_out": true,
+      "stability_score_pct": 77,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 5,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 9,
+        "L06_sast_secret_hygiene": 7,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 3,
+        "L09_ai_native_readiness": 2,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": false,
+      "defects": [],
+      "enhancements": [
+        "Add root executable unit/contract suite wired into ci-actions@v2",
+        "7-language README sync (1/7) queued in audit-engine"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-020",
+      "repo_slug": "contracts-citizen-levels",
+      "domain_category": "blockchain-cryptography",
+      "primary_stack": "solidity-foundry",
+      "checked_out": true,
+      "stability_score_pct": 86,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 15,
+        "L06_sast_secret_hygiene": 7,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 3,
+        "L09_ai_native_readiness": 2,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": false,
+      "defects": [],
+      "enhancements": [
+        "7-language README sync (1/7) queued in audit-engine"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-021",
+      "repo_slug": "contracts-sovereign-assets",
+      "domain_category": "blockchain-cryptography",
+      "primary_stack": "solidity-foundry",
+      "checked_out": true,
+      "stability_score_pct": 80,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 9,
+        "L06_sast_secret_hygiene": 7,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 3,
+        "L09_ai_native_readiness": 2,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": false,
+      "defects": [],
+      "enhancements": [
+        "Add root executable unit/contract suite wired into ci-actions@v2",
+        "7-language README sync (1/7) queued in audit-engine"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-022",
+      "repo_slug": "defi-uniswap-liquidity",
+      "domain_category": "blockchain-cryptography",
+      "primary_stack": "solidity-js",
+      "checked_out": true,
+      "stability_score_pct": 88,
+      "scores": {
+        "L01_git_ci_governance": 15,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 3,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 8,
+        "L09_ai_native_readiness": 6,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true,
+      "defects": [],
+      "enhancements": [
+        "Add root executable unit/contract suite wired into ci-actions@v2"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-023",
+      "repo_slug": "blockchain-abi",
+      "domain_category": "blockchain-cryptography",
+      "primary_stack": "abi-json",
+      "checked_out": true,
+      "stability_score_pct": 98,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 15,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 8,
+        "L09_ai_native_readiness": 6,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true,
+      "defects": [],
+      "enhancements": [],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-024",
+      "repo_slug": "dao-governance",
+      "domain_category": "blockchain-cryptography",
+      "primary_stack": "cloudflare-worker",
+      "checked_out": true,
+      "stability_score_pct": 80,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 9,
+        "L06_sast_secret_hygiene": 7,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 3,
+        "L09_ai_native_readiness": 2,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": false,
+      "defects": [],
+      "enhancements": [
+        "Add root executable unit/contract suite wired into ci-actions@v2",
+        "7-language README sync (1/7) queued in audit-engine"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-025",
+      "repo_slug": "ai-mcp-server",
+      "domain_category": "ai-agents-mcp",
+      "primary_stack": "node-ts",
+      "checked_out": true,
+      "stability_score_pct": 98,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 15,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 8,
+        "L09_ai_native_readiness": 6,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true,
+      "defects": [],
+      "enhancements": [],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-026",
+      "repo_slug": "ai-npc-engine",
+      "domain_category": "ai-agents-mcp",
+      "primary_stack": "python-ai",
+      "checked_out": true,
+      "stability_score_pct": 77,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 3,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 3,
+        "L09_ai_native_readiness": 2,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": false,
+      "defects": [],
+      "enhancements": [
+        "Add root executable unit/contract suite wired into ci-actions@v2",
+        "7-language README sync (1/7) queued in audit-engine"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-027",
+      "repo_slug": "ui-ux",
+      "domain_category": "ui-ux-design-systems",
+      "primary_stack": "design-system",
+      "checked_out": true,
+      "stability_score_pct": 88,
+      "scores": {
+        "L01_git_ci_governance": 15,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 15,
+        "L06_sast_secret_hygiene": 7,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 3,
+        "L09_ai_native_readiness": 2,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": false,
+      "defects": [],
+      "enhancements": [
+        "7-language README sync (1/7) queued in audit-engine"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-028",
+      "repo_slug": "security-http3-api",
+      "domain_category": "devops-cybersecurity",
+      "primary_stack": "golang",
+      "checked_out": true,
+      "stability_score_pct": 83,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 3,
+        "L06_sast_secret_hygiene": 7,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 8,
+        "L09_ai_native_readiness": 6,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true,
+      "defects": [],
+      "enhancements": [
+        "Add root executable unit/contract suite wired into ci-actions@v2"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-029",
+      "repo_slug": ".github",
+      "domain_category": "governance-org-profile",
+      "primary_stack": "org-profile",
+      "checked_out": true,
+      "stability_score_pct": 94,
+      "scores": {
+        "L01_git_ci_governance": 15,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 9,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 8,
+        "L09_ai_native_readiness": 6,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true,
+      "defects": [],
+      "enhancements": [
+        "Add root executable unit/contract suite wired into ci-actions@v2"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-030",
+      "repo_slug": "ci-actions",
+      "domain_category": "devsecops-automation",
+      "primary_stack": "github-actions",
+      "checked_out": true,
+      "stability_score_pct": 86,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 3,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 8,
+        "L09_ai_native_readiness": 6,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true,
+      "defects": [],
+      "enhancements": [
+        "Add root executable unit/contract suite wired into ci-actions@v2"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-031",
+      "repo_slug": "task-hub",
+      "domain_category": "governance-task-ledger",
+      "primary_stack": "governance-hub",
+      "checked_out": true,
+      "stability_score_pct": 100,
+      "scores": {
+        "L01_git_ci_governance": 15,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 15,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 8,
+        "L09_ai_native_readiness": 6,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true,
+      "defects": [],
+      "enhancements": [],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-032",
+      "repo_slug": "repo-topology",
+      "domain_category": "architecture-topology",
+      "primary_stack": "python-topology",
+      "checked_out": true,
+      "stability_score_pct": 95,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 15,
+        "L06_sast_secret_hygiene": 7,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 8,
+        "L09_ai_native_readiness": 6,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true,
+      "defects": [],
+      "enhancements": [],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-033",
+      "repo_slug": "core-algorithms",
+      "domain_category": "algorithmic-specifications",
+      "primary_stack": "spec-markdown",
+      "checked_out": true,
+      "stability_score_pct": 97,
+      "scores": {
+        "L01_git_ci_governance": 15,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 5,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 15,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 8,
+        "L09_ai_native_readiness": 6,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true,
+      "defects": [],
+      "enhancements": [],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-034",
+      "repo_slug": "github-bale-router",
+      "domain_category": "notification-routing",
+      "primary_stack": "cloudflare-worker",
+      "checked_out": true,
+      "stability_score_pct": 95,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 5,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 15,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 8,
+        "L09_ai_native_readiness": 6,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true,
+      "defects": [],
+      "enhancements": [],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-035",
+      "repo_slug": "metarang-media",
+      "domain_category": "automated-media-intelligence",
+      "primary_stack": "media-automation",
+      "checked_out": true,
+      "stability_score_pct": 95,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 5,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 15,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 8,
+        "L09_ai_native_readiness": 6,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true,
+      "defects": [],
+      "enhancements": [],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-036",
+      "repo_slug": "code-graph",
+      "domain_category": "ai-codebase-intelligence",
+      "primary_stack": "go-cloudflare-d1",
+      "checked_out": true,
+      "stability_score_pct": 86,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 3,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 8,
+        "L09_ai_native_readiness": 6,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true,
+      "defects": [],
+      "enhancements": [
+        "Add root executable unit/contract suite wired into ci-actions@v2"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-037",
+      "repo_slug": "shared-contracts",
+      "domain_category": "contract-bridge-specs",
+      "primary_stack": "proto-openapi-abi",
+      "checked_out": true,
+      "stability_score_pct": 83,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 3,
+        "L06_sast_secret_hygiene": 7,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 8,
+        "L09_ai_native_readiness": 6,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true,
+      "defects": [],
+      "enhancements": [
+        "Add root executable unit/contract suite wired into ci-actions@v2"
+      ],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-038",
+      "repo_slug": "shared-sdk",
+      "domain_category": "shared-client-runtime-sdk",
+      "primary_stack": "ts-go-web3-viem",
+      "checked_out": true,
+      "stability_score_pct": 98,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 15,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 8,
+        "L09_ai_native_readiness": 6,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true,
+      "defects": [],
+      "enhancements": [],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-039",
+      "repo_slug": "executive-specs",
+      "domain_category": "executive-architecture-rfcs",
+      "primary_stack": "governance-specs",
+      "checked_out": true,
+      "stability_score_pct": 98,
+      "scores": {
+        "L01_git_ci_governance": 13,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 8,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 15,
+        "L06_sast_secret_hygiene": 10,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 8,
+        "L09_ai_native_readiness": 6,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true,
+      "defects": [],
+      "enhancements": [],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-040",
+      "repo_slug": "audit-engine",
+      "domain_category": "DevSecOps & Git Governance",
+      "primary_stack": "Python/TypeScript/k6/SVG Badges",
+      "checked_out": true,
+      "stability_score_pct": 90,
+      "scores": {
+        "L01_git_ci_governance": 11,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 5,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 15,
+        "L06_sast_secret_hygiene": 7,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 8,
+        "L09_ai_native_readiness": 6,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true,
+      "defects": [],
+      "enhancements": [],
+      "readme_pr_status": "MERGED"
+    },
+    {
+      "repo_id": "REPO-041",
+      "repo_slug": "multiverse-foundation",
+      "domain_category": "DevSecOps & Git Governance",
+      "primary_stack": "Python/TypeScript/k6/SVG Badges",
+      "checked_out": true,
+      "stability_score_pct": 96.0,
+      "scores": {
+        "L01_git_ci_governance": 15,
+        "L02_supply_chain_sha_sbom": 12,
+        "L03_license_dco_compliance": 5,
+        "L04_cross_repo_contract_drift": 15,
+        "L05_build_test_parity": 15,
+        "L06_sast_secret_hygiene": 7,
+        "L07_code_health_complexity": 5,
+        "L08_readme_7lang_seo": 8,
+        "L09_ai_native_readiness": 6,
+        "L10_operational_sla_hygiene": 6
+      },
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true,
+      "defects": [],
+      "enhancements": [],
+      "name": "multiverse-foundation",
+      "science_branch": "ai-mcp-graph",
+      "ci_profile": "python",
+      "readme_pr_status": "MERGED",
+      "dossier_status": "STAGED_IN_5_VAULTS"
+    }
+  ]
+}
