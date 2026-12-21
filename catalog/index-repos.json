@@ -1,1 +1,3287 @@
-{"schema_version":"2.1.0","total_repositories":40,"repositories":{"task-hub":{"repo_id":"REPO-001","repo_slug":"task-hub","full_name":"WORLD-OF-METARANG/task-hub","taxonomy":{"science_branch":"architecture-topology","execution_plane":"AI-Governance-Specs","criticality_tier":"Tier-0-Constitutional","primary_stack_detected":".md(131), .yml(30), .json(22), .py(14), .js(5), .sh(1), .mjs(1)","audit_readiness_pct":95},"top_level_directories":[".github/",".metarang/","apps-script/","config/","context/","contributors/","docs/","ledger/","schema/","sciences/","scripts/","standards/","templates/","tests/","worker/"],"top_level_files":[".gitattributes",".gitignore","AGENTS.md","CHANGELOG.md","GEMINI.md","LICENSE","metarang.dna.json","README.md","SYSTEM_VERSION.json"],"entrypoints":["worker/wrangler.toml","worker/src/index.js"],"contracts_and_schemas":[".github/workflows/validate-task-schema.yml","schema/template-schema.json","schema/templates-archive/v2.1.0-baseline/template-schema.json","scripts/sync_templates_from_schema.py"],"build_and_test_scripts":{"worker/package.json:dev":"wrangler dev","worker/package.json:deploy":"wrangler deploy","worker/package.json:test":"node --test tests/fanout.test.mjs"},"sdk_and_runtime_bindings":["wrangler@^3.109.0"],"environment_variable_keys":[],"ci_workflows":["build-science-resume.yml","capture-3d-preview.yml","metarang-core.yml","sla-watchdog.yml","validate-task-schema.yml"],"cross_repo_peers":[],"consumed_domains":["world.metarang.com"],"existing_readme_headings":["# 🌐 WORLD-OF-METARANG — `task-hub`","### مرکز فرماندهی تسک‌های متن‌باز، معماری خودتوسعه‌گر ۳۹ مخزنی، ارزش‌گذاری XP و رزومه بین‌","### Central Open-Source Task Orchestrator, 39-Repo Autonomous Governance, XP Ledger & Veri","## 🇮🇷 معرفی و فلسفه معماری (فارسی)","## 🔄 چرخه حیات هوشمند تسک‌ها (تک‌مخزنی و مشترک چندمخزنی)","### 🏆 تالار افتخارات و رتبه‌بندی زنده توسعه‌دهندگان (بر اساس XP) | Developer Hall of Fame ","## 🧬 ۷ شاخه علمی و ماتریس ارزش‌گذاری مهندسی (`scoring-matrix.json`)","### فرمول محاسبه امتیاز نهایی مجری (`XP`)","## 🇬🇧 Executive Overview & Architecture (English)","### Key Engineering & Governance Capabilities","## 🗂️ ساختار مخزن و قالب‌های رسمی | Repository Map & Official Task Templates","### 🚀 راهنمای سریع مشارکت برای توسعه‌دهندگان | Quick Start for Contributors"],"task_hub_roadmap":["EP-02 (scheduled)","EP-02-HUB (scheduled)","CI-ALERT (scheduled)","MR-INFRA-01-HUB (completed)","MR-INFRA-04-WORKER (completed)","EP-ALN-00 (blocked)","MR-ALN-03-SPEC (blocked)","MR-INFRA-06-CONTEXT (blocked)","MR-INFRA-09-TEMPLATES (completed)","EP-INFRA-00 (scheduled)"]},".github":{"repo_id":"REPO-002","repo_slug":".github","full_name":"WORLD-OF-METARANG/.github","taxonomy":{"science_branch":"devops-cybersecurity","execution_plane":"AI-Governance-Specs","criticality_tier":"Tier-0-Constitutional","primary_stack_detected":".md(13), .yml(3), .py(3), .json(2)","audit_readiness_pct":85},"top_level_directories":[".github/","docs/","governance/","profile/","scripts/","templates/"],"top_level_files":["CODE_OF_CONDUCT.md","CONTRIBUTING.md","LICENSE","PULL_REQUEST_TEMPLATE.md","README.md","SECURITY.md"],"entrypoints":[],"contracts_and_schemas":[],"build_and_test_scripts":{},"sdk_and_runtime_bindings":[],"environment_variable_keys":[],"ci_workflows":[],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["### Living 3D Neural Architecture Map (35 Repositories & 8 Automated Cycles)","# 🌐 WORLD OF METARANG | دنیای متارنگ","### International Open-Source 3D Parallel World Metaverse — Originated in Iran, Built for ","### متاورس بین‌المللی سه‌بعدی متارنگ (متاورس رنگ) — برخاسته از ایران، متن‌باز برای جهان","## English | About WORLD-OF-METARANG","### 🏛️ 7 Scientific & Engineering Domains","### 🚀 Earn a Verified International Open-Source Resume","## فارسی | درباره ارگانیزیشن WORLD-OF-METARANG","### سیاست لایسنس و امنیت (Open-Source Licensing & Security)"],"task_hub_roadmap":["MR-AUDIT-REM-03 (blocked)"]},"ci-actions":{"repo_id":"REPO-003","repo_slug":"ci-actions","full_name":"WORLD-OF-METARANG/ci-actions","taxonomy":{"science_branch":"devops-cybersecurity","execution_plane":"AI-Governance-Specs","criticality_tier":"Tier-0-Constitutional","primary_stack_detected":".yml(26), .md(22), .py(5), .json(3), .yaml(2)","audit_readiness_pct":81},"top_level_directories":[".github/",".metarang/","actions/","agents/","configs/","docs/","templates/","tests/"],"top_level_files":[".gitattributes",".gitignore","AGENTS.md","LICENSE","README.md"],"entrypoints":[],"contracts_and_schemas":[],"build_and_test_scripts":{},"sdk_and_runtime_bindings":[],"environment_variable_keys":[],"ci_workflows":["ci-and-floating-tag.yml","daily-matrix-audit.yml","metarang-core.yml","reusable-ai-spec-gate.yml","reusable-auto-ci.yml","reusable-domain-pr-gates.yml","reusable-issue-guard.yml","reusable-nextjs-code-quality.yml","reusable-nextjs-google-rich-results.yml","reusable-nextjs-isolated-tests.yml","reusable-nextjs-lighthouse.yml","reusable-pr-governance.yml","reusable-security-gate.yml","reusable-semantic-release.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# WORLD-OF-METARANG — Central CI/CD & DevSecOps Engine (`ci-actions@v2`)","## 6-Layer Governance & DevSecOps Pipeline","## Policy & Kill-Switch","## خلاصه اجرایی (فارسی)"],"task_hub_roadmap":["MR-INFRA-03-CI (completed)","MR-ALN-14-SEC-VIP (blocked)","MR-ALN-15-CI-TESTS (blocked)","MR-INFRA-08-AUDIT (blocked)","MR-INFRA-11-CI-GOV (completed)"]},"repo-topology":{"repo_id":"REPO-004","repo_slug":"repo-topology","full_name":"WORLD-OF-METARANG/repo-topology","taxonomy":{"science_branch":"architecture-topology","execution_plane":"AI-Governance-Specs","criticality_tier":"Tier-0-Constitutional","primary_stack_detected":".json(85), .md(45), .py(5), .yml(2)","audit_readiness_pct":97},"top_level_directories":[".github/",".metarang/","docs/","schemas/","scripts/","tests/","topology/"],"top_level_files":[".gitattributes",".gitignore","AGENTS.md","GEMINI.md","LICENSE","metarang.dna.json","README.md","TOPOLOGY_SPEC.md"],"entrypoints":[],"contracts_and_schemas":["schemas/edges.schema.json"],"build_and_test_scripts":{},"sdk_and_runtime_bindings":[],"environment_variable_keys":[],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# WORLD-OF-METARANG — 40-Repository Topology & DNA Contract Graph (`repo-topology`)"],"task_hub_roadmap":["EP-02-DNA (blocked)","MR-INFRA-02-TOPO (completed)"]},"core-algorithms":{"repo_id":"REPO-005","repo_slug":"core-algorithms","full_name":"WORLD-OF-METARANG/core-algorithms","taxonomy":{"science_branch":"architecture-topology","execution_plane":"AI-Governance-Specs","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".md(10), .yml(3)","audit_readiness_pct":88},"top_level_directories":[".github/","01-tokenomics-economy/","02-real-estate-vod/","03-governance-had-e-tasar/","04-citizen-levels-reputation/","05-family-dynasty-minors/","06-ai-npc-automation/","07-security-compliance/","08-spatial-3d-ecosystem/"],"top_level_files":[".gitignore","E2E_HEALTHCHECK.md","README.md"],"entrypoints":[],"contracts_and_schemas":[],"build_and_test_scripts":{},"sdk_and_runtime_bindings":[],"environment_variable_keys":[],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# WORLD-OF-METARANG — Core Algorithms (`core-algorithms`)","## طبقه‌بندی ۸ حوزه اصلی الگوریتم‌ها","## چرخه ثبت و تصویب الگوریتم"],"task_hub_roadmap":["MR-ALN-01-ALGO (blocked)"]},"shared-contracts":{"repo_id":"REPO-006","repo_slug":"shared-contracts","full_name":"WORLD-OF-METARANG/shared-contracts","taxonomy":{"science_branch":"architecture-topology","execution_plane":"AI-Governance-Specs","criticality_tier":"Tier-0-Constitutional","primary_stack_detected":".proto(23), .json(20), .md(9), .yml(2), .yaml(2), .py(2)","audit_readiness_pct":74},"top_level_directories":[".github/","abis/","docs/","i18n/","openapi/","proto/","schemas/","scripts/","tests/"],"top_level_files":[".gitattributes","LICENSE","pyproject.toml","README.md"],"entrypoints":[],"contracts_and_schemas":["openapi/registry-openapi-3.1.json","openapi/admin-panel/content-webhooks.openapi.json","openapi/core-microservices/openapi.yaml","openapi/shop-3d-api/openapi.yaml","openapi/sso-core/openapi_operations.json","proto/canonical/v1/auth_bridge.proto","proto/canonical/v1/common.proto","proto/core/auth.proto","proto/core/calendar.proto","proto/core/commercial.proto","proto/core/commercial_rates.proto","proto/core/common.proto","proto/core/dynasty.proto","proto/core/features.proto","proto/core/financial.proto","proto/core/levels.proto","proto/core/notifications.proto","proto/core/social.proto"],"build_and_test_scripts":{},"sdk_and_runtime_bindings":[],"environment_variable_keys":[],"ci_workflows":["contract-breaking-gate.yml","metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# WORLD-OF-METARANG / `shared-contracts`","## Contents"],"task_hub_roadmap":["EP-02-CONTRACTS (blocked)","MR-ENTRY-01-PROTO (blocked)"]},"shared-sdk":{"repo_id":"REPO-007","repo_slug":"shared-sdk","full_name":"WORLD-OF-METARANG/shared-sdk","taxonomy":{"science_branch":"frontend-engineering","execution_plane":"Web-Portal-SSR-SPA","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".ts(12), .md(10), .json(5), .mjs(2), .yml(1)","audit_readiness_pct":93},"top_level_directories":[".github/","docs/","scripts/","src/","tests/"],"top_level_files":[".gitattributes",".gitignore",".releaserc.json","AGENTS.md","LICENSE","metarang.dna.json","package-lock.json","package.json","README.md","tsconfig.json"],"entrypoints":["src/index.ts","src/contracts/index.ts","src/i18n/index.ts","src/sso/index.ts","src/web3/index.ts"],"contracts_and_schemas":[],"build_and_test_scripts":{"package.json:lint":"tsc --noEmit","package.json:typecheck":"tsc --noEmit","package.json:build":"tsc -p tsconfig.json","package.json:pretest":"npm run build","package.json:test":"node --test tests/sdk.test.mjs","package.json:sync:contracts":"node scripts/sync-contracts.mjs"},"sdk_and_runtime_bindings":["@wagmi/core@^2.16.0","viem@^2.22.0","wagmi@^2.14.0"],"environment_variable_keys":[],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":["shared-contracts","sso-core","app-reactjs","web-nextjs","ai-mcp-server"],"consumed_domains":["accounts.irpsc.com"],"existing_readme_headings":["# WORLD-OF-METARANG / `shared-sdk` (`@world-of-metarang/shared-sdk`)","## Modules"],"task_hub_roadmap":["EP-02-SDK (blocked)"]},"executive-specs":{"repo_id":"REPO-008","repo_slug":"executive-specs","full_name":"WORLD-OF-METARANG/executive-specs","taxonomy":{"science_branch":"architecture-topology","execution_plane":"AI-Governance-Specs","criticality_tier":"Tier-0-Constitutional","primary_stack_detected":".md(5), .yml(1), .json(1)","audit_readiness_pct":89},"top_level_directories":[".github/","adr/","playbooks/","specs/"],"top_level_files":[".gitattributes","LICENSE","README.md"],"entrypoints":[],"contracts_and_schemas":["playbooks/refactor-protocol.schema.json"],"build_and_test_scripts":{},"sdk_and_runtime_bindings":[],"environment_variable_keys":[],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# WORLD-OF-METARANG / `executive-specs`","## Repository Structure"],"task_hub_roadmap":["EP-02-SPECS (blocked)"]},"code-graph":{"repo_id":"REPO-009","repo_slug":"code-graph","full_name":"WORLD-OF-METARANG/code-graph","taxonomy":{"science_branch":"ai-agents-mcp","execution_plane":"Edge-Worker","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".md(16), .go(10), .ts(8), .json(5), .yml(5)","audit_readiness_pct":81},"top_level_directories":[".github/",".metarang/","docs/","gateway/","indexer/"],"top_level_files":[".gitattributes",".gitignore","AGENTS.md","LICENSE","metarang.dna.json","README.md"],"entrypoints":["gateway/wrangler.toml","gateway/src/index.ts","indexer/cmd/codegraph-indexer/main.go"],"contracts_and_schemas":[],"build_and_test_scripts":{"gateway/package.json:dev":"wrangler dev","gateway/package.json:deploy":"wrangler deploy","gateway/package.json:typecheck":"tsc --noEmit","gateway/package.json:test":"vitest run"},"sdk_and_runtime_bindings":["@modelcontextprotocol/sdk@^1.12.0","wrangler@^4.10.0"],"environment_variable_keys":[],"ci_workflows":["deploy-worker.yml","incremental-index.yml","metarang-core.yml","nightly-self-heal.yml","pr-blast-radius-gate.yml"],"cross_repo_peers":["ai-mcp-server","task-hub","repo-topology","ci-actions"],"consumed_domains":[],"existing_readme_headings":["# WORLD-OF-METARANG / `code-graph`","## Architecture (Cloudflare Free Tier + GitHub Actions)","## Phase 1 Benchmark Repositories","## Quick Start (Local Development)","### 1. Go Indexer","### 2. Cloudflare Worker (MCP Gateway + D1)","## Issue Pack"],"task_hub_roadmap":["EP-02-GRAPH (blocked)"]},"github-bale-router":{"repo_id":"REPO-010","repo_slug":"github-bale-router","full_name":"WORLD-OF-METARANG/github-bale-router","taxonomy":{"science_branch":"devops-cybersecurity","execution_plane":"Edge-Worker","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".md(15), .json(5), .mjs(2), .sh(1), .js(1), .yml(1)","audit_readiness_pct":90},"top_level_directories":[".github/",".metarang/",".wrangler/","docs/","tests/"],"top_level_files":[".gitignore","AGENTS.md","deploy.sh","kv-seed.json","metarang.dna.json","package-lock.json","package.json","README.md","worker.js","wrangler.toml"],"entrypoints":["worker.js","wrangler.toml"],"contracts_and_schemas":[],"build_and_test_scripts":{"package.json:test":"node --import ./tests/cf-loader.mjs --test tests/router.test.mjs"},"sdk_and_runtime_bindings":[],"environment_variable_keys":["FALLBACK_DEV_CHAT_ID","DEAD_LETTER_CHAT_ID"],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":["task-hub","ci-actions"],"consumed_domains":[],"existing_readme_headings":["# WORLD-OF-METARANG — Unified GitHub-to-Bale Router","## Quick Deploy"],"task_hub_roadmap":["MR-INFRA-10-MEDIA-BALE (completed)","MR-INFRA-14-MEDIA-BROADCAST (blocked)","MR-INFRA-15-BALE-22COL (blocked)","MR-AUDIT-03-BALE-RECEIPTS (blocked)","MR-INFRA-18-BALE-DEDUP (blocked)"]},"metarang-media":{"repo_id":"REPO-011","repo_slug":"metarang-media","full_name":"WORLD-OF-METARANG/metarang-media","taxonomy":{"science_branch":"ai-agents-mcp","execution_plane":"AI-Governance-Specs","criticality_tier":"Tier-2-Core-Domain","primary_stack_detected":".json(28), .md(3), .mjs(2), .yml(1)","audit_readiness_pct":86},"top_level_directories":[".github/","archives/","config/","docs/","scripts/","tests/"],"top_level_files":[".gitignore","llms-full.txt","llms.txt","package-lock.json","package.json","README.md","sitemap-discussions.xml"],"entrypoints":[],"contracts_and_schemas":[],"build_and_test_scripts":{"package.json:build":"node scripts/build-seo-geo-index.mjs","package.json:lint":"node scripts/build-seo-geo-index.mjs --check","package.json:typecheck":"node scripts/build-seo-geo-index.mjs --check","package.json:pretest":"npm run build","package.json:test":"node --test tests/media-seo-geo.test.mjs"},"sdk_and_runtime_bindings":[],"environment_variable_keys":[],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# 🌐 WORLD OF METARANG — Official Media Hub & Organization Discussions","## 🧭 Organization Discussion Categories | دسته‌بندی‌های رسمی","## 🌳 Tree-Structured Analytics Archive"],"task_hub_roadmap":[]},"web-nextjs":{"repo_id":"REPO-012","repo_slug":"web-nextjs","full_name":"WORLD-OF-METARANG/web-nextjs","taxonomy":{"science_branch":"frontend-engineering","execution_plane":"Web-Portal-SSR-SPA","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".tsx(360), .ts(69), .md(19), .json(18), .js(15), .mjs(7), .yml(3)","audit_readiness_pct":85},"top_level_directories":[".github/",".vscode/","docs/","public/","scripts/","src/","test-results/","tests/"],"top_level_files":[".dockerignore",".env.example",".gitignore",".htaccess",".nvmrc","AGENTS.md","CHANGELOG.md","CLAUDE.md","CODE_OF_CONDUCT.md","CODE_QUALITY.md","CONTRIBUTING.md","docker-compose.yml","Dockerfile","ecosystem.config.js","env.example","eslint.config.mjs","instrumentation-client.ts","instrumentation.ts","lefthook.yml","LICENSE","LICENSE.txt","next.config.js"],"entrypoints":["Dockerfile","src/types/api/index.ts","src/types/api-routes/index.ts"],"contracts_and_schemas":[],"build_and_test_scripts":{"package.json:dev":"next dev --webpack -p 5175","package.json:build":"next build --webpack","package.json:start":"next start -p 5175","package.json:lint":"eslint .","package.json:release":"standard-version","package.json:json":"json-server --watch db.json --port 3001","package.json:analyze":"ANALYZE=true next build --webpack","package.json:test:unit":"vitest run --reporter=./scripts/vitest-checklist-reporter.mjs","package.json:test:unit:watch":"vitest","package.json:test:unit:report":"vitest run --reporter=./scripts/vitest-checklist-reporter.mjs","package.json:test:coverage":"vitest run --coverage --reporter=./scripts/vitest-checklist-reporter.mjs","package.json:test:integration":"vitest run src/app src/components src/test --reporter=./scripts/vitest-checklist-reporter.mjs","package.json:test:e2e":"playwright test","package.json:test:e2e:core":"playwright test --grep-invert \"@(ui|forms|seo|security)\"","package.json:test:seo":"playwright test -c playwright.translation.config.ts --grep @seo","package.json:test:security":"playwright test --grep @security","package.json:test:e2e:ui":"playwright test --ui","package.json:test:e2e:install":"playwright install chromium","package.json:test:crawl":"playwright test -c playwright.translation.config.ts tests/e2e/crawl.spec.ts","package.json:test:ui":"playwright test --grep @ui","package.json:test:forms":"playwright test --grep @forms"},"sdk_and_runtime_bindings":["@emotion/react@^11.13.3","@fortawesome/react-fontawesome@^0.2.0","@next/bundle-analyzer@^14.1.0","@next/font@^13.4.19","@playwright/test@1.56.1","@testing-library/react@^16.3.3","@types/react@^19.2.18","@types/react-dom@^19.2.4","@types/react-google-recaptcha@^2.1.5","@types/react-modal@^3.16.0","@types/three@^0.185.0","@vitejs/plugin-react@4.7.0","embla-carousel-react@^8.6.0","eslint-config-next@^16.3.8","lottie-react@^2.4.0","maplibre-gl@6.4.1"],"environment_variable_keys":["NEXT_PUBLIC_API_BASE_URL","NEXT_PUBLIC_ADMIN_API_BASE_URL","MOCK_ACTIVE_LANGUAGES","NEXT_PUBLIC_HERO_VIDEO_BASE","WEBHOOK_SECRET","WEBHOOK_INSPECTOR_ENABLED","SMTP_HOST","SMTP_PORT","SMTP_USER","SMTP_PASS","EMAIL_FROM","EMAIL_TO","INTERNAL_GO_SERVICE_URL","INTERNAL_SERVICE_KEY","CACHE_INVALIDATION_HMAC_SECRET","ANALYZE"],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# MetaRang Frontend Project","## Table of Contents","## Introduction","## Installation","### 1. Clone the Repository","### 2. Navigate to the Project Directory","### 3. Install Dependencies","## Running the Project","### 4. Run the Project","### 5. View the Project in the Browser","## Testing and isolated development","## Code Quality and Security Scans","## Contribution","## Development Rules","## FAQ"],"task_hub_roadmap":["MR-ALN-10-NEXT (blocked)","EP-NEXT-QA-00 (scheduled)","MR-NEXT-QA-01 (completed)","MR-NEXT-QA-02A (completed)","MR-NEXT-QA-02B (completed)","MR-NEXT-QA-03-PPR (blocked)","MR-NEXT-QA-04-API (blocked)","MR-NEXT-QA-05-SEC (blocked)","MR-AUDIT-REM-06 (blocked)"]},"app-reactjs":{"repo_id":"REPO-013","repo_slug":"app-reactjs","full_name":"WORLD-OF-METARANG/app-reactjs","taxonomy":{"science_branch":"frontend-engineering","execution_plane":"Web-Portal-SSR-SPA","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".js(33), .json(15), .md(6), .yml(3)","audit_readiness_pct":83},"top_level_directories":[".github/",".vs/","public/","src/"],"top_level_files":[".dockerignore",".gitignore",".jscpd.json",".sentryclirc","babel.json","CHANGELOG.md","CODE_OF_CONDUCT.md","CODE_QUALITY.md","CONTRIBUTING.md","docker-compose.yml","dockerfile","eslint.config.js","git-sync-dev.ps1","index.html","lefthook.yml","LICENSE","LICENSE.txt","nginx.conf","package-lock.json","package.json","README.md","SECURITY.md"],"entrypoints":["src/components/GenericList/configs/index.js","src/pages/Feature/Tabs/index.js"],"contracts_and_schemas":[],"build_and_test_scripts":{"package.json:dev":"vite","package.json:dev-h":"vite --host","package.json:prebuild":"node -e \"const fs=require('fs'); const path=require('path'); const src='node_modules/maplibre-gl/dist/maplibre","package.json:build":"node --max-old-space-size=4096 node_modules/vite/bin/vite.js build","package.json:start":"vite start","package.json:lint":"eslint .","package.json:knip":"knip","package.json:jscpd":"jscpd src","package.json:preview":"vite preview --host 0.0.0.0","package.json:sync":"powershell -NoProfile -ExecutionPolicy Bypass -File ./git-sync-dev.ps1"},"sdk_and_runtime_bindings":["@react-three/drei@^10.0.0","@react-three/fiber@^9.7.0","@sentry/react@^8.55.2","@types/react@^19.0.0","@types/react-dom@^19.0.0","@vitejs/plugin-react@^4.0.0","eslint-plugin-react@^7.37.5","i18next@^27.2.10","lottie-react@^2.4.0","maplibre-gl@^6.9.0","react@^19.0.0","react-confetti-explosion@^3.0.3","react-date-object@^2.1.9","react-dom@^19.0.0","react-easy-crop@^6.2.3","react-hot-toast@^2.4.0"],"environment_variable_keys":[],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# MetaRang Frontend Project","## Table of Contents","## Introduction","## Installation","### 1. Clone the Repository","### 2. Navigate to the Project Directory","### 3. Install Dependencies","## Running the Project","### 4. Run the Project","## Contribution","## Development Rules","## Code Quality and Security Checks","## FAQ"],"task_hub_roadmap":["EP-01-FE (blocked)","MR-ALN-09-REACT (blocked)"]},"sso-web":{"repo_id":"REPO-014","repo_slug":"sso-web","full_name":"WORLD-OF-METARANG/sso-web","taxonomy":{"science_branch":"frontend-engineering","execution_plane":"Web-Portal-SSR-SPA","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".tsx(37), .ts(22), .md(10), .json(3), .yml(2), .mjs(1)","audit_readiness_pct":91},"top_level_directories":[".github/","docs/","public/","src/","tests/"],"top_level_files":[".dockerignore",".editorconfig",".env.example",".gitignore","AGENTS.md","CHANGELOG.md","CLAUDE.md","CODE_OF_CONDUCT.md","CONTRIBUTING.md","docker-compose.yml","Dockerfile","LICENSE","next-env.d.ts","next.config.ts","package-lock.json","package.json","playwright.config.ts","postcss.config.mjs","README.md","SECURITY.md","tsconfig.json"],"entrypoints":["Dockerfile"],"contracts_and_schemas":[],"build_and_test_scripts":{"package.json:dev":"next dev --hostname 127.0.0.1","package.json:build":"next build","package.json:start":"next start --hostname 127.0.0.1","package.json:typecheck":"tsc --noEmit","package.json:test":"playwright test"},"sdk_and_runtime_bindings":["@playwright/test@1.63.0","@types/react@^19.0.0","@types/react-dom@^19.0.0","next@16.4.6","react@19.3.0","react-dom@19.3.0"],"environment_variable_keys":["API_ORIGIN","PUBLIC_URL","NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID"],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# SSO Paradise Supply Chain — Frontend","## Contents","## Architecture","## Technology","## Requirements","## Quick start","### 1. Start the backend","### 2. Start the frontend","## Configuration","## Features and security boundaries","## Third-party OAuth clients","## Development and validation","## Docker and deployment","### HTTP-only production","## Related backend documentation"],"task_hub_roadmap":["MR-AUDIT-REM-02 (blocked)"]},"shop-3d-web":{"repo_id":"REPO-015","repo_slug":"shop-3d-web","full_name":"WORLD-OF-METARANG/shop-3d-web","taxonomy":{"science_branch":"frontend-engineering","execution_plane":"Web-Portal-SSR-SPA","criticality_tier":"Tier-2-Core-Domain","primary_stack_detected":".tsx(113), .ts(46), .md(7), .yml(4), .json(3), .mjs(2), .js(2)","audit_readiness_pct":85},"top_level_directories":[".github/","app/","components/","e2e/","lib/","public/"],"top_level_files":[".dockerignore",".editorconfig",".env.example",".gitignore","AGENTS.md","CLAUDE.md","CODE_OF_CONDUCT.md","CONTRIBUTING.md","DEPLOYMENT.md","docker-compose.dev.yml","docker-compose.yml","Dockerfile","eslint.config.mjs","instrumentation-client.ts","instrumentation.ts","LICENSE","next.config.ts","package-lock.json","package.json","playwright.config.ts","postcss.config.mjs","proxy.ts"],"entrypoints":["Dockerfile"],"contracts_and_schemas":[],"build_and_test_scripts":{"package.json:dev":"next dev","package.json:build":"next build","package.json:start":"next start","package.json:lint":"eslint","package.json:test:e2e":"playwright test","package.json:test:e2e:ui":"playwright test --ui"},"sdk_and_runtime_bindings":["@playwright/test@^1.62.0","@sentry/nextjs@^10.72.0","@types/react@^19","@types/react-dom@^19","@types/three@^0.185.1","eslint-config-next@16.3.8","next@16.3.8","react@19.2.4","react-dom@19.2.4","three@^0.185.1"],"environment_variable_keys":["NEXT_PUBLIC_API_URL","DOCKER_REGISTRY","IMAGE_NAME","IMAGE_TAG","HOST_PORT"],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# 3D RGB Frontend","## Features and business logic","### Storefront (public)","### Authenticated user area","### Admin panel (`/admin/*`, `admin` role)","### Technical notes","## Project structure","## Setup and running","### Requirements","### Install","### Environment","### Development","# Terminal 1 — Laravel API (sibling 3drgb / 3DMeta-Shop-Object-3D)","# Terminal 2 — Next.js","### Production build"],"task_hub_roadmap":["MR-AUDIT-REM-01 (blocked)"]},"faqhub-web":{"repo_id":"REPO-016","repo_slug":"faqhub-web","full_name":"WORLD-OF-METARANG/faqhub-web","taxonomy":{"science_branch":"frontend-engineering","execution_plane":"Web-Portal-SSR-SPA","criticality_tier":"Tier-3-Experience-Edge","primary_stack_detected":".tsx(69), .ts(27), .js(4), .md(4), .mjs(3), .json(3), .yml(2)","audit_readiness_pct":83},"top_level_directories":[".github/","logs/","public/","src/"],"top_level_files":[".dockerignore",".eslintrc.production.js",".gitignore","CODE_OF_CONDUCT.md","Contributing.md","docker-compose.yml","Dockerfile","ecosystem.config.js","eslint.config.mjs","eslint.config.production.mjs","LICENSE","next.config.ts","package-lock.json","package.json","postcss.config.mjs","README.md","SECURITY.md","start.sh","tailwind.config.js","tsconfig.json"],"entrypoints":["Dockerfile","src/components/layout/index.ts"],"contracts_and_schemas":["src/lib/schema.ts"],"build_and_test_scripts":{"package.json:dev":"next dev --turbopack","package.json:build":"node -e \"require('fs').rmSync('.next',{recursive:true,force:true})\" && next build","package.json:start":"next start -p 3005","package.json:lint":"eslint","package.json:lint:fix":"eslint --fix","package.json:lint:production":"eslint --config eslint.config.production.mjs","package.json:type-check":"tsc --noEmit","package.json:analyze":"ANALYZE=true next build","package.json:export":"next export"},"sdk_and_runtime_bindings":["@ckeditor/ckeditor5-react@^12.0.0","@sentry/nextjs@^10.71.0","@types/react@^19","@types/react-dom@^19","eslint-config-next@15.5.27","lucide-react@^0.468.0","next@15.5.27","react@19.1.0","react-dom@19.1.0"],"environment_variable_keys":[],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["## FAQ Q&A Platform (Laravel + Vue 3)","### Key Features","### Tech Stack","### High-level Architecture","## Getting Started","### Prerequisites","### Setup","### Running in development","### Production notes","## Authentication Flow","## Roles, Levels, and Permissions","## Scoring System (Gamification)","## API Overview","### Auth","### Questions"],"task_hub_roadmap":["MR-AUDIT-REM-04 (blocked)"]},"map-web":{"repo_id":"REPO-017","repo_slug":"map-web","full_name":"WORLD-OF-METARANG/map-web","taxonomy":{"science_branch":"3d-spatial-unity","execution_plane":"Spatial-Unity-GIS","criticality_tier":"Tier-2-Core-Domain","primary_stack_detected":".json(4), .yml(2), .md(1), .mjs(1), .js(1)","audit_readiness_pct":83},"top_level_directories":[".github/","public/","src/"],"top_level_files":[".dockerignore",".env",".gitignore","docker-compose.yml","Dockerfile","index.html","LICENSE","nginx.conf","package-lock.json","package.json","README.md","vite.config.mjs"],"entrypoints":["Dockerfile"],"contracts_and_schemas":[],"build_and_test_scripts":{"package.json:dev":"vite --host 0.0.0.0","package.json:build":"vite build","package.json:preview":"vite preview --host 0.0.0.0"},"sdk_and_runtime_bindings":["maplibre-gl@^6.16.0","three@^0.186.1"],"environment_variable_keys":[],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# Meli MAP Frontend","## Run locally","## Build and run with Docker","## Map files","## Production build"],"task_hub_roadmap":["MR-AUDIT-REM-07 (blocked)"]},"ui-ux":{"repo_id":"REPO-018","repo_slug":"ui-ux","full_name":"WORLD-OF-METARANG/ui-ux","taxonomy":{"science_branch":"ui-ux-design-systems","execution_plane":"Web-Portal-SSR-SPA","criticality_tier":"Tier-2-Core-Domain","primary_stack_detected":".md(53), .yml(6), .json(5)","audit_readiness_pct":88},"top_level_directories":[".github/","00-design-system/","01-external-index/","02-internal-index/","03-3d-environments/","04-community-concepts/","05-contributors/"],"top_level_files":[".gitattributes","CONTRIBUTING.md","LICENSE","README.md","scaffold_result.json"],"entrypoints":[],"contracts_and_schemas":[],"build_and_test_scripts":{},"sdk_and_runtime_bindings":[],"environment_variable_keys":[],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# 🎨 MetaRang UI/UX & Design System","### Automated Open-Source UI/UX Architecture, DesignOps & Design System of the MetaRang Pa","## 🌌 About This Repository","## 🔗 Official Master Figma Files","## 🏗️ Complete Directory Architecture","## ⚙️ Automated DesignOps & Merge Protection","### 1. Issue Auto-Directory & README Scaffolder (`issue-scaffold.yml`)","### 2. PR Quality & Structure Gatekeeper (`pr-guard.yml`)","## ⚖️ License","# 🎨 معماری رابط کاربری، تجربه کاربری و سیستم دیزاین متارنگ","### مخزن رسمی، متن‌باز و هوشمند طراحی رابط کاربری و سیستم دیزاین جهان موازی متارنگ","## 🌌 درباره این ریپازیتوری","## 🔗 مراجع رسمی Figma متارنگ (Official Master Files)","## ⚙️ سیستم اتوماسیون DesignOps و جلوگیری از مرج اشتباه","### ۱. ساخت خودکار دایرکتوری و `README.md` دوزبانه (`issue-scaffold.yml`)"],"task_hub_roadmap":["EP-01-UI (scheduled)","MR-ALN-02-UI (blocked)"]},"core-microservices":{"repo_id":"REPO-019","repo_slug":"core-microservices","full_name":"WORLD-OF-METARANG/core-microservices","taxonomy":{"science_branch":"backend-distributed","execution_plane":"Backend-Go-Laravel","criticality_tier":"Tier-0-Constitutional","primary_stack_detected":".go(1027), .yaml(38), .md(27), .json(24), .yml(14), .proto(14), .sh(12)","audit_readiness_pct":95},"top_level_directories":[".github/",".gopls/","docs/","k8s/","kong/","monitoring/","openapi/","scripts/","services/","shared/","tests/","tools/"],"top_level_files":[".cursorignore",".dockerignore",".gitattributes",".gitignore",".golangci.yml","AGENTS.md","CODE_OF_CONDUCT.md","CONTRIBUTING.md","docker-compose.dev.yml","docker-compose.yml","GEMINI.md","go.work","go.work.sum","LICENSE","Makefile","query","README.md","SECURITY.md","sentry.env.sample"],"entrypoints":["go.work","scripts/docker/migrate/Dockerfile","scripts/docker/openapi/Dockerfile","scripts/gen-openapi/main.go","services/auth-service/Dockerfile","services/auth-service/cmd/server/main.go","services/buildings-service/Dockerfile","services/buildings-service/cmd/server/main.go","services/calendar-service/Dockerfile","services/calendar-service/cmd/server/main.go","services/commercial-service/Dockerfile","services/commercial-service/cmd/server/main.go","services/dynasty-service/Dockerfile","services/dynasty-service/cmd/server/main.go","services/features-service/Dockerfile","services/features-service/cmd/calculate-profits/main.go"],"contracts_and_schemas":["openapi/openapi.yaml","scripts/schema.sql","shared/pkg/db/schema_guard.go","shared/proto/auth.proto","shared/proto/calendar.proto","shared/proto/commercial.proto","shared/proto/commercial_rates.proto","shared/proto/common.proto","shared/proto/dynasty.proto","shared/proto/features.proto","shared/proto/financial.proto","shared/proto/levels.proto","shared/proto/notifications.proto","shared/proto/social.proto","shared/proto/storage.proto","shared/proto/support.proto","shared/proto/training.proto","tests/database/schema_guard_test.go"],"build_and_test_scripts":{"go.work:modules":"services/auth-service, services/buildings-service, services/calendar-service, services/commercial-service, services/dynasty-service, services/features-service, services/financial-service, services/health-check-service, services/levels-service, services/notifications-service, services/sitemap-generator-service, services/social-service"},"sdk_and_runtime_bindings":[],"environment_variable_keys":[],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# Metarang Microservices","## Architecture","### Services","### Shared Components","## Prerequisites","## Quick Start","### 1. Generate Protocol Buffer Files","### 2. Configure Services","# Example: Auth service","# Edit services/auth-service/config.env with your credentials","# Repeat for each service you need:","# services/commercial-service/config.env","# services/notifications-service/config.env","# services/financial-service/config.env","# services/storage-service/config.env"],"task_hub_roadmap":["EP-01-SPEC (blocked)","EP-01-BE (blocked)","MR-ALN-07-CORE (blocked)","MR-CAL-02-HUB-SYNC (blocked)","MR-ENTRY-02-CORE (blocked)","MR-ENTRY-05-MON (blocked)"]},"sso-core":{"repo_id":"REPO-020","repo_slug":"sso-core","full_name":"WORLD-OF-METARANG/sso-core","taxonomy":{"science_branch":"backend-distributed","execution_plane":"Backend-Go-Laravel","criticality_tier":"Tier-0-Constitutional","primary_stack_detected":".go(144), .md(15), .json(3), .yaml(2), .yml(2), .js(2), .py(2)","audit_readiness_pct":83},"top_level_directories":[".github/","cmd/","deploy/","docs/","internal/","scripts/"],"top_level_files":[".dockerignore",".editorconfig",".env.example",".gitattributes",".gitignore","CODE_OF_CONDUCT.md","compose.dokploy.yaml","compose.yaml","CONTRIBUTING.md","docker-compose.yml","Dockerfile","go.mod","go.sum","LICENSE","mysql_backup_2026-11-06_10-21-27.sql","postman_collection.json","README.md","SECURITY.md","ssogo-backup.sql","ssogo-backup.sql.gz"],"entrypoints":["Dockerfile","cmd/api/main.go","cmd/import/main.go","cmd/manage/main.go","cmd/migrate/main.go","cmd/seed-local/main.go","cmd/testdb/main.go","cmd/worker/main.go"],"contracts_and_schemas":["internal/infrastructure/mysql/schema.sql","internal/infrastructure/mysql/migrations/001_schema.sql","internal/infrastructure/sqlite/schema.sql","internal/transport/httpapi/openapi_operations.json"],"build_and_test_scripts":{},"sdk_and_runtime_bindings":["go-module:github.com/iranpsc/SSO-Paradise-Supply-Chain-Go"],"environment_variable_keys":["APP_ENV","HTTP_ADDR","TRUSTED_PROXY_CIDRS","PUBLIC_URL","ALLOW_INSECURE_HTTP","MYSQL_USER","MYSQL_PASSWORD","MYSQL_HOST","MYSQL_PORT","MYSQL_DATABASE","MAIL_DIRECTORY","REDIS_ADDR","REDIS_PASSWORD","REDIS_DB","REDIS_USER_TTL_MINUTES","APP_NAME","METARANG_LOCAL_FIXTURES","APP_KEY","OAUTH_PRIVATE_KEY_PATH","LARAVEL_MYSQL_DSN","MAIL_MAILER","MAIL_HOST","MAIL_PORT","MAIL_USERNAME"],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# Paradise Supply Chain SSO — Go Backend","## Contents","## Capabilities","## Technology stack and project boundaries","### What happens during an SSO login","## Architecture and repository layout","## Requirements","## Local setup","## Configuration and secrets","## API documentation","## Testing and quality checks","## Laravel migration","## Deployment and operations","## Documentation","## Contributing and security"],"task_hub_roadmap":[]},"admin-panel":{"repo_id":"REPO-021","repo_slug":"admin-panel","full_name":"WORLD-OF-METARANG/admin-panel","taxonomy":{"science_branch":"frontend-engineering","execution_plane":"Web-Portal-SSR-SPA","criticality_tier":"Tier-2-Core-Domain","primary_stack_detected":".php(621), .js(47), .md(11), .json(7), .yml(4), .sh(2), .yaml(1)","audit_readiness_pct":91},"top_level_directories":[".codex/",".github/","app/","bootstrap/","config/","database/","docker/","docs/","lang/","postman/","public/","resources/","routes/","scripts/","storage/","tests/"],"top_level_files":[".dockerignore",".DS_Store",".editorconfig",".env.example",".gitattributes",".gitignore",".nvmrc","AGENTS.md","artisan","CODE_OF_CONDUCT.md","composer.json","composer.lock","CONTRIBUTING.md","docker-compose.yml","LICENSE","package-lock.json","package.json","phpunit.xml","postcss.config.js","README.md","SECURITY.md","tsconfig.json"],"entrypoints":["artisan","composer.json","docker/php/Dockerfile","resources/js/components/ui/index.js","resources/js/router/index.js"],"contracts_and_schemas":["docs/content-webhooks.openapi.json","tests/Concerns/CreatesAccessManagementApiSchema.php","tests/Concerns/CreatesAuthApiSchema.php","tests/Concerns/CreatesBankAccountApiSchema.php","tests/Concerns/CreatesBulkMessageSchema.php","tests/Concerns/CreatesCalendarApiSchema.php","tests/Concerns/CreatesChallengeQuestionsApiSchema.php","tests/Concerns/CreatesCitizensApiSchema.php","tests/Concerns/CreatesDashboardSchema.php","tests/Concerns/CreatesDepositApiSchema.php","tests/Concerns/CreatesDynastyApiSchema.php","tests/Concerns/CreatesFeatureLimitsApiSchema.php","tests/Concerns/CreatesFeaturePricingLimitsApiSchema.php","tests/Concerns/CreatesIsicCodeApiSchema.php","tests/Concerns/CreatesKycApiSchema.php","tests/Concerns/CreatesKycVideoTextApiSchema.php","tests/Concerns/CreatesLandsApiSchema.php","tests/Concerns/CreatesLandsMarketApiSchema.php"],"build_and_test_scripts":{"package.json:dev":"vite","package.json:build":"vite build"},"sdk_and_runtime_bindings":["php:^8.4","kavenegar/laravel:^1.3","laravel/framework:^13.0","laravel/sanctum:^4.3","laravel/tinker:^3.0","laravel/ui:^4.6.3","pion/laravel-chunk-upload:^1.6","predis/predis:^2.2","sadegh19b/laravel-persian-validation:^2.0","sentry/sentry-laravel:^4.27","spatie/laravel-activitylog:^4.12","spatie/laravel-permission:^6.25"],"environment_variable_keys":["APP_NAME","APP_ENV","APP_KEY","APP_DEBUG","APP_URL","SITEMAP_GENERATOR_URL","SITEMAP_GENERATOR_TOKEN","FRONT_END_URL","LOG_CHANNEL","LOG_DEPRECATIONS_CHANNEL","LOG_LEVEL","DB_CONNECTION","DB_HOST","DB_PORT","DB_DATABASE","DB_USERNAME","DB_PASSWORD","BROADCAST_DRIVER","CACHE_STORE","CACHE_DRIVER","FILESYSTEM_DISK","QUEUE_CONNECTION","OPENAI_API_KEY","OPENAI_TRANSLATION_MODEL"],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# Metarang Admin Panel","## Stack","## Requirements","## Quick start (Docker)","# In .env:","#   HOST_STORAGE_PATH=./storage","#   HOST_DATABASE_PATH=./database","# In .env:","#   HOST_STORAGE_PATH=.","#   HOST_STORAGE_TARGET=/var/www/html","#   HOST_DATABASE_PATH=./database","#   HOST_APP_PATH=.","#   COMPOSE_PROFILES=dev","### Useful commands","## Environment files"],"task_hub_roadmap":["MR-ALN-08-ADMIN (blocked)"]},"shop-3d-api":{"repo_id":"REPO-022","repo_slug":"shop-3d-api","full_name":"WORLD-OF-METARANG/shop-3d-api","taxonomy":{"science_branch":"backend-distributed","execution_plane":"Backend-Go-Laravel","criticality_tier":"Tier-2-Core-Domain","primary_stack_detected":".php(272), .md(6), .js(5), .json(4), .yml(3), .yaml(1), .sh(1)","audit_readiness_pct":89},"top_level_directories":[".github/","app/","bootstrap/","config/","database/","docker/","lang/","public/","resources/","routes/","storage/","tests/"],"top_level_files":[".cursorignore",".dockerignore",".editorconfig",".env.docker.example",".env.example",".gitattributes",".gitignore","artisan","CHANGELOG.md","CODE_OF_CONDUCT.md","composer.json","composer.lock","CONTRIBUTING.md","coverage.xml","DEPLOYMENT.md","docker-compose.dev.yml","docker-compose.yml","Dockerfile","LICENSE","openapi.yaml","package-lock.json","package.json"],"entrypoints":["artisan","composer.json","Dockerfile"],"contracts_and_schemas":["openapi.yaml"],"build_and_test_scripts":{"package.json:dev":"vite","package.json:build":"vite build","package.json:release":"standard-version"},"sdk_and_runtime_bindings":["php:^8.3","laravel/framework:^13.0","laravel/sanctum:^4.0","laravel/tinker:^3.0","pion/laravel-chunk-upload:^1.6","predis/predis:^3.7.1","sadegh19b/laravel-persian-validation:^2.0","sentry/sentry-laravel:^4.27","spatie/laravel-permission:^6.25","spatie/laravel-sitemap:^8.0"],"environment_variable_keys":["APP_NAME","APP_ENV","APP_KEY","APP_DEBUG","APP_URL","LOG_CHANNEL","LOG_DEPRECATIONS_CHANNEL","LOG_LEVEL","DB_CONNECTION","DB_HOST","DB_PORT","DB_DATABASE","DB_USERNAME","DB_PASSWORD","BROADCAST_DRIVER","CACHE_DRIVER","FILESYSTEM_DISK","QUEUE_CONNECTION","SESSION_DRIVER","SESSION_LIFETIME","MEMCACHED_HOST","REDIS_HOST","REDIS_PASSWORD","REDIS_PORT"],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# 🎨 3D RGB – 3D File Marketplace Platform","## 📌 Overview","## 🎯 Project Goals","## 🚀 Features","### 👥 User Features","### 🛒 Store & Product Features","### 🧑‍💼 Admin Panel Features","### ⚙️ Technical Features","## 🧱 Built With","## 📦 Installation","### ✅ Requirements","### 🔧 Setup Instructions","## 📁 Project Structure","## 🔐 Roles & Permissions","## 📈 Roadmap"],"task_hub_roadmap":["MR-ALN-06-MARKET (blocked)"]},"faqhub-api":{"repo_id":"REPO-023","repo_slug":"faqhub-api","full_name":"WORLD-OF-METARANG/faqhub-api","taxonomy":{"science_branch":"backend-distributed","execution_plane":"Backend-Go-Laravel","criticality_tier":"Tier-3-Experience-Edge","primary_stack_detected":".php(225), .md(5), .sh(5), .json(4), .js(4), .yml(3)","audit_readiness_pct":89},"top_level_directories":[".github/","app/","bootstrap/","config/","database/","docker/","lang/","public/","resources/","routes/","storage/","tests/"],"top_level_files":[".dockerignore",".editorconfig",".env.docker.example",".env.example",".gitattributes",".gitignore",".npmrc","artisan","CODE_OF_CONDUCT.md","composer.json","composer.lock","CONTRIBUTING.md","DEPLOYMENT.md","docker-compose.dev.yml","docker-compose.yml","Dockerfile","LICENSE","package-lock.json","package.json","phpunit.xml","postcss.config.js","README.md"],"entrypoints":["artisan","composer.json","Dockerfile"],"contracts_and_schemas":[],"build_and_test_scripts":{"package.json:build":"vite build","package.json:dev":"vite"},"sdk_and_runtime_bindings":["php:^8.4","laravel/framework:^13.0","laravel/reverb:^1.10","laravel/sanctum:^4.3","laravel/tinker:^3.0","sadegh19b/laravel-persian-validation:^2.1","sentry/sentry-laravel:^4.0","spatie/laravel-activitylog:^5.0","spatie/laravel-sitemap:^8.2"],"environment_variable_keys":["APP_NAME","APP_ENV","APP_KEY","APP_DEBUG","APP_URL","FQHUB_FRONTEND_URL","APP_LOCALE","APP_FALLBACK_LOCALE","APP_FAKER_LOCALE","APP_MAINTENANCE_DRIVER","PHP_CLI_SERVER_WORKERS","BCRYPT_ROUNDS","LOG_CHANNEL","LOG_STACK","LOG_DEPRECATIONS_CHANNEL","LOG_LEVEL","SENTRY_LARAVEL_DSN","SENTRY_TRACES_SAMPLE_RATE","SENTRY_PROFILES_SAMPLE_RATE","SENTRY_ENABLE_LOGS","SENTRY_SEND_DEFAULT_PII","DB_CONNECTION","SESSION_DRIVER","SESSION_LIFETIME"],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["## FAQ Q&A Platform (Laravel + Vue 3)","### Key Features","### Tech Stack","### High-level Architecture","## Getting Started","### Prerequisites","### Setup","### Running in development","### Production notes","## Authentication Flow","## Roles, Levels, and Permissions","## Scoring System (Gamification)","## API Overview","### Auth","### Questions"],"task_hub_roadmap":["MR-ALN-13-KNOWLEDGE (blocked)"]},"i18n-engine":{"repo_id":"REPO-024","repo_slug":"i18n-engine","full_name":"WORLD-OF-METARANG/i18n-engine","taxonomy":{"science_branch":"ui-ux-design-systems","execution_plane":"AI-Governance-Specs","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".json(10), .md(9), .mjs(2), .yml(1)","audit_readiness_pct":89},"top_level_directories":[".github/","docs/","flags/","lang/","registry/","scripts/","tests/"],"top_level_files":[".gitignore","LICENSE","package-lock.json","package.json","readme.md"],"entrypoints":[],"contracts_and_schemas":[],"build_and_test_scripts":{"package.json:build":"node scripts/sync-i18n-keys.mjs","package.json:lint":"node scripts/sync-i18n-keys.mjs --check","package.json:typecheck":"node scripts/sync-i18n-keys.mjs --check","package.json:pretest":"npm run build","package.json:test":"node --test tests/i18n-parity.test.mjs"},"sdk_and_runtime_bindings":[],"environment_variable_keys":[],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# 🌐 Metaverse Rang — Language Translator (`i18n`)","## 📖 Overview","## 🗺️ Supported Languages","## 📂 File Structure & Key Format","### Key Terminology Guidelines","## 🤝 How to Contribute","### 1. Improving Existing Translations","### 2. Adding a New Language","## ✅ Quality Checklist Before Submitting a PR","## 📋 Project Management & Roadmap","## 🇮🇷 راهنمای فارسی (Persian Guide)","### 🎯 درباره مخزن و هدف پروژه","### 🌍 زبان‌های فعال فعلی","### 🛠️ نحوه مشارکت در توسعه ترجمه‌ها"],"task_hub_roadmap":["MR-CAL-01-I18N (blocked)"]},"security-http3-api":{"repo_id":"REPO-025","repo_slug":"security-http3-api","full_name":"WORLD-OF-METARANG/security-http3-api","taxonomy":{"science_branch":"devops-cybersecurity","execution_plane":"Edge-Worker","criticality_tier":"Tier-0-Constitutional","primary_stack_detected":".md(4), .json(3), .py(3), .yml(1)","audit_readiness_pct":78},"top_level_directories":[".github/",".metarang/","configs/","docs/","policies/","scripts/","tests/"],"top_level_files":[".gitattributes","AGENTS.md","LICENSE","metarang.dna.json","README.md","requirements.txt"],"entrypoints":[],"contracts_and_schemas":[],"build_and_test_scripts":{},"sdk_and_runtime_bindings":[],"environment_variable_keys":[],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":["ci-actions"],"consumed_domains":[],"existing_readme_headings":["# Production Deployment Manual: MitM-Resistant HTTP/3 API","## Table of contents","## 1. Executive summary and assumptions","### Assumptions and security boundary","### What this does and does not guarantee","## 2. Threat model and security analysis","## 3. Protocol foundations","## 4. Infrastructure preparation","## 5. Certificate authority design and operations","### 5.1 Profiles and hierarchy","### 5.2 Offline example CA using OpenSSL","# Transfer only /tmp/api-backend.csr to the controlled CA for approval/signing.","# On the issuing CA, after identity and request authorization:","### 5.3 Verify, renew, revoke","## 6. Host and gateway deployment"],"task_hub_roadmap":[]},"map-api":{"repo_id":"REPO-026","repo_slug":"map-api","full_name":"WORLD-OF-METARANG/map-api","taxonomy":{"science_branch":"3d-spatial-unity","execution_plane":"Backend-Go-Laravel","criticality_tier":"Tier-2-Core-Domain","primary_stack_detected":".md(5), .json(3), .yml(2), .js(1)","audit_readiness_pct":83},"top_level_directories":[".github/"],"top_level_files":[".dockerignore",".env.example",".gitignore","CODE_OF_CONDUCT.md","CONTRIBUTING.md","docker-compose.yml","Dockerfile","index.js","LICENSE","package-lock.json","package.json","README.md","schema.sql","SECURITY.md","vercel.json"],"entrypoints":["Dockerfile","index.js"],"contracts_and_schemas":["schema.sql"],"build_and_test_scripts":{"package.json:dev":"node --watch index.js","package.json:start":"node index.js"},"sdk_and_runtime_bindings":[],"environment_variable_keys":["MYSQL_ROOT_PASSWORD","DB_PASSWORD","CORS_ORIGIN"],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# Meli MAP (National Map)","## Features","## Prerequisites","## Run the Backend Locally","### Database Setup with XAMPP","### Start the API","## Run the Frontend Locally","## Frontend Map Files","### Tile and Font Caching","## API Reference","### Example Requests","## Run the Backend with Docker","## Run the Frontend with Docker","## Contributing","## Project Structure"],"task_hub_roadmap":["MR-ALN-11-MAP (blocked)"]},"geo-maps":{"repo_id":"REPO-027","repo_slug":"geo-maps","full_name":"WORLD-OF-METARANG/geo-maps","taxonomy":{"science_branch":"3d-spatial-unity","execution_plane":"Spatial-Unity-GIS","criticality_tier":"Tier-2-Core-Domain","primary_stack_detected":".md(1), .yml(1)","audit_readiness_pct":86},"top_level_directories":[".github/","airport/","aryana-tower/","Earh/","middle-tower/","park/","tejari/","zero-tower/"],"top_level_files":["LICENSE","README.md"],"entrypoints":[],"contracts_and_schemas":[],"build_and_test_scripts":{},"sdk_and_runtime_bindings":[],"environment_variable_keys":[],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# 🌍 Metaverse Rang Geographical Maps","### Open-Source Geospatial Data & 3D Structural Polygons for Metaverse Rang","## 🇬🇧 English","### 📖 Overview","### 📂 Repository Structure","### 🗺️ Current Map Coverage","### 🏷️ Naming Conventions & Standards","### 🚀 How to Use","#### 1. Clone the Repository","#### 2. Load in QGIS","#### 3. Use in Web Applications (Leaflet / Mapbox)","### 🤝 Contributing","### 📄 License","## 🇮🇷 فارسی","### 📖 معرفی پروژه"],"task_hub_roadmap":[]},"world-3d-client":{"repo_id":"REPO-028","repo_slug":"world-3d-client","full_name":"WORLD-OF-METARANG/world-3d-client","taxonomy":{"science_branch":"3d-spatial-unity","execution_plane":"Spatial-Unity-GIS","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".cs(935), .json(36), .md(28), .yml(1)","audit_readiness_pct":83},"top_level_directories":[".github/",".utmp/","Assets/","Packages/","ProjectSettings/"],"top_level_files":[".gitignore",".vsconfig","CODE_OF_CONDUCT.md","CONTRIBUTING.md","LICENSE","README.md","SECURITY.md"],"entrypoints":["Assets/Mirror/Hosting/Edgegap/Editor/Dockerfile"],"contracts_and_schemas":["Assets/AddressableAssetsData/AssetGroups/Schemas.meta","Assets/AddressableAssetsData/AssetGroups/Schemas/ardebugmenu_BundledAssetGroupSchema.asset","Assets/AddressableAssetsData/AssetGroups/Schemas/ardebugmenu_BundledAssetGroupSchema.asset.meta","Assets/AddressableAssetsData/AssetGroups/Schemas/ardebugmenu_ContentUpdateGroupSchema.asset","Assets/AddressableAssetsData/AssetGroups/Schemas/ardebugmenu_ContentUpdateGroupSchema.asset.meta","Assets/AddressableAssetsData/AssetGroups/Schemas/Default Local Group_BundledAssetGroupSchema.asset","Assets/AddressableAssetsData/AssetGroups/Schemas/Default Local Group_BundledAssetGroupSchema.asset.meta","Assets/AddressableAssetsData/AssetGroups/Schemas/Default Local Group_ContentUpdateGroupSchema.asset","Assets/AddressableAssetsData/AssetGroups/Schemas/Default Local Group_ContentUpdateGroupSchema.asset.meta","Assets/AddressableAssetsData/AssetGroups/Schemas/Remote Content_BundledAssetGroupSchema.asset","Assets/AddressableAssetsData/AssetGroups/Schemas/Remote Content_BundledAssetGroupSchema.asset.meta","Assets/AddressableAssetsData/AssetGroups/Schemas/Remote Content_ContentUpdateGroupSchema.asset","Assets/AddressableAssetsData/AssetGroups/Schemas/Remote Content_ContentUpdateGroupSchema.asset.meta"],"build_and_test_scripts":{},"sdk_and_runtime_bindings":["unity:com.nosuchstudio.rtltmpro","unity:com.unity.2d.sprite","unity:com.unity.addressables","unity:com.unity.cinemachine","unity:com.unity.collab-proxy","unity:com.unity.device-simulator.devices","unity:com.unity.feature.development","unity:com.unity.ide.rider","unity:com.unity.inputsystem","unity:com.unity.learn.iet-framework"],"environment_variable_keys":[],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# Metaverse Server","## Overview","## Startup Flow","## Repository Structure","## Application Entry Point","### `src/index.js`","### `main()`","### `validateConfig()`","### `connectDatabase()`","### `ensurePublicLobbyRoomReady()`","### `createHttpServer()`","### `setupGracefulShutdown()`","## Environment Configuration","### Location","### `loadConfig()`"],"task_hub_roadmap":["MR-ALN-12-3D (blocked)"]},"world-3d-server":{"repo_id":"REPO-029","repo_slug":"world-3d-server","full_name":"WORLD-OF-METARANG/world-3d-server","taxonomy":{"science_branch":"3d-spatial-unity","execution_plane":"Spatial-Unity-GIS","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".js(234), .md(29), .proto(7), .yaml(3), .json(3), .yml(2), .ts(1)","audit_readiness_pct":95},"top_level_directories":[".github/","deploy/","docs/","infrastructure/","server/","tests/"],"top_level_files":[".gitattributes",".gitignore","CODE_OF_CONDUCT.md","CONTRIBUTING.md","GEMINI.md","LICENSE","MONOREPO_MANIFEST_SHA256.txt","README.md","SECURITY.md"],"entrypoints":["server/src/index.js","server/src/gameServerControl/index.js","server/src/realTime/index.js","server/src/realTime/core/index.js","server/src/realTime/modules/game/index.js","server/src/realTime/router/index.js","server/src/realTime/transport/index.js","server/src/transport/grpc/server.js","server/src/voice/index.js","server/src/voice/adapters/index.js","server/src/voice/bootstrap/index.js","server/src/voice/dedicated/index.js","server/src/voice/session/index.js","server/src/voice/transport/index.js"],"contracts_and_schemas":["server/protos/health.proto","server/protos/auth/auth.proto","server/protos/common/common.proto","server/protos/common/user.proto","server/protos/realtime/realtime.proto","server/protos/realtime/realtime_stream.proto","server/src/voice/npc/voiceNpcPublisher.proto"],"build_and_test_scripts":{"server/package.json:start":"nodemon src/index.js"},"sdk_and_runtime_bindings":[],"environment_variable_keys":["NODE_ENV","GRPC_HOST","GRPC_PORT","WS_PORT","ENVOY_TLS_PORT","MONGO_URI","JWT_ALGORITHM","JWT_ISSUER","JWT_AUDIENCE","JWT_ACCESS_KEY_ID","JWT_REFRESH_KEY_ID","JWT_ACCESS_PRIVATE_KEY_PATH","JWT_ACCESS_PUBLIC_KEY_PATH","JWT_REFRESH_PRIVATE_KEY_PATH","JWT_REFRESH_PUBLIC_KEY_PATH","JWT_ACCESS_EXPIRES_IN","JWT_REFRESH_EXPIRES_IN","TLS_CERT_PATH","TLS_KEY_PATH","AUTH_MICROSERVICE_REPLACE_LOGIN_REGISTER","MICROSERVICE_TOKEN_URL","MICROSERVICE_ME_URL","MICROSERVICE_COMPLETED_BUILD_FEATURES_URL","MICROSERVICE_ME_METHOD"],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# Metaverse Production Server","## 1. Purpose of This Repository","## 2. Repository Model","## 3. Audited Production Baseline","## 4. High-Level Production Architecture","# Part I — Main Application Server","## 5. Node.js Application","## 6. Application Startup Sequence","## 7. Configuration Layer","# Part II — Authentication and Identity","## 8. Authentication Architecture","## 9. Local Authentication","## 10. JWT Security","## 11. gRPC Authentication API","## 12. External Account Microservice Integration"],"task_hub_roadmap":["MR-ENTRY-03-3DSRV (blocked)"]},"assets-3d-models":{"repo_id":"REPO-030","repo_slug":"assets-3d-models","full_name":"WORLD-OF-METARANG/assets-3d-models","taxonomy":{"science_branch":"3d-spatial-unity","execution_plane":"Spatial-Unity-GIS","criticality_tier":"Tier-2-Core-Domain","primary_stack_detected":".yml(14), .py(9), .md(8), .json(3), .sh(1)","audit_readiness_pct":91},"top_level_directories":[".github/","01-investors-assets/","02-companies-holdings/","03-citizen-creations/","04-metarang-core-assets/","05-forked-developments/","catalog/","schemas/","scripts/","tools/"],"top_level_files":[".gitattributes",".gitignore","LICENSE","README.md","requirements.txt"],"entrypoints":[],"contracts_and_schemas":["schemas/derivative-config.schema.json"],"build_and_test_scripts":{},"sdk_and_runtime_bindings":[],"environment_variable_keys":[],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# 🌐 Model3d-Metaverse-Rang | مخزن مرکزی مدل‌های سه‌بعدی متاورس رنگ","### 🌍 Language / انتخاب زبان","# 🇬🇧 English Documentation (`MR-3D-EXEC-V5.0`)","## 📑 Table of Contents","## 🎯 1. Vision & Five Pillars of Sustainability","## 🔄 2. Ecosystem Architecture & Two-Way Automation","### Connected Ecosystem & Tech Stack","## 🗂️ 3. Central Directory Structure (5 Ownership + 3 System Layers)","## 🧩 4. Plugin-Based Architecture & 12 Specialized Categories","## 🔬 5. Specialized Standards: Avatars (RPM) & Vehicles (Unity 6)","### 5.1. Mandatory Avatar Validation (`scripts/validators/avatar.py`)","### 5.2. 10 Vehicle Subtypes for Unity 6 (`scripts/validators/vehicle.py`)","## 🔀 6. Dual-Track Development & Versioning (Issue-Backed vs. Self-Initiated)","## 🔎 7. Live `main` Catalog, Issue Auto-Linker Bot & Local Tester","## 🧪 8. Core Engine Testing Contract & Standard JSON Schemas"],"task_hub_roadmap":[]},"token-psc":{"repo_id":"REPO-031","repo_slug":"token-psc","full_name":"WORLD-OF-METARANG/token-psc","taxonomy":{"science_branch":"blockchain-cryptography","execution_plane":"OnChain-Web3-Arbitrum","criticality_tier":"Tier-0-Constitutional","primary_stack_detected":".md(5), .sol(5), .json(1), .yml(1)","audit_readiness_pct":83},"top_level_directories":[".github/","lib/","src/"],"top_level_files":[".env.example",".gitignore",".gitmodules","CODE_OF_CONDUCT.md","CONTRIBUTING.md","foundry.lock","foundry.toml","LICENSE","package.json.json","README.md","SECURITY.md","ساختار فایل‌ها.txt"],"entrypoints":["foundry.toml"],"contracts_and_schemas":["src/MerkleAirdrop.sol","src/ParadiseSupplyChain.sol","src/PSCTreasury.sol","src/SupplyChainModule.sol","src/testPSC.t.sol"],"build_and_test_scripts":{},"sdk_and_runtime_bindings":[],"environment_variable_keys":["MAINNET_RPC_URL","SEPOLIA_RPC_URL","PSC_MAINNET_ADDRESS","PSC_SEPOLIA_ADDRESS","PRIVATE_KEY"],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# 🪙 PSC Token — Paradaise Supply Chain","### A Sustainable ERC‑20 Token with Annual Release Algorithm & Smart Vesting","## 📌 Overview","## ✨ Key Features","## 🧱 Tokenomics","### 📊 Total Supply & Distribution","### 📋 Year 1 — Initial Distribution (10% of Total Supply)","### 📆 Annual Releases (Year 2 and Beyond)","## 👥 Team Members — Full On‑Chain Disclosure","## 🎁 Airdrop Mechanism — Smart Vesting","### 📐 Parameters","### 📈 How It Works","# Clone the repository","# Install dependencies","# Compile"],"task_hub_roadmap":["MR-AUDIT-REM-08 (blocked)"]},"token-psd":{"repo_id":"REPO-032","repo_slug":"token-psd","full_name":"WORLD-OF-METARANG/token-psd","taxonomy":{"science_branch":"blockchain-cryptography","execution_plane":"OnChain-Web3-Arbitrum","criticality_tier":"Tier-0-Constitutional","primary_stack_detected":".md(3), .yml(2), .sol(1), .py(1)","audit_readiness_pct":92},"top_level_directories":[".github/","docs/","tests/"],"top_level_files":[".gitignore","GEMINI.md","PSD.sol","README.md"],"entrypoints":[],"contracts_and_schemas":["PSD.sol"],"build_and_test_scripts":{},"sdk_and_runtime_bindings":[],"environment_variable_keys":[],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":[],"task_hub_roadmap":[]},"contracts-citizen-levels":{"repo_id":"REPO-033","repo_slug":"contracts-citizen-levels","full_name":"WORLD-OF-METARANG/contracts-citizen-levels","taxonomy":{"science_branch":"blockchain-cryptography","execution_plane":"OnChain-Web3-Arbitrum","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".sol(20), .js(7), .md(3), .json(2), .yml(2), .sh(1), .py(1)","audit_readiness_pct":95},"top_level_directories":[".github/","docs/","hardhat/","interfaces/","mocks/","scripts/","test/","tests/","tokens/"],"top_level_files":[".gitignore","BatchUserStorage.sol","GEMINI.md","HadETasarEngine.sol","LevelAssets1155.sol","LevelKeyNFT.sol","LevelRewardNFT.sol","LICENSE","MerkleWhitelist.sol","mocksMockCitizenshipLevelProvider.sol","ProductionLevelSystem.sol","README.md","slither.config.json","testHadETasarEngine.test.js","testPSCSystem.t.sol","ThirteenLevelAccess.sol","ThirteenLevelAccessKey_Deployable.sol","UserStorage.sol","WhitelistWithLevelsAdvanced.sol","WhitelistWithLevelsP.sol"],"entrypoints":["hardhat/hardhat.config.js"],"contracts_and_schemas":["BatchUserStorage.sol","HadETasarEngine.sol","LevelAssets1155.sol","LevelKeyNFT.sol","LevelRewardNFT.sol","MerkleWhitelist.sol","mocksMockCitizenshipLevelProvider.sol","ProductionLevelSystem.sol","testPSCSystem.t.sol","ThirteenLevelAccess.sol","ThirteenLevelAccessKey_Deployable.sol","UserStorage.sol","WhitelistWithLevelsAdvanced.sol","WhitelistWithLevelsP.sol","interfaces/IHadETasarPlugins.sol","mocks/ILevelRewardNFT.sol","mocks/MockERC20.sol","mocks/MockHadETasarPlugins.sol"],"build_and_test_scripts":{},"sdk_and_runtime_bindings":[],"environment_variable_keys":[],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# 🌌 Metaverse Rang — Citizen Levels & PSC Ecosystem","### **Production-Grade 13-Level Access & Supply Chain Smart Contract Architecture**","## 📖 Project Overview","## 🛠️ Ecosystem Architecture & Smart Contract Suite","## ⚙️ Security & Optimizations","## 🚀 Getting Started & Installation","# Clone the repository","# Install OpenZeppelin dependencies","# Compile the contracts","# Run unit tests with gas reporting"],"task_hub_roadmap":[]},"contracts-sovereign-assets":{"repo_id":"REPO-034","repo_slug":"contracts-sovereign-assets","full_name":"WORLD-OF-METARANG/contracts-sovereign-assets","taxonomy":{"science_branch":"blockchain-cryptography","execution_plane":"OnChain-Web3-Arbitrum","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".sol(930), .js(500), .json(61), .md(53), .yml(40), .sh(34), .py(5)","audit_readiness_pct":95},"top_level_directories":[".github/","Ariyana F1/","Ariyana F1-U1/","Ariyana tower/","docs/","greate tunb/","tests/","The Aryana Island/","the Earth/","The Earth NFT/","The Middle Tower/"],"top_level_files":[".gitignore","CODE_OF_CONDUCT.md","CONTRIBUTING.md","GEMINI.md","LICENSE","README.md","SECURITY.md"],"entrypoints":["The Aryana Island/foundry.toml","The Aryana Island/lib/forge-std/foundry.toml","The Aryana Island/lib/openzeppelin-contracts/foundry.toml","The Aryana Island/lib/openzeppelin-contracts/hardhat.config.js","The Aryana Island/lib/openzeppelin-contracts/lib/forge-std/foundry.toml","The Aryana Island/lib/openzeppelin-contracts/scripts/solhint-custom/index.js","The Earth NFT/foundry.toml","The Middle Tower/foundry.toml","The Middle Tower/lib/forge-std/foundry.toml","The Middle Tower/lib/openzeppelin-contracts/foundry.toml","The Middle Tower/lib/openzeppelin-contracts/hardhat.config.js","The Middle Tower/lib/openzeppelin-contracts/lib/forge-std/foundry.toml","The Middle Tower/lib/openzeppelin-contracts/scripts/solhint-custom/index.js"],"contracts_and_schemas":["Ariyana F1/AriyanaF1.sol","Ariyana F1-U1/Ariyana-floor1-u1.sol","Ariyana tower/AriyanaTower.sol","greate tunb/great Tunb.sol","The Aryana Island/lib/forge-std/src/Base.sol","The Aryana Island/lib/forge-std/src/Config.sol","The Aryana Island/lib/forge-std/src/console.sol","The Aryana Island/lib/forge-std/src/console2.sol","The Aryana Island/lib/forge-std/src/LibVariable.sol","The Aryana Island/lib/forge-std/src/safeconsole.sol","The Aryana Island/lib/forge-std/src/Script.sol","The Aryana Island/lib/forge-std/src/StdAssertions.sol","The Aryana Island/lib/forge-std/src/StdChains.sol","The Aryana Island/lib/forge-std/src/StdCheats.sol","The Aryana Island/lib/forge-std/src/StdConfig.sol","The Aryana Island/lib/forge-std/src/StdConstants.sol","The Aryana Island/lib/forge-std/src/StdError.sol","The Aryana Island/lib/forge-std/src/StdInvariant.sol"],"build_and_test_scripts":{},"sdk_and_runtime_bindings":[],"environment_variable_keys":[],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# ThirteenLevelAccessKeyDeployable","# Overview","# Key Features","## 13-Level Progression","## XP System","## NFT Access Keys","## Soulbound Support","# Registration Flow","## Register","# Level Upgrade Flow","## Check Eligibility","## Upgrade","# Room Access System","# Feature Access System","# Analytics Tracking"],"task_hub_roadmap":["EP-01-ESCROW (blocked)"]},"defi-uniswap-liquidity":{"repo_id":"REPO-035","repo_slug":"defi-uniswap-liquidity","full_name":"WORLD-OF-METARANG/defi-uniswap-liquidity","taxonomy":{"science_branch":"blockchain-cryptography","execution_plane":"OnChain-Web3-Arbitrum","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".js(6), .md(3), .yml(2), .sol(1), .py(1)","audit_readiness_pct":83},"top_level_directories":[".github/","docs/","mocks/","scripts/","test/","tests/"],"top_level_files":[".env.example",".gitignore","deploy-uniswap-pool.js","GEMINI.md","LICENSE","README.md","testuniswap-pool.fork.test.js","uniswap-config.js"],"entrypoints":[],"contracts_and_schemas":["mocks/MockPSC.sol"],"build_and_test_scripts":{},"sdk_and_runtime_bindings":[],"environment_variable_keys":["DEPLOYER_PRIVATE_KEY","ARBITRUM_SEPOLIA_RPC_URL","ARBITRUM_ONE_RPC_URL","ARBISCAN_API_KEY","SAFE_MULTISIG_ADDRESS","PSC_TOKEN_ADDRESS","WETH_ADDRESS","UNISWAP_V3_POSITION_MANAGER","UNISWAP_V3_FEE_TIER","SLIPPAGE_BPS","INITIAL_ETH_LIQUIDITY","INITIAL_PSC_LIQUIDITY"],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# 🦄 Uniswap V3 Atomic Bootstrapper & Safe Multi-Sig LP Custody Protocol","## ⚡ Core Engineering Features","## 📂 Repository Structure","## ⚙️ Pool & Tokenomics Specification","## 📥 Installation & Execution","### 1. Clone & Install","### 2. Run Tests","### 3. Deploy (Testnet Dry-Run & Mainnet)","# Arbitrum Sepolia Testnet","# Arbitrum One Mainnet","## ✍️ Author & Maintainer"],"task_hub_roadmap":["MR-ALN-05-DEFI (blocked)"]},"blockchain-abi":{"repo_id":"REPO-036","repo_slug":"blockchain-abi","full_name":"WORLD-OF-METARANG/blockchain-abi","taxonomy":{"science_branch":"blockchain-cryptography","execution_plane":"OnChain-Web3-Arbitrum","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".md(12), .json(2), .mjs(2), .yml(1)","audit_readiness_pct":89},"top_level_directories":[".github/","docs/","scripts/","tests/"],"top_level_files":[".gitignore","BatchUserStorage.abi","CODE_OF_CONDUCT.md","CONTRIBUTING.md","levelABI.json.txt","LevelAssets1155.abi","LevelKeyNFT.abi","LevelRewardNFT.abi","LevelRewardNFT_ABI.json.txt","LICENSE","LqABI.json.txt","package-lock.json","package.json","Pele.jason.txt","PSC_ABI.json.txt","README.md","SECURITY.md","UserStorage.abi","WhitelistWithLevelsAdvanced.abi"],"entrypoints":[],"contracts_and_schemas":[],"build_and_test_scripts":{"package.json:build":"node scripts/build-abi-registry.mjs","package.json:lint":"node scripts/build-abi-registry.mjs --check","package.json:typecheck":"node scripts/build-abi-registry.mjs --check","package.json:pretest":"npm run build","package.json:test":"node --test tests/abi-pipeline.test.mjs"},"sdk_and_runtime_bindings":[],"environment_variable_keys":[],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# 🌌 Metaverse-Rang-BlockChain-ABI","### **Smart Contract Suite & ABI Documentation — Production-Grade Ecosystem**","## 📖 Table of Contents","## 🌟 Project Overview","### 🎯 Project Goals","## 📦 Smart Contract Suite (11 Core Modules)","## 🛠️ Installation & Setup","### Prerequisites","### Installation Steps","# 1. Clone the repository","# 2. Install dependencies","# 3. Compile contracts and generate ABIs/Artifacts"],"task_hub_roadmap":["MR-INFRA-07-CONTRACTS (completed)"]},"dao-governance":{"repo_id":"REPO-037","repo_slug":"dao-governance","full_name":"WORLD-OF-METARANG/dao-governance","taxonomy":{"science_branch":"blockchain-cryptography","execution_plane":"OnChain-Web3-Arbitrum","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".md(2), .yml(2), .json(1), .ts(1)","audit_readiness_pct":80},"top_level_directories":[".github/","docs/","workers/"],"top_level_files":["LICENSE","package.json","README.md","wrangler.toml"],"entrypoints":["wrangler.toml","workers/index.ts"],"contracts_and_schemas":[],"build_and_test_scripts":{"package.json:dev":"wrangler dev","package.json:deploy":"wrangler deploy","package.json:tail":"wrangler tail"},"sdk_and_runtime_bindings":["wrangler@^3.109.0"],"environment_variable_keys":["GITHUB_OWNER","GITHUB_DAO_REPO","PSC_ADVISORS_CREATOR_SHARE_RATIO","COOLDOWN_SECONDS","MIN_VOTE_UNIT"],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# 🏛️ Metaverse-Rang-Public-Decision-DAO","### Decentralized Governance (DAO) Infrastructure, \"Had-e-Tasar\" Impact Engine (v2), and P","## 1. Overview & Strategic Vision","### Core Objectives of Version 2.0:","## 2. Ecosystem Architecture & Cross-Platform Integrations","### Connected Repositories & Microservices (`iranpsc`)","## 3. Core Governance Mechanics & The Law of Progression (Charter v2)","### A. Decision Creation Rules & Full Intrinsic Staking","### B. The 13 Governance Tiers, Capacities, Quorums & Voting Durations","### C. Mathematical Voting Mechanics, Dual Recharge & Progressive Modifiers","## 4. PSC Tokenomics Integration & Automated Reward Distribution","### A. Winning Decision Creators Reward Pool (50% of Advisors Allocation)","### B. 3-Year PSC Release & DAO Governance Reward Simulation","## 5. Three-Layer Anti-Collusion Shield & ZKP Privacy","## 6. Repository Architecture & Deployment Guide"],"task_hub_roadmap":["MR-ALN-04-DAO (blocked)"]},"ai-mcp-server":{"repo_id":"REPO-038","repo_slug":"ai-mcp-server","full_name":"WORLD-OF-METARANG/ai-mcp-server","taxonomy":{"science_branch":"ai-agents-mcp","execution_plane":"Edge-Worker","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".ts(10), .md(6), .json(5), .yml(2), .mjs(2), .sh(1)","audit_readiness_pct":93},"top_level_directories":[".github/","docs/","scripts/","src/","tests/"],"top_level_files":[".gitattributes",".gitignore","AGENTS.md","CONTRIBUTING.md","LICENSE","metarang.dna.json","package-lock.json","package.json","README.md","SECURITY.md","tsconfig.json","wrangler.toml"],"entrypoints":["wrangler.toml","src/index.ts","src/prompts/index.ts","src/resources/index.ts","src/tools/index.ts"],"contracts_and_schemas":[],"build_and_test_scripts":{"package.json:dev":"npx wrangler@4 dev","package.json:deploy":"npx wrangler@4 deploy","package.json:lint":"tsc --noEmit","package.json:typecheck":"tsc --noEmit","package.json:build":"tsc -p tsconfig.json && node scripts/copy-data.mjs","package.json:pretest":"npm run build","package.json:test":"node --test tests/health.test.mjs"},"sdk_and_runtime_bindings":[],"environment_variable_keys":["ORGANIZATION","SERVICE_VERSION","TIME_TUNNEL_ISSUER","METARANG_WEB_URL","METARANG_API_URL","FAQHUB_URL","MAP_URL","MODEL3D_URL","PUBLIC_CACHE_TTL_SECONDS","PUBLIC_RATE_LIMIT_PER_MIN","DEV_RATE_LIMIT_PER_MIN"],"ci_workflows":["deploy-edge-worker.yml","metarang-core.yml"],"cross_repo_peers":["core-microservices","faqhub-api","map-api","shop-3d-api","sso-core"],"consumed_domains":["accounts.irpsc.com","api.metarang.com","faqhub.ir","map.metarang.com","mcp.metarang.com","model3d.ir"],"existing_readme_headings":["# WORLD-OF-METARANG / `ai-mcp-server` (Cloudflare Edge V2)"],"task_hub_roadmap":["EP-02-MCP (blocked)","MR-ALN-16-AI-MCP (blocked)","MR-INFRA-05-MCP (completed)"]},"ai-npc-engine":{"repo_id":"REPO-039","repo_slug":"ai-npc-engine","full_name":"WORLD-OF-METARANG/ai-npc-engine","taxonomy":{"science_branch":"ai-agents-mcp","execution_plane":"Backend-Go-Laravel","criticality_tier":"Tier-2-Core-Domain","primary_stack_detected":".py(91), .js(20), .yaml(9), .md(8), .yml(4), .sh(4), .json(3)","audit_readiness_pct":77},"top_level_directories":[".github/","AgentAPI/","deploy/","docker/","docs/","LLM/","MetaRangNPC/","pipeline_core/","realtime_agent/","requirements/","scripts/","services/","staticfiles/","STT/","tests/","TTS/","VC/"],"top_level_files":[".dockerignore",".env.example",".gitignore","celerybeat-schedule","CODE_OF_CONDUCT.md","CONTRIBUTING.md","docker-compose.prod.yml","docker-compose.yml","Dockerfile","entrypoint.sh","LICENSE","Makefile","manage.py","NGINX_WEBSOCKET_FIX.md","README.md","requirements.txt","SECURITY.md","test_websocket_client.py","test_websocket_simple.py","UnityWebSocketClient.cs","WEBSOCKET_API_README.md"],"entrypoints":["Dockerfile"],"contracts_and_schemas":[],"build_and_test_scripts":{},"sdk_and_runtime_bindings":[],"environment_variable_keys":["LIVEKIT_API_KEY","LIVEKIT_API_SECRET","LIVEKIT_AGENT_NAME","LIVEKIT_PUBLIC_URL","LIVEKIT_TOKEN_TTL_SECONDS","DJANGO_DEBUG","DJANGO_SECRET_KEY","DJANGO_ALLOWED_HOSTS","DJANGO_CSRF_TRUSTED_ORIGINS","CORS_ALLOW_ALL_ORIGINS","CORS_ALLOWED_ORIGINS","DJANGO_PORT","WHISPER_MODEL","WHISPER_DEVICE","EMBEDDING_MODEL_PATH_HOST","LLM_MODEL","LLM_USE_GPU","TTS_MODEL_PATH_HOST","VC_MODEL_PATH_HOST","VC_WAVLM_PATH_HOST","VC_SPEAKER_ENCODER_PATH_HOST","STT_QUEUE_SIZE","STT_INFERENCE_WORKERS","LLM_MAX_CONCURRENT_REQUESTS"],"ci_workflows":["metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# MetaRang realtime avatar backend","## Architecture","### Audio path","## Local startup","## Session API","## Realtime events","## Operations and debugging","## Tests and smoke test","## Scaling","## Production","## Legacy interfaces and known limitations"],"task_hub_roadmap":[]},"audit-engine":{"repo_id":"REPO-040","repo_slug":"audit-engine","full_name":"WORLD-OF-METARANG/audit-engine","taxonomy":{"science_branch":"devops-cybersecurity","execution_plane":"AI-Governance-Specs","criticality_tier":"Tier-0-Constitutional","primary_stack_detected":".md(10), .py(9), .json(4), .yml(2)","audit_readiness_pct":87},"top_level_directories":[".github/","audits/","badges/","docs/","engine/","perf_k6/","registry/","tests/"],"top_level_files":["GEMINI.md","README.md"],"entrypoints":[],"contracts_and_schemas":[],"build_and_test_scripts":{},"sdk_and_runtime_bindings":[],"environment_variable_keys":[],"ci_workflows":["cyclic-audit-loop.yml","metarang-core.yml"],"cross_repo_peers":[],"consumed_domains":[],"existing_readme_headings":["# WORLD-OF-METARANG — Two-Plane Enterprise Audit & Anti-Domino Self-Healing Engine (`audit"],"task_hub_roadmap":["EP-README-SYNC-00 (blocked)","MR-README-01-WAVE1 (blocked)"]}}}
+{
+  "schema_version": "2.1.0",
+  "total_repositories": 41,
+  "repositories": {
+    "task-hub": {
+      "repo_id": "REPO-001",
+      "repo_slug": "task-hub",
+      "full_name": "WORLD-OF-METARANG/task-hub",
+      "taxonomy": {
+        "science_branch": "architecture-topology",
+        "execution_plane": "AI-Governance-Specs",
+        "criticality_tier": "Tier-0-Constitutional",
+        "primary_stack_detected": ".md(131), .yml(30), .json(22), .py(14), .js(5), .sh(1), .mjs(1)",
+        "audit_readiness_pct": 95
+      },
+      "top_level_directories": [
+        ".github/",
+        ".metarang/",
+        "apps-script/",
+        "config/",
+        "context/",
+        "contributors/",
+        "docs/",
+        "ledger/",
+        "schema/",
+        "sciences/",
+        "scripts/",
+        "standards/",
+        "templates/",
+        "tests/",
+        "worker/"
+      ],
+      "top_level_files": [
+        ".gitattributes",
+        ".gitignore",
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "GEMINI.md",
+        "LICENSE",
+        "metarang.dna.json",
+        "README.md",
+        "SYSTEM_VERSION.json"
+      ],
+      "entrypoints": [
+        "worker/wrangler.toml",
+        "worker/src/index.js"
+      ],
+      "contracts_and_schemas": [
+        ".github/workflows/validate-task-schema.yml",
+        "schema/template-schema.json",
+        "schema/templates-archive/v2.1.0-baseline/template-schema.json",
+        "scripts/sync_templates_from_schema.py"
+      ],
+      "build_and_test_scripts": {
+        "worker/package.json:dev": "wrangler dev",
+        "worker/package.json:deploy": "wrangler deploy",
+        "worker/package.json:test": "node --test tests/fanout.test.mjs"
+      },
+      "sdk_and_runtime_bindings": [
+        "wrangler@^3.109.0"
+      ],
+      "environment_variable_keys": [],
+      "ci_workflows": [
+        "build-science-resume.yml",
+        "capture-3d-preview.yml",
+        "metarang-core.yml",
+        "sla-watchdog.yml",
+        "validate-task-schema.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [
+        "world.metarang.com"
+      ],
+      "existing_readme_headings": [
+        "# 🌐 WORLD-OF-METARANG — `task-hub`",
+        "### مرکز فرماندهی تسک‌های متن‌باز، معماری خودتوسعه‌گر ۳۹ مخزنی، ارزش‌گذاری XP و رزومه بین‌",
+        "### Central Open-Source Task Orchestrator, 39-Repo Autonomous Governance, XP Ledger & Veri",
+        "## 🇮🇷 معرفی و فلسفه معماری (فارسی)",
+        "## 🔄 چرخه حیات هوشمند تسک‌ها (تک‌مخزنی و مشترک چندمخزنی)",
+        "### 🏆 تالار افتخارات و رتبه‌بندی زنده توسعه‌دهندگان (بر اساس XP) | Developer Hall of Fame ",
+        "## 🧬 ۷ شاخه علمی و ماتریس ارزش‌گذاری مهندسی (`scoring-matrix.json`)",
+        "### فرمول محاسبه امتیاز نهایی مجری (`XP`)",
+        "## 🇬🇧 Executive Overview & Architecture (English)",
+        "### Key Engineering & Governance Capabilities",
+        "## 🗂️ ساختار مخزن و قالب‌های رسمی | Repository Map & Official Task Templates",
+        "### 🚀 راهنمای سریع مشارکت برای توسعه‌دهندگان | Quick Start for Contributors"
+      ],
+      "task_hub_roadmap": [
+        "EP-02 (scheduled)",
+        "EP-02-HUB (scheduled)",
+        "CI-ALERT (scheduled)",
+        "MR-INFRA-01-HUB (completed)",
+        "MR-INFRA-04-WORKER (completed)",
+        "EP-ALN-00 (blocked)",
+        "MR-ALN-03-SPEC (blocked)",
+        "MR-INFRA-06-CONTEXT (blocked)",
+        "MR-INFRA-09-TEMPLATES (completed)",
+        "EP-INFRA-00 (scheduled)"
+      ]
+    },
+    ".github": {
+      "repo_id": "REPO-002",
+      "repo_slug": ".github",
+      "full_name": "WORLD-OF-METARANG/.github",
+      "taxonomy": {
+        "science_branch": "devops-cybersecurity",
+        "execution_plane": "AI-Governance-Specs",
+        "criticality_tier": "Tier-0-Constitutional",
+        "primary_stack_detected": ".md(13), .yml(3), .py(3), .json(2)",
+        "audit_readiness_pct": 85
+      },
+      "top_level_directories": [
+        ".github/",
+        "docs/",
+        "governance/",
+        "profile/",
+        "scripts/",
+        "templates/"
+      ],
+      "top_level_files": [
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.md",
+        "LICENSE",
+        "PULL_REQUEST_TEMPLATE.md",
+        "README.md",
+        "SECURITY.md"
+      ],
+      "entrypoints": [],
+      "contracts_and_schemas": [],
+      "build_and_test_scripts": {},
+      "sdk_and_runtime_bindings": [],
+      "environment_variable_keys": [],
+      "ci_workflows": [],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "### Living 3D Neural Architecture Map (35 Repositories & 8 Automated Cycles)",
+        "# 🌐 WORLD OF METARANG | دنیای متارنگ",
+        "### International Open-Source 3D Parallel World Metaverse — Originated in Iran, Built for ",
+        "### متاورس بین‌المللی سه‌بعدی متارنگ (متاورس رنگ) — برخاسته از ایران، متن‌باز برای جهان",
+        "## English | About WORLD-OF-METARANG",
+        "### 🏛️ 7 Scientific & Engineering Domains",
+        "### 🚀 Earn a Verified International Open-Source Resume",
+        "## فارسی | درباره ارگانیزیشن WORLD-OF-METARANG",
+        "### سیاست لایسنس و امنیت (Open-Source Licensing & Security)"
+      ],
+      "task_hub_roadmap": [
+        "MR-AUDIT-REM-03 (blocked)"
+      ]
+    },
+    "ci-actions": {
+      "repo_id": "REPO-003",
+      "repo_slug": "ci-actions",
+      "full_name": "WORLD-OF-METARANG/ci-actions",
+      "taxonomy": {
+        "science_branch": "devops-cybersecurity",
+        "execution_plane": "AI-Governance-Specs",
+        "criticality_tier": "Tier-0-Constitutional",
+        "primary_stack_detected": ".yml(26), .md(22), .py(5), .json(3), .yaml(2)",
+        "audit_readiness_pct": 81
+      },
+      "top_level_directories": [
+        ".github/",
+        ".metarang/",
+        "actions/",
+        "agents/",
+        "configs/",
+        "docs/",
+        "templates/",
+        "tests/"
+      ],
+      "top_level_files": [
+        ".gitattributes",
+        ".gitignore",
+        "AGENTS.md",
+        "LICENSE",
+        "README.md"
+      ],
+      "entrypoints": [],
+      "contracts_and_schemas": [],
+      "build_and_test_scripts": {},
+      "sdk_and_runtime_bindings": [],
+      "environment_variable_keys": [],
+      "ci_workflows": [
+        "ci-and-floating-tag.yml",
+        "daily-matrix-audit.yml",
+        "metarang-core.yml",
+        "reusable-ai-spec-gate.yml",
+        "reusable-auto-ci.yml",
+        "reusable-domain-pr-gates.yml",
+        "reusable-issue-guard.yml",
+        "reusable-nextjs-code-quality.yml",
+        "reusable-nextjs-google-rich-results.yml",
+        "reusable-nextjs-isolated-tests.yml",
+        "reusable-nextjs-lighthouse.yml",
+        "reusable-pr-governance.yml",
+        "reusable-security-gate.yml",
+        "reusable-semantic-release.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# WORLD-OF-METARANG — Central CI/CD & DevSecOps Engine (`ci-actions@v2`)",
+        "## 6-Layer Governance & DevSecOps Pipeline",
+        "## Policy & Kill-Switch",
+        "## خلاصه اجرایی (فارسی)"
+      ],
+      "task_hub_roadmap": [
+        "MR-INFRA-03-CI (completed)",
+        "MR-ALN-14-SEC-VIP (blocked)",
+        "MR-ALN-15-CI-TESTS (blocked)",
+        "MR-INFRA-08-AUDIT (blocked)",
+        "MR-INFRA-11-CI-GOV (completed)"
+      ]
+    },
+    "repo-topology": {
+      "repo_id": "REPO-004",
+      "repo_slug": "repo-topology",
+      "full_name": "WORLD-OF-METARANG/repo-topology",
+      "taxonomy": {
+        "science_branch": "architecture-topology",
+        "execution_plane": "AI-Governance-Specs",
+        "criticality_tier": "Tier-0-Constitutional",
+        "primary_stack_detected": ".json(85), .md(45), .py(5), .yml(2)",
+        "audit_readiness_pct": 97
+      },
+      "top_level_directories": [
+        ".github/",
+        ".metarang/",
+        "docs/",
+        "schemas/",
+        "scripts/",
+        "tests/",
+        "topology/"
+      ],
+      "top_level_files": [
+        ".gitattributes",
+        ".gitignore",
+        "AGENTS.md",
+        "GEMINI.md",
+        "LICENSE",
+        "metarang.dna.json",
+        "README.md",
+        "TOPOLOGY_SPEC.md"
+      ],
+      "entrypoints": [],
+      "contracts_and_schemas": [
+        "schemas/edges.schema.json"
+      ],
+      "build_and_test_scripts": {},
+      "sdk_and_runtime_bindings": [],
+      "environment_variable_keys": [],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# WORLD-OF-METARANG — 40-Repository Topology & DNA Contract Graph (`repo-topology`)"
+      ],
+      "task_hub_roadmap": [
+        "EP-02-DNA (blocked)",
+        "MR-INFRA-02-TOPO (completed)"
+      ]
+    },
+    "core-algorithms": {
+      "repo_id": "REPO-005",
+      "repo_slug": "core-algorithms",
+      "full_name": "WORLD-OF-METARANG/core-algorithms",
+      "taxonomy": {
+        "science_branch": "architecture-topology",
+        "execution_plane": "AI-Governance-Specs",
+        "criticality_tier": "Tier-1-Mission-Critical",
+        "primary_stack_detected": ".md(10), .yml(3)",
+        "audit_readiness_pct": 88
+      },
+      "top_level_directories": [
+        ".github/",
+        "01-tokenomics-economy/",
+        "02-real-estate-vod/",
+        "03-governance-had-e-tasar/",
+        "04-citizen-levels-reputation/",
+        "05-family-dynasty-minors/",
+        "06-ai-npc-automation/",
+        "07-security-compliance/",
+        "08-spatial-3d-ecosystem/"
+      ],
+      "top_level_files": [
+        ".gitignore",
+        "E2E_HEALTHCHECK.md",
+        "README.md"
+      ],
+      "entrypoints": [],
+      "contracts_and_schemas": [],
+      "build_and_test_scripts": {},
+      "sdk_and_runtime_bindings": [],
+      "environment_variable_keys": [],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# WORLD-OF-METARANG — Core Algorithms (`core-algorithms`)",
+        "## طبقه‌بندی ۸ حوزه اصلی الگوریتم‌ها",
+        "## چرخه ثبت و تصویب الگوریتم"
+      ],
+      "task_hub_roadmap": [
+        "MR-ALN-01-ALGO (blocked)"
+      ]
+    },
+    "shared-contracts": {
+      "repo_id": "REPO-006",
+      "repo_slug": "shared-contracts",
+      "full_name": "WORLD-OF-METARANG/shared-contracts",
+      "taxonomy": {
+        "science_branch": "architecture-topology",
+        "execution_plane": "AI-Governance-Specs",
+        "criticality_tier": "Tier-0-Constitutional",
+        "primary_stack_detected": ".proto(23), .json(20), .md(9), .yml(2), .yaml(2), .py(2)",
+        "audit_readiness_pct": 74
+      },
+      "top_level_directories": [
+        ".github/",
+        "abis/",
+        "docs/",
+        "i18n/",
+        "openapi/",
+        "proto/",
+        "schemas/",
+        "scripts/",
+        "tests/"
+      ],
+      "top_level_files": [
+        ".gitattributes",
+        "LICENSE",
+        "pyproject.toml",
+        "README.md"
+      ],
+      "entrypoints": [],
+      "contracts_and_schemas": [
+        "openapi/registry-openapi-3.1.json",
+        "openapi/admin-panel/content-webhooks.openapi.json",
+        "openapi/core-microservices/openapi.yaml",
+        "openapi/shop-3d-api/openapi.yaml",
+        "openapi/sso-core/openapi_operations.json",
+        "proto/canonical/v1/auth_bridge.proto",
+        "proto/canonical/v1/common.proto",
+        "proto/core/auth.proto",
+        "proto/core/calendar.proto",
+        "proto/core/commercial.proto",
+        "proto/core/commercial_rates.proto",
+        "proto/core/common.proto",
+        "proto/core/dynasty.proto",
+        "proto/core/features.proto",
+        "proto/core/financial.proto",
+        "proto/core/levels.proto",
+        "proto/core/notifications.proto",
+        "proto/core/social.proto"
+      ],
+      "build_and_test_scripts": {},
+      "sdk_and_runtime_bindings": [],
+      "environment_variable_keys": [],
+      "ci_workflows": [
+        "contract-breaking-gate.yml",
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# WORLD-OF-METARANG / `shared-contracts`",
+        "## Contents"
+      ],
+      "task_hub_roadmap": [
+        "EP-02-CONTRACTS (blocked)",
+        "MR-ENTRY-01-PROTO (blocked)"
+      ]
+    },
+    "shared-sdk": {
+      "repo_id": "REPO-007",
+      "repo_slug": "shared-sdk",
+      "full_name": "WORLD-OF-METARANG/shared-sdk",
+      "taxonomy": {
+        "science_branch": "frontend-engineering",
+        "execution_plane": "Web-Portal-SSR-SPA",
+        "criticality_tier": "Tier-1-Mission-Critical",
+        "primary_stack_detected": ".ts(12), .md(10), .json(5), .mjs(2), .yml(1)",
+        "audit_readiness_pct": 93
+      },
+      "top_level_directories": [
+        ".github/",
+        "docs/",
+        "scripts/",
+        "src/",
+        "tests/"
+      ],
+      "top_level_files": [
+        ".gitattributes",
+        ".gitignore",
+        ".releaserc.json",
+        "AGENTS.md",
+        "LICENSE",
+        "metarang.dna.json",
+        "package-lock.json",
+        "package.json",
+        "README.md",
+        "tsconfig.json"
+      ],
+      "entrypoints": [
+        "src/index.ts",
+        "src/contracts/index.ts",
+        "src/i18n/index.ts",
+        "src/sso/index.ts",
+        "src/web3/index.ts"
+      ],
+      "contracts_and_schemas": [],
+      "build_and_test_scripts": {
+        "package.json:lint": "tsc --noEmit",
+        "package.json:typecheck": "tsc --noEmit",
+        "package.json:build": "tsc -p tsconfig.json",
+        "package.json:pretest": "npm run build",
+        "package.json:test": "node --test tests/sdk.test.mjs",
+        "package.json:sync:contracts": "node scripts/sync-contracts.mjs"
+      },
+      "sdk_and_runtime_bindings": [
+        "@wagmi/core@^2.16.0",
+        "viem@^2.22.0",
+        "wagmi@^2.14.0"
+      ],
+      "environment_variable_keys": [],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [
+        "shared-contracts",
+        "sso-core",
+        "app-reactjs",
+        "web-nextjs",
+        "ai-mcp-server"
+      ],
+      "consumed_domains": [
+        "accounts.irpsc.com"
+      ],
+      "existing_readme_headings": [
+        "# WORLD-OF-METARANG / `shared-sdk` (`@world-of-metarang/shared-sdk`)",
+        "## Modules"
+      ],
+      "task_hub_roadmap": [
+        "EP-02-SDK (blocked)"
+      ]
+    },
+    "executive-specs": {
+      "repo_id": "REPO-008",
+      "repo_slug": "executive-specs",
+      "full_name": "WORLD-OF-METARANG/executive-specs",
+      "taxonomy": {
+        "science_branch": "architecture-topology",
+        "execution_plane": "AI-Governance-Specs",
+        "criticality_tier": "Tier-0-Constitutional",
+        "primary_stack_detected": ".md(5), .yml(1), .json(1)",
+        "audit_readiness_pct": 89
+      },
+      "top_level_directories": [
+        ".github/",
+        "adr/",
+        "playbooks/",
+        "specs/"
+      ],
+      "top_level_files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md"
+      ],
+      "entrypoints": [],
+      "contracts_and_schemas": [
+        "playbooks/refactor-protocol.schema.json"
+      ],
+      "build_and_test_scripts": {},
+      "sdk_and_runtime_bindings": [],
+      "environment_variable_keys": [],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# WORLD-OF-METARANG / `executive-specs`",
+        "## Repository Structure"
+      ],
+      "task_hub_roadmap": [
+        "EP-02-SPECS (blocked)"
+      ]
+    },
+    "code-graph": {
+      "repo_id": "REPO-009",
+      "repo_slug": "code-graph",
+      "full_name": "WORLD-OF-METARANG/code-graph",
+      "taxonomy": {
+        "science_branch": "ai-agents-mcp",
+        "execution_plane": "Edge-Worker",
+        "criticality_tier": "Tier-1-Mission-Critical",
+        "primary_stack_detected": ".md(16), .go(10), .ts(8), .json(5), .yml(5)",
+        "audit_readiness_pct": 81
+      },
+      "top_level_directories": [
+        ".github/",
+        ".metarang/",
+        "docs/",
+        "gateway/",
+        "indexer/"
+      ],
+      "top_level_files": [
+        ".gitattributes",
+        ".gitignore",
+        "AGENTS.md",
+        "LICENSE",
+        "metarang.dna.json",
+        "README.md"
+      ],
+      "entrypoints": [
+        "gateway/wrangler.toml",
+        "gateway/src/index.ts",
+        "indexer/cmd/codegraph-indexer/main.go"
+      ],
+      "contracts_and_schemas": [],
+      "build_and_test_scripts": {
+        "gateway/package.json:dev": "wrangler dev",
+        "gateway/package.json:deploy": "wrangler deploy",
+        "gateway/package.json:typecheck": "tsc --noEmit",
+        "gateway/package.json:test": "vitest run"
+      },
+      "sdk_and_runtime_bindings": [
+        "@modelcontextprotocol/sdk@^1.12.0",
+        "wrangler@^4.10.0"
+      ],
+      "environment_variable_keys": [],
+      "ci_workflows": [
+        "deploy-worker.yml",
+        "incremental-index.yml",
+        "metarang-core.yml",
+        "nightly-self-heal.yml",
+        "pr-blast-radius-gate.yml"
+      ],
+      "cross_repo_peers": [
+        "ai-mcp-server",
+        "task-hub",
+        "repo-topology",
+        "ci-actions"
+      ],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# WORLD-OF-METARANG / `code-graph`",
+        "## Architecture (Cloudflare Free Tier + GitHub Actions)",
+        "## Phase 1 Benchmark Repositories",
+        "## Quick Start (Local Development)",
+        "### 1. Go Indexer",
+        "### 2. Cloudflare Worker (MCP Gateway + D1)",
+        "## Issue Pack"
+      ],
+      "task_hub_roadmap": [
+        "EP-02-GRAPH (blocked)"
+      ]
+    },
+    "github-bale-router": {
+      "repo_id": "REPO-010",
+      "repo_slug": "github-bale-router",
+      "full_name": "WORLD-OF-METARANG/github-bale-router",
+      "taxonomy": {
+        "science_branch": "devops-cybersecurity",
+        "execution_plane": "Edge-Worker",
+        "criticality_tier": "Tier-1-Mission-Critical",
+        "primary_stack_detected": ".md(15), .json(5), .mjs(2), .sh(1), .js(1), .yml(1)",
+        "audit_readiness_pct": 90
+      },
+      "top_level_directories": [
+        ".github/",
+        ".metarang/",
+        ".wrangler/",
+        "docs/",
+        "tests/"
+      ],
+      "top_level_files": [
+        ".gitignore",
+        "AGENTS.md",
+        "deploy.sh",
+        "kv-seed.json",
+        "metarang.dna.json",
+        "package-lock.json",
+        "package.json",
+        "README.md",
+        "worker.js",
+        "wrangler.toml"
+      ],
+      "entrypoints": [
+        "worker.js",
+        "wrangler.toml"
+      ],
+      "contracts_and_schemas": [],
+      "build_and_test_scripts": {
+        "package.json:test": "node --import ./tests/cf-loader.mjs --test tests/router.test.mjs"
+      },
+      "sdk_and_runtime_bindings": [],
+      "environment_variable_keys": [
+        "FALLBACK_DEV_CHAT_ID",
+        "DEAD_LETTER_CHAT_ID"
+      ],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [
+        "task-hub",
+        "ci-actions"
+      ],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# WORLD-OF-METARANG — Unified GitHub-to-Bale Router",
+        "## Quick Deploy"
+      ],
+      "task_hub_roadmap": [
+        "MR-INFRA-10-MEDIA-BALE (completed)",
+        "MR-INFRA-14-MEDIA-BROADCAST (blocked)",
+        "MR-INFRA-15-BALE-22COL (blocked)",
+        "MR-AUDIT-03-BALE-RECEIPTS (blocked)",
+        "MR-INFRA-18-BALE-DEDUP (blocked)"
+      ]
+    },
+    "metarang-media": {
+      "repo_id": "REPO-011",
+      "repo_slug": "metarang-media",
+      "full_name": "WORLD-OF-METARANG/metarang-media",
+      "taxonomy": {
+        "science_branch": "ai-agents-mcp",
+        "execution_plane": "AI-Governance-Specs",
+        "criticality_tier": "Tier-2-Core-Domain",
+        "primary_stack_detected": ".json(28), .md(3), .mjs(2), .yml(1)",
+        "audit_readiness_pct": 86
+      },
+      "top_level_directories": [
+        ".github/",
+        "archives/",
+        "config/",
+        "docs/",
+        "scripts/",
+        "tests/"
+      ],
+      "top_level_files": [
+        ".gitignore",
+        "llms-full.txt",
+        "llms.txt",
+        "package-lock.json",
+        "package.json",
+        "README.md",
+        "sitemap-discussions.xml"
+      ],
+      "entrypoints": [],
+      "contracts_and_schemas": [],
+      "build_and_test_scripts": {
+        "package.json:build": "node scripts/build-seo-geo-index.mjs",
+        "package.json:lint": "node scripts/build-seo-geo-index.mjs --check",
+        "package.json:typecheck": "node scripts/build-seo-geo-index.mjs --check",
+        "package.json:pretest": "npm run build",
+        "package.json:test": "node --test tests/media-seo-geo.test.mjs"
+      },
+      "sdk_and_runtime_bindings": [],
+      "environment_variable_keys": [],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# 🌐 WORLD OF METARANG — Official Media Hub & Organization Discussions",
+        "## 🧭 Organization Discussion Categories | دسته‌بندی‌های رسمی",
+        "## 🌳 Tree-Structured Analytics Archive"
+      ],
+      "task_hub_roadmap": []
+    },
+    "web-nextjs": {
+      "repo_id": "REPO-012",
+      "repo_slug": "web-nextjs",
+      "full_name": "WORLD-OF-METARANG/web-nextjs",
+      "taxonomy": {
+        "science_branch": "frontend-engineering",
+        "execution_plane": "Web-Portal-SSR-SPA",
+        "criticality_tier": "Tier-1-Mission-Critical",
+        "primary_stack_detected": ".tsx(360), .ts(69), .md(19), .json(18), .js(15), .mjs(7), .yml(3)",
+        "audit_readiness_pct": 85
+      },
+      "top_level_directories": [
+        ".github/",
+        ".vscode/",
+        "docs/",
+        "public/",
+        "scripts/",
+        "src/",
+        "test-results/",
+        "tests/"
+      ],
+      "top_level_files": [
+        ".dockerignore",
+        ".env.example",
+        ".gitignore",
+        ".htaccess",
+        ".nvmrc",
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "CLAUDE.md",
+        "CODE_OF_CONDUCT.md",
+        "CODE_QUALITY.md",
+        "CONTRIBUTING.md",
+        "docker-compose.yml",
+        "Dockerfile",
+        "ecosystem.config.js",
+        "env.example",
+        "eslint.config.mjs",
+        "instrumentation-client.ts",
+        "instrumentation.ts",
+        "lefthook.yml",
+        "LICENSE",
+        "LICENSE.txt",
+        "next.config.js"
+      ],
+      "entrypoints": [
+        "Dockerfile",
+        "src/types/api/index.ts",
+        "src/types/api-routes/index.ts"
+      ],
+      "contracts_and_schemas": [],
+      "build_and_test_scripts": {
+        "package.json:dev": "next dev --webpack -p 5175",
+        "package.json:build": "next build --webpack",
+        "package.json:start": "next start -p 5175",
+        "package.json:lint": "eslint .",
+        "package.json:release": "standard-version",
+        "package.json:json": "json-server --watch db.json --port 3001",
+        "package.json:analyze": "ANALYZE=true next build --webpack",
+        "package.json:test:unit": "vitest run --reporter=./scripts/vitest-checklist-reporter.mjs",
+        "package.json:test:unit:watch": "vitest",
+        "package.json:test:unit:report": "vitest run --reporter=./scripts/vitest-checklist-reporter.mjs",
+        "package.json:test:coverage": "vitest run --coverage --reporter=./scripts/vitest-checklist-reporter.mjs",
+        "package.json:test:integration": "vitest run src/app src/components src/test --reporter=./scripts/vitest-checklist-reporter.mjs",
+        "package.json:test:e2e": "playwright test",
+        "package.json:test:e2e:core": "playwright test --grep-invert \"@(ui|forms|seo|security)\"",
+        "package.json:test:seo": "playwright test -c playwright.translation.config.ts --grep @seo",
+        "package.json:test:security": "playwright test --grep @security",
+        "package.json:test:e2e:ui": "playwright test --ui",
+        "package.json:test:e2e:install": "playwright install chromium",
+        "package.json:test:crawl": "playwright test -c playwright.translation.config.ts tests/e2e/crawl.spec.ts",
+        "package.json:test:ui": "playwright test --grep @ui",
+        "package.json:test:forms": "playwright test --grep @forms"
+      },
+      "sdk_and_runtime_bindings": [
+        "@emotion/react@^11.13.3",
+        "@fortawesome/react-fontawesome@^0.2.0",
+        "@next/bundle-analyzer@^14.1.0",
+        "@next/font@^13.4.19",
+        "@playwright/test@1.56.1",
+        "@testing-library/react@^16.3.3",
+        "@types/react@^19.2.18",
+        "@types/react-dom@^19.2.4",
+        "@types/react-google-recaptcha@^2.1.5",
+        "@types/react-modal@^3.16.0",
+        "@types/three@^0.185.0",
+        "@vitejs/plugin-react@4.7.0",
+        "embla-carousel-react@^8.6.0",
+        "eslint-config-next@^16.3.8",
+        "lottie-react@^2.4.0",
+        "maplibre-gl@6.4.1"
+      ],
+      "environment_variable_keys": [
+        "NEXT_PUBLIC_API_BASE_URL",
+        "NEXT_PUBLIC_ADMIN_API_BASE_URL",
+        "MOCK_ACTIVE_LANGUAGES",
+        "NEXT_PUBLIC_HERO_VIDEO_BASE",
+        "WEBHOOK_SECRET",
+        "WEBHOOK_INSPECTOR_ENABLED",
+        "SMTP_HOST",
+        "SMTP_PORT",
+        "SMTP_USER",
+        "SMTP_PASS",
+        "EMAIL_FROM",
+        "EMAIL_TO",
+        "INTERNAL_GO_SERVICE_URL",
+        "INTERNAL_SERVICE_KEY",
+        "CACHE_INVALIDATION_HMAC_SECRET",
+        "ANALYZE"
+      ],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# MetaRang Frontend Project",
+        "## Table of Contents",
+        "## Introduction",
+        "## Installation",
+        "### 1. Clone the Repository",
+        "### 2. Navigate to the Project Directory",
+        "### 3. Install Dependencies",
+        "## Running the Project",
+        "### 4. Run the Project",
+        "### 5. View the Project in the Browser",
+        "## Testing and isolated development",
+        "## Code Quality and Security Scans",
+        "## Contribution",
+        "## Development Rules",
+        "## FAQ"
+      ],
+      "task_hub_roadmap": [
+        "MR-ALN-10-NEXT (blocked)",
+        "EP-NEXT-QA-00 (scheduled)",
+        "MR-NEXT-QA-01 (completed)",
+        "MR-NEXT-QA-02A (completed)",
+        "MR-NEXT-QA-02B (completed)",
+        "MR-NEXT-QA-03-PPR (blocked)",
+        "MR-NEXT-QA-04-API (blocked)",
+        "MR-NEXT-QA-05-SEC (blocked)",
+        "MR-AUDIT-REM-06 (blocked)"
+      ]
+    },
+    "app-reactjs": {
+      "repo_id": "REPO-013",
+      "repo_slug": "app-reactjs",
+      "full_name": "WORLD-OF-METARANG/app-reactjs",
+      "taxonomy": {
+        "science_branch": "frontend-engineering",
+        "execution_plane": "Web-Portal-SSR-SPA",
+        "criticality_tier": "Tier-1-Mission-Critical",
+        "primary_stack_detected": ".js(33), .json(15), .md(6), .yml(3)",
+        "audit_readiness_pct": 83
+      },
+      "top_level_directories": [
+        ".github/",
+        ".vs/",
+        "public/",
+        "src/"
+      ],
+      "top_level_files": [
+        ".dockerignore",
+        ".gitignore",
+        ".jscpd.json",
+        ".sentryclirc",
+        "babel.json",
+        "CHANGELOG.md",
+        "CODE_OF_CONDUCT.md",
+        "CODE_QUALITY.md",
+        "CONTRIBUTING.md",
+        "docker-compose.yml",
+        "dockerfile",
+        "eslint.config.js",
+        "git-sync-dev.ps1",
+        "index.html",
+        "lefthook.yml",
+        "LICENSE",
+        "LICENSE.txt",
+        "nginx.conf",
+        "package-lock.json",
+        "package.json",
+        "README.md",
+        "SECURITY.md"
+      ],
+      "entrypoints": [
+        "src/components/GenericList/configs/index.js",
+        "src/pages/Feature/Tabs/index.js"
+      ],
+      "contracts_and_schemas": [],
+      "build_and_test_scripts": {
+        "package.json:dev": "vite",
+        "package.json:dev-h": "vite --host",
+        "package.json:prebuild": "node -e \"const fs=require('fs'); const path=require('path'); const src='node_modules/maplibre-gl/dist/maplibre",
+        "package.json:build": "node --max-old-space-size=4096 node_modules/vite/bin/vite.js build",
+        "package.json:start": "vite start",
+        "package.json:lint": "eslint .",
+        "package.json:knip": "knip",
+        "package.json:jscpd": "jscpd src",
+        "package.json:preview": "vite preview --host 0.0.0.0",
+        "package.json:sync": "powershell -NoProfile -ExecutionPolicy Bypass -File ./git-sync-dev.ps1"
+      },
+      "sdk_and_runtime_bindings": [
+        "@react-three/drei@^10.0.0",
+        "@react-three/fiber@^9.7.0",
+        "@sentry/react@^8.55.2",
+        "@types/react@^19.0.0",
+        "@types/react-dom@^19.0.0",
+        "@vitejs/plugin-react@^4.0.0",
+        "eslint-plugin-react@^7.37.5",
+        "i18next@^27.2.10",
+        "lottie-react@^2.4.0",
+        "maplibre-gl@^6.9.0",
+        "react@^19.0.0",
+        "react-confetti-explosion@^3.0.3",
+        "react-date-object@^2.1.9",
+        "react-dom@^19.0.0",
+        "react-easy-crop@^6.2.3",
+        "react-hot-toast@^2.4.0"
+      ],
+      "environment_variable_keys": [],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# MetaRang Frontend Project",
+        "## Table of Contents",
+        "## Introduction",
+        "## Installation",
+        "### 1. Clone the Repository",
+        "### 2. Navigate to the Project Directory",
+        "### 3. Install Dependencies",
+        "## Running the Project",
+        "### 4. Run the Project",
+        "## Contribution",
+        "## Development Rules",
+        "## Code Quality and Security Checks",
+        "## FAQ"
+      ],
+      "task_hub_roadmap": [
+        "EP-01-FE (blocked)",
+        "MR-ALN-09-REACT (blocked)"
+      ]
+    },
+    "sso-web": {
+      "repo_id": "REPO-014",
+      "repo_slug": "sso-web",
+      "full_name": "WORLD-OF-METARANG/sso-web",
+      "taxonomy": {
+        "science_branch": "frontend-engineering",
+        "execution_plane": "Web-Portal-SSR-SPA",
+        "criticality_tier": "Tier-1-Mission-Critical",
+        "primary_stack_detected": ".tsx(37), .ts(22), .md(10), .json(3), .yml(2), .mjs(1)",
+        "audit_readiness_pct": 91
+      },
+      "top_level_directories": [
+        ".github/",
+        "docs/",
+        "public/",
+        "src/",
+        "tests/"
+      ],
+      "top_level_files": [
+        ".dockerignore",
+        ".editorconfig",
+        ".env.example",
+        ".gitignore",
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "CLAUDE.md",
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.md",
+        "docker-compose.yml",
+        "Dockerfile",
+        "LICENSE",
+        "next-env.d.ts",
+        "next.config.ts",
+        "package-lock.json",
+        "package.json",
+        "playwright.config.ts",
+        "postcss.config.mjs",
+        "README.md",
+        "SECURITY.md",
+        "tsconfig.json"
+      ],
+      "entrypoints": [
+        "Dockerfile"
+      ],
+      "contracts_and_schemas": [],
+      "build_and_test_scripts": {
+        "package.json:dev": "next dev --hostname 127.0.0.1",
+        "package.json:build": "next build",
+        "package.json:start": "next start --hostname 127.0.0.1",
+        "package.json:typecheck": "tsc --noEmit",
+        "package.json:test": "playwright test"
+      },
+      "sdk_and_runtime_bindings": [
+        "@playwright/test@1.63.0",
+        "@types/react@^19.0.0",
+        "@types/react-dom@^19.0.0",
+        "next@16.4.6",
+        "react@19.3.0",
+        "react-dom@19.3.0"
+      ],
+      "environment_variable_keys": [
+        "API_ORIGIN",
+        "PUBLIC_URL",
+        "NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID"
+      ],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# SSO Paradise Supply Chain — Frontend",
+        "## Contents",
+        "## Architecture",
+        "## Technology",
+        "## Requirements",
+        "## Quick start",
+        "### 1. Start the backend",
+        "### 2. Start the frontend",
+        "## Configuration",
+        "## Features and security boundaries",
+        "## Third-party OAuth clients",
+        "## Development and validation",
+        "## Docker and deployment",
+        "### HTTP-only production",
+        "## Related backend documentation"
+      ],
+      "task_hub_roadmap": [
+        "MR-AUDIT-REM-02 (blocked)"
+      ]
+    },
+    "shop-3d-web": {
+      "repo_id": "REPO-015",
+      "repo_slug": "shop-3d-web",
+      "full_name": "WORLD-OF-METARANG/shop-3d-web",
+      "taxonomy": {
+        "science_branch": "frontend-engineering",
+        "execution_plane": "Web-Portal-SSR-SPA",
+        "criticality_tier": "Tier-2-Core-Domain",
+        "primary_stack_detected": ".tsx(113), .ts(46), .md(7), .yml(4), .json(3), .mjs(2), .js(2)",
+        "audit_readiness_pct": 85
+      },
+      "top_level_directories": [
+        ".github/",
+        "app/",
+        "components/",
+        "e2e/",
+        "lib/",
+        "public/"
+      ],
+      "top_level_files": [
+        ".dockerignore",
+        ".editorconfig",
+        ".env.example",
+        ".gitignore",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.md",
+        "DEPLOYMENT.md",
+        "docker-compose.dev.yml",
+        "docker-compose.yml",
+        "Dockerfile",
+        "eslint.config.mjs",
+        "instrumentation-client.ts",
+        "instrumentation.ts",
+        "LICENSE",
+        "next.config.ts",
+        "package-lock.json",
+        "package.json",
+        "playwright.config.ts",
+        "postcss.config.mjs",
+        "proxy.ts"
+      ],
+      "entrypoints": [
+        "Dockerfile"
+      ],
+      "contracts_and_schemas": [],
+      "build_and_test_scripts": {
+        "package.json:dev": "next dev",
+        "package.json:build": "next build",
+        "package.json:start": "next start",
+        "package.json:lint": "eslint",
+        "package.json:test:e2e": "playwright test",
+        "package.json:test:e2e:ui": "playwright test --ui"
+      },
+      "sdk_and_runtime_bindings": [
+        "@playwright/test@^1.62.0",
+        "@sentry/nextjs@^10.72.0",
+        "@types/react@^19",
+        "@types/react-dom@^19",
+        "@types/three@^0.185.1",
+        "eslint-config-next@16.3.8",
+        "next@16.3.8",
+        "react@19.2.4",
+        "react-dom@19.2.4",
+        "three@^0.185.1"
+      ],
+      "environment_variable_keys": [
+        "NEXT_PUBLIC_API_URL",
+        "DOCKER_REGISTRY",
+        "IMAGE_NAME",
+        "IMAGE_TAG",
+        "HOST_PORT"
+      ],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# 3D RGB Frontend",
+        "## Features and business logic",
+        "### Storefront (public)",
+        "### Authenticated user area",
+        "### Admin panel (`/admin/*`, `admin` role)",
+        "### Technical notes",
+        "## Project structure",
+        "## Setup and running",
+        "### Requirements",
+        "### Install",
+        "### Environment",
+        "### Development",
+        "# Terminal 1 — Laravel API (sibling 3drgb / 3DMeta-Shop-Object-3D)",
+        "# Terminal 2 — Next.js",
+        "### Production build"
+      ],
+      "task_hub_roadmap": [
+        "MR-AUDIT-REM-01 (blocked)"
+      ]
+    },
+    "faqhub-web": {
+      "repo_id": "REPO-016",
+      "repo_slug": "faqhub-web",
+      "full_name": "WORLD-OF-METARANG/faqhub-web",
+      "taxonomy": {
+        "science_branch": "frontend-engineering",
+        "execution_plane": "Web-Portal-SSR-SPA",
+        "criticality_tier": "Tier-3-Experience-Edge",
+        "primary_stack_detected": ".tsx(69), .ts(27), .js(4), .md(4), .mjs(3), .json(3), .yml(2)",
+        "audit_readiness_pct": 83
+      },
+      "top_level_directories": [
+        ".github/",
+        "logs/",
+        "public/",
+        "src/"
+      ],
+      "top_level_files": [
+        ".dockerignore",
+        ".eslintrc.production.js",
+        ".gitignore",
+        "CODE_OF_CONDUCT.md",
+        "Contributing.md",
+        "docker-compose.yml",
+        "Dockerfile",
+        "ecosystem.config.js",
+        "eslint.config.mjs",
+        "eslint.config.production.mjs",
+        "LICENSE",
+        "next.config.ts",
+        "package-lock.json",
+        "package.json",
+        "postcss.config.mjs",
+        "README.md",
+        "SECURITY.md",
+        "start.sh",
+        "tailwind.config.js",
+        "tsconfig.json"
+      ],
+      "entrypoints": [
+        "Dockerfile",
+        "src/components/layout/index.ts"
+      ],
+      "contracts_and_schemas": [
+        "src/lib/schema.ts"
+      ],
+      "build_and_test_scripts": {
+        "package.json:dev": "next dev --turbopack",
+        "package.json:build": "node -e \"require('fs').rmSync('.next',{recursive:true,force:true})\" && next build",
+        "package.json:start": "next start -p 3005",
+        "package.json:lint": "eslint",
+        "package.json:lint:fix": "eslint --fix",
+        "package.json:lint:production": "eslint --config eslint.config.production.mjs",
+        "package.json:type-check": "tsc --noEmit",
+        "package.json:analyze": "ANALYZE=true next build",
+        "package.json:export": "next export"
+      },
+      "sdk_and_runtime_bindings": [
+        "@ckeditor/ckeditor5-react@^12.0.0",
+        "@sentry/nextjs@^10.71.0",
+        "@types/react@^19",
+        "@types/react-dom@^19",
+        "eslint-config-next@15.5.27",
+        "lucide-react@^0.468.0",
+        "next@15.5.27",
+        "react@19.1.0",
+        "react-dom@19.1.0"
+      ],
+      "environment_variable_keys": [],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "## FAQ Q&A Platform (Laravel + Vue 3)",
+        "### Key Features",
+        "### Tech Stack",
+        "### High-level Architecture",
+        "## Getting Started",
+        "### Prerequisites",
+        "### Setup",
+        "### Running in development",
+        "### Production notes",
+        "## Authentication Flow",
+        "## Roles, Levels, and Permissions",
+        "## Scoring System (Gamification)",
+        "## API Overview",
+        "### Auth",
+        "### Questions"
+      ],
+      "task_hub_roadmap": [
+        "MR-AUDIT-REM-04 (blocked)"
+      ]
+    },
+    "map-web": {
+      "repo_id": "REPO-017",
+      "repo_slug": "map-web",
+      "full_name": "WORLD-OF-METARANG/map-web",
+      "taxonomy": {
+        "science_branch": "3d-spatial-unity",
+        "execution_plane": "Spatial-Unity-GIS",
+        "criticality_tier": "Tier-2-Core-Domain",
+        "primary_stack_detected": ".json(4), .yml(2), .md(1), .mjs(1), .js(1)",
+        "audit_readiness_pct": 83
+      },
+      "top_level_directories": [
+        ".github/",
+        "public/",
+        "src/"
+      ],
+      "top_level_files": [
+        ".dockerignore",
+        ".env",
+        ".gitignore",
+        "docker-compose.yml",
+        "Dockerfile",
+        "index.html",
+        "LICENSE",
+        "nginx.conf",
+        "package-lock.json",
+        "package.json",
+        "README.md",
+        "vite.config.mjs"
+      ],
+      "entrypoints": [
+        "Dockerfile"
+      ],
+      "contracts_and_schemas": [],
+      "build_and_test_scripts": {
+        "package.json:dev": "vite --host 0.0.0.0",
+        "package.json:build": "vite build",
+        "package.json:preview": "vite preview --host 0.0.0.0"
+      },
+      "sdk_and_runtime_bindings": [
+        "maplibre-gl@^6.16.0",
+        "three@^0.186.1"
+      ],
+      "environment_variable_keys": [],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# Meli MAP Frontend",
+        "## Run locally",
+        "## Build and run with Docker",
+        "## Map files",
+        "## Production build"
+      ],
+      "task_hub_roadmap": [
+        "MR-AUDIT-REM-07 (blocked)"
+      ]
+    },
+    "ui-ux": {
+      "repo_id": "REPO-018",
+      "repo_slug": "ui-ux",
+      "full_name": "WORLD-OF-METARANG/ui-ux",
+      "taxonomy": {
+        "science_branch": "ui-ux-design-systems",
+        "execution_plane": "Web-Portal-SSR-SPA",
+        "criticality_tier": "Tier-2-Core-Domain",
+        "primary_stack_detected": ".md(53), .yml(6), .json(5)",
+        "audit_readiness_pct": 88
+      },
+      "top_level_directories": [
+        ".github/",
+        "00-design-system/",
+        "01-external-index/",
+        "02-internal-index/",
+        "03-3d-environments/",
+        "04-community-concepts/",
+        "05-contributors/"
+      ],
+      "top_level_files": [
+        ".gitattributes",
+        "CONTRIBUTING.md",
+        "LICENSE",
+        "README.md",
+        "scaffold_result.json"
+      ],
+      "entrypoints": [],
+      "contracts_and_schemas": [],
+      "build_and_test_scripts": {},
+      "sdk_and_runtime_bindings": [],
+      "environment_variable_keys": [],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# 🎨 MetaRang UI/UX & Design System",
+        "### Automated Open-Source UI/UX Architecture, DesignOps & Design System of the MetaRang Pa",
+        "## 🌌 About This Repository",
+        "## 🔗 Official Master Figma Files",
+        "## 🏗️ Complete Directory Architecture",
+        "## ⚙️ Automated DesignOps & Merge Protection",
+        "### 1. Issue Auto-Directory & README Scaffolder (`issue-scaffold.yml`)",
+        "### 2. PR Quality & Structure Gatekeeper (`pr-guard.yml`)",
+        "## ⚖️ License",
+        "# 🎨 معماری رابط کاربری، تجربه کاربری و سیستم دیزاین متارنگ",
+        "### مخزن رسمی، متن‌باز و هوشمند طراحی رابط کاربری و سیستم دیزاین جهان موازی متارنگ",
+        "## 🌌 درباره این ریپازیتوری",
+        "## 🔗 مراجع رسمی Figma متارنگ (Official Master Files)",
+        "## ⚙️ سیستم اتوماسیون DesignOps و جلوگیری از مرج اشتباه",
+        "### ۱. ساخت خودکار دایرکتوری و `README.md` دوزبانه (`issue-scaffold.yml`)"
+      ],
+      "task_hub_roadmap": [
+        "EP-01-UI (scheduled)",
+        "MR-ALN-02-UI (blocked)"
+      ]
+    },
+    "core-microservices": {
+      "repo_id": "REPO-019",
+      "repo_slug": "core-microservices",
+      "full_name": "WORLD-OF-METARANG/core-microservices",
+      "taxonomy": {
+        "science_branch": "backend-distributed",
+        "execution_plane": "Backend-Go-Laravel",
+        "criticality_tier": "Tier-0-Constitutional",
+        "primary_stack_detected": ".go(1027), .yaml(38), .md(27), .json(24), .yml(14), .proto(14), .sh(12)",
+        "audit_readiness_pct": 95
+      },
+      "top_level_directories": [
+        ".github/",
+        ".gopls/",
+        "docs/",
+        "k8s/",
+        "kong/",
+        "monitoring/",
+        "openapi/",
+        "scripts/",
+        "services/",
+        "shared/",
+        "tests/",
+        "tools/"
+      ],
+      "top_level_files": [
+        ".cursorignore",
+        ".dockerignore",
+        ".gitattributes",
+        ".gitignore",
+        ".golangci.yml",
+        "AGENTS.md",
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.md",
+        "docker-compose.dev.yml",
+        "docker-compose.yml",
+        "GEMINI.md",
+        "go.work",
+        "go.work.sum",
+        "LICENSE",
+        "Makefile",
+        "query",
+        "README.md",
+        "SECURITY.md",
+        "sentry.env.sample"
+      ],
+      "entrypoints": [
+        "go.work",
+        "scripts/docker/migrate/Dockerfile",
+        "scripts/docker/openapi/Dockerfile",
+        "scripts/gen-openapi/main.go",
+        "services/auth-service/Dockerfile",
+        "services/auth-service/cmd/server/main.go",
+        "services/buildings-service/Dockerfile",
+        "services/buildings-service/cmd/server/main.go",
+        "services/calendar-service/Dockerfile",
+        "services/calendar-service/cmd/server/main.go",
+        "services/commercial-service/Dockerfile",
+        "services/commercial-service/cmd/server/main.go",
+        "services/dynasty-service/Dockerfile",
+        "services/dynasty-service/cmd/server/main.go",
+        "services/features-service/Dockerfile",
+        "services/features-service/cmd/calculate-profits/main.go"
+      ],
+      "contracts_and_schemas": [
+        "openapi/openapi.yaml",
+        "scripts/schema.sql",
+        "shared/pkg/db/schema_guard.go",
+        "shared/proto/auth.proto",
+        "shared/proto/calendar.proto",
+        "shared/proto/commercial.proto",
+        "shared/proto/commercial_rates.proto",
+        "shared/proto/common.proto",
+        "shared/proto/dynasty.proto",
+        "shared/proto/features.proto",
+        "shared/proto/financial.proto",
+        "shared/proto/levels.proto",
+        "shared/proto/notifications.proto",
+        "shared/proto/social.proto",
+        "shared/proto/storage.proto",
+        "shared/proto/support.proto",
+        "shared/proto/training.proto",
+        "tests/database/schema_guard_test.go"
+      ],
+      "build_and_test_scripts": {
+        "go.work:modules": "services/auth-service, services/buildings-service, services/calendar-service, services/commercial-service, services/dynasty-service, services/features-service, services/financial-service, services/health-check-service, services/levels-service, services/notifications-service, services/sitemap-generator-service, services/social-service"
+      },
+      "sdk_and_runtime_bindings": [],
+      "environment_variable_keys": [],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# Metarang Microservices",
+        "## Architecture",
+        "### Services",
+        "### Shared Components",
+        "## Prerequisites",
+        "## Quick Start",
+        "### 1. Generate Protocol Buffer Files",
+        "### 2. Configure Services",
+        "# Example: Auth service",
+        "# Edit services/auth-service/config.env with your credentials",
+        "# Repeat for each service you need:",
+        "# services/commercial-service/config.env",
+        "# services/notifications-service/config.env",
+        "# services/financial-service/config.env",
+        "# services/storage-service/config.env"
+      ],
+      "task_hub_roadmap": [
+        "EP-01-SPEC (blocked)",
+        "EP-01-BE (blocked)",
+        "MR-ALN-07-CORE (blocked)",
+        "MR-CAL-02-HUB-SYNC (blocked)",
+        "MR-ENTRY-02-CORE (blocked)",
+        "MR-ENTRY-05-MON (blocked)"
+      ]
+    },
+    "sso-core": {
+      "repo_id": "REPO-020",
+      "repo_slug": "sso-core",
+      "full_name": "WORLD-OF-METARANG/sso-core",
+      "taxonomy": {
+        "science_branch": "backend-distributed",
+        "execution_plane": "Backend-Go-Laravel",
+        "criticality_tier": "Tier-0-Constitutional",
+        "primary_stack_detected": ".go(144), .md(15), .json(3), .yaml(2), .yml(2), .js(2), .py(2)",
+        "audit_readiness_pct": 83
+      },
+      "top_level_directories": [
+        ".github/",
+        "cmd/",
+        "deploy/",
+        "docs/",
+        "internal/",
+        "scripts/"
+      ],
+      "top_level_files": [
+        ".dockerignore",
+        ".editorconfig",
+        ".env.example",
+        ".gitattributes",
+        ".gitignore",
+        "CODE_OF_CONDUCT.md",
+        "compose.dokploy.yaml",
+        "compose.yaml",
+        "CONTRIBUTING.md",
+        "docker-compose.yml",
+        "Dockerfile",
+        "go.mod",
+        "go.sum",
+        "LICENSE",
+        "mysql_backup_2026-11-06_10-21-27.sql",
+        "postman_collection.json",
+        "README.md",
+        "SECURITY.md",
+        "ssogo-backup.sql",
+        "ssogo-backup.sql.gz"
+      ],
+      "entrypoints": [
+        "Dockerfile",
+        "cmd/api/main.go",
+        "cmd/import/main.go",
+        "cmd/manage/main.go",
+        "cmd/migrate/main.go",
+        "cmd/seed-local/main.go",
+        "cmd/testdb/main.go",
+        "cmd/worker/main.go"
+      ],
+      "contracts_and_schemas": [
+        "internal/infrastructure/mysql/schema.sql",
+        "internal/infrastructure/mysql/migrations/001_schema.sql",
+        "internal/infrastructure/sqlite/schema.sql",
+        "internal/transport/httpapi/openapi_operations.json"
+      ],
+      "build_and_test_scripts": {},
+      "sdk_and_runtime_bindings": [
+        "go-module:github.com/iranpsc/SSO-Paradise-Supply-Chain-Go"
+      ],
+      "environment_variable_keys": [
+        "APP_ENV",
+        "HTTP_ADDR",
+        "TRUSTED_PROXY_CIDRS",
+        "PUBLIC_URL",
+        "ALLOW_INSECURE_HTTP",
+        "MYSQL_USER",
+        "MYSQL_PASSWORD",
+        "MYSQL_HOST",
+        "MYSQL_PORT",
+        "MYSQL_DATABASE",
+        "MAIL_DIRECTORY",
+        "REDIS_ADDR",
+        "REDIS_PASSWORD",
+        "REDIS_DB",
+        "REDIS_USER_TTL_MINUTES",
+        "APP_NAME",
+        "METARANG_LOCAL_FIXTURES",
+        "APP_KEY",
+        "OAUTH_PRIVATE_KEY_PATH",
+        "LARAVEL_MYSQL_DSN",
+        "MAIL_MAILER",
+        "MAIL_HOST",
+        "MAIL_PORT",
+        "MAIL_USERNAME"
+      ],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# Paradise Supply Chain SSO — Go Backend",
+        "## Contents",
+        "## Capabilities",
+        "## Technology stack and project boundaries",
+        "### What happens during an SSO login",
+        "## Architecture and repository layout",
+        "## Requirements",
+        "## Local setup",
+        "## Configuration and secrets",
+        "## API documentation",
+        "## Testing and quality checks",
+        "## Laravel migration",
+        "## Deployment and operations",
+        "## Documentation",
+        "## Contributing and security"
+      ],
+      "task_hub_roadmap": []
+    },
+    "admin-panel": {
+      "repo_id": "REPO-021",
+      "repo_slug": "admin-panel",
+      "full_name": "WORLD-OF-METARANG/admin-panel",
+      "taxonomy": {
+        "science_branch": "frontend-engineering",
+        "execution_plane": "Web-Portal-SSR-SPA",
+        "criticality_tier": "Tier-2-Core-Domain",
+        "primary_stack_detected": ".php(621), .js(47), .md(11), .json(7), .yml(4), .sh(2), .yaml(1)",
+        "audit_readiness_pct": 91
+      },
+      "top_level_directories": [
+        ".codex/",
+        ".github/",
+        "app/",
+        "bootstrap/",
+        "config/",
+        "database/",
+        "docker/",
+        "docs/",
+        "lang/",
+        "postman/",
+        "public/",
+        "resources/",
+        "routes/",
+        "scripts/",
+        "storage/",
+        "tests/"
+      ],
+      "top_level_files": [
+        ".dockerignore",
+        ".DS_Store",
+        ".editorconfig",
+        ".env.example",
+        ".gitattributes",
+        ".gitignore",
+        ".nvmrc",
+        "AGENTS.md",
+        "artisan",
+        "CODE_OF_CONDUCT.md",
+        "composer.json",
+        "composer.lock",
+        "CONTRIBUTING.md",
+        "docker-compose.yml",
+        "LICENSE",
+        "package-lock.json",
+        "package.json",
+        "phpunit.xml",
+        "postcss.config.js",
+        "README.md",
+        "SECURITY.md",
+        "tsconfig.json"
+      ],
+      "entrypoints": [
+        "artisan",
+        "composer.json",
+        "docker/php/Dockerfile",
+        "resources/js/components/ui/index.js",
+        "resources/js/router/index.js"
+      ],
+      "contracts_and_schemas": [
+        "docs/content-webhooks.openapi.json",
+        "tests/Concerns/CreatesAccessManagementApiSchema.php",
+        "tests/Concerns/CreatesAuthApiSchema.php",
+        "tests/Concerns/CreatesBankAccountApiSchema.php",
+        "tests/Concerns/CreatesBulkMessageSchema.php",
+        "tests/Concerns/CreatesCalendarApiSchema.php",
+        "tests/Concerns/CreatesChallengeQuestionsApiSchema.php",
+        "tests/Concerns/CreatesCitizensApiSchema.php",
+        "tests/Concerns/CreatesDashboardSchema.php",
+        "tests/Concerns/CreatesDepositApiSchema.php",
+        "tests/Concerns/CreatesDynastyApiSchema.php",
+        "tests/Concerns/CreatesFeatureLimitsApiSchema.php",
+        "tests/Concerns/CreatesFeaturePricingLimitsApiSchema.php",
+        "tests/Concerns/CreatesIsicCodeApiSchema.php",
+        "tests/Concerns/CreatesKycApiSchema.php",
+        "tests/Concerns/CreatesKycVideoTextApiSchema.php",
+        "tests/Concerns/CreatesLandsApiSchema.php",
+        "tests/Concerns/CreatesLandsMarketApiSchema.php"
+      ],
+      "build_and_test_scripts": {
+        "package.json:dev": "vite",
+        "package.json:build": "vite build"
+      },
+      "sdk_and_runtime_bindings": [
+        "php:^8.4",
+        "kavenegar/laravel:^1.3",
+        "laravel/framework:^13.0",
+        "laravel/sanctum:^4.3",
+        "laravel/tinker:^3.0",
+        "laravel/ui:^4.6.3",
+        "pion/laravel-chunk-upload:^1.6",
+        "predis/predis:^2.2",
+        "sadegh19b/laravel-persian-validation:^2.0",
+        "sentry/sentry-laravel:^4.27",
+        "spatie/laravel-activitylog:^4.12",
+        "spatie/laravel-permission:^6.25"
+      ],
+      "environment_variable_keys": [
+        "APP_NAME",
+        "APP_ENV",
+        "APP_KEY",
+        "APP_DEBUG",
+        "APP_URL",
+        "SITEMAP_GENERATOR_URL",
+        "SITEMAP_GENERATOR_TOKEN",
+        "FRONT_END_URL",
+        "LOG_CHANNEL",
+        "LOG_DEPRECATIONS_CHANNEL",
+        "LOG_LEVEL",
+        "DB_CONNECTION",
+        "DB_HOST",
+        "DB_PORT",
+        "DB_DATABASE",
+        "DB_USERNAME",
+        "DB_PASSWORD",
+        "BROADCAST_DRIVER",
+        "CACHE_STORE",
+        "CACHE_DRIVER",
+        "FILESYSTEM_DISK",
+        "QUEUE_CONNECTION",
+        "OPENAI_API_KEY",
+        "OPENAI_TRANSLATION_MODEL"
+      ],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# Metarang Admin Panel",
+        "## Stack",
+        "## Requirements",
+        "## Quick start (Docker)",
+        "# In .env:",
+        "#   HOST_STORAGE_PATH=./storage",
+        "#   HOST_DATABASE_PATH=./database",
+        "# In .env:",
+        "#   HOST_STORAGE_PATH=.",
+        "#   HOST_STORAGE_TARGET=/var/www/html",
+        "#   HOST_DATABASE_PATH=./database",
+        "#   HOST_APP_PATH=.",
+        "#   COMPOSE_PROFILES=dev",
+        "### Useful commands",
+        "## Environment files"
+      ],
+      "task_hub_roadmap": [
+        "MR-ALN-08-ADMIN (blocked)"
+      ]
+    },
+    "shop-3d-api": {
+      "repo_id": "REPO-022",
+      "repo_slug": "shop-3d-api",
+      "full_name": "WORLD-OF-METARANG/shop-3d-api",
+      "taxonomy": {
+        "science_branch": "backend-distributed",
+        "execution_plane": "Backend-Go-Laravel",
+        "criticality_tier": "Tier-2-Core-Domain",
+        "primary_stack_detected": ".php(272), .md(6), .js(5), .json(4), .yml(3), .yaml(1), .sh(1)",
+        "audit_readiness_pct": 89
+      },
+      "top_level_directories": [
+        ".github/",
+        "app/",
+        "bootstrap/",
+        "config/",
+        "database/",
+        "docker/",
+        "lang/",
+        "public/",
+        "resources/",
+        "routes/",
+        "storage/",
+        "tests/"
+      ],
+      "top_level_files": [
+        ".cursorignore",
+        ".dockerignore",
+        ".editorconfig",
+        ".env.docker.example",
+        ".env.example",
+        ".gitattributes",
+        ".gitignore",
+        "artisan",
+        "CHANGELOG.md",
+        "CODE_OF_CONDUCT.md",
+        "composer.json",
+        "composer.lock",
+        "CONTRIBUTING.md",
+        "coverage.xml",
+        "DEPLOYMENT.md",
+        "docker-compose.dev.yml",
+        "docker-compose.yml",
+        "Dockerfile",
+        "LICENSE",
+        "openapi.yaml",
+        "package-lock.json",
+        "package.json"
+      ],
+      "entrypoints": [
+        "artisan",
+        "composer.json",
+        "Dockerfile"
+      ],
+      "contracts_and_schemas": [
+        "openapi.yaml"
+      ],
+      "build_and_test_scripts": {
+        "package.json:dev": "vite",
+        "package.json:build": "vite build",
+        "package.json:release": "standard-version"
+      },
+      "sdk_and_runtime_bindings": [
+        "php:^8.3",
+        "laravel/framework:^13.0",
+        "laravel/sanctum:^4.0",
+        "laravel/tinker:^3.0",
+        "pion/laravel-chunk-upload:^1.6",
+        "predis/predis:^3.7.1",
+        "sadegh19b/laravel-persian-validation:^2.0",
+        "sentry/sentry-laravel:^4.27",
+        "spatie/laravel-permission:^6.25",
+        "spatie/laravel-sitemap:^8.0"
+      ],
+      "environment_variable_keys": [
+        "APP_NAME",
+        "APP_ENV",
+        "APP_KEY",
+        "APP_DEBUG",
+        "APP_URL",
+        "LOG_CHANNEL",
+        "LOG_DEPRECATIONS_CHANNEL",
+        "LOG_LEVEL",
+        "DB_CONNECTION",
+        "DB_HOST",
+        "DB_PORT",
+        "DB_DATABASE",
+        "DB_USERNAME",
+        "DB_PASSWORD",
+        "BROADCAST_DRIVER",
+        "CACHE_DRIVER",
+        "FILESYSTEM_DISK",
+        "QUEUE_CONNECTION",
+        "SESSION_DRIVER",
+        "SESSION_LIFETIME",
+        "MEMCACHED_HOST",
+        "REDIS_HOST",
+        "REDIS_PASSWORD",
+        "REDIS_PORT"
+      ],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# 🎨 3D RGB – 3D File Marketplace Platform",
+        "## 📌 Overview",
+        "## 🎯 Project Goals",
+        "## 🚀 Features",
+        "### 👥 User Features",
+        "### 🛒 Store & Product Features",
+        "### 🧑‍💼 Admin Panel Features",
+        "### ⚙️ Technical Features",
+        "## 🧱 Built With",
+        "## 📦 Installation",
+        "### ✅ Requirements",
+        "### 🔧 Setup Instructions",
+        "## 📁 Project Structure",
+        "## 🔐 Roles & Permissions",
+        "## 📈 Roadmap"
+      ],
+      "task_hub_roadmap": [
+        "MR-ALN-06-MARKET (blocked)"
+      ]
+    },
+    "faqhub-api": {
+      "repo_id": "REPO-023",
+      "repo_slug": "faqhub-api",
+      "full_name": "WORLD-OF-METARANG/faqhub-api",
+      "taxonomy": {
+        "science_branch": "backend-distributed",
+        "execution_plane": "Backend-Go-Laravel",
+        "criticality_tier": "Tier-3-Experience-Edge",
+        "primary_stack_detected": ".php(225), .md(5), .sh(5), .json(4), .js(4), .yml(3)",
+        "audit_readiness_pct": 89
+      },
+      "top_level_directories": [
+        ".github/",
+        "app/",
+        "bootstrap/",
+        "config/",
+        "database/",
+        "docker/",
+        "lang/",
+        "public/",
+        "resources/",
+        "routes/",
+        "storage/",
+        "tests/"
+      ],
+      "top_level_files": [
+        ".dockerignore",
+        ".editorconfig",
+        ".env.docker.example",
+        ".env.example",
+        ".gitattributes",
+        ".gitignore",
+        ".npmrc",
+        "artisan",
+        "CODE_OF_CONDUCT.md",
+        "composer.json",
+        "composer.lock",
+        "CONTRIBUTING.md",
+        "DEPLOYMENT.md",
+        "docker-compose.dev.yml",
+        "docker-compose.yml",
+        "Dockerfile",
+        "LICENSE",
+        "package-lock.json",
+        "package.json",
+        "phpunit.xml",
+        "postcss.config.js",
+        "README.md"
+      ],
+      "entrypoints": [
+        "artisan",
+        "composer.json",
+        "Dockerfile"
+      ],
+      "contracts_and_schemas": [],
+      "build_and_test_scripts": {
+        "package.json:build": "vite build",
+        "package.json:dev": "vite"
+      },
+      "sdk_and_runtime_bindings": [
+        "php:^8.4",
+        "laravel/framework:^13.0",
+        "laravel/reverb:^1.10",
+        "laravel/sanctum:^4.3",
+        "laravel/tinker:^3.0",
+        "sadegh19b/laravel-persian-validation:^2.1",
+        "sentry/sentry-laravel:^4.0",
+        "spatie/laravel-activitylog:^5.0",
+        "spatie/laravel-sitemap:^8.2"
+      ],
+      "environment_variable_keys": [
+        "APP_NAME",
+        "APP_ENV",
+        "APP_KEY",
+        "APP_DEBUG",
+        "APP_URL",
+        "FQHUB_FRONTEND_URL",
+        "APP_LOCALE",
+        "APP_FALLBACK_LOCALE",
+        "APP_FAKER_LOCALE",
+        "APP_MAINTENANCE_DRIVER",
+        "PHP_CLI_SERVER_WORKERS",
+        "BCRYPT_ROUNDS",
+        "LOG_CHANNEL",
+        "LOG_STACK",
+        "LOG_DEPRECATIONS_CHANNEL",
+        "LOG_LEVEL",
+        "SENTRY_LARAVEL_DSN",
+        "SENTRY_TRACES_SAMPLE_RATE",
+        "SENTRY_PROFILES_SAMPLE_RATE",
+        "SENTRY_ENABLE_LOGS",
+        "SENTRY_SEND_DEFAULT_PII",
+        "DB_CONNECTION",
+        "SESSION_DRIVER",
+        "SESSION_LIFETIME"
+      ],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "## FAQ Q&A Platform (Laravel + Vue 3)",
+        "### Key Features",
+        "### Tech Stack",
+        "### High-level Architecture",
+        "## Getting Started",
+        "### Prerequisites",
+        "### Setup",
+        "### Running in development",
+        "### Production notes",
+        "## Authentication Flow",
+        "## Roles, Levels, and Permissions",
+        "## Scoring System (Gamification)",
+        "## API Overview",
+        "### Auth",
+        "### Questions"
+      ],
+      "task_hub_roadmap": [
+        "MR-ALN-13-KNOWLEDGE (blocked)"
+      ]
+    },
+    "i18n-engine": {
+      "repo_id": "REPO-024",
+      "repo_slug": "i18n-engine",
+      "full_name": "WORLD-OF-METARANG/i18n-engine",
+      "taxonomy": {
+        "science_branch": "ui-ux-design-systems",
+        "execution_plane": "AI-Governance-Specs",
+        "criticality_tier": "Tier-1-Mission-Critical",
+        "primary_stack_detected": ".json(10), .md(9), .mjs(2), .yml(1)",
+        "audit_readiness_pct": 89
+      },
+      "top_level_directories": [
+        ".github/",
+        "docs/",
+        "flags/",
+        "lang/",
+        "registry/",
+        "scripts/",
+        "tests/"
+      ],
+      "top_level_files": [
+        ".gitignore",
+        "LICENSE",
+        "package-lock.json",
+        "package.json",
+        "readme.md"
+      ],
+      "entrypoints": [],
+      "contracts_and_schemas": [],
+      "build_and_test_scripts": {
+        "package.json:build": "node scripts/sync-i18n-keys.mjs",
+        "package.json:lint": "node scripts/sync-i18n-keys.mjs --check",
+        "package.json:typecheck": "node scripts/sync-i18n-keys.mjs --check",
+        "package.json:pretest": "npm run build",
+        "package.json:test": "node --test tests/i18n-parity.test.mjs"
+      },
+      "sdk_and_runtime_bindings": [],
+      "environment_variable_keys": [],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# 🌐 Metaverse Rang — Language Translator (`i18n`)",
+        "## 📖 Overview",
+        "## 🗺️ Supported Languages",
+        "## 📂 File Structure & Key Format",
+        "### Key Terminology Guidelines",
+        "## 🤝 How to Contribute",
+        "### 1. Improving Existing Translations",
+        "### 2. Adding a New Language",
+        "## ✅ Quality Checklist Before Submitting a PR",
+        "## 📋 Project Management & Roadmap",
+        "## 🇮🇷 راهنمای فارسی (Persian Guide)",
+        "### 🎯 درباره مخزن و هدف پروژه",
+        "### 🌍 زبان‌های فعال فعلی",
+        "### 🛠️ نحوه مشارکت در توسعه ترجمه‌ها"
+      ],
+      "task_hub_roadmap": [
+        "MR-CAL-01-I18N (blocked)"
+      ]
+    },
+    "security-http3-api": {
+      "repo_id": "REPO-025",
+      "repo_slug": "security-http3-api",
+      "full_name": "WORLD-OF-METARANG/security-http3-api",
+      "taxonomy": {
+        "science_branch": "devops-cybersecurity",
+        "execution_plane": "Edge-Worker",
+        "criticality_tier": "Tier-0-Constitutional",
+        "primary_stack_detected": ".md(4), .json(3), .py(3), .yml(1)",
+        "audit_readiness_pct": 78
+      },
+      "top_level_directories": [
+        ".github/",
+        ".metarang/",
+        "configs/",
+        "docs/",
+        "policies/",
+        "scripts/",
+        "tests/"
+      ],
+      "top_level_files": [
+        ".gitattributes",
+        "AGENTS.md",
+        "LICENSE",
+        "metarang.dna.json",
+        "README.md",
+        "requirements.txt"
+      ],
+      "entrypoints": [],
+      "contracts_and_schemas": [],
+      "build_and_test_scripts": {},
+      "sdk_and_runtime_bindings": [],
+      "environment_variable_keys": [],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [
+        "ci-actions"
+      ],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# Production Deployment Manual: MitM-Resistant HTTP/3 API",
+        "## Table of contents",
+        "## 1. Executive summary and assumptions",
+        "### Assumptions and security boundary",
+        "### What this does and does not guarantee",
+        "## 2. Threat model and security analysis",
+        "## 3. Protocol foundations",
+        "## 4. Infrastructure preparation",
+        "## 5. Certificate authority design and operations",
+        "### 5.1 Profiles and hierarchy",
+        "### 5.2 Offline example CA using OpenSSL",
+        "# Transfer only /tmp/api-backend.csr to the controlled CA for approval/signing.",
+        "# On the issuing CA, after identity and request authorization:",
+        "### 5.3 Verify, renew, revoke",
+        "## 6. Host and gateway deployment"
+      ],
+      "task_hub_roadmap": []
+    },
+    "map-api": {
+      "repo_id": "REPO-026",
+      "repo_slug": "map-api",
+      "full_name": "WORLD-OF-METARANG/map-api",
+      "taxonomy": {
+        "science_branch": "3d-spatial-unity",
+        "execution_plane": "Backend-Go-Laravel",
+        "criticality_tier": "Tier-2-Core-Domain",
+        "primary_stack_detected": ".md(5), .json(3), .yml(2), .js(1)",
+        "audit_readiness_pct": 83
+      },
+      "top_level_directories": [
+        ".github/"
+      ],
+      "top_level_files": [
+        ".dockerignore",
+        ".env.example",
+        ".gitignore",
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.md",
+        "docker-compose.yml",
+        "Dockerfile",
+        "index.js",
+        "LICENSE",
+        "package-lock.json",
+        "package.json",
+        "README.md",
+        "schema.sql",
+        "SECURITY.md",
+        "vercel.json"
+      ],
+      "entrypoints": [
+        "Dockerfile",
+        "index.js"
+      ],
+      "contracts_and_schemas": [
+        "schema.sql"
+      ],
+      "build_and_test_scripts": {
+        "package.json:dev": "node --watch index.js",
+        "package.json:start": "node index.js"
+      },
+      "sdk_and_runtime_bindings": [],
+      "environment_variable_keys": [
+        "MYSQL_ROOT_PASSWORD",
+        "DB_PASSWORD",
+        "CORS_ORIGIN"
+      ],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# Meli MAP (National Map)",
+        "## Features",
+        "## Prerequisites",
+        "## Run the Backend Locally",
+        "### Database Setup with XAMPP",
+        "### Start the API",
+        "## Run the Frontend Locally",
+        "## Frontend Map Files",
+        "### Tile and Font Caching",
+        "## API Reference",
+        "### Example Requests",
+        "## Run the Backend with Docker",
+        "## Run the Frontend with Docker",
+        "## Contributing",
+        "## Project Structure"
+      ],
+      "task_hub_roadmap": [
+        "MR-ALN-11-MAP (blocked)"
+      ]
+    },
+    "geo-maps": {
+      "repo_id": "REPO-027",
+      "repo_slug": "geo-maps",
+      "full_name": "WORLD-OF-METARANG/geo-maps",
+      "taxonomy": {
+        "science_branch": "3d-spatial-unity",
+        "execution_plane": "Spatial-Unity-GIS",
+        "criticality_tier": "Tier-2-Core-Domain",
+        "primary_stack_detected": ".md(1), .yml(1)",
+        "audit_readiness_pct": 86
+      },
+      "top_level_directories": [
+        ".github/",
+        "airport/",
+        "aryana-tower/",
+        "Earh/",
+        "middle-tower/",
+        "park/",
+        "tejari/",
+        "zero-tower/"
+      ],
+      "top_level_files": [
+        "LICENSE",
+        "README.md"
+      ],
+      "entrypoints": [],
+      "contracts_and_schemas": [],
+      "build_and_test_scripts": {},
+      "sdk_and_runtime_bindings": [],
+      "environment_variable_keys": [],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# 🌍 Metaverse Rang Geographical Maps",
+        "### Open-Source Geospatial Data & 3D Structural Polygons for Metaverse Rang",
+        "## 🇬🇧 English",
+        "### 📖 Overview",
+        "### 📂 Repository Structure",
+        "### 🗺️ Current Map Coverage",
+        "### 🏷️ Naming Conventions & Standards",
+        "### 🚀 How to Use",
+        "#### 1. Clone the Repository",
+        "#### 2. Load in QGIS",
+        "#### 3. Use in Web Applications (Leaflet / Mapbox)",
+        "### 🤝 Contributing",
+        "### 📄 License",
+        "## 🇮🇷 فارسی",
+        "### 📖 معرفی پروژه"
+      ],
+      "task_hub_roadmap": []
+    },
+    "world-3d-client": {
+      "repo_id": "REPO-028",
+      "repo_slug": "world-3d-client",
+      "full_name": "WORLD-OF-METARANG/world-3d-client",
+      "taxonomy": {
+        "science_branch": "3d-spatial-unity",
+        "execution_plane": "Spatial-Unity-GIS",
+        "criticality_tier": "Tier-1-Mission-Critical",
+        "primary_stack_detected": ".cs(935), .json(36), .md(28), .yml(1)",
+        "audit_readiness_pct": 83
+      },
+      "top_level_directories": [
+        ".github/",
+        ".utmp/",
+        "Assets/",
+        "Packages/",
+        "ProjectSettings/"
+      ],
+      "top_level_files": [
+        ".gitignore",
+        ".vsconfig",
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.md",
+        "LICENSE",
+        "README.md",
+        "SECURITY.md"
+      ],
+      "entrypoints": [
+        "Assets/Mirror/Hosting/Edgegap/Editor/Dockerfile"
+      ],
+      "contracts_and_schemas": [
+        "Assets/AddressableAssetsData/AssetGroups/Schemas.meta",
+        "Assets/AddressableAssetsData/AssetGroups/Schemas/ardebugmenu_BundledAssetGroupSchema.asset",
+        "Assets/AddressableAssetsData/AssetGroups/Schemas/ardebugmenu_BundledAssetGroupSchema.asset.meta",
+        "Assets/AddressableAssetsData/AssetGroups/Schemas/ardebugmenu_ContentUpdateGroupSchema.asset",
+        "Assets/AddressableAssetsData/AssetGroups/Schemas/ardebugmenu_ContentUpdateGroupSchema.asset.meta",
+        "Assets/AddressableAssetsData/AssetGroups/Schemas/Default Local Group_BundledAssetGroupSchema.asset",
+        "Assets/AddressableAssetsData/AssetGroups/Schemas/Default Local Group_BundledAssetGroupSchema.asset.meta",
+        "Assets/AddressableAssetsData/AssetGroups/Schemas/Default Local Group_ContentUpdateGroupSchema.asset",
+        "Assets/AddressableAssetsData/AssetGroups/Schemas/Default Local Group_ContentUpdateGroupSchema.asset.meta",
+        "Assets/AddressableAssetsData/AssetGroups/Schemas/Remote Content_BundledAssetGroupSchema.asset",
+        "Assets/AddressableAssetsData/AssetGroups/Schemas/Remote Content_BundledAssetGroupSchema.asset.meta",
+        "Assets/AddressableAssetsData/AssetGroups/Schemas/Remote Content_ContentUpdateGroupSchema.asset",
+        "Assets/AddressableAssetsData/AssetGroups/Schemas/Remote Content_ContentUpdateGroupSchema.asset.meta"
+      ],
+      "build_and_test_scripts": {},
+      "sdk_and_runtime_bindings": [
+        "unity:com.nosuchstudio.rtltmpro",
+        "unity:com.unity.2d.sprite",
+        "unity:com.unity.addressables",
+        "unity:com.unity.cinemachine",
+        "unity:com.unity.collab-proxy",
+        "unity:com.unity.device-simulator.devices",
+        "unity:com.unity.feature.development",
+        "unity:com.unity.ide.rider",
+        "unity:com.unity.inputsystem",
+        "unity:com.unity.learn.iet-framework"
+      ],
+      "environment_variable_keys": [],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# Metaverse Server",
+        "## Overview",
+        "## Startup Flow",
+        "## Repository Structure",
+        "## Application Entry Point",
+        "### `src/index.js`",
+        "### `main()`",
+        "### `validateConfig()`",
+        "### `connectDatabase()`",
+        "### `ensurePublicLobbyRoomReady()`",
+        "### `createHttpServer()`",
+        "### `setupGracefulShutdown()`",
+        "## Environment Configuration",
+        "### Location",
+        "### `loadConfig()`"
+      ],
+      "task_hub_roadmap": [
+        "MR-ALN-12-3D (blocked)"
+      ]
+    },
+    "world-3d-server": {
+      "repo_id": "REPO-029",
+      "repo_slug": "world-3d-server",
+      "full_name": "WORLD-OF-METARANG/world-3d-server",
+      "taxonomy": {
+        "science_branch": "3d-spatial-unity",
+        "execution_plane": "Spatial-Unity-GIS",
+        "criticality_tier": "Tier-1-Mission-Critical",
+        "primary_stack_detected": ".js(234), .md(29), .proto(7), .yaml(3), .json(3), .yml(2), .ts(1)",
+        "audit_readiness_pct": 95
+      },
+      "top_level_directories": [
+        ".github/",
+        "deploy/",
+        "docs/",
+        "infrastructure/",
+        "server/",
+        "tests/"
+      ],
+      "top_level_files": [
+        ".gitattributes",
+        ".gitignore",
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.md",
+        "GEMINI.md",
+        "LICENSE",
+        "MONOREPO_MANIFEST_SHA256.txt",
+        "README.md",
+        "SECURITY.md"
+      ],
+      "entrypoints": [
+        "server/src/index.js",
+        "server/src/gameServerControl/index.js",
+        "server/src/realTime/index.js",
+        "server/src/realTime/core/index.js",
+        "server/src/realTime/modules/game/index.js",
+        "server/src/realTime/router/index.js",
+        "server/src/realTime/transport/index.js",
+        "server/src/transport/grpc/server.js",
+        "server/src/voice/index.js",
+        "server/src/voice/adapters/index.js",
+        "server/src/voice/bootstrap/index.js",
+        "server/src/voice/dedicated/index.js",
+        "server/src/voice/session/index.js",
+        "server/src/voice/transport/index.js"
+      ],
+      "contracts_and_schemas": [
+        "server/protos/health.proto",
+        "server/protos/auth/auth.proto",
+        "server/protos/common/common.proto",
+        "server/protos/common/user.proto",
+        "server/protos/realtime/realtime.proto",
+        "server/protos/realtime/realtime_stream.proto",
+        "server/src/voice/npc/voiceNpcPublisher.proto"
+      ],
+      "build_and_test_scripts": {
+        "server/package.json:start": "nodemon src/index.js"
+      },
+      "sdk_and_runtime_bindings": [],
+      "environment_variable_keys": [
+        "NODE_ENV",
+        "GRPC_HOST",
+        "GRPC_PORT",
+        "WS_PORT",
+        "ENVOY_TLS_PORT",
+        "MONGO_URI",
+        "JWT_ALGORITHM",
+        "JWT_ISSUER",
+        "JWT_AUDIENCE",
+        "JWT_ACCESS_KEY_ID",
+        "JWT_REFRESH_KEY_ID",
+        "JWT_ACCESS_PRIVATE_KEY_PATH",
+        "JWT_ACCESS_PUBLIC_KEY_PATH",
+        "JWT_REFRESH_PRIVATE_KEY_PATH",
+        "JWT_REFRESH_PUBLIC_KEY_PATH",
+        "JWT_ACCESS_EXPIRES_IN",
+        "JWT_REFRESH_EXPIRES_IN",
+        "TLS_CERT_PATH",
+        "TLS_KEY_PATH",
+        "AUTH_MICROSERVICE_REPLACE_LOGIN_REGISTER",
+        "MICROSERVICE_TOKEN_URL",
+        "MICROSERVICE_ME_URL",
+        "MICROSERVICE_COMPLETED_BUILD_FEATURES_URL",
+        "MICROSERVICE_ME_METHOD"
+      ],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# Metaverse Production Server",
+        "## 1. Purpose of This Repository",
+        "## 2. Repository Model",
+        "## 3. Audited Production Baseline",
+        "## 4. High-Level Production Architecture",
+        "# Part I — Main Application Server",
+        "## 5. Node.js Application",
+        "## 6. Application Startup Sequence",
+        "## 7. Configuration Layer",
+        "# Part II — Authentication and Identity",
+        "## 8. Authentication Architecture",
+        "## 9. Local Authentication",
+        "## 10. JWT Security",
+        "## 11. gRPC Authentication API",
+        "## 12. External Account Microservice Integration"
+      ],
+      "task_hub_roadmap": [
+        "MR-ENTRY-03-3DSRV (blocked)"
+      ]
+    },
+    "assets-3d-models": {
+      "repo_id": "REPO-030",
+      "repo_slug": "assets-3d-models",
+      "full_name": "WORLD-OF-METARANG/assets-3d-models",
+      "taxonomy": {
+        "science_branch": "3d-spatial-unity",
+        "execution_plane": "Spatial-Unity-GIS",
+        "criticality_tier": "Tier-2-Core-Domain",
+        "primary_stack_detected": ".yml(14), .py(9), .md(8), .json(3), .sh(1)",
+        "audit_readiness_pct": 91
+      },
+      "top_level_directories": [
+        ".github/",
+        "01-investors-assets/",
+        "02-companies-holdings/",
+        "03-citizen-creations/",
+        "04-metarang-core-assets/",
+        "05-forked-developments/",
+        "catalog/",
+        "schemas/",
+        "scripts/",
+        "tools/"
+      ],
+      "top_level_files": [
+        ".gitattributes",
+        ".gitignore",
+        "LICENSE",
+        "README.md",
+        "requirements.txt"
+      ],
+      "entrypoints": [],
+      "contracts_and_schemas": [
+        "schemas/derivative-config.schema.json"
+      ],
+      "build_and_test_scripts": {},
+      "sdk_and_runtime_bindings": [],
+      "environment_variable_keys": [],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# 🌐 Model3d-Metaverse-Rang | مخزن مرکزی مدل‌های سه‌بعدی متاورس رنگ",
+        "### 🌍 Language / انتخاب زبان",
+        "# 🇬🇧 English Documentation (`MR-3D-EXEC-V5.0`)",
+        "## 📑 Table of Contents",
+        "## 🎯 1. Vision & Five Pillars of Sustainability",
+        "## 🔄 2. Ecosystem Architecture & Two-Way Automation",
+        "### Connected Ecosystem & Tech Stack",
+        "## 🗂️ 3. Central Directory Structure (5 Ownership + 3 System Layers)",
+        "## 🧩 4. Plugin-Based Architecture & 12 Specialized Categories",
+        "## 🔬 5. Specialized Standards: Avatars (RPM) & Vehicles (Unity 6)",
+        "### 5.1. Mandatory Avatar Validation (`scripts/validators/avatar.py`)",
+        "### 5.2. 10 Vehicle Subtypes for Unity 6 (`scripts/validators/vehicle.py`)",
+        "## 🔀 6. Dual-Track Development & Versioning (Issue-Backed vs. Self-Initiated)",
+        "## 🔎 7. Live `main` Catalog, Issue Auto-Linker Bot & Local Tester",
+        "## 🧪 8. Core Engine Testing Contract & Standard JSON Schemas"
+      ],
+      "task_hub_roadmap": []
+    },
+    "token-psc": {
+      "repo_id": "REPO-031",
+      "repo_slug": "token-psc",
+      "full_name": "WORLD-OF-METARANG/token-psc",
+      "taxonomy": {
+        "science_branch": "blockchain-cryptography",
+        "execution_plane": "OnChain-Web3-Arbitrum",
+        "criticality_tier": "Tier-0-Constitutional",
+        "primary_stack_detected": ".md(5), .sol(5), .json(1), .yml(1)",
+        "audit_readiness_pct": 83
+      },
+      "top_level_directories": [
+        ".github/",
+        "lib/",
+        "src/"
+      ],
+      "top_level_files": [
+        ".env.example",
+        ".gitignore",
+        ".gitmodules",
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.md",
+        "foundry.lock",
+        "foundry.toml",
+        "LICENSE",
+        "package.json.json",
+        "README.md",
+        "SECURITY.md",
+        "ساختار فایل‌ها.txt"
+      ],
+      "entrypoints": [
+        "foundry.toml"
+      ],
+      "contracts_and_schemas": [
+        "src/MerkleAirdrop.sol",
+        "src/ParadiseSupplyChain.sol",
+        "src/PSCTreasury.sol",
+        "src/SupplyChainModule.sol",
+        "src/testPSC.t.sol"
+      ],
+      "build_and_test_scripts": {},
+      "sdk_and_runtime_bindings": [],
+      "environment_variable_keys": [
+        "MAINNET_RPC_URL",
+        "SEPOLIA_RPC_URL",
+        "PSC_MAINNET_ADDRESS",
+        "PSC_SEPOLIA_ADDRESS",
+        "PRIVATE_KEY"
+      ],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# 🪙 PSC Token — Paradaise Supply Chain",
+        "### A Sustainable ERC‑20 Token with Annual Release Algorithm & Smart Vesting",
+        "## 📌 Overview",
+        "## ✨ Key Features",
+        "## 🧱 Tokenomics",
+        "### 📊 Total Supply & Distribution",
+        "### 📋 Year 1 — Initial Distribution (10% of Total Supply)",
+        "### 📆 Annual Releases (Year 2 and Beyond)",
+        "## 👥 Team Members — Full On‑Chain Disclosure",
+        "## 🎁 Airdrop Mechanism — Smart Vesting",
+        "### 📐 Parameters",
+        "### 📈 How It Works",
+        "# Clone the repository",
+        "# Install dependencies",
+        "# Compile"
+      ],
+      "task_hub_roadmap": [
+        "MR-AUDIT-REM-08 (blocked)"
+      ]
+    },
+    "token-psd": {
+      "repo_id": "REPO-032",
+      "repo_slug": "token-psd",
+      "full_name": "WORLD-OF-METARANG/token-psd",
+      "taxonomy": {
+        "science_branch": "blockchain-cryptography",
+        "execution_plane": "OnChain-Web3-Arbitrum",
+        "criticality_tier": "Tier-0-Constitutional",
+        "primary_stack_detected": ".md(3), .yml(2), .sol(1), .py(1)",
+        "audit_readiness_pct": 92
+      },
+      "top_level_directories": [
+        ".github/",
+        "docs/",
+        "tests/"
+      ],
+      "top_level_files": [
+        ".gitignore",
+        "GEMINI.md",
+        "PSD.sol",
+        "README.md"
+      ],
+      "entrypoints": [],
+      "contracts_and_schemas": [
+        "PSD.sol"
+      ],
+      "build_and_test_scripts": {},
+      "sdk_and_runtime_bindings": [],
+      "environment_variable_keys": [],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [],
+      "task_hub_roadmap": []
+    },
+    "contracts-citizen-levels": {
+      "repo_id": "REPO-033",
+      "repo_slug": "contracts-citizen-levels",
+      "full_name": "WORLD-OF-METARANG/contracts-citizen-levels",
+      "taxonomy": {
+        "science_branch": "blockchain-cryptography",
+        "execution_plane": "OnChain-Web3-Arbitrum",
+        "criticality_tier": "Tier-1-Mission-Critical",
+        "primary_stack_detected": ".sol(20), .js(7), .md(3), .json(2), .yml(2), .sh(1), .py(1)",
+        "audit_readiness_pct": 95
+      },
+      "top_level_directories": [
+        ".github/",
+        "docs/",
+        "hardhat/",
+        "interfaces/",
+        "mocks/",
+        "scripts/",
+        "test/",
+        "tests/",
+        "tokens/"
+      ],
+      "top_level_files": [
+        ".gitignore",
+        "BatchUserStorage.sol",
+        "GEMINI.md",
+        "HadETasarEngine.sol",
+        "LevelAssets1155.sol",
+        "LevelKeyNFT.sol",
+        "LevelRewardNFT.sol",
+        "LICENSE",
+        "MerkleWhitelist.sol",
+        "mocksMockCitizenshipLevelProvider.sol",
+        "ProductionLevelSystem.sol",
+        "README.md",
+        "slither.config.json",
+        "testHadETasarEngine.test.js",
+        "testPSCSystem.t.sol",
+        "ThirteenLevelAccess.sol",
+        "ThirteenLevelAccessKey_Deployable.sol",
+        "UserStorage.sol",
+        "WhitelistWithLevelsAdvanced.sol",
+        "WhitelistWithLevelsP.sol"
+      ],
+      "entrypoints": [
+        "hardhat/hardhat.config.js"
+      ],
+      "contracts_and_schemas": [
+        "BatchUserStorage.sol",
+        "HadETasarEngine.sol",
+        "LevelAssets1155.sol",
+        "LevelKeyNFT.sol",
+        "LevelRewardNFT.sol",
+        "MerkleWhitelist.sol",
+        "mocksMockCitizenshipLevelProvider.sol",
+        "ProductionLevelSystem.sol",
+        "testPSCSystem.t.sol",
+        "ThirteenLevelAccess.sol",
+        "ThirteenLevelAccessKey_Deployable.sol",
+        "UserStorage.sol",
+        "WhitelistWithLevelsAdvanced.sol",
+        "WhitelistWithLevelsP.sol",
+        "interfaces/IHadETasarPlugins.sol",
+        "mocks/ILevelRewardNFT.sol",
+        "mocks/MockERC20.sol",
+        "mocks/MockHadETasarPlugins.sol"
+      ],
+      "build_and_test_scripts": {},
+      "sdk_and_runtime_bindings": [],
+      "environment_variable_keys": [],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# 🌌 Metaverse Rang — Citizen Levels & PSC Ecosystem",
+        "### **Production-Grade 13-Level Access & Supply Chain Smart Contract Architecture**",
+        "## 📖 Project Overview",
+        "## 🛠️ Ecosystem Architecture & Smart Contract Suite",
+        "## ⚙️ Security & Optimizations",
+        "## 🚀 Getting Started & Installation",
+        "# Clone the repository",
+        "# Install OpenZeppelin dependencies",
+        "# Compile the contracts",
+        "# Run unit tests with gas reporting"
+      ],
+      "task_hub_roadmap": []
+    },
+    "contracts-sovereign-assets": {
+      "repo_id": "REPO-034",
+      "repo_slug": "contracts-sovereign-assets",
+      "full_name": "WORLD-OF-METARANG/contracts-sovereign-assets",
+      "taxonomy": {
+        "science_branch": "blockchain-cryptography",
+        "execution_plane": "OnChain-Web3-Arbitrum",
+        "criticality_tier": "Tier-1-Mission-Critical",
+        "primary_stack_detected": ".sol(930), .js(500), .json(61), .md(53), .yml(40), .sh(34), .py(5)",
+        "audit_readiness_pct": 95
+      },
+      "top_level_directories": [
+        ".github/",
+        "Ariyana F1/",
+        "Ariyana F1-U1/",
+        "Ariyana tower/",
+        "docs/",
+        "greate tunb/",
+        "tests/",
+        "The Aryana Island/",
+        "the Earth/",
+        "The Earth NFT/",
+        "The Middle Tower/"
+      ],
+      "top_level_files": [
+        ".gitignore",
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.md",
+        "GEMINI.md",
+        "LICENSE",
+        "README.md",
+        "SECURITY.md"
+      ],
+      "entrypoints": [
+        "The Aryana Island/foundry.toml",
+        "The Aryana Island/lib/forge-std/foundry.toml",
+        "The Aryana Island/lib/openzeppelin-contracts/foundry.toml",
+        "The Aryana Island/lib/openzeppelin-contracts/hardhat.config.js",
+        "The Aryana Island/lib/openzeppelin-contracts/lib/forge-std/foundry.toml",
+        "The Aryana Island/lib/openzeppelin-contracts/scripts/solhint-custom/index.js",
+        "The Earth NFT/foundry.toml",
+        "The Middle Tower/foundry.toml",
+        "The Middle Tower/lib/forge-std/foundry.toml",
+        "The Middle Tower/lib/openzeppelin-contracts/foundry.toml",
+        "The Middle Tower/lib/openzeppelin-contracts/hardhat.config.js",
+        "The Middle Tower/lib/openzeppelin-contracts/lib/forge-std/foundry.toml",
+        "The Middle Tower/lib/openzeppelin-contracts/scripts/solhint-custom/index.js"
+      ],
+      "contracts_and_schemas": [
+        "Ariyana F1/AriyanaF1.sol",
+        "Ariyana F1-U1/Ariyana-floor1-u1.sol",
+        "Ariyana tower/AriyanaTower.sol",
+        "greate tunb/great Tunb.sol",
+        "The Aryana Island/lib/forge-std/src/Base.sol",
+        "The Aryana Island/lib/forge-std/src/Config.sol",
+        "The Aryana Island/lib/forge-std/src/console.sol",
+        "The Aryana Island/lib/forge-std/src/console2.sol",
+        "The Aryana Island/lib/forge-std/src/LibVariable.sol",
+        "The Aryana Island/lib/forge-std/src/safeconsole.sol",
+        "The Aryana Island/lib/forge-std/src/Script.sol",
+        "The Aryana Island/lib/forge-std/src/StdAssertions.sol",
+        "The Aryana Island/lib/forge-std/src/StdChains.sol",
+        "The Aryana Island/lib/forge-std/src/StdCheats.sol",
+        "The Aryana Island/lib/forge-std/src/StdConfig.sol",
+        "The Aryana Island/lib/forge-std/src/StdConstants.sol",
+        "The Aryana Island/lib/forge-std/src/StdError.sol",
+        "The Aryana Island/lib/forge-std/src/StdInvariant.sol"
+      ],
+      "build_and_test_scripts": {},
+      "sdk_and_runtime_bindings": [],
+      "environment_variable_keys": [],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# ThirteenLevelAccessKeyDeployable",
+        "# Overview",
+        "# Key Features",
+        "## 13-Level Progression",
+        "## XP System",
+        "## NFT Access Keys",
+        "## Soulbound Support",
+        "# Registration Flow",
+        "## Register",
+        "# Level Upgrade Flow",
+        "## Check Eligibility",
+        "## Upgrade",
+        "# Room Access System",
+        "# Feature Access System",
+        "# Analytics Tracking"
+      ],
+      "task_hub_roadmap": [
+        "EP-01-ESCROW (blocked)"
+      ]
+    },
+    "defi-uniswap-liquidity": {
+      "repo_id": "REPO-035",
+      "repo_slug": "defi-uniswap-liquidity",
+      "full_name": "WORLD-OF-METARANG/defi-uniswap-liquidity",
+      "taxonomy": {
+        "science_branch": "blockchain-cryptography",
+        "execution_plane": "OnChain-Web3-Arbitrum",
+        "criticality_tier": "Tier-1-Mission-Critical",
+        "primary_stack_detected": ".js(6), .md(3), .yml(2), .sol(1), .py(1)",
+        "audit_readiness_pct": 83
+      },
+      "top_level_directories": [
+        ".github/",
+        "docs/",
+        "mocks/",
+        "scripts/",
+        "test/",
+        "tests/"
+      ],
+      "top_level_files": [
+        ".env.example",
+        ".gitignore",
+        "deploy-uniswap-pool.js",
+        "GEMINI.md",
+        "LICENSE",
+        "README.md",
+        "testuniswap-pool.fork.test.js",
+        "uniswap-config.js"
+      ],
+      "entrypoints": [],
+      "contracts_and_schemas": [
+        "mocks/MockPSC.sol"
+      ],
+      "build_and_test_scripts": {},
+      "sdk_and_runtime_bindings": [],
+      "environment_variable_keys": [
+        "DEPLOYER_PRIVATE_KEY",
+        "ARBITRUM_SEPOLIA_RPC_URL",
+        "ARBITRUM_ONE_RPC_URL",
+        "ARBISCAN_API_KEY",
+        "SAFE_MULTISIG_ADDRESS",
+        "PSC_TOKEN_ADDRESS",
+        "WETH_ADDRESS",
+        "UNISWAP_V3_POSITION_MANAGER",
+        "UNISWAP_V3_FEE_TIER",
+        "SLIPPAGE_BPS",
+        "INITIAL_ETH_LIQUIDITY",
+        "INITIAL_PSC_LIQUIDITY"
+      ],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# 🦄 Uniswap V3 Atomic Bootstrapper & Safe Multi-Sig LP Custody Protocol",
+        "## ⚡ Core Engineering Features",
+        "## 📂 Repository Structure",
+        "## ⚙️ Pool & Tokenomics Specification",
+        "## 📥 Installation & Execution",
+        "### 1. Clone & Install",
+        "### 2. Run Tests",
+        "### 3. Deploy (Testnet Dry-Run & Mainnet)",
+        "# Arbitrum Sepolia Testnet",
+        "# Arbitrum One Mainnet",
+        "## ✍️ Author & Maintainer"
+      ],
+      "task_hub_roadmap": [
+        "MR-ALN-05-DEFI (blocked)"
+      ]
+    },
+    "blockchain-abi": {
+      "repo_id": "REPO-036",
+      "repo_slug": "blockchain-abi",
+      "full_name": "WORLD-OF-METARANG/blockchain-abi",
+      "taxonomy": {
+        "science_branch": "blockchain-cryptography",
+        "execution_plane": "OnChain-Web3-Arbitrum",
+        "criticality_tier": "Tier-1-Mission-Critical",
+        "primary_stack_detected": ".md(12), .json(2), .mjs(2), .yml(1)",
+        "audit_readiness_pct": 89
+      },
+      "top_level_directories": [
+        ".github/",
+        "docs/",
+        "scripts/",
+        "tests/"
+      ],
+      "top_level_files": [
+        ".gitignore",
+        "BatchUserStorage.abi",
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.md",
+        "levelABI.json.txt",
+        "LevelAssets1155.abi",
+        "LevelKeyNFT.abi",
+        "LevelRewardNFT.abi",
+        "LevelRewardNFT_ABI.json.txt",
+        "LICENSE",
+        "LqABI.json.txt",
+        "package-lock.json",
+        "package.json",
+        "Pele.jason.txt",
+        "PSC_ABI.json.txt",
+        "README.md",
+        "SECURITY.md",
+        "UserStorage.abi",
+        "WhitelistWithLevelsAdvanced.abi"
+      ],
+      "entrypoints": [],
+      "contracts_and_schemas": [],
+      "build_and_test_scripts": {
+        "package.json:build": "node scripts/build-abi-registry.mjs",
+        "package.json:lint": "node scripts/build-abi-registry.mjs --check",
+        "package.json:typecheck": "node scripts/build-abi-registry.mjs --check",
+        "package.json:pretest": "npm run build",
+        "package.json:test": "node --test tests/abi-pipeline.test.mjs"
+      },
+      "sdk_and_runtime_bindings": [],
+      "environment_variable_keys": [],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# 🌌 Metaverse-Rang-BlockChain-ABI",
+        "### **Smart Contract Suite & ABI Documentation — Production-Grade Ecosystem**",
+        "## 📖 Table of Contents",
+        "## 🌟 Project Overview",
+        "### 🎯 Project Goals",
+        "## 📦 Smart Contract Suite (11 Core Modules)",
+        "## 🛠️ Installation & Setup",
+        "### Prerequisites",
+        "### Installation Steps",
+        "# 1. Clone the repository",
+        "# 2. Install dependencies",
+        "# 3. Compile contracts and generate ABIs/Artifacts"
+      ],
+      "task_hub_roadmap": [
+        "MR-INFRA-07-CONTRACTS (completed)"
+      ]
+    },
+    "dao-governance": {
+      "repo_id": "REPO-037",
+      "repo_slug": "dao-governance",
+      "full_name": "WORLD-OF-METARANG/dao-governance",
+      "taxonomy": {
+        "science_branch": "blockchain-cryptography",
+        "execution_plane": "OnChain-Web3-Arbitrum",
+        "criticality_tier": "Tier-1-Mission-Critical",
+        "primary_stack_detected": ".md(2), .yml(2), .json(1), .ts(1)",
+        "audit_readiness_pct": 80
+      },
+      "top_level_directories": [
+        ".github/",
+        "docs/",
+        "workers/"
+      ],
+      "top_level_files": [
+        "LICENSE",
+        "package.json",
+        "README.md",
+        "wrangler.toml"
+      ],
+      "entrypoints": [
+        "wrangler.toml",
+        "workers/index.ts"
+      ],
+      "contracts_and_schemas": [],
+      "build_and_test_scripts": {
+        "package.json:dev": "wrangler dev",
+        "package.json:deploy": "wrangler deploy",
+        "package.json:tail": "wrangler tail"
+      },
+      "sdk_and_runtime_bindings": [
+        "wrangler@^3.109.0"
+      ],
+      "environment_variable_keys": [
+        "GITHUB_OWNER",
+        "GITHUB_DAO_REPO",
+        "PSC_ADVISORS_CREATOR_SHARE_RATIO",
+        "COOLDOWN_SECONDS",
+        "MIN_VOTE_UNIT"
+      ],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# 🏛️ Metaverse-Rang-Public-Decision-DAO",
+        "### Decentralized Governance (DAO) Infrastructure, \"Had-e-Tasar\" Impact Engine (v2), and P",
+        "## 1. Overview & Strategic Vision",
+        "### Core Objectives of Version 2.0:",
+        "## 2. Ecosystem Architecture & Cross-Platform Integrations",
+        "### Connected Repositories & Microservices (`iranpsc`)",
+        "## 3. Core Governance Mechanics & The Law of Progression (Charter v2)",
+        "### A. Decision Creation Rules & Full Intrinsic Staking",
+        "### B. The 13 Governance Tiers, Capacities, Quorums & Voting Durations",
+        "### C. Mathematical Voting Mechanics, Dual Recharge & Progressive Modifiers",
+        "## 4. PSC Tokenomics Integration & Automated Reward Distribution",
+        "### A. Winning Decision Creators Reward Pool (50% of Advisors Allocation)",
+        "### B. 3-Year PSC Release & DAO Governance Reward Simulation",
+        "## 5. Three-Layer Anti-Collusion Shield & ZKP Privacy",
+        "## 6. Repository Architecture & Deployment Guide"
+      ],
+      "task_hub_roadmap": [
+        "MR-ALN-04-DAO (blocked)"
+      ]
+    },
+    "ai-mcp-server": {
+      "repo_id": "REPO-038",
+      "repo_slug": "ai-mcp-server",
+      "full_name": "WORLD-OF-METARANG/ai-mcp-server",
+      "taxonomy": {
+        "science_branch": "ai-agents-mcp",
+        "execution_plane": "Edge-Worker",
+        "criticality_tier": "Tier-1-Mission-Critical",
+        "primary_stack_detected": ".ts(10), .md(6), .json(5), .yml(2), .mjs(2), .sh(1)",
+        "audit_readiness_pct": 93
+      },
+      "top_level_directories": [
+        ".github/",
+        "docs/",
+        "scripts/",
+        "src/",
+        "tests/"
+      ],
+      "top_level_files": [
+        ".gitattributes",
+        ".gitignore",
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "LICENSE",
+        "metarang.dna.json",
+        "package-lock.json",
+        "package.json",
+        "README.md",
+        "SECURITY.md",
+        "tsconfig.json",
+        "wrangler.toml"
+      ],
+      "entrypoints": [
+        "wrangler.toml",
+        "src/index.ts",
+        "src/prompts/index.ts",
+        "src/resources/index.ts",
+        "src/tools/index.ts"
+      ],
+      "contracts_and_schemas": [],
+      "build_and_test_scripts": {
+        "package.json:dev": "npx wrangler@4 dev",
+        "package.json:deploy": "npx wrangler@4 deploy",
+        "package.json:lint": "tsc --noEmit",
+        "package.json:typecheck": "tsc --noEmit",
+        "package.json:build": "tsc -p tsconfig.json && node scripts/copy-data.mjs",
+        "package.json:pretest": "npm run build",
+        "package.json:test": "node --test tests/health.test.mjs"
+      },
+      "sdk_and_runtime_bindings": [],
+      "environment_variable_keys": [
+        "ORGANIZATION",
+        "SERVICE_VERSION",
+        "TIME_TUNNEL_ISSUER",
+        "METARANG_WEB_URL",
+        "METARANG_API_URL",
+        "FAQHUB_URL",
+        "MAP_URL",
+        "MODEL3D_URL",
+        "PUBLIC_CACHE_TTL_SECONDS",
+        "PUBLIC_RATE_LIMIT_PER_MIN",
+        "DEV_RATE_LIMIT_PER_MIN"
+      ],
+      "ci_workflows": [
+        "deploy-edge-worker.yml",
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [
+        "core-microservices",
+        "faqhub-api",
+        "map-api",
+        "shop-3d-api",
+        "sso-core"
+      ],
+      "consumed_domains": [
+        "accounts.irpsc.com",
+        "api.metarang.com",
+        "faqhub.ir",
+        "map.metarang.com",
+        "mcp.metarang.com",
+        "model3d.ir"
+      ],
+      "existing_readme_headings": [
+        "# WORLD-OF-METARANG / `ai-mcp-server` (Cloudflare Edge V2)"
+      ],
+      "task_hub_roadmap": [
+        "EP-02-MCP (blocked)",
+        "MR-ALN-16-AI-MCP (blocked)",
+        "MR-INFRA-05-MCP (completed)"
+      ]
+    },
+    "ai-npc-engine": {
+      "repo_id": "REPO-039",
+      "repo_slug": "ai-npc-engine",
+      "full_name": "WORLD-OF-METARANG/ai-npc-engine",
+      "taxonomy": {
+        "science_branch": "ai-agents-mcp",
+        "execution_plane": "Backend-Go-Laravel",
+        "criticality_tier": "Tier-2-Core-Domain",
+        "primary_stack_detected": ".py(91), .js(20), .yaml(9), .md(8), .yml(4), .sh(4), .json(3)",
+        "audit_readiness_pct": 77
+      },
+      "top_level_directories": [
+        ".github/",
+        "AgentAPI/",
+        "deploy/",
+        "docker/",
+        "docs/",
+        "LLM/",
+        "MetaRangNPC/",
+        "pipeline_core/",
+        "realtime_agent/",
+        "requirements/",
+        "scripts/",
+        "services/",
+        "staticfiles/",
+        "STT/",
+        "tests/",
+        "TTS/",
+        "VC/"
+      ],
+      "top_level_files": [
+        ".dockerignore",
+        ".env.example",
+        ".gitignore",
+        "celerybeat-schedule",
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.md",
+        "docker-compose.prod.yml",
+        "docker-compose.yml",
+        "Dockerfile",
+        "entrypoint.sh",
+        "LICENSE",
+        "Makefile",
+        "manage.py",
+        "NGINX_WEBSOCKET_FIX.md",
+        "README.md",
+        "requirements.txt",
+        "SECURITY.md",
+        "test_websocket_client.py",
+        "test_websocket_simple.py",
+        "UnityWebSocketClient.cs",
+        "WEBSOCKET_API_README.md"
+      ],
+      "entrypoints": [
+        "Dockerfile"
+      ],
+      "contracts_and_schemas": [],
+      "build_and_test_scripts": {},
+      "sdk_and_runtime_bindings": [],
+      "environment_variable_keys": [
+        "LIVEKIT_API_KEY",
+        "LIVEKIT_API_SECRET",
+        "LIVEKIT_AGENT_NAME",
+        "LIVEKIT_PUBLIC_URL",
+        "LIVEKIT_TOKEN_TTL_SECONDS",
+        "DJANGO_DEBUG",
+        "DJANGO_SECRET_KEY",
+        "DJANGO_ALLOWED_HOSTS",
+        "DJANGO_CSRF_TRUSTED_ORIGINS",
+        "CORS_ALLOW_ALL_ORIGINS",
+        "CORS_ALLOWED_ORIGINS",
+        "DJANGO_PORT",
+        "WHISPER_MODEL",
+        "WHISPER_DEVICE",
+        "EMBEDDING_MODEL_PATH_HOST",
+        "LLM_MODEL",
+        "LLM_USE_GPU",
+        "TTS_MODEL_PATH_HOST",
+        "VC_MODEL_PATH_HOST",
+        "VC_WAVLM_PATH_HOST",
+        "VC_SPEAKER_ENCODER_PATH_HOST",
+        "STT_QUEUE_SIZE",
+        "STT_INFERENCE_WORKERS",
+        "LLM_MAX_CONCURRENT_REQUESTS"
+      ],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# MetaRang realtime avatar backend",
+        "## Architecture",
+        "### Audio path",
+        "## Local startup",
+        "## Session API",
+        "## Realtime events",
+        "## Operations and debugging",
+        "## Tests and smoke test",
+        "## Scaling",
+        "## Production",
+        "## Legacy interfaces and known limitations"
+      ],
+      "task_hub_roadmap": []
+    },
+    "audit-engine": {
+      "repo_id": "REPO-040",
+      "repo_slug": "audit-engine",
+      "full_name": "WORLD-OF-METARANG/audit-engine",
+      "taxonomy": {
+        "science_branch": "devops-cybersecurity",
+        "execution_plane": "AI-Governance-Specs",
+        "criticality_tier": "Tier-0-Constitutional",
+        "primary_stack_detected": ".md(10), .py(9), .json(4), .yml(2)",
+        "audit_readiness_pct": 87
+      },
+      "top_level_directories": [
+        ".github/",
+        "audits/",
+        "badges/",
+        "docs/",
+        "engine/",
+        "perf_k6/",
+        "registry/",
+        "tests/"
+      ],
+      "top_level_files": [
+        "GEMINI.md",
+        "README.md"
+      ],
+      "entrypoints": [],
+      "contracts_and_schemas": [],
+      "build_and_test_scripts": {},
+      "sdk_and_runtime_bindings": [],
+      "environment_variable_keys": [],
+      "ci_workflows": [
+        "cyclic-audit-loop.yml",
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [],
+      "consumed_domains": [],
+      "existing_readme_headings": [
+        "# WORLD-OF-METARANG — Two-Plane Enterprise Audit & Anti-Domino Self-Healing Engine (`audit"
+      ],
+      "task_hub_roadmap": [
+        "EP-README-SYNC-00 (blocked)",
+        "MR-README-01-WAVE1 (blocked)"
+      ]
+    },
+    "multiverse-foundation": {
+      "repo_id": "REPO-041",
+      "repo_slug": "multiverse-foundation",
+      "full_name": "WORLD-OF-METARANG/multiverse-foundation",
+      "taxonomy": {
+        "science_branch": "ai-mcp-graph",
+        "execution_plane": "Edge-Worker",
+        "criticality_tier": "Tier-1-Mission-Critical",
+        "primary_stack_detected": ".py(9), .md(10), .json(3), .yml(1), .mfl(1)",
+        "audit_readiness_pct": 96
+      },
+      "top_level_directories": [
+        ".github/",
+        "docs/",
+        "examples/",
+        "schema/",
+        "scripts/",
+        "src/",
+        "tests/"
+      ],
+      "top_level_files": [
+        ".gitattributes",
+        ".gitignore",
+        "AGENTS.md",
+        "GEMINI.md",
+        "LICENSE",
+        "metarang.dna.json",
+        "pyproject.toml",
+        "README.md",
+        "requirements.txt"
+      ],
+      "entrypoints": [
+        "src/mflc/cli.py",
+        "scripts/sync_mfl_branches.py"
+      ],
+      "contracts_and_schemas": [
+        "schema/mfl-manifest.schema.json",
+        "schema/mfl-device-capability.schema.json"
+      ],
+      "build_and_test_scripts": {
+        "pytest": "pytest -v"
+      },
+      "sdk_and_runtime_bindings": [
+        "tier1-mcu-c99",
+        "tier2-gateway-edge",
+        "tier3-web-wasm-ts",
+        "tier4-spatial-unity-mcp"
+      ],
+      "environment_variable_keys": [],
+      "ci_workflows": [
+        "metarang-core.yml"
+      ],
+      "cross_repo_peers": [
+        "task-hub",
+        "ci-actions",
+        "audit-engine",
+        "shared-contracts",
+        "shared-sdk",
+        "ai-mcp-server",
+        "code-graph"
+      ],
+      "consumed_domains": [
+        "cdn.metarang.com"
+      ],
+      "existing_readme_headings": [
+        "# WORLD-OF-METARANG / `multiverse-foundation` (`REPO-041`)"
+      ],
+      "task_hub_roadmap": [
+        "MR-IDEA-RFC-001-BIRTH-REPO041-MFL (completed)",
+        "EP-MFL-CORE-00 (staged)"
+      ]
+    }
+  }
+}
