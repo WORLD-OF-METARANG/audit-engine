@@ -48,6 +48,11 @@ def test_k6_auth_script_covers_all_contracts_and_emits_aud05_evidence():
     assert "<!-- METARANG-STAGE-K6-EVIDENCE" in text
     assert "thresholds_passed" in text
     assert "handleSummary" in text
+    assert "stage_ci_passed: true" not in text, "stage_ci_passed must not be hardcoded true"
+    assert "__ENV.STAGE_CI_PASSED" in text
+    assert "workflow_run_id" in text
+    assert "repository:" in text
+    assert "K6_OUTPUT_DIR" in text
 
 
 def test_stage_k6_workflow_sha_pinned_circuit_breaker_and_append_only():
@@ -60,17 +65,40 @@ def test_stage_k6_workflow_sha_pinned_circuit_breaker_and_append_only():
     triggers = doc.get("on") or doc.get(True) or {}
     assert "workflow_dispatch" in triggers
     assert "workflow_call" in triggers
+    assert "concurrency" in doc
     assert "secrets: inherit" not in text
     assert "updateComment" not in text, "Zero PATCH edits allowed per GOV-PR-TIMELINE-02"
     assert "evaluate_telemetry_circuit_breaker" in text
     assert "perf_k6/scripts/auth-sso-redirect-and-session.k6.js" in text
     assert "k6-stage-evidence.md" in text
+    assert "/check-runs" in text
+    assert "STAGE_CI_PASSED" in text
+    assert "WORKFLOW_RUN_ID" in text
+    assert "WORKFLOW_REPOSITORY" in text
+    assert "chmod 0777" in text
 
     for lineno, line in enumerate(text.splitlines(), 1):
         m = re.match(r"^\s*(?:-\s*)?uses\s*:\s*([^\s#]+)", line)
         if m:
             ref = m.group(1).strip("'\"")
             assert SHA_PIN_RE.match(ref), f"stage-k6-auth-audit.yml:{lineno} unpinned action: {ref}"
+
+
+def test_cyclic_and_7lang_workflows_hardened():
+    cyclic_path = REPO_ROOT / ".github" / "workflows" / "cyclic-audit-loop.yml"
+    cyclic_text = cyclic_path.read_text(encoding="utf-8")
+    cyclic_doc = yaml.safe_load(cyclic_text)
+    assert "concurrency" in cyclic_doc
+    assert "PyYAML==" in cyclic_text
+
+    sync_path = REPO_ROOT / ".github" / "workflows" / "cloud-gemini-7lang-readme-sync.yml"
+    sync_text = sync_path.read_text(encoding="utf-8")
+    sync_doc = yaml.safe_load(sync_text)
+    assert "concurrency" in sync_doc
+    assert "client-id:" in sync_text
+    assert "app-id:" not in sync_text
+    assert "|| true" not in sync_text
+    assert "git diff --cached --quiet" in sync_text
 
 
 def test_adaptive_scheduler_circuit_breaker_thresholds():
