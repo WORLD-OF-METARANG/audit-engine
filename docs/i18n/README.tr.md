@@ -7,7 +7,7 @@
   <meta itemprop="inLanguage" content="tr-TR" />
 </div>
 
-![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
+![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![Org Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
 
 **Resmî Diller (7/7):** [English](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.ja.md)
 > **Mimari Rol (`devops-cybersecurity` · `REPO-040`):** Metarang Açık Kaynak Metaverse için Otonom Çift Düzlemli Kurumsal Denetim Motoru (408 sinyal = 400 yapısal kontrol + 8 canlı operasyonel akış), Domino Önleyici Öz-İyileştirme Orkestratörü, Çoklu Depo MCP Sunucusu ve 7 Dilli Dokümantasyon Senkronizatörü.
@@ -91,7 +91,7 @@ sequenceDiagram
     participant Bale as github-bale-router (Group 6129972728)
     participant Vault as 5 Governance Vaults
 
-    Cron->>PA: Execute 400 structural checks across 40 repos
+    Cron->>PA: Execute 400 structural checks across active repositories (41 via `repo-registry.json`)
     PA-->>Cron: Stability scores & SHA-256 catalog telemetry
     Cron->>PB: Probe 8 live operational flows
     PB->>Bale: Verify 3-bot health & delivery receipts
@@ -166,7 +166,7 @@ Yalnızca önceden hesaplanmış statik katalog dosyalarını sunar ve `..`, `.e
 # 1. Kayıtlı 408 sinyallik anlık görüntüleri çevrimdışı doğrula
 python3 engine/ten_layer_auditor.py --validate-only
 
-# 2. Yerel 40 depoluk çalışma alanında tam Çift Düzlemli tarama çalıştır
+# 2. Yerel aktif (41 depoluk) çalışma alanında tam Çift Düzlemli tarama çalıştır
 python3 engine/ten_layer_auditor.py --audit-version AUDIT-v2026.12.19-R3
 
 # 3. mcp/polyrepo-stdio-server.mjs sunucusunu doğrudan JSON-RPC 2.0 STDIO ile çağır
@@ -251,7 +251,7 @@ Her Pull Request, `.github/workflows/metarang-core.yml` içindeki **ci-actions@v
 | [`WORLD-OF-METARANG/audit-engine`](https://github.com/WORLD-OF-METARANG/audit-engine) | `catalog/devops-cybersecurity/audit-engine/FORENSIC_DOSSIER.md`, `audits/*.json`, `badges/*.svg` |
 | [`WORLD-OF-METARANG/code-graph`](https://github.com/WORLD-OF-METARANG/code-graph) | `snapshots/repos/audit-engine.symbols.json` (71 sembol ve 8 etki yarıçapı kenarı) |
 | [`WORLD-OF-METARANG/repo-topology`](https://github.com/WORLD-OF-METARANG/repo-topology) | `topology/agents-guides/audit-engine.GEMINI.md`, `metarang.dna.json`, `schemas/edges.schema.json` |
-| [`WORLD-OF-METARANG/executive-specs`](https://github.com/WORLD-OF-METARANG/executive-specs) | Anayasal mimari tüzükler ve 40 depoluk yönetişim standartları |
+| [`WORLD-OF-METARANG/executive-specs`](https://github.com/WORLD-OF-METARANG/executive-specs) | Anayasal mimari tüzükler ve aktif (41 depoluk) yönetişim standartları |
 | [`WORLD-OF-METARANG/metarang-media`](https://github.com/WORLD-OF-METARANG/metarang-media) | İki dilli EN/FA yayın kuyruğu ve GEO mühendislik dosyaları |
 | [`WORLD-OF-METARANG/ci-actions`](https://github.com/WORLD-OF-METARANG/ci-actions) | Yeniden kullanılabilir `@v2` kalite kapıları ve 40 karakterlik Action SHA kayıt defteri |
 | [`WORLD-OF-METARANG/github-bale-router`](https://github.com/WORLD-OF-METARANG/github-bale-router) | 3 botlu yedekli yönlendirici, `/audit/bale-receipts` ve Bale Grubu `6129972728` |

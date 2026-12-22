@@ -232,15 +232,24 @@ def build_header(slug: str, stack: str, root_rel: str, bcp47: str) -> str:
         f'  <meta itemprop="version" content="{AUDIT_VERSION_R3}" />\n'
         f'  <meta itemprop="inLanguage" content="{bcp47}" />\n'
         f"</div>\n\n"
-        f"![Audit Version]({v_b}) ![40-Repo Readiness]({s_b}) ![8 Operational Flows]({f_b})\n\n"
+        f"![Audit Version]({v_b}) ![Org Repo Readiness]({s_b}) ![8 Operational Flows]({f_b})\n\n"
         f"**Official Languages (7/7):** {' · '.join(links)}\n"
         f"{HEADER_END}"
     )
 
 
+def _load_vault_repos() -> dict[str, str]:
+    fp = AUDIT_ROOT / "schema" / "auditor-profiles.json"
+    raw = json.loads(fp.read_text(encoding="utf-8")) if fp.is_file() else {}
+    return {str(k): str(v) for k, v in (raw.get("vault_repos") or {}).items()}
+
+
+VAULT_REPOS = _load_vault_repos()
+
+
 def setup_workspace_mcp(work_base: Path):
     work_base.mkdir(parents=True, exist_ok=True)
-    ae_link = work_base / "audit-engine"
+    ae_link = work_base / VAULT_REPOS["audit"]
     if not ae_link.exists():
         shutil.copytree(AUDIT_ROOT / "catalog", ae_link / "catalog", dirs_exist_ok=True)
     mcp_cfg = {
@@ -391,7 +400,7 @@ def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, supports_model
     if cl.returncode != 0:
         raise RuntimeError(f"git clone failed for {slug}: {cl.stderr[:400]}")
 
-    is_dot_gh = (slug == ".github" and (rdir / "profile/README.md").is_file())
+    is_dot_gh = (slug == VAULT_REPOS.get("org_profile", "") and (rdir / "profile/README.md").is_file())
     root_rel = "profile/README.md" if is_dot_gh else "README.md"
     orig_rm = (rdir / root_rel).read_text(encoding="utf-8", errors="replace")[:7000] if (rdir / root_rel).is_file() else ""
 
@@ -425,7 +434,7 @@ def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, supports_model
     forensic_dossier_md = invoke_gemini(forensic_prompt, supports_model_flag, use_skip_trust, models, work_base)
     print(f"  [PASS 1/8 FORENSIC DOSSIER GENERATED] {len(forensic_dossier_md):,} chars (EN + FA)", flush=True)
 
-    v_audit = bundle_out / "vaults" / "audit-engine" / "catalog" / sci_branch / slug
+    v_audit = bundle_out / "vaults" / VAULT_REPOS["audit"] / "catalog" / sci_branch / slug
     v_audit.mkdir(parents=True, exist_ok=True)
     (v_audit / "FORENSIC_DOSSIER.md").write_text(forensic_dossier_md + "\n", encoding="utf-8", newline="\n")
     tech_analysis_json = {
@@ -445,14 +454,14 @@ def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, supports_model
     }
     (v_audit / "technical-analysis.json").write_text(json.dumps(tech_analysis_json, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
-    v_graph = bundle_out / "vaults" / "code-graph" / "snapshots" / "repos"
+    v_graph = bundle_out / "vaults" / VAULT_REPOS["graph"] / "snapshots" / "repos"
     v_graph.mkdir(parents=True, exist_ok=True)
     (v_graph / f"{slug}.symbols.json").write_text(
         json.dumps({k: v for k, v in ast_scan.items() if k != "prioritized_source_excerpts"}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8", newline="\n"
     )
 
-    v_topo = bundle_out / "vaults" / "repo-topology" / "topology" / "agents-guides"
+    v_topo = bundle_out / "vaults" / VAULT_REPOS["topology"] / "topology" / "agents-guides"
     v_topo.mkdir(parents=True, exist_ok=True)
     agent_guide_md = (
         f"# GEMINI.md — Verified AI Agent Engineering Blueprint for `WORLD-OF-METARANG/{slug}` (`{pack['repo_id']}`)\n\n"
@@ -465,11 +474,11 @@ def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, supports_model
     )
     (v_topo / f"{slug}.GEMINI.md").write_text(agent_guide_md, encoding="utf-8", newline="\n")
 
-    v_specs = bundle_out / "vaults" / "executive-specs" / "architecture" / "dossiers" / sci_branch
+    v_specs = bundle_out / "vaults" / VAULT_REPOS["specs"] / "architecture" / "dossiers" / sci_branch
     v_specs.mkdir(parents=True, exist_ok=True)
     (v_specs / f"{slug}-charter.md").write_text(forensic_dossier_md + "\n", encoding="utf-8", newline="\n")
 
-    v_media = bundle_out / "vaults" / "metarang-media" / "geo-dossiers"
+    v_media = bundle_out / "vaults" / VAULT_REPOS["media"] / "geo-dossiers"
     v_media.mkdir(parents=True, exist_ok=True)
     (v_media / f"{slug}.md").write_text(forensic_dossier_md + "\n", encoding="utf-8", newline="\n")
 
@@ -531,7 +540,7 @@ def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, supports_model
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage-id", default="stage0-pilot")
-    ap.add_argument("--repos-csv", default="shared-sdk")
+    ap.add_argument("--repos-csv", default=VAULT_REPOS.get("default_sample_repo", ""))
     args = ap.parse_args()
 
     catalog = json.loads((AUDIT_ROOT / "catalog" / "index-40-repos.json").read_text(encoding="utf-8"))

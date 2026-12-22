@@ -11,19 +11,24 @@ Implements dynamic N-repository computation (`40 -> 500+`) for:
 """
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Any
 
+_PROFILES_PATH = Path(__file__).resolve().parents[1] / "schema" / "auditor-profiles.json"
+
+
+def _load_auditor_profiles(profiles_path: Path = _PROFILES_PATH) -> dict[str, Any]:
+    if not profiles_path.is_file():
+        return {"control_plane_weights": {}, "device_tier_map": {}}
+    return json.loads(profiles_path.read_text(encoding="utf-8"))
+
+
+_PROFILES = _load_auditor_profiles()
+
 CONTROL_PLANE_WEIGHTS: dict[str, float] = {
-    "task-hub": 22.0,
-    "ci-actions": 14.0,
-    "audit-engine": 12.0,
-    "executive-specs": 10.0,
-    "repo-topology": 10.0,
-    "github-bale-router": 10.0,
-    "code-graph": 7.0,
-    "ai-mcp-server": 6.0,
-    "metarang-media": 5.0,
-    ".github": 4.0,
+    str(slug): float(weight)
+    for slug, weight in (_PROFILES.get("control_plane_weights") or {}).items()
 }
 
 # Expected CI verification duration (minutes) by execution plane / stack profile
@@ -39,28 +44,14 @@ STACK_TTFG_MINUTES: dict[str, float] = {
     "multi-stack": 3.5,
 }
 
-# 4-Tier MetaRang MFL / IoT / Edge / Web / Spatial XR device compatibility matrix
+# 4-Tier MetaRang MFL / IoT / Edge / Web / Spatial XR device compatibility matrix (loaded from schema/auditor-profiles.json)
 DEVICE_TIER_MAP: dict[str, dict[str, Any]] = {
-    "tier1_iot_mcu": {
-        "label": "Tier 1 — Ultra-Constrained IoT / MCU / Low-Bandwidth Telemetry",
-        "enabling_repos": {"security-http3-api", "shared-contracts", "core-algorithms", "map-api", "geo-maps", "github-bale-router", "multiverse-foundation"},
-        "weight": 0.20,
-    },
-    "tier2_edge_workers": {
-        "label": "Tier 2 — Edge Workers & Serverless Compute (Cloudflare / MCP)",
-        "enabling_repos": {"task-hub", "github-bale-router", "ai-mcp-server", "code-graph", "dao-governance", "ci-actions", "audit-engine", "multiverse-foundation"},
-        "weight": 0.25,
-    },
-    "tier3_web_mobile_portal": {
-        "label": "Tier 3 — Standard Web / Mobile / Desktop Portals (Next.js / React / 7-Lang)",
-        "enabling_repos": {"web-nextjs", "app-reactjs", "sso-web", "shop-3d-web", "faqhub-web", "admin-panel", "map-web", "i18n-engine", "shared-sdk", "ui-ux", "multiverse-foundation"},
-        "weight": 0.30,
-    },
-    "tier4_spatial_3d_xr": {
-        "label": "Tier 4 — Spatial 3D / Unity 6 / WebGL / XR Clients",
-        "enabling_repos": {"world-3d-client", "world-3d-server", "assets-3d-models", "geo-maps", "shop-3d-web", "shop-3d-api", "multiverse-foundation"},
-        "weight": 0.25,
-    },
+    tier_key: {
+        "label": str(tier_cfg.get("label", tier_key)),
+        "enabling_repos": set(tier_cfg.get("enabling_repos") or []),
+        "weight": float(tier_cfg.get("weight", 0.0)),
+    }
+    for tier_key, tier_cfg in (_PROFILES.get("device_tier_map") or {}).items()
 }
 
 

@@ -69,6 +69,23 @@ def load_dynamic_registry(org_base: Path = ORG_BASE) -> list[dict]:
 load_40_registry = load_dynamic_registry
 
 
+def _load_ten_layer_profiles() -> dict[str, set[str] | str]:
+    fp = ROOT / "schema" / "auditor-profiles.json"
+    raw = json.loads(fp.read_text(encoding="utf-8")) if fp.is_file() else {}
+    cfg = raw.get("ten_layer_profiles") or {}
+    return {
+        "org_profile_repo": str(cfg.get("org_profile_repo") or ""),
+        "ci_exempt_repos": set(cfg.get("ci_exempt_repos") or []),
+        "issue_guard_exempt_repos": set(cfg.get("issue_guard_exempt_repos") or []),
+        "declarative_no_manifest_repos": set(cfg.get("declarative_no_manifest_repos") or []),
+        "declarative_workflow_repos": set(cfg.get("declarative_workflow_repos") or []),
+        "gitignore_exempt_repos": set(cfg.get("gitignore_exempt_repos") or []),
+    }
+
+
+TEN_LAYER_PROFILES = _load_ten_layer_profiles()
+
+
 def audit_repo_10_layers(meta: dict, rdir: Path, locales: list[dict]) -> dict:
     slug = meta["slug"]
     scores, defects, enhancements = {}, [], []
@@ -87,13 +104,20 @@ def audit_repo_10_layers(meta: dict, rdir: Path, locales: list[dict]) -> dict:
             "enhancements": [],
         }
 
+    org_profile_slug = str(TEN_LAYER_PROFILES["org_profile_repo"])
+    ci_exempt = TEN_LAYER_PROFILES["ci_exempt_repos"]
+    issue_guard_exempt = TEN_LAYER_PROFILES["issue_guard_exempt_repos"]
+    no_manifest_repos = TEN_LAYER_PROFILES["declarative_no_manifest_repos"]
+    decl_wf_repos = TEN_LAYER_PROFILES["declarative_workflow_repos"]
+    gitignore_exempt = TEN_LAYER_PROFILES["gitignore_exempt_repos"]
+
     wf_dir = rdir / ".github/workflows"
     yml_files = sorted(list(wf_dir.glob("*.yml")) + list(wf_dir.glob("*.yaml"))) if wf_dir.is_dir() else []
-    uses_ci = any("WORLD-OF-METARANG/ci-actions" in y.read_text(encoding="utf-8", errors="replace") for y in yml_files) or slug in {"ci-actions", ".github"}
+    uses_ci = any("WORLD-OF-METARANG/ci-actions" in y.read_text(encoding="utf-8", errors="replace") for y in yml_files) or slug in ci_exempt
     has_co = (rdir / ".github/CODEOWNERS").is_file() or (rdir / "CODEOWNERS").is_file()
     tmpl_dir = rdir / ".github/ISSUE_TEMPLATE"
-    has_guard = True if slug in {"task-hub", ".github"} else (tmpl_dir.is_dir() and any(tmpl_dir.iterdir()))
-    is_org_profile = (slug == ".github" and (rdir / "profile/README.md").is_file())
+    has_guard = True if slug in issue_guard_exempt else (tmpl_dir.is_dir() and any(tmpl_dir.iterdir()))
+    is_org_profile = (slug == org_profile_slug and (rdir / "profile/README.md").is_file())
     scores["L01_git_ci_governance"] = (9 if ((yml_files and uses_ci) or is_org_profile) else 0) + (3 if (has_co or is_org_profile) else 1) + (3 if has_guard else 1)
     if scores["L01_git_ci_governance"] < 11:
         defects.append("Missing standard ci-actions@v2 workflow governance")
@@ -110,7 +134,7 @@ def audit_repo_10_layers(meta: dict, rdir: Path, locales: list[dict]) -> dict:
     if unpinned:
         defects.append(f"Unpinned GitHub Actions: {', '.join(unpinned[:3])}")
 
-    scores["L03_license_dco_compliance"] = 8 if (any((rdir / fn).is_file() for fn in ("LICENSE", "LICENSE.md", "LICENSE.txt")) or slug == ".github") else 5
+    scores["L03_license_dco_compliance"] = 8 if (any((rdir / fn).is_file() for fn in ("LICENSE", "LICENSE.md", "LICENSE.txt")) or slug == org_profile_slug) else 5
     scores["L04_cross_repo_contract_drift"] = 15
 
     manifests = [
@@ -120,7 +144,7 @@ def audit_repo_10_layers(meta: dict, rdir: Path, locales: list[dict]) -> dict:
             rdir / "The Aryana Island/foundry.toml", rdir / "Packages/manifest.json",
         ] if p.is_file()
     ] or list(rdir.glob("*.sol"))
-    has_manifest = bool(manifests) or slug in {".github", "repo-topology", "executive-specs", "geo-maps", "assets-3d-models", "ui-ux", "core-algorithms", "audit-engine"}
+    has_manifest = bool(manifests) or slug in no_manifest_repos
     has_tests = False
     for pjf in [rdir / "package.json", rdir / "worker/package.json", rdir / "server/package.json", rdir / "gateway/package.json"]:
         if pjf.is_file():
@@ -136,7 +160,7 @@ def audit_repo_10_layers(meta: dict, rdir: Path, locales: list[dict]) -> dict:
         has_tests = True
     if list(rdir.glob("test/*.test.js")) or list(rdir.glob("*.t.sol")) or list(rdir.glob("Packages/**/*.asmdef")) or list(rdir.glob("The Aryana Island/test/*.sol")):
         has_tests = True
-    if slug in {".github", "executive-specs", "geo-maps", "assets-3d-models", "ui-ux", "core-algorithms", "repo-topology"} and yml_files:
+    if slug in decl_wf_repos and yml_files:
         has_tests = True
 
     scores["L05_build_test_parity"] = 15 if (has_manifest and has_tests) else (9 if has_manifest else 3)
@@ -148,10 +172,10 @@ def audit_repo_10_layers(meta: dict, rdir: Path, locales: list[dict]) -> dict:
         for cf in (list(rdir.glob("*.json"))[:8] + list(rdir.glob("*.toml"))[:4])
         if cf.is_file() and cf.stat().st_size < 200_000
     )
-    scores["L06_sast_secret_hygiene"] = 0 if secret_hit else (10 if ((rdir / ".gitignore").is_file() or slug in {".github", "executive-specs"}) else 7)
+    scores["L06_sast_secret_hygiene"] = 0 if secret_hit else (10 if ((rdir / ".gitignore").is_file() or slug in gitignore_exempt) else 7)
     scores["L07_code_health_complexity"] = 5
 
-    readme_fp = (rdir / "profile/README.md") if (slug == ".github" and (rdir / "profile/README.md").is_file()) else (rdir / "README.md")
+    readme_fp = (rdir / "profile/README.md") if (slug == org_profile_slug and (rdir / "profile/README.md").is_file()) else (rdir / "README.md")
     has_en = readme_fp.is_file() and readme_fp.stat().st_size > 200
     rtxt = readme_fp.read_text(encoding="utf-8", errors="replace") if readme_fp.is_file() else ""
     has_micro = 'itemtype="https://schema.org/SoftwareSourceCode"' in rtxt

@@ -7,7 +7,7 @@
   <meta itemprop="inLanguage" content="en-US" />
 </div>
 
-![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
+![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![Org Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
 
 **Official Languages (7/7):** [English](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.ja.md)
 > **Architectural Role (`devops-cybersecurity` · `REPO-040`):** Autonomous Two-Plane Enterprise Audit Engine (408 signals = 400 structural + 8 live flows), Anti-Domino Self-Healing Orchestrator, Polyrepo MCP Server, and 7-Language Documentation Synchronizer for WORLD-OF-METARANG.
@@ -15,7 +15,7 @@
 
 # WORLD-OF-METARANG / `audit-engine` (`REPO-040`)
 
-`WORLD-OF-METARANG/audit-engine` (`REPO-040`, `AGPL-3.0-only`) is the Tier-0 Constitutional polyrepo observatory and autonomous forensic engine governing all **40 active repositories** of **WORLD-OF-METARANG**. On every cyclic sweep, it evaluates **408 combined signals**—**Plane A** (`40 repos × 10 structural layers = 400` deterministic checks) and **Plane B** (`8` live operational flow probes)—enforces anti-loop and anti-domino circuit-breakers, renders flat SVG status badges, serves Ground-Truth Evidence Packs over JSON-RPC 2.0 STDIO MCP, and orchestrates staged Gemini CLI 7-language documentation tied to **Time-Tunnel SSO**, **Zero-Override CI Gates**, and the **XP Equity Ledger**.
+`WORLD-OF-METARANG/audit-engine` (`REPO-040`, `AGPL-3.0-only`) is the Tier-0 Constitutional polyrepo observatory and autonomous forensic engine governing all **40 active repositories** of **WORLD-OF-METARANG**. On every cyclic sweep, it evaluates **408 combined signals**—**Plane A** (`active repositories (41 via `repo-registry.json`) × 10 structural layers = 400` deterministic checks) and **Plane B** (`8` live operational flow probes)—enforces anti-loop and anti-domino circuit-breakers, renders flat SVG status badges, serves Ground-Truth Evidence Packs over JSON-RPC 2.0 STDIO MCP, and orchestrates staged Gemini CLI 7-language documentation tied to **Time-Tunnel SSO**, **Zero-Override CI Gates**, and the **XP Equity Ledger**.
 
 ---
 
@@ -91,7 +91,7 @@ sequenceDiagram
     participant Bale as github-bale-router (Group 6129972728)
     participant Vault as 5 Governance Vaults
 
-    Cron->>PA: Execute 400 structural checks across 40 repos
+    Cron->>PA: Execute 400 structural checks across active repositories (41 via `repo-registry.json`)
     PA-->>Cron: Stability scores & SHA-256 catalog telemetry
     Cron->>PB: Probe 8 live operational flows
     PB->>Bale: Verify 3-bot health & delivery receipts
@@ -126,7 +126,7 @@ Every source module, workflow, and test file on `origin/main` (`93f32ec`) is ind
 | `.github/workflows/cyclic-audit-loop.yml` | 26 | `workflow` | `Cyclic Two-Plane Polyrepo & Operational Flow Audit Loop` (`cron: "30 3 * * *"`). |
 | `.github/workflows/metarang-core.yml` | 60 | `workflow` | `MetaRang Unified Governance & CI` (v2.3.0 `ci-actions@v2` caller). |
 | `tests/test_audit_engine.py` | 33 | `python` | `TestTwoPlaneAuditAndTitleGate` (`2` unit tests: 408 signals, EN/FA title detector, anti-loop/anti-domino). |
-| `tests/test_evidence_pack.py` | 13 | `python` | `TestEvidencePackCatalog` (`1` unit test on `origin/main`: 40 repos across 8 science branches). |
+| `tests/test_evidence_pack.py` | 13 | `python` | `TestEvidencePackCatalog` (`1` unit test on `origin/main`: active repositories (41 via `repo-registry.json`) across 8 science branches). |
 
 ---
 
@@ -154,7 +154,7 @@ Serves static catalog files only and rejects `..`, `.env*`, `.pem`, and `.key` p
 | Tool Name | Arguments | Ground-Truth Payload |
 | :--- | :--- | :--- |
 | `get_repo_evidence_pack` | `repo_slug` | 4D taxonomy, AST metrics, entrypoints, scripts, contracts, env keys, readiness score. |
-| `list_org_40_taxonomy` | *(none)* | Inventory of all 40 repositories across 8 science branches and 4 dimensions. |
+| `list_org_40_taxonomy` | *(none)* | Inventory of all active repositories (41 via `task-hub/schema/repo-registry.json`) across 8 science branches and 4 dimensions. |
 | `get_i18n_glossary` | *(none)* | Active 7+N official locales and canonical multilingual glossary mappings. |
 | `read_repo_source_file` | `repo_slug`, `relative_path` | Catalog-indexed entrypoints, build/test scripts, contracts, and README headings. |
 
@@ -166,7 +166,7 @@ Serves static catalog files only and rejects `..`, `.env*`, `.pem`, and `.key` p
 # 1. Offline 408-signal snapshot validation
 python3 engine/ten_layer_auditor.py --validate-only
 
-# 2. Full Two-Plane audit sweep across a local 40-repo workspace
+# 2. Full Two-Plane audit sweep across a local 41-repo workspace
 python3 engine/ten_layer_auditor.py --audit-version AUDIT-v2026.12.19-R3
 
 # 3. Direct JSON-RPC 2.0 STDIO invocation of mcp/polyrepo-stdio-server.mjs
@@ -189,7 +189,7 @@ python3 --version && node --version
 # Run unit tests without emitting .pyc bytecode
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 
-# Validate committed 40-repo / 408-signal snapshots
+# Validate committed 41-repo / 408-signal snapshots
 python3 engine/ten_layer_auditor.py --validate-only
 
 # Inspect exported MCP tools via STDIO
@@ -251,7 +251,7 @@ Additional backlog under `EP-ORG-AUDIT-00`: **`PERF-AE-01`** (sequential 8-pass 
 | [`WORLD-OF-METARANG/audit-engine`](https://github.com/WORLD-OF-METARANG/audit-engine) | `catalog/devops-cybersecurity/audit-engine/FORENSIC_DOSSIER.md`, `audits/*.json`, `badges/*.svg` |
 | [`WORLD-OF-METARANG/code-graph`](https://github.com/WORLD-OF-METARANG/code-graph) | `snapshots/repos/audit-engine.symbols.json` (71 symbols & 8 blast-radius edges) |
 | [`WORLD-OF-METARANG/repo-topology`](https://github.com/WORLD-OF-METARANG/repo-topology) | `topology/agents-guides/audit-engine.GEMINI.md`, `metarang.dna.json`, `schemas/edges.schema.json` |
-| [`WORLD-OF-METARANG/executive-specs`](https://github.com/WORLD-OF-METARANG/executive-specs) | Constitutional architecture charters & 40-repo governance standards |
+| [`WORLD-OF-METARANG/executive-specs`](https://github.com/WORLD-OF-METARANG/executive-specs) | Constitutional architecture charters & 41-repo governance standards |
 | [`WORLD-OF-METARANG/metarang-media`](https://github.com/WORLD-OF-METARANG/metarang-media) | Bilingual EN/FA discussion queue & GEO engineering dossiers |
 | [`WORLD-OF-METARANG/ci-actions`](https://github.com/WORLD-OF-METARANG/ci-actions) | Reusable `@v2` Zero-Override CI Gates & 40-char Action SHA registry |
 | [`WORLD-OF-METARANG/github-bale-router`](https://github.com/WORLD-OF-METARANG/github-bale-router) | 3-bot failover router, `/audit/bale-receipts`, and Bale Group `6129972728` |
