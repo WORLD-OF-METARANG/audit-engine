@@ -7,7 +7,7 @@
   <meta itemprop="inLanguage" content="ja-JP" />
 </div>
 
-![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
+![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![Org Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
 
 **公式言語 (7/7):** [English](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.ja.md)
 > **アーキテクチャ上の役割 (`devops-cybersecurity` · `REPO-040`):** Metarang オープンソースメタバース向けの自律型二層エンタープライズ監査エンジン（408シグナル = 400構造チェック + 8ライブ運用フロー）、ドミノ防止自己修復オーケストレーター、ポリレポMCPサーバー、および7言語ドキュメント同期エンジン。
@@ -15,7 +15,7 @@
 
 # Metarang オープンソースメタバース / `audit-engine` (`REPO-040`)
 
-**`WORLD-OF-METARANG/audit-engine`**（`REPO-040`、ライセンス：`AGPL-3.0-only`）は、**Metarang オープンソースメタバース** を構成する全 **40個のアクティブリポジトリ** を統治する `Tier-0-Constitutional` 層のポリレポ観測基盤および自律型フォレンジック監査エンジンです。各定期スキャンで直交する2平面にわたり **408個の複合シグナル**——**Plane A**（`40リポジトリ × 10構造レイヤー = 400` 決定論的チェック）および **Plane B**（`8` ライブ横断運用フロープローブ）——を評価し、無限ループおよびドミノ連鎖を防止するサーキットブレーカーを強制適用し、フラットSVGステータスバッジを生成し、JSON-RPC 2.0 STDIO MCP 経由で静的エビデンスパック（Ground-Truth Evidence Packs）を提供するとともに、**タイムトンネル統合認証 (Time-Tunnel SSO)**、**ci-actions@v2 4段階ゼロオーバーライド品質ゲート**、および **XP貢献台帳および国際エンジニア実績** に連動した段階的 Gemini CLI 7言語ドキュメント同期を統括します。
+**`WORLD-OF-METARANG/audit-engine`**（`REPO-040`、ライセンス：`AGPL-3.0-only`）は、**Metarang オープンソースメタバース** を構成する全 **40個のアクティブリポジトリ** を統治する `Tier-0-Constitutional` 層のポリレポ観測基盤および自律型フォレンジック監査エンジンです。各定期スキャンで直交する2平面にわたり **408個の複合シグナル**——**Plane A**（`全アクティブ・リポジトリ（41） × 10構造レイヤー = 400` 決定論的チェック）および **Plane B**（`8` ライブ横断運用フロープローブ）——を評価し、無限ループおよびドミノ連鎖を防止するサーキットブレーカーを強制適用し、フラットSVGステータスバッジを生成し、JSON-RPC 2.0 STDIO MCP 経由で静的エビデンスパック（Ground-Truth Evidence Packs）を提供するとともに、**タイムトンネル統合認証 (Time-Tunnel SSO)**、**ci-actions@v2 4段階ゼロオーバーライド品質ゲート**、および **XP貢献台帳および国際エンジニア実績** に連動した段階的 Gemini CLI 7言語ドキュメント同期を統括します。
 
 ---
 
@@ -42,7 +42,7 @@
 
 ## 2. リポジトリ横断アーキテクチャと実行フロー
 
-`audit-engine` は組織内の全40リポジトリ、`github-bale-router`（`6129972728`）、`i18n-engine`（7公式ロケール）、および5つのガバナンスボールト（`audit-engine`, `code-graph`, `repo-topology`, `executive-specs`, `metarang-media`）を8本のブラストラディウス（影響半径）エッジで接続します。
+`audit-engine` は組織内の全全アクティブ・リポジトリ（41）、`github-bale-router`（`6129972728`）、`i18n-engine`（7公式ロケール）、および5つのガバナンスボールト（`audit-engine`, `code-graph`, `repo-topology`, `executive-specs`, `metarang-media`）を8本のブラストラディウス（影響半径）エッジで接続します。
 
 ### 2.1 リポジトリ横断トポロジ・影響半径フローチャート
 
@@ -91,7 +91,7 @@ sequenceDiagram
     participant Bale as github-bale-router (Group 6129972728)
     participant Vault as 5 Governance Vaults
 
-    Cron->>PA: Execute 400 structural checks across 40 repos
+    Cron->>PA: Execute 400 structural checks across active repositories (41 via `repo-registry.json`)
     PA-->>Cron: Stability scores & SHA-256 catalog telemetry
     Cron->>PB: Probe 8 live operational flows
     PB->>Bale: Verify 3-bot health & delivery receipts
@@ -126,7 +126,7 @@ sequenceDiagram
 | `.github/workflows/cyclic-audit-loop.yml` | 26 | `workflow` | `Cyclic Two-Plane Polyrepo & Operational Flow Audit Loop`（`cron: "30 3 * * *"`）。 |
 | `.github/workflows/metarang-core.yml` | 60 | `workflow` | `MetaRang Unified Governance & CI`（v2.3.0 `ci-actions@v2` 呼び出し）。 |
 | `tests/test_audit_engine.py` | 33 | `python` | `TestTwoPlaneAuditAndTitleGate`（単体テスト `2` 件：408シグナル、EN/FAタイトル検出、ループ・ドミノ防止）。 |
-| `tests/test_evidence_pack.py` | 13 | `python` | `TestEvidencePackCatalog`（`origin/main` 上の単体テスト `1` 件：8科学ブランチ・40リポジトリ分類検証）。 |
+| `tests/test_evidence_pack.py` | 13 | `python` | `TestEvidencePackCatalog`（`origin/main` 上の単体テスト `1` 件：8科学ブランチ・全アクティブ・リポジトリ（41）分類検証）。 |
 
 ---
 
@@ -154,7 +154,7 @@ sequenceDiagram
 | MCP ツール名 | 引数 | 返却される検証済みペイロード |
 | :--- | :--- | :--- |
 | `get_repo_evidence_pack` | `repo_slug` | 4次元分類、AST指標、エントリポイント、スクリプト、コントラクト、環境変数キー、準備度スコア。 |
-| `list_org_40_taxonomy` | *(なし)* | 8科学ブランチ・4次元に分類された全40リポジトリの一覧。 |
+| `list_org_40_taxonomy` | *(なし)* | 8科学ブランチ・4次元に分類された全全アクティブ・リポジトリ（41）の一覧。 |
 | `get_i18n_glossary` | *(なし)* | 有効な7+N公式ロケールと標準多言語用語集。 |
 | `read_repo_source_file` | `repo_slug`, `relative_path` | カタログ索引済みのエントリポイント、ビルド/テストスクリプト、コントラクト、README見出し。 |
 
@@ -166,7 +166,7 @@ sequenceDiagram
 # 1. コミット済み408シグナル監査スナップショットのオフライン検証
 python3 engine/ten_layer_auditor.py --validate-only
 
-# 2. ローカル40リポジトリ環境でのフル二層監査スキャン
+# 2. ローカル全アクティブ・リポジトリ（41）環境でのフル二層監査スキャン
 python3 engine/ten_layer_auditor.py --audit-version AUDIT-v2026.12.19-R3
 
 # 3. mcp/polyrepo-stdio-server.mjs の JSON-RPC 2.0 STDIO 直接呼び出し
@@ -189,7 +189,7 @@ python3 --version && node --version
 # .pyc バイトコードを生成せずに単体テストを実行
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 
-# コミット済み40リポジトリ／408シグナルのスナップショットを検証
+# コミット済み全アクティブ・リポジトリ（41）／408シグナルのスナップショットを検証
 python3 engine/ten_layer_auditor.py --validate-only
 
 # STDIO経由でエクスポート済みMCPツール一覧を取得
@@ -251,7 +251,7 @@ METARANG_BUNDLE_OUT=/tmp/metarang-forensic-stage \
 | [`WORLD-OF-METARANG/audit-engine`](https://github.com/WORLD-OF-METARANG/audit-engine) | `catalog/devops-cybersecurity/audit-engine/FORENSIC_DOSSIER.md`, `audits/*.json`, `badges/*.svg` |
 | [`WORLD-OF-METARANG/code-graph`](https://github.com/WORLD-OF-METARANG/code-graph) | `snapshots/repos/audit-engine.symbols.json`（71シンボル・8影響半径エッジ） |
 | [`WORLD-OF-METARANG/repo-topology`](https://github.com/WORLD-OF-METARANG/repo-topology) | `topology/agents-guides/audit-engine.GEMINI.md`, `metarang.dna.json`, `schemas/edges.schema.json` |
-| [`WORLD-OF-METARANG/executive-specs`](https://github.com/WORLD-OF-METARANG/executive-specs) | 憲章アーキテクチャ規約および40リポジトリ統治基準 |
+| [`WORLD-OF-METARANG/executive-specs`](https://github.com/WORLD-OF-METARANG/executive-specs) | 憲章アーキテクチャ規約および全アクティブ・リポジトリ（41）統治基準 |
 | [`WORLD-OF-METARANG/metarang-media`](https://github.com/WORLD-OF-METARANG/metarang-media) | EN/FA バイリンガル公開キューおよび GEO 技術資料 |
 | [`WORLD-OF-METARANG/ci-actions`](https://github.com/WORLD-OF-METARANG/ci-actions) | 再利用可能 `@v2` 品質ゲートおよび40桁 Action SHA レジストリ |
 | [`WORLD-OF-METARANG/github-bale-router`](https://github.com/WORLD-OF-METARANG/github-bale-router) | 3ボットフェイルオーバールーター、`/audit/bale-receipts`、Bale群 `6129972728` |

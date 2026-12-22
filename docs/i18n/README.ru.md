@@ -7,7 +7,7 @@
   <meta itemprop="inLanguage" content="ru-RU" />
 </div>
 
-![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
+![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![Org Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
 
 **Официальные языки (7/7):** [English](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.ja.md)
 > **Архитектурная роль (`devops-cybersecurity` · `REPO-040`):** Автономный двухплоскостной движок корпоративного аудита (408 сигналов = 400 структурных проверок + 8 живых операционных потоков), оркестратор самовосстановления с защитой от эффекта домино, полирепозиторный MCP-сервер и синхронизатор 7-язычной документации для проекта Метавселенная Метаранг.
@@ -15,7 +15,7 @@
 
 # Метавселенная Метаранг / `audit-engine` (`REPO-040`)
 
-Репозиторий **`WORLD-OF-METARANG/audit-engine`** (`REPO-040`, лицензия `AGPL-3.0-only`) — это конституционная обсерватория уровня `Tier-0-Constitutional` и автономный движок технического аудита для всех **40 активных репозиториев** экосистемы **Метавселенная Метаранг**. На каждом циклическом проходе он оценивает **408 комбинированных сигналов** — **Плоскость A** (`40 репозиториев × 10 структурных уровней = 400` детерминированных проверок) и **Плоскость B** (`8` живых зондов межрепозиторных операционных потоков) — применяет предохранители против зацикливания и каскадного домино, генерирует плоские SVG-бейджи статуса, отдает статические пакеты доказательств (Ground-Truth Evidence Packs) через JSON-RPC 2.0 STDIO MCP-сервер и оркестрирует поэтапную синхронизацию 7-язычной документации через Gemini CLI с интеграцией в **Единый вход «Туннель времени» (SSO)**, **Четыре обязательных шлюза ci-actions@v2** и **Реестр опыта XP и международного резюме**.
+Репозиторий **`WORLD-OF-METARANG/audit-engine`** (`REPO-040`, лицензия `AGPL-3.0-only`) — это конституционная обсерватория уровня `Tier-0-Constitutional` и автономный движок технического аудита для всех **40 активных репозиториев** экосистемы **Метавселенная Метаранг**. На каждом циклическом проходе он оценивает **408 комбинированных сигналов** — **Плоскость A** (`активных репозиториев (41 через `repo-registry.json`) × 10 структурных уровней = 400` детерминированных проверок) и **Плоскость B** (`8` живых зондов межрепозиторных операционных потоков) — применяет предохранители против зацикливания и каскадного домино, генерирует плоские SVG-бейджи статуса, отдает статические пакеты доказательств (Ground-Truth Evidence Packs) через JSON-RPC 2.0 STDIO MCP-сервер и оркестрирует поэтапную синхронизацию 7-язычной документации через Gemini CLI с интеграцией в **Единый вход «Туннель времени» (SSO)**, **Четыре обязательных шлюза ci-actions@v2** и **Реестр опыта XP и международного резюме**.
 
 ---
 
@@ -42,7 +42,7 @@
 
 ## 2. Межрепозиторная архитектура и потоки выполнения
 
-`audit-engine` связывает все 40 репозиториев организации, маршрутизатор `github-bale-router` (`6129972728`), реестр 7 локалей `i18n-engine` и 5 хранилищ управления (`audit-engine`, `code-graph`, `repo-topology`, `executive-specs`, `metarang-media`) через 8 ребер радиуса поражения (blast-radius).
+`audit-engine` связывает все активных репозиториев (41 через `repo-registry.json`) организации, маршрутизатор `github-bale-router` (`6129972728`), реестр 7 локалей `i18n-engine` и 5 хранилищ управления (`audit-engine`, `code-graph`, `repo-topology`, `executive-specs`, `metarang-media`) через 8 ребер радиуса поражения (blast-radius).
 
 ### 2.1 Блок-схема межрепозиторной топологии и радиуса поражения
 
@@ -91,7 +91,7 @@ sequenceDiagram
     participant Bale as github-bale-router (Group 6129972728)
     participant Vault as 5 Governance Vaults
 
-    Cron->>PA: Execute 400 structural checks across 40 repos
+    Cron->>PA: Execute 400 structural checks across active repositories (41 via `repo-registry.json`)
     PA-->>Cron: Stability scores & SHA-256 catalog telemetry
     Cron->>PB: Probe 8 live operational flows
     PB->>Bale: Verify 3-bot health & delivery receipts
@@ -126,7 +126,7 @@ sequenceDiagram
 | `.github/workflows/cyclic-audit-loop.yml` | 26 | `workflow` | `Cyclic Two-Plane Polyrepo & Operational Flow Audit Loop` (`cron: "30 3 * * *"`). |
 | `.github/workflows/metarang-core.yml` | 60 | `workflow` | `MetaRang Unified Governance & CI` (вызов `ci-actions@v2`, версия v2.3.0). |
 | `tests/test_audit_engine.py` | 33 | `python` | `TestTwoPlaneAuditAndTitleGate` (`2` модульных теста: 408 сигналов, детектор EN/FA заголовков, защита от циклов/домино). |
-| `tests/test_evidence_pack.py` | 13 | `python` | `TestEvidencePackCatalog` (`1` модульный тест в `origin/main`: 40 репозиториев в 8 научных ветвях). |
+| `tests/test_evidence_pack.py` | 13 | `python` | `TestEvidencePackCatalog` (`1` модульный тест в `origin/main`: активных репозиториев (41 через `repo-registry.json`) в 8 научных ветвях). |
 
 ---
 
@@ -154,7 +154,7 @@ sequenceDiagram
 | Инструмент MCP | Аргументы | Возвращаемая полезная нагрузка (Ground-Truth) |
 | :--- | :--- | :--- |
 | `get_repo_evidence_pack` | `repo_slug` | 4D-таксономия, AST-метрики, точки входа, скрипты, контракты, env-ключи, индекс готовности. |
-| `list_org_40_taxonomy` | *(нет)* | Реестр всех 40 репозиториев по 8 научным ветвям и 4 измерениям управления. |
+| `list_org_40_taxonomy` | *(нет)* | Реестр всех активных репозиториев (41 через `repo-registry.json`) по 8 научным ветвям и 4 измерениям управления. |
 | `get_i18n_glossary` | *(нет)* | Активные 7+N официальных локалей и канонический многоязычный глоссарий. |
 | `read_repo_source_file` | `repo_slug`, `relative_path` | Индексированные в каталоге точки входа, скрипты сборки/тестов, контракты и заголовки README. |
 
@@ -166,7 +166,7 @@ sequenceDiagram
 # 1. Автономная проверка зафиксированных снимков 408 сигналов
 python3 engine/ten_layer_auditor.py --validate-only
 
-# 2. Полный двухплоскостной аудит локального рабочего пространства из 40 репозиториев
+# 2. Полный двухплоскостной аудит локального рабочего пространства из активных репозиториев (41 через `repo-registry.json`)
 python3 engine/ten_layer_auditor.py --audit-version AUDIT-v2026.12.19-R3
 
 # 3. Прямой вызов JSON-RPC 2.0 STDIO MCP-сервера mcp/polyrepo-stdio-server.mjs
@@ -189,7 +189,7 @@ python3 --version && node --version
 # Запуск модульных тестов без генерации байткода .pyc
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 
-# Валидация зафиксированных снимков (40 репозиториев / 408 сигналов)
+# Валидация зафиксированных снимков (активных репозиториев (41 через `repo-registry.json`) / 408 сигналов)
 python3 engine/ten_layer_auditor.py --validate-only
 
 # Список экспортируемых инструментов MCP через STDIO

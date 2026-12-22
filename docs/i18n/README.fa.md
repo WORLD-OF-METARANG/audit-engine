@@ -6,7 +6,7 @@
   <meta itemprop="version" content="AUDIT-v2026.12.19-R3" />
   <meta itemprop="inLanguage" content="fa-IR" />
 
-![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
+![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![Org Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
 
 **زبان‌های رسمی (۷/۷):** [English](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.ja.md)
 > **نقش معماری (`devops-cybersecurity` · `REPO-040`):** موتور خودکار ممیزی دوصفحه‌ای سازمانی (۴۰۸ سیگنال = ۴۰۰ شاخص ساختاری + ۸ جریان عملیاتی زنده)، ارکستراتور خودترمیمی ضددومینو، سرور MCP چندمخزنی و همگام‌ساز مستندات ۷ زبانه برای متاورس رنگ (متارنگ).
@@ -14,7 +14,7 @@
 
 # متاورس رنگ (متارنگ) / `audit-engine` (`REPO-040`)
 
-مخزن **`WORLD-OF-METARANG/audit-engine`** (`REPO-040` با مجوز `AGPL-3.0-only`) دیده‌بان چندمخزنی در سطح بحرانیت `Tier-0-Constitutional` و موتور خودکار کالبدشکافی فنی برای تمامی **۴۰ مخزن فعال** در **متاورس رنگ (متارنگ)** است. این موتور در هر چرخه بازرسی **۴۰۸ سیگنال ترکیبی** را ارزیابی می‌کند—**صفحه A** (`۴۰ مخزن × ۱۰ لایه ساختاری = ۴۰۰` بررسی قطعی) و **صفحه B** (`۸` کاوشگر زنده جریان عملیاتی بین‌مخزنی)—قفل‌های مدارشکن ضدحلقه و ضددومینو را اعمال می‌کند، نشان‌های وضعیت SVG تخت تولید می‌نماید، بسته‌های شواهد پایه (Ground-Truth Evidence Packs) را از طریق سرور MCP مبتنی بر JSON-RPC 2.0 STDIO ارائه می‌دهد و همگام‌سازی مرحله‌ای مستندات ۷ زبانه مبتنی بر Gemini CLI را هم‌راستا با **احراز هویت یکپارچه تونل زمان (SSO)**، **دروازه‌های چهارگانه بدون استثنای ci-actions@v2** و **دفترکل منصفانه امتیاز XP و رزومه بین‌المللی** راهبری می‌کند.
+مخزن **`WORLD-OF-METARANG/audit-engine`** (`REPO-040` با مجوز `AGPL-3.0-only`) دیده‌بان چندمخزنی در سطح بحرانیت `Tier-0-Constitutional` و موتور خودکار کالبدشکافی فنی برای تمامی **مخازن فعال (۴۱ مخزن با مدیریت پویا) فعال** در **متاورس رنگ (متارنگ)** است. این موتور در هر چرخه بازرسی **۴۰۸ سیگنال ترکیبی** را ارزیابی می‌کند—**صفحه A** (`مخازن فعال (۴۱ مخزن با مدیریت پویا) × ۱۰ لایه ساختاری = ۴۰۰` بررسی قطعی) و **صفحه B** (`۸` کاوشگر زنده جریان عملیاتی بین‌مخزنی)—قفل‌های مدارشکن ضدحلقه و ضددومینو را اعمال می‌کند، نشان‌های وضعیت SVG تخت تولید می‌نماید، بسته‌های شواهد پایه (Ground-Truth Evidence Packs) را از طریق سرور MCP مبتنی بر JSON-RPC 2.0 STDIO ارائه می‌دهد و همگام‌سازی مرحله‌ای مستندات ۷ زبانه مبتنی بر Gemini CLI را هم‌راستا با **احراز هویت یکپارچه تونل زمان (SSO)**، **دروازه‌های چهارگانه بدون استثنای ci-actions@v2** و **دفترکل منصفانه امتیاز XP و رزومه بین‌المللی** راهبری می‌کند.
 
 ---
 
@@ -41,7 +41,7 @@
 
 ## ۲. معماری بین‌مخزنی و جریان‌های اجرایی
 
-مخزن `audit-engine` تمامی ۴۰ مخزن سازمان، روتر `github-bale-router` (گروه `6129972728`)، رجیستری ۷ زبانه `i18n-engine` و ۵ خزانه حاکمیتی (`audit-engine`, `code-graph`, `repo-topology`, `executive-specs`, `metarang-media`) را در قالب ۸ یال شعاع انفجار (blast-radius) به یکدیگر متصل می‌کند.
+مخزن `audit-engine` تمامی مخازن فعال (۴۱ مخزن با مدیریت پویا) سازمان، روتر `github-bale-router` (گروه `6129972728`)، رجیستری ۷ زبانه `i18n-engine` و ۵ خزانه حاکمیتی (`audit-engine`, `code-graph`, `repo-topology`, `executive-specs`, `metarang-media`) را در قالب ۸ یال شعاع انفجار (blast-radius) به یکدیگر متصل می‌کند.
 
 ### ۲.۱ فلوچارت توپولوژی بین‌مخزنی و شعاع انفجار
 
@@ -90,7 +90,7 @@ sequenceDiagram
     participant Bale as github-bale-router (Group 6129972728)
     participant Vault as 5 Governance Vaults
 
-    Cron->>PA: Execute 400 structural checks across 40 repos
+    Cron->>PA: Execute 400 structural checks across active repositories (41 via `repo-registry.json`)
     PA-->>Cron: Stability scores & SHA-256 catalog telemetry
     Cron->>PB: Probe 8 live operational flows
     PB->>Bale: Verify 3-bot health & delivery receipts
@@ -125,7 +125,7 @@ sequenceDiagram
 | `.github/workflows/cyclic-audit-loop.yml` | 26 | `workflow` | `Cyclic Two-Plane Polyrepo & Operational Flow Audit Loop` (`cron: "30 3 * * *"`). |
 | `.github/workflows/metarang-core.yml` | 60 | `workflow` | `MetaRang Unified Governance & CI` (فراخواننده نسخه v2.3.0 برای `ci-actions@v2`). |
 | `tests/test_audit_engine.py` | 33 | `python` | `TestTwoPlaneAuditAndTitleGate` (`2` آزمون واحد: ۴۰۸ سیگنال، تشخیص عنوان EN/FA و دروازه‌های ضدحلقه/ضددومینو). |
-| `tests/test_evidence_pack.py` | 13 | `python` | `TestEvidencePackCatalog` (`1` آزمون واحد روی `origin/main`: ۴۰ مخزن در ۸ شاخه علمی). |
+| `tests/test_evidence_pack.py` | 13 | `python` | `TestEvidencePackCatalog` (`1` آزمون واحد روی `origin/main`: مخازن فعال (۴۱ مخزن با مدیریت پویا) در ۸ شاخه علمی). |
 
 ---
 
@@ -153,7 +153,7 @@ sequenceDiagram
 | نام ابزار MCP | آرگومان‌ها | خروجی تأییدشده (Ground-Truth) |
 | :--- | :--- | :--- |
 | `get_repo_evidence_pack` | `repo_slug` | طبقه‌بندی ۴بعدی، متریک‌های AST، نقاط ورود، اسکریپت‌ها، قراردادها، کلیدهای محیطی و امتیاز آمادگی. |
-| `list_org_40_taxonomy` | *(ندارد)* | فهرست کامل ۴۰ مخزن دسته‌بندی‌شده در ۸ شاخه علمی و ۴ بُعد حاکمیتی. |
+| `list_org_40_taxonomy` | *(ندارد)* | فهرست کامل مخازن فعال (۴۱ مخزن با مدیریت پویا) دسته‌بندی‌شده در ۸ شاخه علمی و ۴ بُعد حاکمیتی. |
 | `get_i18n_glossary` | *(ندارد)* | زبان‌های رسمی فعال ۷+N و واژه‌نامه معیار چندزبانه. |
 | `read_repo_source_file` | `repo_slug`, `relative_path` | نقاط ورود، اسکریپت‌های ساخت/آزمون، قراردادها و سرتیترهای README نمایه‌شده در کاتالوگ. |
 
@@ -165,7 +165,7 @@ sequenceDiagram
 # ۱. اعتبارسنجی آفلاین اسنپ‌شات‌های ۴۰۸ سیگنالی
 python3 engine/ten_layer_auditor.py --validate-only
 
-# ۲. اجرای کامل ممیزی دوصفحه‌ای روی فضای کاری محلی ۴۰ مخزنی
+# ۲. اجرای کامل ممیزی دوصفحه‌ای روی فضای کاری محلی مخازن فعال (۴۱ مخزن با مدیریت پویا)ی
 python3 engine/ten_layer_auditor.py --audit-version AUDIT-v2026.12.19-R3
 
 # ۳. فراخوانی مستقیم سرور JSON-RPC 2.0 STDIO MCP
@@ -188,7 +188,7 @@ python3 --version && node --version
 # اجرای آزمون‌های واحد بدون تولید فایل‌های بایت‌کد .pyc
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 
-# اعتبارسنجی اسنپ‌شات‌های ثبت‌شده ۴۰ مخزن / ۴۰۸ سیگنال
+# اعتبارسنجی اسنپ‌شات‌های ثبت‌شده مخازن فعال (۴۱ مخزن با مدیریت پویا) / ۴۰۸ سیگنال
 python3 engine/ten_layer_auditor.py --validate-only
 
 # دریافت فهرست ابزارهای صادرشده MCP از طریق STDIO
@@ -250,7 +250,7 @@ METARANG_BUNDLE_OUT=/tmp/metarang-forensic-stage \
 | [`WORLD-OF-METARANG/audit-engine`](https://github.com/WORLD-OF-METARANG/audit-engine) | `catalog/devops-cybersecurity/audit-engine/FORENSIC_DOSSIER.md`, `audits/*.json`, `badges/*.svg` |
 | [`WORLD-OF-METARANG/code-graph`](https://github.com/WORLD-OF-METARANG/code-graph) | `snapshots/repos/audit-engine.symbols.json` (۷۱ نماد و ۸ یال شعاع انفجار) |
 | [`WORLD-OF-METARANG/repo-topology`](https://github.com/WORLD-OF-METARANG/repo-topology) | `topology/agents-guides/audit-engine.GEMINI.md`, `metarang.dna.json`, `schemas/edges.schema.json` |
-| [`WORLD-OF-METARANG/executive-specs`](https://github.com/WORLD-OF-METARANG/executive-specs) | منشورهای معماری بنیادی و استانداردهای حاکمیتی ۴۰ مخزن |
+| [`WORLD-OF-METARANG/executive-specs`](https://github.com/WORLD-OF-METARANG/executive-specs) | منشورهای معماری بنیادی و استانداردهای حاکمیتی مخازن فعال (۴۱ مخزن با مدیریت پویا) |
 | [`WORLD-OF-METARANG/metarang-media`](https://github.com/WORLD-OF-METARANG/metarang-media) | صف انتشار دوزبانه EN/FA و پرونده‌های مهندسی GEO |
 | [`WORLD-OF-METARANG/ci-actions`](https://github.com/WORLD-OF-METARANG/ci-actions) | دروازه‌های `@v2` قابل استفاده مجدد و رجیستری SHA چهل کاراکتری |
 | [`WORLD-OF-METARANG/github-bale-router`](https://github.com/WORLD-OF-METARANG/github-bale-router) | روتر ۳ بات با تحمل خطا، `/audit/bale-receipts` و گروه بله `6129972728` |

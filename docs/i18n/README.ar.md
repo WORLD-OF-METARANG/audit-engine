@@ -6,7 +6,7 @@
   <meta itemprop="version" content="AUDIT-v2026.12.19-R3" />
   <meta itemprop="inLanguage" content="ar-SA" />
 
-![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
+![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![Org Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
 
 **اللغات الرسمية (٧/٧):** [English](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.ja.md)
 > **الدور المعماري (`devops-cybersecurity` · `REPO-040`):** محرك التدقيق المؤسسي المستقل ثنائي المستوى (٤٠٨ إشارات = ٤٠٠ فحص هيكلي + ٨ تدفقات تشغيلية حية)، ومنسق الإصلاح الذاتي المضاد لتأثير الدومينو، وخادم MCP متعدد المستودعات، ومزامن الوثائق بسبع لغات لمنظومة عالم متارنغ (ميتافيرس الألوان).
@@ -14,7 +14,7 @@
 
 # عالم متارنغ (ميتافيرس الألوان) / `audit-engine` (`REPO-040`)
 
-يمثل المستودع **`WORLD-OF-METARANG/audit-engine`** (`REPO-040` بترخيص `AGPL-3.0-only`) المرصد التأسيسي من المستوى `Tier-0-Constitutional` ومحرك التحليل الجنائي البرمجي المستقل الذي يحكم جميع **المستودعات الأربعين النشطة** في **عالم متارنغ (ميتافيرس الألوان)**. يقوم في كل دورة مسح بتقييم **٤٠٨ إشارات مركّبة** عبر مستويين متعامدين—**المستوى A** (`40 مستودعاً × 10 طبقات هيكلية = 400` فحص حتمي) و**المستوى B** (`8` مجسات حية للتدفقات التشغيلية عبر المستودعات)—ويفرض قواطع الدائرة المضادة للحلقات اللانهائية وتأثير الدومينو، ويولّد شارات SVG مسطحة، ويقدّم حزم الأدلة المرجعية عبر خادم MCP ببروتوكول JSON-RPC 2.0 STDIO، ويدير مزامنة الوثائق بسبع لغات عبر Gemini CLI بتكامل مباشر مع **بوابة الدخول الموحد نفق الزمن (SSO)** و**بوابات الجودة والأمان الأربع ci-actions@v2** و**سجل نقاط الخبرة XP والسيرة الدولية**.
+يمثل المستودع **`WORLD-OF-METARANG/audit-engine`** (`REPO-040` بترخيص `AGPL-3.0-only`) المرصد التأسيسي من المستوى `Tier-0-Constitutional` ومحرك التحليل الجنائي البرمجي المستقل الذي يحكم جميع **المستودعات الأربعين النشطة** في **عالم متارنغ (ميتافيرس الألوان)**. يقوم في كل دورة مسح بتقييم **٤٠٨ إشارات مركّبة** عبر مستويين متعامدين—**المستوى A** (`41 مستودعاً نشطاً × 10 طبقات هيكلية = 400` فحص حتمي) و**المستوى B** (`8` مجسات حية للتدفقات التشغيلية عبر المستودعات)—ويفرض قواطع الدائرة المضادة للحلقات اللانهائية وتأثير الدومينو، ويولّد شارات SVG مسطحة، ويقدّم حزم الأدلة المرجعية عبر خادم MCP ببروتوكول JSON-RPC 2.0 STDIO، ويدير مزامنة الوثائق بسبع لغات عبر Gemini CLI بتكامل مباشر مع **بوابة الدخول الموحد نفق الزمن (SSO)** و**بوابات الجودة والأمان الأربع ci-actions@v2** و**سجل نقاط الخبرة XP والسيرة الدولية**.
 
 ---
 
@@ -90,7 +90,7 @@ sequenceDiagram
     participant Bale as github-bale-router (Group 6129972728)
     participant Vault as 5 Governance Vaults
 
-    Cron->>PA: Execute 400 structural checks across 40 repos
+    Cron->>PA: Execute 400 structural checks across active repositories (41 via `repo-registry.json`)
     PA-->>Cron: Stability scores & SHA-256 catalog telemetry
     Cron->>PB: Probe 8 live operational flows
     PB->>Bale: Verify 3-bot health & delivery receipts

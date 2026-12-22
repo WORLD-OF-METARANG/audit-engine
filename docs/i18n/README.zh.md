@@ -7,7 +7,7 @@
   <meta itemprop="inLanguage" content="zh-CN" />
 </div>
 
-![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
+![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![Org Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
 
 **官方语言 (7/7)：** [English](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/docs/i18n/README.ja.md)
 > **架构定位 (`devops-cybersecurity` · `REPO-040`)：** 面向 Metarang 国际开源元宇宙的自治双平面企业审计引擎（408 项组合信号 = 400 项结构检查 + 8 项实时运营流探测）、防多米诺自愈编排器、多仓库 MCP 服务器与 7 语言文档同步引擎。
@@ -91,7 +91,7 @@ sequenceDiagram
     participant Bale as github-bale-router (Group 6129972728)
     participant Vault as 5 Governance Vaults
 
-    Cron->>PA: Execute 400 structural checks across 40 repos
+    Cron->>PA: Execute 400 structural checks across active repositories (41 via `repo-registry.json`)
     PA-->>Cron: Stability scores & SHA-256 catalog telemetry
     Cron->>PB: Probe 8 live operational flows
     PB->>Bale: Verify 3-bot health & delivery receipts
@@ -126,7 +126,7 @@ sequenceDiagram
 | `.github/workflows/cyclic-audit-loop.yml` | 26 | `workflow` | `Cyclic Two-Plane Polyrepo & Operational Flow Audit Loop`（`cron: "30 3 * * *"`）。 |
 | `.github/workflows/metarang-core.yml` | 60 | `workflow` | `MetaRang Unified Governance & CI`（v2.3.0 `ci-actions@v2` 统一调用器）。 |
 | `tests/test_audit_engine.py` | 33 | `python` | `TestTwoPlaneAuditAndTitleGate`（`2` 项单元测试：408 信号、EN/FA 标题检测、防循环/防多米诺门禁）。 |
-| `tests/test_evidence_pack.py` | 13 | `python` | `TestEvidencePackCatalog`（`origin/main` 上 `1` 项单元测试：40 仓库覆盖 8 大学科分支）。 |
+| `tests/test_evidence_pack.py` | 13 | `python` | `TestEvidencePackCatalog`（`origin/main` 上 `1` 项单元测试：活跃仓库（41 个）覆盖 8 大学科分支）。 |
 
 ---
 
@@ -166,7 +166,7 @@ sequenceDiagram
 # 1. 离线验证已提交的 408 信号审计快照
 python3 engine/ten_layer_auditor.py --validate-only
 
-# 2. 对本地 40 仓库工作区执行完整双平面审计
+# 2. 对本地 活跃仓库（41 个）工作区执行完整双平面审计
 python3 engine/ten_layer_auditor.py --audit-version AUDIT-v2026.12.19-R3
 
 # 3. 直接通过 JSON-RPC 2.0 STDIO 调用 mcp/polyrepo-stdio-server.mjs
@@ -189,7 +189,7 @@ python3 --version && node --version
 # 在不生成 .pyc 字节码的前提下运行单元测试
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 
-# 验证已提交的 40 仓库 / 408 信号快照
+# 验证已提交的 活跃仓库（41 个） / 408 信号快照
 python3 engine/ten_layer_auditor.py --validate-only
 
 # 通过 STDIO 列出所有导出的 MCP 工具
@@ -251,7 +251,7 @@ METARANG_BUNDLE_OUT=/tmp/metarang-forensic-stage \
 | [`WORLD-OF-METARANG/audit-engine`](https://github.com/WORLD-OF-METARANG/audit-engine) | `catalog/devops-cybersecurity/audit-engine/FORENSIC_DOSSIER.md`, `audits/*.json`, `badges/*.svg` |
 | [`WORLD-OF-METARANG/code-graph`](https://github.com/WORLD-OF-METARANG/code-graph) | `snapshots/repos/audit-engine.symbols.json`（71 个符号与 8 条爆炸半径边） |
 | [`WORLD-OF-METARANG/repo-topology`](https://github.com/WORLD-OF-METARANG/repo-topology) | `topology/agents-guides/audit-engine.GEMINI.md`, `metarang.dna.json`, `schemas/edges.schema.json` |
-| [`WORLD-OF-METARANG/executive-specs`](https://github.com/WORLD-OF-METARANG/executive-specs) | 宪章级架构规范与 40 仓库治理标准 |
+| [`WORLD-OF-METARANG/executive-specs`](https://github.com/WORLD-OF-METARANG/executive-specs) | 宪章级架构规范与 活跃仓库（41 个）治理标准 |
 | [`WORLD-OF-METARANG/metarang-media`](https://github.com/WORLD-OF-METARANG/metarang-media) | EN/FA 双语发布队列与 GEO 工程档案 |
 | [`WORLD-OF-METARANG/ci-actions`](https://github.com/WORLD-OF-METARANG/ci-actions) | 可复用 `@v2` 质量门禁与 40 位 Action SHA 注册表 |
 | [`WORLD-OF-METARANG/github-bale-router`](https://github.com/WORLD-OF-METARANG/github-bale-router) | 三机器人故障转移路由器、`/audit/bale-receipts` 与 Bale 群组 `6129972728` |
