@@ -53,6 +53,29 @@ class TestDynamicNAndSevenMetrics(unittest.TestCase):
         self.assertAlmostEqual(gm["metrics"]["CDR"]["value"], 100.0, places=2)
         self.assertGreater(gm["metrics"]["CCR"]["value"], 95.0)
 
+    def test_schema_profiles_loaded_dynamically_with_zero_ae_hc_02_findings(self):
+        from pathlib import Path
+        from engine.cloud_gemini_7lang_worker import VAULT_REPOS
+        from engine.governance_metrics import DEVICE_TIER_MAP
+        from engine.modular_anti_hardcode_auditor import evaluate_ae_mod_rules
+        from engine.ten_layer_auditor import TEN_LAYER_PROFILES
+
+        self.assertEqual(len(DEVICE_TIER_MAP), 4)
+        self.assertIn(".github", TEN_LAYER_PROFILES["ci_exempt_repos"])
+        self.assertEqual(VAULT_REPOS["audit"], "audit-engine")
+
+        root = Path(__file__).resolve().parents[1]
+        descriptors = []
+        for rel in (
+            "engine/cloud_gemini_7lang_worker.py",
+            "engine/governance_metrics.py",
+            "engine/ten_layer_auditor.py",
+        ):
+            txt = (root / rel).read_text(encoding="utf-8")
+            descriptors.append({"filename": rel, "status": "modified", "content": txt, "line_count": len(txt.splitlines())})
+        findings = evaluate_ae_mod_rules(descriptors)
+        self.assertEqual(findings, [], f"Expected 0 AE-HC-02 findings, got: {findings}")
+
 
 if __name__ == "__main__":
     unittest.main()
