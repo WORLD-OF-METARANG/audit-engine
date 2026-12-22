@@ -1,0 +1,146 @@
+name: "Stage k6 Auth & Session Audit (AUD-05)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_repo:
+        description: "Target runtime repository slug in WORLD-OF-METARANG (e.g. core-microservices)"
+        required: true
+        type: string
+      stage_url:
+        description: "Dokploy staging base URL to probe"
+        required: true
+        type: string
+      frontend_origin:
+        description: "Dokploy staging frontend origin for OAuth redirect checks"
+        required: false
+        type: string
+        default: "https://stage.metarang.com"
+      staging_sha:
+        description: "Full commit SHA deployed on staging branch"
+        required: true
+        type: string
+      promotion_pr_number:
+        description: "Optional promotion PR number in target_repo to append METARANG-STAGE-K6-EVIDENCE"
+        required: false
+        type: string
+        default: ""
+      cpu_pct:
+        description: "Current staging host CPU percentage for 90% circuit-breaker check"
+        required: false
+        type: string
+        default: "25"
+      ram_pct:
+        description: "Current staging host RAM percentage for 90% circuit-breaker check"
+        required: false
+        type: string
+        default: "30"
+  workflow_call:
+    inputs:
+      target_repo:
+        required: true
+        type: string
+      stage_url:
+        required: true
+        type: string
+      frontend_origin:
+        required: false
+        type: string
+        default: "https://stage.metarang.com"
+      staging_sha:
+        required: true
+        type: string
+      promotion_pr_number:
+        required: false
+        type: string
+        default: ""
+      cpu_pct:
+        required: false
+        type: string
+        default: "25"
+      ram_pct:
+        required: false
+        type: string
+        default: "30"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: stage-k6-auth-audit-${{ inputs.target_repo }}-${{ inputs.staging_sha }}
+  cancel-in-progress: false
+
+jobs:
+  stage-k6-auth-audit:
+    name: "Run k6 Stage Auth Audit & Emit AUD-05 Evidence"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout audit-engine
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Evaluate 90% Zabbix/Host Telemetry Circuit Breaker
+        env:
+          CPU_PCT: ${{ inputs.cpu_pct }}
+          RAM_PCT: ${{ inputs.ram_pct }}
+        run: |
+          python3 -B - <<'PY'
+          import json, os, sys
+          from perf_k6.adaptive_scheduler import evaluate_telemetry_circuit_breaker
+          cpu = float(os.environ.get("CPU_PCT", "25"))
+          ram = float(os.environ.get("RAM_PCT", "30"))
+          res = evaluate_telemetry_circuit_breaker(cpu, ram)
+          print(json.dumps(res))
+          if res["circuit_breaker_tripped"]:
+              print(f"::error::Circuit breaker tripped (CPU={cpu}%, RAM={ram}% >= 90%); aborting k6 load test.")
+              sys.exit(1)
+          PY
+
+      - name: Execute Grafana k6 Auth & Session Contract Suite
+        env:
+          TARGET_REPO: ${{ inputs.target_repo }}
+          STAGE_BASE_URL: ${{ inputs.stage_url }}
+          STAGE_FRONTEND_ORIGIN: ${{ inputs.frontend_origin }}
+          STAGING_SHA: ${{ inputs.staging_sha }}
+          STAGE_AUTH_BEARER_TOKEN: ${{ secrets.STAGE_AUTH_BEARER_TOKEN }}
+        run: |
+          set -euo pipefail
+          docker run --rm \
+            -v "${GITHUB_WORKSPACE}:/work" \
+            -w /work \
+            -e TARGET_REPO \
+            -e STAGE_BASE_URL \
+            -e STAGE_FRONTEND_ORIGIN \
+            -e STAGING_SHA \
+            -e STAGE_AUTH_BEARER_TOKEN \
+            grafana/k6:0.55.0 run perf_k6/scripts/auth-sso-redirect-and-session.k6.js
+          cat k6-stage-evidence.md >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Append AUD-05 Evidence Marker to Promotion PR (Zero PATCH Edits)
+        if: always() && inputs.promotion_pr_number != ''
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          TARGET_REPO: ${{ inputs.target_repo }}
+          PROMO_PR_NUM: ${{ inputs.promotion_pr_number }}
+        with:
+          github-token: ${{ secrets.GOVERNANCE_SYNC_TOKEN || secrets.GITHUB_TOKEN }}
+          script: |
+            const fs = require('fs');
+            if (!fs.existsSync('k6-stage-evidence.md')) {
+              core.warning('k6-stage-evidence.md not produced; skipping PR evidence comment.');
+              return;
+            }
+            const body = fs.readFileSync('k6-stage-evidence.md', 'utf8');
+            const prNumber = Number(process.env.PROMO_PR_NUM);
+            if (!prNumber) return;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: process.env.TARGET_REPO,
+              issue_number: prNumber,
+              body,
+            });

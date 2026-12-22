@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "law_id": "GOV-STAGE-11",
+  "rule_code": "AUD-05",
+  "suite": "auth-sso-redirect-and-session",
+  "circuit_breaker": {
+    "max_cpu_pct": 90,
+    "max_ram_pct": 90,
+    "source": "perf_k6/adaptive_scheduler.py"
+  },
+  "scenarios": {
+    "auth_contract_smoke": {
+      "executor": "per-vu-iterations",
+      "vus": 4,
+      "iterations": 5,
+      "maxDuration": "2m"
+    }
+  },
+  "thresholds": {
+    "http_req_failed": ["rate<0.01"],
+    "http_req_duration": ["p(95)<750", "p(99)<1500"],
+    "unexpected_403": ["count==0"],
+    "unexpected_5xx": ["count==0"],
+    "redirect_allowlist_ok": ["rate==1.0"],
+    "cookie_path_root_ok": ["rate==1.0"],
+    "citizen_id_case_ok": ["rate==1.0"]
+  },
+  "evidence_marker": "METARANG-STAGE-K6-EVIDENCE"
+}
