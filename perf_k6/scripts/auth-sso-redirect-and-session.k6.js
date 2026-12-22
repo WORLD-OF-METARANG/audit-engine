@@ -33,6 +33,10 @@ const FRONTEND_ORIGIN = (__ENV.STAGE_FRONTEND_ORIGIN || "https://stage.metarang.
 const AUTH_BEARER_TOKEN = __ENV.STAGE_AUTH_BEARER_TOKEN || "";
 const TARGET_REPO = __ENV.TARGET_REPO || "unknown";
 const STAGING_SHA = __ENV.STAGING_SHA || "unknown";
+const STAGE_CI_PASSED = String(__ENV.STAGE_CI_PASSED || "false").toLowerCase() === "true";
+const WORKFLOW_RUN_ID = __ENV.WORKFLOW_RUN_ID ? (Number(__ENV.WORKFLOW_RUN_ID) || String(__ENV.WORKFLOW_RUN_ID)) : null;
+const WORKFLOW_REPOSITORY = __ENV.WORKFLOW_REPOSITORY || "WORLD-OF-METARANG/audit-engine";
+const OUTPUT_DIR = (__ENV.K6_OUTPUT_DIR || ".").replace(/\/+$/, "");
 
 function recordUnexpectedStatus(res, allowedStatuses) {
   if (res.status >= 500) {
@@ -120,11 +124,13 @@ export function handleSummary(data) {
   }
 
   const evidence = {
-    schema_version: "1.0.0",
+    schema_version: "1.1.0",
     suite: cfg.suite,
     repo: TARGET_REPO,
+    repository: WORKFLOW_REPOSITORY,
+    workflow_run_id: WORKFLOW_RUN_ID,
     staging_sha: STAGING_SHA,
-    stage_ci_passed: true,
+    stage_ci_passed: STAGE_CI_PASSED,
     thresholds_passed: allThresholdsPassed,
     unexpected_403: count403,
     unexpected_5xx: count5xx,
@@ -133,9 +139,11 @@ export function handleSummary(data) {
   };
 
   const markerLine = `<!-- METARANG-STAGE-K6-EVIDENCE ${JSON.stringify(evidence)} -->`;
+  const jsonPath = `${OUTPUT_DIR}/k6-stage-evidence.json`;
+  const mdPath = `${OUTPUT_DIR}/k6-stage-evidence.md`;
   return {
-    "k6-stage-evidence.json": JSON.stringify(evidence, null, 2) + "\n",
-    "k6-stage-evidence.md": `${markerLine}\n\n### Grafana k6 Stage Auth Audit (\`AUD-05\`)\n- **Repo:** \`${TARGET_REPO}\` (\`${STAGING_SHA}\`)\n- **Thresholds Passed:** \`${allThresholdsPassed}\` · **Unexpected 403:** \`${count403}\` · **Unexpected 5xx:** \`${count5xx}\` · **p95:** \`${p95Ms}ms\`\n`,
+    [jsonPath]: JSON.stringify(evidence, null, 2) + "\n",
+    [mdPath]: `${markerLine}\n\n### Grafana k6 Stage Auth Audit (\`AUD-05\`)\n- **Repo:** \`${TARGET_REPO}\` (\`${STAGING_SHA}\`) · **Workflow:** \`${WORKFLOW_REPOSITORY}\` (Run \`${WORKFLOW_RUN_ID}\`)\n- **Stage CI Passed:** \`${STAGE_CI_PASSED}\` · **Thresholds Passed:** \`${allThresholdsPassed}\` · **Unexpected 403:** \`${count403}\` · **Unexpected 5xx:** \`${count5xx}\` · **p95:** \`${p95Ms}ms\`\n`,
     stdout: `${markerLine}\n`,
   };
 }
