@@ -183,7 +183,7 @@ def build_audit_header_block(
         f'  <meta itemprop="version" content="{audit_version}" />{nl}'
         f'  <meta itemprop="inLanguage" content="en-US" />{nl}'
         f"</div>{nl}{nl}"
-        f"![Audit Version]({ver_badge}) ![40-Repo Readiness]({stab_badge}) ![8 Operational Flows]({flow_badge}){nl}{nl}"
+        f"![Audit Version]({ver_badge}) ![Org Repo Readiness]({stab_badge}) ![8 Operational Flows]({flow_badge}){nl}{nl}"
         f"**Official Languages ({len(locales)}/{len(locales)}):** {switcher}{nl}"
         f"{geo_line}"
         f"{HEADER_END}"

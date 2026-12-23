@@ -1,4 +1,4 @@
-name: Cloud Gemini CLI + MCP Staged Deep Forensic & 7-Lang Pipeline
+name: Cloud Gemini REST + MCP Staged Deep Forensic & 7-Lang Pipeline
 
 on:
   workflow_dispatch:
@@ -41,16 +41,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Official Gemini CLI (@google/gemini-cli)
-        run: npm install -g @google/gemini-cli
-
-      - name: Execute Deep Source Forensic Analysis, Multi-Vault Packaging & 7-Lang README Sync
+      - name: Clone Target Repositories (Token-Scoped, Zero LLM Keys)
         env:
+          CROSS_REPO_TOKEN: ${{ steps.app-token.outputs.token }}
+          INPUT_REPOS_CSV: ${{ github.event.inputs.repos_csv }}
+        run: |
+          python engine/repo_workspace.py clone --repos-csv "$INPUT_REPOS_CSV"
+
+      - name: Execute Deep Source Forensic Analysis & 7-Lang README Sync (Stateless REST, Zero VCS Tokens)
+        env:
+          GEMINI_API_KEY_POOL: ${{ secrets.GEMINI_API_KEY_POOL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_FORENSIC_API_KEY: ${{ secrets.GEMINI_FORENSIC_API_KEY }}
-          PREFERRED_GEMINI_MODEL: "gemini-3.8-flash"
-          GEMINI_CLI_TRUST_WORKSPACE: "true"
-          CROSS_REPO_TOKEN: ${{ steps.app-token.outputs.token }}
+          PREFERRED_GEMINI_MODEL: "gemini-2.5-flash"
           INPUT_STAGE_ID: ${{ github.event.inputs.stage_id }}
           INPUT_REPOS_CSV: ${{ github.event.inputs.repos_csv }}
         run: |
