@@ -7,8 +7,7 @@ on:
     types: [post-merge-incremental-audit]
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: audit-engine-cyclic-audit-loop
@@ -17,6 +16,8 @@ concurrency:
 jobs:
   verify-two-plane-audit-engine:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout audit-engine
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -25,8 +26,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install Pinned Test Dependencies
-        run: python -m pip install --no-cache-dir PyYAML==6.0.2
+        run: python -m pip install --no-cache-dir PyYAML==6.0.2 pytest==8.3.4
       - name: Validate Signals, Bilingual Title Gate & Anti-Domino Self-Healing Suite
         run: |
-          python engine/ten_layer_auditor.py --validate-only
-          python -m unittest discover -s tests -v
+          PYTHONDONTWRITEBYTECODE=1 python engine/ten_layer_auditor.py --validate-only
+          PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -v
+          PYTHONDONTWRITEBYTECODE=1 python -m pytest -v tests/

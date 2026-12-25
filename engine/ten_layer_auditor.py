@@ -135,7 +135,28 @@ def audit_repo_10_layers(meta: dict, rdir: Path, locales: list[dict]) -> dict:
         defects.append(f"Unpinned GitHub Actions: {', '.join(unpinned[:3])}")
 
     scores["L03_license_dco_compliance"] = 8 if (any((rdir / fn).is_file() for fn in ("LICENSE", "LICENSE.md", "LICENSE.txt")) or slug == org_profile_slug) else 5
-    scores["L04_cross_repo_contract_drift"] = 15
+    internal_drift = []
+    for yfp in yml_files:
+        for m in USES_RE.finditer(yfp.read_text(encoding="utf-8", errors="replace")):
+            rt = m.group(1).strip().strip('"').strip("'")
+            if rt.startswith("WORLD-OF-METARANG/ci-actions/") and not rt.endswith("@v2"):
+                internal_drift.append(f"{yfp.name}:{rt}")
+    dna_fp = rdir / "metarang.dna.json"
+    dna_valid, dna_corrupt = False, False
+    if dna_fp.is_file():
+        try:
+            dna_valid = isinstance(json.loads(dna_fp.read_text(encoding="utf-8")), dict)
+            dna_corrupt = not dna_valid
+        except ValueError:
+            dna_corrupt = True
+    if internal_drift or dna_corrupt:
+        scores["L04_cross_repo_contract_drift"] = 6
+        defects.append("Cross-repo @v2 workflow drift or invalid metarang.dna.json")
+    elif dna_valid or is_org_profile:
+        scores["L04_cross_repo_contract_drift"] = 15
+    else:
+        scores["L04_cross_repo_contract_drift"] = 13
+        enhancements.append("Add metarang.dna.json cross-repo contract manifest")
 
     manifests = [
         p for p in [
@@ -173,7 +194,21 @@ def audit_repo_10_layers(meta: dict, rdir: Path, locales: list[dict]) -> dict:
         if cf.is_file() and cf.stat().st_size < 200_000
     )
     scores["L06_sast_secret_hygiene"] = 0 if secret_hit else (10 if ((rdir / ".gitignore").is_file() or slug in gitignore_exempt) else 7)
-    scores["L07_code_health_complexity"] = 5
+    oversized_gs = [
+        gp.name for gp in (list((rdir / "scripts").rglob("*.gs")) if (rdir / "scripts").is_dir() else [])
+        if len(gp.read_text(encoding="utf-8", errors="replace").splitlines()) > 140
+    ]
+    has_py_sources = bool(list(rdir.glob("engine/*.py")) or list(rdir.glob("scripts/*.py")))
+    gi_txt = (rdir / ".gitignore").read_text(encoding="utf-8", errors="replace") if (rdir / ".gitignore").is_file() else ""
+    missing_pyc_guard = has_py_sources and ("__pycache__" not in gi_txt and "*.py[cod]" not in gi_txt and "*.pyc" not in gi_txt)
+    if oversized_gs:
+        scores["L07_code_health_complexity"] = 2
+        defects.append(f"Oversized Apps Script modules (>140 LOC): {', '.join(oversized_gs[:3])}")
+    elif missing_pyc_guard:
+        scores["L07_code_health_complexity"] = 3
+        enhancements.append("Add __pycache__/ and *.py[cod] bytecode exclusion to .gitignore")
+    else:
+        scores["L07_code_health_complexity"] = 5
 
     readme_fp = (rdir / "profile/README.md") if (slug == org_profile_slug and (rdir / "profile/README.md").is_file()) else (rdir / "README.md")
     has_en = readme_fp.is_file() and readme_fp.stat().st_size > 200
@@ -192,7 +227,21 @@ def audit_repo_10_layers(meta: dict, rdir: Path, locales: list[dict]) -> dict:
 
     has_ai = (rdir / "GEMINI.md").is_file() or (rdir / "AGENTS.md").is_file()
     scores["L09_ai_native_readiness"] = 6 if (has_ai and (rdir / "docs/tasks").is_dir()) else (4 if has_ai else 2)
-    scores["L10_operational_sla_hygiene"] = 6
+    if is_org_profile and not yml_files:
+        scores["L10_operational_sla_hygiene"] = 6
+    elif not yml_files:
+        scores["L10_operational_sla_hygiene"] = 2
+    else:
+        wf_texts = [y.read_text(encoding="utf-8", errors="replace") for y in yml_files]
+        has_concurrency = all("concurrency:" in wt for wt in wf_texts)
+        has_permissions = all("permissions:" in wt for wt in wf_texts)
+        kw_sec, kw_inh = "secrets", "inherit"
+        unsafe_inherit_re = re.compile(rf"(?m)^\s*{kw_sec}\s*:\s*{kw_inh}\b")
+        has_unsafe_inherit = any(unsafe_inherit_re.search(wt) for wt in wf_texts)
+        l10_pts = (2 if has_concurrency else 1) + (2 if has_permissions else 1) + (0 if has_unsafe_inherit else 2)
+        scores["L10_operational_sla_hygiene"] = l10_pts
+        if l10_pts < 6:
+            enhancements.append("Enforce concurrency, explicit permissions, and explicit secret passing across workflows")
 
     return {
         "repo_id": meta["repo_id"],

@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from engine.llm_output_guard import confine_path  # noqa: E402
 from engine.repo_index_resolver import SAFE_SLUG_RE, build_worker_catalog  # noqa: E402
 
 ENV_ALLOWLIST = ("PATH", "HOME", "LANG", "LC_ALL", "TMPDIR", "SYSTEMROOT")
@@ -67,7 +68,7 @@ def clone_repos(slugs: list[str], work_base: Path, catalog: dict, token: str | N
     work_base.mkdir(parents=True, exist_ok=True)
     out = []
     for slug in validate_slugs(slugs, catalog):
-        rdir = work_base / slug
+        rdir = confine_path(work_base / slug, work_base)
         if rdir.exists():
             shutil.rmtree(rdir)
         cmd = ["git", "clone", "--depth", "1", "--single-branch", "--no-tags", "--branch", "main",

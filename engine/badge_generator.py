@@ -1,4 +1,4 @@
-"""Compact Single-Line SVG Badge Generator for Plane A (40 Repos) & Plane B (8 Operational Flows)."""
+"""Compact Single-Line SVG Badge Generator for Plane A (Dynamic N Repos) & Plane B (8 Operational Flows)."""
 from pathlib import Path
 
 
@@ -17,17 +17,27 @@ def render_flat_svg_badge(label: str, value: str, color: str) -> str:
     )
 
 
+def resolve_repo_stability_pct(report: dict, target_slug: str) -> int | float:
+    for rec in report.get("repositories", []):
+        if isinstance(rec, dict) and (rec.get("repo_slug") == target_slug or rec.get("name") == target_slug):
+            if "stability_score_pct" in rec:
+                return rec["stability_score_pct"]
+    return report["organization_avg_stability_pct"]
+
+
 def generate_all_badges(report: dict, badges_dir: Path, include_per_repo: bool = False) -> int:
     badges_dir.mkdir(parents=True, exist_ok=True)
     avg = report["organization_avg_stability_pct"]
     op_pct = report.get("operational_flows", {}).get("operational_health_pct", 100)
     total_repos = int(report.get("total_repositories") or len(report.get("repositories", [])) or 0)
+    ae_pct = resolve_repo_stability_pct(report, "audit-engine")
+    ae_col = "#2ea44f" if float(ae_pct) >= 85 else "#d29922"
     core = [
         ("org-audit-version.svg", "Audit Version", report["audit_version"], "#0969da"),
         ("org-stability.svg", f"{total_repos}-Repo Readiness", f"{avg}%", "#2ea44f" if avg >= 85 else "#d29922"),
         ("org-operational-flows.svg", "8 Operational Flows", f"{op_pct}%", "#2ea44f" if op_pct >= 90 else "#d29922"),
         ("org-defects.svg", "Active Defects", str(report["total_defects_detected"]), "#2ea44f" if report["total_defects_detected"] == 0 else "#cf222e"),
-        ("audit-engine.svg", "audit-engine", f"95% | {report['audit_version']}", "#2ea44f"),
+        ("audit-engine.svg", "audit-engine", f"{ae_pct}% | {report['audit_version']}", ae_col),
     ]
     for fn, lbl, val, col in core:
         (badges_dir / fn).write_text(render_flat_svg_badge(lbl, val, col), encoding="utf-8", newline="\n")

@@ -18,7 +18,14 @@ if str(AUDIT_ROOT) not in sys.path:
     sys.path.insert(0, str(AUDIT_ROOT))
 
 from engine.gemini_rest_client import DEFAULT_MODEL_CASCADE, GeminiRestClient  # noqa: E402
-from engine.llm_output_guard import UnsafeLLMOutputError, assert_safe_output, guarded_write_text  # noqa: E402
+from engine.llm_output_guard import (  # noqa: E402
+    PathConfinementError,
+    UnsafeLLMOutputError,
+    assert_safe_output,
+    confine_path,
+    confined_write_json,
+    guarded_write_text,
+)
 from engine.llm_prompt_isolation import build_system_instruction, build_user_turn  # noqa: E402
 from engine.repo_index_resolver import SAFE_SLUG_RE, build_worker_catalog  # noqa: E402
 from engine.repo_workspace import (  # noqa: E402
@@ -74,7 +81,13 @@ LOCALES_7 = [
 def _load_vault_repos() -> dict[str, str]:
     fp = AUDIT_ROOT / "schema" / "auditor-profiles.json"
     raw = json.loads(fp.read_text(encoding="utf-8")) if fp.is_file() else {}
-    return {str(k): str(v) for k, v in (raw.get("vault_repos") or {}).items()}
+    out: dict[str, str] = {}
+    for k, v in (raw.get("vault_repos") or {}).items():
+        sv = str(v).strip()
+        if sv and (not SAFE_SLUG_RE.match(sv) or sv in {".", ".."}):
+            raise PathConfinementError(f"Invalid vault repository slug for {k}: {sv!r}")
+        out[str(k)] = sv
+    return out
 
 
 VAULT_REPOS = _load_vault_repos()
@@ -202,13 +215,15 @@ def generate_guarded_markdown(client: GeminiRestClient, role_rules: list[str], t
 
 def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, client: GeminiRestClient,
                                         stage_id: str, work_base: Path, bundle_out: Path) -> None:
-    if not SAFE_SLUG_RE.match(slug) or slug not in catalog.get("repositories", {}):
+    if not SAFE_SLUG_RE.match(slug) or slug in {".", ".."} or slug not in catalog.get("repositories", {}):
         raise ValueError(f"Invalid or unregistered repository slug: {slug}")
+    if not SAFE_SLUG_RE.match(stage_id) or stage_id in {".", ".."}:
+        raise PathConfinementError(f"Invalid stage_id: {stage_id!r}")
     pack = catalog["repositories"][slug]
     tx = pack["taxonomy"]
     sci_branch = tx["science_branch"]
 
-    rdir = work_base / slug
+    rdir = confine_path(work_base / slug, work_base)
     if not rdir.is_dir():
         clone_repos([slug], work_base, catalog, (os.environ.get("CROSS_REPO_TOKEN") or "").strip() or None)
 
@@ -237,7 +252,7 @@ def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, client: Gemini
     )
 
     v_audit = bundle_out / "vaults" / VAULT_REPOS["audit"] / "catalog" / sci_branch / slug
-    if not guarded_write_text(v_audit / "FORENSIC_DOSSIER.md", forensic_md + "\n", f"{slug}:FORENSIC_DOSSIER.md"):
+    if not guarded_write_text(v_audit / "FORENSIC_DOSSIER.md", forensic_md + "\n", f"{slug}:FORENSIC_DOSSIER.md", allowed_root=bundle_out):
         raise UnsafeLLMOutputError(f"Rejected unsafe FORENSIC_DOSSIER.md for {slug}")
 
     tech_json = {
@@ -253,13 +268,14 @@ def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, client: Gemini
         },
         "analyzed_at_utc": ast_scan["analyzed_at_utc"],
     }
-    (v_audit / "technical-analysis.json").write_text(json.dumps(tech_json, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    confined_write_json(v_audit / "technical-analysis.json", tech_json, allowed_root=bundle_out, label=f"{slug}:technical-analysis.json")
 
     v_graph = bundle_out / "vaults" / VAULT_REPOS["graph"] / "snapshots" / "repos"
-    v_graph.mkdir(parents=True, exist_ok=True)
-    (v_graph / f"{slug}.symbols.json").write_text(
-        json.dumps({k: v for k, v in ast_scan.items() if k != "prioritized_source_excerpts"}, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8", newline="\n",
+    confined_write_json(
+        v_graph / f"{slug}.symbols.json",
+        {k: v for k, v in ast_scan.items() if k != "prioritized_source_excerpts"},
+        allowed_root=bundle_out,
+        label=f"{slug}:symbols.json",
     )
 
     v_topo = bundle_out / "vaults" / VAULT_REPOS["topology"] / "topology" / "agents-guides"
@@ -272,9 +288,9 @@ def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, client: Gemini
         f"- **Build & Test Scripts:** `{json.dumps(pack['build_and_test_scripts'], ensure_ascii=False)}`\n"
         f"- **Governance Rule:** Issue-First via `WORLD-OF-METARANG/task-hub`, DCO sign-off (`git commit -s`), 40-char Action SHA pinning, and Zero-Override 4-Gate `ci-actions@v2`.\n"
     )
-    guarded_write_text(v_topo / f"{slug}.GEMINI.md", agent_guide_md, f"{slug}.GEMINI.md")
-    guarded_write_text(bundle_out / "vaults" / VAULT_REPOS["specs"] / "architecture" / "dossiers" / sci_branch / f"{slug}-charter.md", forensic_md + "\n", f"{slug}-charter.md")
-    guarded_write_text(bundle_out / "vaults" / VAULT_REPOS["media"] / "geo-dossiers" / f"{slug}.md", forensic_md + "\n", f"{slug}-media.md")
+    guarded_write_text(v_topo / f"{slug}.GEMINI.md", agent_guide_md, f"{slug}.GEMINI.md", allowed_root=bundle_out)
+    guarded_write_text(bundle_out / "vaults" / VAULT_REPOS["specs"] / "architecture" / "dossiers" / sci_branch / f"{slug}-charter.md", forensic_md + "\n", f"{slug}-charter.md", allowed_root=bundle_out)
+    guarded_write_text(bundle_out / "vaults" / VAULT_REPOS["media"] / "geo-dossiers" / f"{slug}.md", forensic_md + "\n", f"{slug}-media.md", allowed_root=bundle_out)
 
     en_rules = [
         "You are the Principal Enterprise Architect of WORLD-OF-METARANG.",
@@ -289,10 +305,10 @@ def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, client: Gemini
     )
     hdr_en = build_header(slug, tx["primary_stack_detected"], root_rel, "en-US", doc_rev=doc_rev)
     t_out = bundle_out / "target_repos" / slug
-    if not guarded_write_text(t_out / root_rel, f"{hdr_en}\n\n{en_body}\n", f"{slug}:{root_rel}"):
+    if not guarded_write_text(t_out / root_rel, f"{hdr_en}\n\n{en_body}\n", f"{slug}:{root_rel}", allowed_root=bundle_out):
         raise UnsafeLLMOutputError(f"Rejected unsafe English README for {slug}")
     if not (rdir / "GEMINI.md").is_file():
-        guarded_write_text(t_out / "GEMINI.md", agent_guide_md, f"{slug}:GEMINI.md")
+        guarded_write_text(t_out / "GEMINI.md", agent_guide_md, f"{slug}:GEMINI.md", allowed_root=bundle_out)
 
     for code, bcp47, lang_en, lang_native, direction in LOCALES_7[1:]:
         tr_rules = [
@@ -307,7 +323,7 @@ def process_one_repo_forensic_and_7lang(slug: str, catalog: dict, client: Gemini
         )
         hdr_loc = build_header(slug, tx["primary_stack_detected"], root_rel, bcp47, doc_rev=doc_rev)
         wrapped = f'{hdr_loc}\n\n<div dir="{direction}" lang="{bcp47}">\n\n{tr_body}\n\n</div>\n'
-        if not guarded_write_text(t_out / "docs" / "i18n" / f"README.{code}.md", wrapped, f"{slug}:README.{code}.md"):
+        if not guarded_write_text(t_out / "docs" / "i18n" / f"README.{code}.md", wrapped, f"{slug}:README.{code}.md", allowed_root=bundle_out):
             raise UnsafeLLMOutputError(f"Rejected unsafe {code} README for {slug}")
 
 
