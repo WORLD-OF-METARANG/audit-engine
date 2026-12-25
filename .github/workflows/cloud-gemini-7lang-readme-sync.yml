@@ -12,8 +12,7 @@ on:
         required: true
         default: "shared-sdk"
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: audit-engine-cloud-gemini-7lang-${{ github.event.inputs.stage_id || 'default' }}
@@ -22,6 +21,8 @@ concurrency:
 jobs:
   staged-forensic-analysis:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     timeout-minutes: 45
     steps:
       - name: Mint Cross-Repo Governance App Token
@@ -80,7 +81,12 @@ jobs:
             git add _forensic_bundles
             if ! git diff --cached --quiet; then
               git commit -s -m "chore(forensic-bundle): stage multi-vault forensic bundle $SAFE_STAGE"
-              git push -u origin "$BNAME" --force
+              if git ls-remote --exit-code --heads origin "$BNAME" >/dev/null 2>&1; then
+                git fetch origin "$BNAME:refs/remotes/origin/$BNAME"
+                git push -u origin "$BNAME" --force-with-lease="refs/heads/$BNAME:refs/remotes/origin/$BNAME"
+              else
+                git push -u origin "$BNAME"
+              fi
             else
               echo "No forensic bundle changes to commit for $SAFE_STAGE."
             fi

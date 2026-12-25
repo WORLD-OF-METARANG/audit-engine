@@ -30,7 +30,7 @@ TECH_URL_RE = re.compile(
 
 
 def _sha256_file(path: pathlib.Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def build_dossier_url_index(
