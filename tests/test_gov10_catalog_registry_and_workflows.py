@@ -41,6 +41,13 @@ class TestGov10CatalogRegistryAndWorkflows(unittest.TestCase):
         self.assertNotIn("GEMINI_API_KEY_POOL", sec_secrets)
         self.assertEqual(spec_secrets.get("GEMINI_API_KEY_POOL"), "${{ secrets.GEMINI_API_KEY_POOL }}")
 
+        cyclic_txt = (wf_dir / "cyclic-audit-loop.yml").read_text(encoding="utf-8")
+        cyclic_doc = yaml.safe_load(cyclic_txt)
+        cyclic_on = cyclic_doc.get("on") or cyclic_doc.get(True) or {}
+        self.assertIn("workflow_dispatch", cyclic_on)
+        self.assertEqual(cyclic_on["schedule"][0]["cron"], "30 */6 * * *")
+        self.assertEqual(cyclic_txt.count("PYTHONPATH=."), 3)
+
     def test_debt_ae_01_registry_normalization_and_security_http3_api_parity(self):
         hub_reg_fp = ROOT.parent / "task-hub" / "schema" / "repo-registry.json"
         expected_ci_profile = "golang"
