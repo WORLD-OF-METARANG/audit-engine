@@ -63,10 +63,7 @@ on:
         type: string
         default: "30"
 
-permissions:
-  contents: read
-  checks: read
-  pull-requests: write
+permissions: {}
 
 concurrency:
   group: stage-k6-auth-audit-${{ inputs.target_repo }}-${{ inputs.staging_sha }}
@@ -76,6 +73,10 @@ jobs:
   stage-k6-auth-audit:
     name: "Run k6 Stage Auth Audit & Emit AUD-05 Evidence"
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: read
+      pull-requests: write
     steps:
       - name: Mint Short-Lived Governance App Token
         id: app-token

@@ -106,12 +106,12 @@ sequenceDiagram
 
 ### 4. Security, Cryptography, Supply-Chain & CI Gate Audit
 
-| Finding ID | Severity | Location | Forensic Observation |
-| :--- | :---: | :--- | :--- |
-| **SEC-GH-01** | **CRITICAL** | `templates/metarang-core.yml:20-45` | 4 reusable jobs point to mutable deprecated `@main` paths under `WORLD-OF-METARANG/.github/.github/workflows/reusable-*.yml@main` instead of `ci-actions@v2`, `ai-spec-gate` omits `security-gate` from `needs`, and line 45 has broken single-brace `${ secrets.GEMINI_API_KEY }`. |
-| **SEC-GH-02** | **HIGH** | `.github/workflows/` | Repository lacks its own `.github/workflows/metarang-core.yml` CI caller on `origin/main` and has `0` unit tests for its `302` LOC of privileged org-admin Python scripts. |
-| **SEC-GH-03** | **HIGH** | `scripts/configure_repo_standards.py:32-36,59-127` | `REQUIRED_CHECKS` omits `security-gate / security-summary-gate`, branch protection disables `enforce_admins` and `require_code_owner_reviews`, and mutating GitHub API calls (`post`/`patch`/`put`) do not check `raise_for_status()`. |
-| **SEC-GH-04** | **MEDIUM** | `profile/README.md & SECURITY.md & governance/repo-migration-map.json` | `profile/README.md` cites stale '35 Repositories' (actual: 40), `SECURITY.md` cites deprecated `WORLD-OF-METARANG/security-gate` instead of `ci-actions@v2`, and `scripts/*.py` lack pinned `requirements.txt`. |
+| Finding ID | Severity | Status | Location | Forensic Observation |
+| :--- | :---: | :---: | :--- | :--- |
+| **SEC-GH-01** | **CRITICAL** | **REMEDIATED** (`.github#18`, `#19`) | `templates/metarang-core.yml:20-45` | 4 reusable jobs point to mutable deprecated `@main` paths under `WORLD-OF-METARANG/.github/.github/workflows/reusable-*.yml@main` instead of `ci-actions@v2`, `ai-spec-gate` omits `security-gate` from `needs`, and line 45 has broken single-brace `${ secrets.GEMINI_API_KEY }`. |
+| **SEC-GH-02** | **HIGH** | **REMEDIATED** (`.github#18`, `#19`) | `.github/workflows/` | Repository lacks its own `.github/workflows/metarang-core.yml` CI caller on `origin/main` and has `0` unit tests for its `302` LOC of privileged org-admin Python scripts. |
+| **SEC-GH-03** | **HIGH** | **REMEDIATED** (`.github#18`, `#19`) | `scripts/configure_repo_standards.py:32-36,59-127` | `REQUIRED_CHECKS` omits `security-gate / security-summary-gate`, branch protection disables `enforce_admins` and `require_code_owner_reviews`, and mutating GitHub API calls (`post`/`patch`/`put`) do not check `raise_for_status()`. |
+| **SEC-GH-04** | **MEDIUM** | **REMEDIATED** (`.github#18`, `#19`) | `profile/README.md & SECURITY.md & governance/repo-migration-map.json` | `profile/README.md` cites stale '35 Repositories' (actual: 40), `SECURITY.md` cites deprecated `WORLD-OF-METARANG/security-gate` instead of `ci-actions@v2`, and `scripts/*.py` lack pinned `requirements.txt`. |
 
 **Governance & Zero-Override Posture:** Every repository in `devops-cybersecurity` enforces LF line endings, `git commit -s` DCO sign-off, explicit secret passing (zero `secrets: inherit`), and zero inline SAST or secret-scanner bypass annotations. Actionable remediation tasks are tracked in `WORLD-OF-METARANG/task-hub`.
 
@@ -165,10 +165,10 @@ sequenceDiagram
 
 ### ۳. یافته‌های ممیزی امنیت، رمزنگاری و زنجیره تأمین
 
-1. **SEC-GH-01 (CRITICAL)** — `templates/metarang-core.yml:20-45`: 4 reusable jobs point to mutable deprecated `@main` paths under `WORLD-OF-METARANG/.github/.github/workflows/reusable-*.yml@main` instead of `ci-actions@v2`, `ai-spec-gate` omits `security-gate` from `needs`, and line 45 has broken single-brace `${ secrets.GEMINI_API_KEY }`.
-2. **SEC-GH-02 (HIGH)** — `.github/workflows/`: Repository lacks its own `.github/workflows/metarang-core.yml` CI caller on `origin/main` and has `0` unit tests for its `302` LOC of privileged org-admin Python scripts.
-3. **SEC-GH-03 (HIGH)** — `scripts/configure_repo_standards.py:32-36,59-127`: `REQUIRED_CHECKS` omits `security-gate / security-summary-gate`, branch protection disables `enforce_admins` and `require_code_owner_reviews`, and mutating GitHub API calls (`post`/`patch`/`put`) do not check `raise_for_status()`.
-4. **SEC-GH-04 (MEDIUM)** — `profile/README.md & SECURITY.md & governance/repo-migration-map.json`: `profile/README.md` cites stale '35 Repositories' (actual: 40), `SECURITY.md` cites deprecated `WORLD-OF-METARANG/security-gate` instead of `ci-actions@v2`, and `scripts/*.py` lack pinned `requirements.txt`.
+1. **SEC-GH-01 (CRITICAL — REMEDIATED via `.github#18`, `#19`)** — `templates/metarang-core.yml:20-45`: 4 reusable jobs point to mutable deprecated `@main` paths under `WORLD-OF-METARANG/.github/.github/workflows/reusable-*.yml@main` instead of `ci-actions@v2`, `ai-spec-gate` omits `security-gate` from `needs`, and line 45 has broken single-brace `${ secrets.GEMINI_API_KEY }`.
+2. **SEC-GH-02 (HIGH — REMEDIATED via `.github#18`, `#19`)** — `.github/workflows/`: Repository lacks its own `.github/workflows/metarang-core.yml` CI caller on `origin/main` and has `0` unit tests for its `302` LOC of privileged org-admin Python scripts.
+3. **SEC-GH-03 (HIGH — REMEDIATED via `.github#18`, `#19`)** — `scripts/configure_repo_standards.py:32-36,59-127`: `REQUIRED_CHECKS` omits `security-gate / security-summary-gate`, branch protection disables `enforce_admins` and `require_code_owner_reviews`, and mutating GitHub API calls (`post`/`patch`/`put`) do not check `raise_for_status()`.
+4. **SEC-GH-04 (MEDIUM — REMEDIATED via `.github#18`, `#19`)** — `profile/README.md & SECURITY.md & governance/repo-migration-map.json`: `profile/README.md` cites stale '35 Repositories' (actual: 40), `SECURITY.md` cites deprecated `WORLD-OF-METARANG/security-gate` instead of `ci-actions@v2`, and `scripts/*.py` lack pinned `requirements.txt`.
 
 ---
 

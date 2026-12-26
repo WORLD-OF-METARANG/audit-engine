@@ -327,31 +327,56 @@
       "id": "SEC-CI-01",
       "severity": "high",
       "location": "actions/scan-secrets/action.yml:13-17",
-      "summary": "Downloads `gitleaks_8.21.2_linux_x64.tar.gz` via `curl -sSL` and installs it to `/usr/local/bin/gitleaks` without verifying its SHA-256 tarball checksum."
+      "summary": "Downloads `gitleaks_8.21.2_linux_x64.tar.gz` via `curl -sSL` and installs it to `/usr/local/bin/gitleaks` without verifying its SHA-256 tarball checksum.",
+      "status": "REMEDIATED",
+      "remediation_task_uid": "MR-AUDIT-REM-03",
+      "remediated_in_prs": [
+        "https://github.com/WORLD-OF-METARANG/ci-actions/pull/62"
+      ]
     },
     {
       "id": "SEC-CI-02",
       "severity": "high",
       "location": "configs/gitleaks.toml:20-25",
-      "summary": "Global allowlist exempts `^\\.github/workflows/` and `^docs/` across all 40 repositories, creating a blind spot if secrets are leaked in workflow YAML or documentation files."
+      "summary": "Global allowlist exempts `^\\.github/workflows/` and `^docs/` across all 40 repositories, creating a blind spot if secrets are leaked in workflow YAML or documentation files.",
+      "status": "REMEDIATED",
+      "remediation_task_uid": "MR-AUDIT-REM-03",
+      "remediated_in_prs": [
+        "https://github.com/WORLD-OF-METARANG/ci-actions/pull/62"
+      ]
     },
     {
       "id": "SEC-CI-03",
       "severity": "medium",
       "location": "configs/semgrep-custom-rules.yml:52",
-      "summary": "Rule `metarang-github-actions-unpinned-external-action` uses `severity: WARNING` instead of `ERROR`, allowing mutable third-party tags in consumer workflows to avoid hard-failing Semgrep."
+      "summary": "Rule `metarang-github-actions-unpinned-external-action` uses `severity: WARNING` instead of `ERROR`, allowing mutable third-party tags in consumer workflows to avoid hard-failing Semgrep.",
+      "status": "REMEDIATED",
+      "remediation_task_uid": "MR-AUDIT-REM-03",
+      "remediated_in_prs": [
+        "https://github.com/WORLD-OF-METARANG/ci-actions/pull/62"
+      ]
     },
     {
       "id": "SEC-CI-04",
       "severity": "medium",
       "location": ".github/workflows/metarang-core.yml:16-20",
-      "summary": "Top-level `permissions` grants broad `write` scopes (`contents`, `pull-requests`, `issues`, `security-events`) globally instead of least-privilege per-job permissions."
+      "summary": "Top-level `permissions` grants broad `write` scopes (`contents`, `pull-requests`, `issues`, `security-events`) globally instead of least-privilege per-job permissions.",
+      "status": "REMEDIATED",
+      "remediation_task_uid": "MR-AUDIT-REM-03",
+      "remediated_in_prs": [
+        "https://github.com/WORLD-OF-METARANG/ci-actions/pull/62"
+      ]
     },
     {
       "id": "SEC-CI-05",
       "severity": "low",
       "location": "configs/gate-status.json:4",
-      "summary": "`total_enforced_repositories` is stale at `39` instead of the current `40` active repositories (`audit-engine` REPO-040 omitted)."
+      "summary": "`total_enforced_repositories` is stale at `39` instead of the current `40` active repositories (`audit-engine` REPO-040 omitted).",
+      "status": "REMEDIATED",
+      "remediation_task_uid": "MR-AUDIT-REM-03",
+      "remediated_in_prs": [
+        "https://github.com/WORLD-OF-METARANG/ci-actions/pull/62"
+      ]
     }
   ],
   "hyperscale_and_debt_findings": [
