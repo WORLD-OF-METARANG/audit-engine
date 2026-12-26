@@ -143,13 +143,13 @@ sequenceDiagram
 
 ### 4. Security, Cryptography, Supply-Chain & CI Gate Audit
 
-| Finding ID | Severity | Location | Forensic Observation |
-| :--- | :---: | :--- | :--- |
-| **SEC-CI-01** | **HIGH** | `actions/scan-secrets/action.yml:13-17` | Downloads `gitleaks_8.21.2_linux_x64.tar.gz` via `curl -sSL` and installs it to `/usr/local/bin/gitleaks` without verifying its SHA-256 tarball checksum. |
-| **SEC-CI-02** | **HIGH** | `configs/gitleaks.toml:20-25` | Global allowlist exempts `^\.github/workflows/` and `^docs/` across all 40 repositories, creating a blind spot if secrets are leaked in workflow YAML or documentation files. |
-| **SEC-CI-03** | **MEDIUM** | `configs/semgrep-custom-rules.yml:52` | Rule `metarang-github-actions-unpinned-external-action` uses `severity: WARNING` instead of `ERROR`, allowing mutable third-party tags in consumer workflows to avoid hard-failing Semgrep. |
-| **SEC-CI-04** | **MEDIUM** | `.github/workflows/metarang-core.yml:16-20` | Top-level `permissions` grants broad `write` scopes (`contents`, `pull-requests`, `issues`, `security-events`) globally instead of least-privilege per-job permissions. |
-| **SEC-CI-05** | **LOW** | `configs/gate-status.json:4` | `total_enforced_repositories` is stale at `39` instead of the current `40` active repositories (`audit-engine` REPO-040 omitted). |
+| Finding ID | Severity | Status | Location | Forensic Observation |
+| :--- | :---: | :---: | :--- | :--- |
+| **SEC-CI-01** | **HIGH** | **REMEDIATED** (`ci-actions#62`) | `actions/scan-secrets/action.yml:13-17` | Downloads `gitleaks_8.21.2_linux_x64.tar.gz` via `curl -sSL` and installs it to `/usr/local/bin/gitleaks` without verifying its SHA-256 tarball checksum. |
+| **SEC-CI-02** | **HIGH** | **REMEDIATED** (`ci-actions#62`) | `configs/gitleaks.toml:20-25` | Global allowlist exempts `^\.github/workflows/` and `^docs/` across all 40 repositories, creating a blind spot if secrets are leaked in workflow YAML or documentation files. |
+| **SEC-CI-03** | **MEDIUM** | **REMEDIATED** (`ci-actions#62`) | `configs/semgrep-custom-rules.yml:52` | Rule `metarang-github-actions-unpinned-external-action` uses `severity: WARNING` instead of `ERROR`, allowing mutable third-party tags in consumer workflows to avoid hard-failing Semgrep. |
+| **SEC-CI-04** | **MEDIUM** | **REMEDIATED** (`ci-actions#62`) | `.github/workflows/metarang-core.yml:16-20` | Top-level `permissions` grants broad `write` scopes (`contents`, `pull-requests`, `issues`, `security-events`) globally instead of least-privilege per-job permissions. |
+| **SEC-CI-05** | **LOW** | **REMEDIATED** (`ci-actions#62`) | `configs/gate-status.json:4` | `total_enforced_repositories` is stale at `39` instead of the current `40` active repositories (`audit-engine` REPO-040 omitted). |
 
 **Governance & Zero-Override Posture:** Every repository in `devops-cybersecurity` enforces LF line endings, `git commit -s` DCO sign-off, explicit secret passing (zero `secrets: inherit`), and zero inline SAST or secret-scanner bypass annotations. Actionable remediation tasks are tracked in `WORLD-OF-METARANG/task-hub`.
 
@@ -204,11 +204,11 @@ sequenceDiagram
 
 ### ۳. یافته‌های ممیزی امنیت، رمزنگاری و زنجیره تأمین
 
-1. **SEC-CI-01 (HIGH)** — `actions/scan-secrets/action.yml:13-17`: Downloads `gitleaks_8.21.2_linux_x64.tar.gz` via `curl -sSL` and installs it to `/usr/local/bin/gitleaks` without verifying its SHA-256 tarball checksum.
-2. **SEC-CI-02 (HIGH)** — `configs/gitleaks.toml:20-25`: Global allowlist exempts `^\.github/workflows/` and `^docs/` across all 40 repositories, creating a blind spot if secrets are leaked in workflow YAML or documentation files.
-3. **SEC-CI-03 (MEDIUM)** — `configs/semgrep-custom-rules.yml:52`: Rule `metarang-github-actions-unpinned-external-action` uses `severity: WARNING` instead of `ERROR`, allowing mutable third-party tags in consumer workflows to avoid hard-failing Semgrep.
-4. **SEC-CI-04 (MEDIUM)** — `.github/workflows/metarang-core.yml:16-20`: Top-level `permissions` grants broad `write` scopes (`contents`, `pull-requests`, `issues`, `security-events`) globally instead of least-privilege per-job permissions.
-5. **SEC-CI-05 (LOW)** — `configs/gate-status.json:4`: `total_enforced_repositories` is stale at `39` instead of the current `40` active repositories (`audit-engine` REPO-040 omitted).
+1. **SEC-CI-01 (HIGH — REMEDIATED via `ci-actions#62`)** — `actions/scan-secrets/action.yml:13-17`: Downloads `gitleaks_8.21.2_linux_x64.tar.gz` via `curl -sSL` and installs it to `/usr/local/bin/gitleaks` without verifying its SHA-256 tarball checksum.
+2. **SEC-CI-02 (HIGH — REMEDIATED via `ci-actions#62`)** — `configs/gitleaks.toml:20-25`: Global allowlist exempts `^\.github/workflows/` and `^docs/` across all 40 repositories, creating a blind spot if secrets are leaked in workflow YAML or documentation files.
+3. **SEC-CI-03 (MEDIUM — REMEDIATED via `ci-actions#62`)** — `configs/semgrep-custom-rules.yml:52`: Rule `metarang-github-actions-unpinned-external-action` uses `severity: WARNING` instead of `ERROR`, allowing mutable third-party tags in consumer workflows to avoid hard-failing Semgrep.
+4. **SEC-CI-04 (MEDIUM — REMEDIATED via `ci-actions#62`)** — `.github/workflows/metarang-core.yml:16-20`: Top-level `permissions` grants broad `write` scopes (`contents`, `pull-requests`, `issues`, `security-events`) globally instead of least-privilege per-job permissions.
+5. **SEC-CI-05 (LOW — REMEDIATED via `ci-actions#62`)** — `configs/gate-status.json:4`: `total_enforced_repositories` is stale at `39` instead of the current `40` active repositories (`audit-engine` REPO-040 omitted).
 
 ---
 
