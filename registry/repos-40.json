@@ -838,8 +838,12 @@
         "security-red-team",
         "backend-microservices"
       ],
-      "detected_stack": [],
-      "raw_tech_summary": "ERROR: HTTP 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+      "detected_stack": [
+        "Python 3.12",
+        "Caddy HTTP/3 QUIC",
+        "TLS 1.3 Dual-Hop mTLS"
+      ],
+      "raw_tech_summary": "Python 3.12 | Caddy HTTP/3 QUIC (configs/Caddyfile.h3-strict) | TLS 1.3 Dual-Hop mTLS (https://github.com/WORLD-OF-METARANG/security-http3-api/blob/main/policies/http3-zero-override-policy.json)",
       "description": "Secure HTTP/3 API with TLS 1.3, QUIC, and mTLS — designed to prevent MitM attacks and enforce strong end-to-end transport security.",
       "created_at": null,
       "last_pushed": null,
@@ -1004,6 +1008,17 @@
       "issue_guard": "bug-only-locked"
     },
     {
+      "name": "audit-engine",
+      "url": "https://github.com/WORLD-OF-METARANG/audit-engine",
+      "layer": "core",
+      "science_branch": "devsecops-automation",
+      "ci_profile": "python",
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "devsecops-automation"
+      ],
+      "migration_status": "active",
+      "issue_guard": "bug-only-locked",
       "repo_id": "REPO-040",
       "org_name": "WORLD-OF-METARANG",
       "repo_slug": "audit-engine",

@@ -3,49 +3,50 @@
 > **Audit Release:** `AUDIT-v2026.12.19-R3` · **Baseline Commit:** `93f32ecd9cf7c13e5a7d37aa5fb3f4644f636375`  
 > **Forensic Vault Reference:** `WORLD-OF-METARANG/audit-engine/catalog/devops-cybersecurity/audit-engine/FORENSIC_DOSSIER.md`
 
+## 0. Autonomous Preflight Bootloader (Self-Discovering Governance Context)
+Before designing, editing, or opening Pull Requests in `WORLD-OF-METARANG/audit-engine` (`REPO-040`), autonomous AI agents (Antigravity / Gemini CLI) MUST extract live governance laws, contract boundaries, active `TH-04` leases, forensic dossiers, and registered algorithms directly from the repositories:
+- **Local CLI Preflight:** `PYTHONDONTWRITEBYTECODE=1 python3 ../task-hub/scripts/metarang_preflight.py --repos audit-engine`
+- **Edge MCP Tool (`/mcp/dev`):** `metarang_get_live_governance_context({ "repos": ["audit-engine"] })`
+- **Living Constitution (`v2.9.0`):** `WORLD-OF-METARANG/executive-specs/constitution/governance-constitution.json`
+
 ## 1. Repository Identity, 4D Taxonomy & Blast Radius
 - **Repository:** `WORLD-OF-METARANG/audit-engine` (`REPO-040` / operational alias `REPO-040`) · License `AGPL-3.0-only`
-- **Science Branch:** `devops-cybersecurity`
+- **Science Branch:** `devops-cybersecurity` (`devsecops-automation`)
 - **Execution Plane:** `AI-Governance-Specs` (`declarative-schema-or-ci`)
-- **Criticality Tier:** `Tier-0-Constitutional` (`87%` Audit Readiness Score)
-- **Signals & Alert Channel:** `400` Structural + `8` Operational Flows = `408` combined signals · Bale Group `6129972728`.
-- **Source Footprint:** `47` tracked files, `1,371` source/workflow LOC (`1,417` total code LOC), `2` test file(s) (`3` test cases), **`71` indexed symbols**.
+- **Criticality Tier:** `Tier-0-Constitutional`
+- **Signals & Alert Channel:** Plane A (`10` structural layers per active repository resolved dynamically from `task-hub/schema/repo-registry.json`) + Plane B (`8` live operational flow probes) · Bale Group `6129972728`.
 - **Atomic-Lock Peers:** `ci-actions`, `github-bale-router`, `repo-topology`, `code-graph`, `executive-specs`, `metarang-media`, `task-hub`.
+- **Forensic Master Playbook:** [`FORENSIC_MASTER_PLAYBOOK.md`](./FORENSIC_MASTER_PLAYBOOK.md) — canonical procedure for the 5-Vault architecture (`audit-engine`, `code-graph`, `repo-topology`, `executive-specs`, `metarang-media`), full-depth 7-language `README.md` parity, staged rollout across all active registry repositories, and incremental `pr-delta` updates.
 
+## 2. Ground-Truth Module Boundaries & Forensic Remediation Ledger
+- **`.github/workflows/cloud-gemini-7lang-readme-sync.yml` (`workflow`):** `Cloud Gemini REST + MCP Staged Deep Forensic & 7-Lang Pipeline`
+- **`.github/workflows/cyclic-audit-loop.yml` (`workflow`):** `Cyclic Two-Plane Polyrepo & Operational Flow Audit Loop`
+- **`.github/workflows/metarang-core.yml` (`workflow`):** `MetaRang Unified Governance & CI`
+- **`.github/workflows/stage-k6-auth-audit.yml` (`workflow`):** `Stage k6 Auth & Session Audit (AUD-05)`
+- **`engine/ten_layer_auditor.py` (`python`, `ALG-AI-03`):** Dynamic 10-layer structural & 8-flow operational auditor
+- **`engine/governance_metrics.py` (`python`, `ALG-AI-04`):** Dynamic-`N` 7 governance metrics evaluator (`GPI`, `CDR`, `AOR`, `TTFG`, `BRI`, `CCR`, `DCR`)
+- **`engine/dossier_url_index.py` (`python`, `ALG-AI-05`):** Canonical forensic dossier URL index builder & SHA-256 verifier
+- **`engine/modular_anti_hardcode_auditor.py` (`python`):** `AE-MOD-01..04` LOC ceiling & anti-hardcode verifier
+- **`engine/operational_flow_probes.py` (`python`):** Hardened TLS 1.2+, schema-validated & `X-Audit-Key`-capable operational probes
+- **`engine/llm_output_guard.py` (`python`):** Confined output path guard (`confine_path`, `guarded_write_text`, `confined_write_json`)
+- **`mcp/polyrepo-stdio-server.mjs` (`javascript`):** JSON-RPC 2.0 STDIO Polyrepo MCP server
 
-- **Forensic Master Playbook:** [`FORENSIC_MASTER_PLAYBOOK.md`](./FORENSIC_MASTER_PLAYBOOK.md) — canonical procedure for the 5-Vault architecture (`audit-engine`, `code-graph`, `repo-topology`, `executive-specs`, `metarang-media`), full-depth 7-language `README.md` parity, 12-stage 41-repository rollout (`stage0-pilot` through `stage8b-web3`), incremental `pr-delta` updates, and the mandatory pre-push CI ordering rule (**create, assign `hosseinqadiri`, and link the repository sub-issue to `task-hub` BEFORE pushing a new branch**).
-
-## 2. Ground-Truth Module Boundaries & Active Security Alerts
-- **`.github/workflows/cloud-gemini-7lang-readme-sync.yml` (`75` LOC, `workflow`):** `Cloud Gemini CLI + MCP Staged Deep Forensic & 7-Lang Pipeline`
-- **`.github/workflows/cyclic-audit-loop.yml` (`26` LOC, `workflow`):** `Cyclic Two-Plane Polyrepo & Operational Flow Audit Loop`
-- **`.github/workflows/metarang-core.yml` (`60` LOC, `workflow`):** `MetaRang Unified Governance & CI`
-- **`engine/__init__.py` (`0` LOC, `python`):** declarative
-- **`engine/badge_generator.py` (`43` LOC, `python`):** `render_flat_svg_badge`, `generate_all_badges`
-- **`engine/cloud_gemini_7lang_worker.py` (`548` LOC, `python`):** `AUDIT_ROOT`, `SAFE_SLUG_RE`, `GEMINI_API_BASE`, `MODEL_CASCADE`, `AUDIT_VERSION_R3`, `HEADER_START`, `HEADER_END`, `SKIP_DIRS`
-- **`engine/evidence_pack_builder.py` (`13` LOC, `python`):** `ROOT`, `CATALOG_FP`, `load_40_repo_catalog`
-- **`engine/operational_flow_probes.py` (`119` LOC, `python`):** `INFRA_AUDIT_BALE_GROUP_ID`, `FLOW_WEIGHTS`, `PERSIAN_CHAR_RE`, `BOILERPLATE_EN_RE`, `USER_AGENT`, `GOV_WORKER_URL`, `check_bilingual_title_defects`, `_http_json`
-- **`engine/readme_7lang_synchronizer.py` (`43` LOC, `python`):** `FALLBACK_LOCALES`, `load_dynamic_locales`, `build_audit_header_block`
-- **`engine/self_healing_orchestrator.py` (`58` LOC, `python`):** `INFRA_AUDIT_BALE_GROUP_ID`, `MAX_ATTEMPTS_PER_24H`, `SELF_HEAL_COMMIT_PREFIX`, `compute_fault_fingerprint`, `evaluate_repair_eligibility`, `evaluate_blast_radius_gate`
-- **`engine/ten_layer_auditor.py` (`240` LOC, `python`):** `ROOT`, `ORG_BASE`, `INFRA_AUDIT_BALE_GROUP_ID`, `USES_RE`, `SHA40_RE`, `SECRET_RE`, `TEN_LAYER_WEIGHTS`, `load_40_registry`
-- **`mcp/polyrepo-stdio-server.mjs` (`140` LOC, `javascript`):** `ORG_BASE`, `CACHE_FP`, `AUDIT_CATALOG_FP`, `LOCAL_CATALOG_FP`, `LOCALES_FP`, `loadCatalog`, `CANONICAL_GLOSSARY`, `TOOLS`
-- **`perf_k6/__init__.py` (`0` LOC, `python`):** declarative
-- **`perf_k6/adaptive_scheduler.py` (`6` LOC, `python`):** `evaluate_telemetry_circuit_breaker`
-
-### Active Forensic Alerts (`AUDIT-v2026.12.19-R3`)
-- **`SEC-AE-01` (HIGH)** — `.github/workflows/cloud-gemini-7lang-readme-sync.yml:33-47,74`: Unpinned global `npm install -g @google/gemini-cli`, mismatched checkout/setup-python 40-char SHAs vs `ci-actions@v2` canonical SHAs, non-standard `PREFERRED_GEMINI_MODEL='gemini-3.8-flash'`, and unconditional `--force` branch push.
-- **`SEC-AE-02` (MEDIUM)** — `engine/__pycache__/*.pyc & tests/__pycache__/*.pyc`: 9 compiled Python 3.14 `.pyc` bytecode binaries are committed to `origin/main` due to missing `.gitignore`.
-- **`SEC-AE-03` (MEDIUM)** — `engine/operational_flow_probes.py:37-49`: Unauthenticated HTTP probes in `_http_json()` swallow broad `Exception` without TLS certificate/response-schema hardening or authenticated audit header injection.
-- **`SEC-AE-04` (MEDIUM)** — `engine/cloud_gemini_7lang_worker.py:384-396`: Invokes `gh auth setup-git` and external `gemini` CLI via `subprocess.run` with cross-repo installation token in shared environment without explicit output/path confinement beyond `SAFE_SLUG_RE`.
-- **`SEC-AE-05` (LOW)** — `engine/badge_generator.py:29`: Hardcodes `95%` for `badges/audit-engine.svg` instead of reading `audit-engine`'s computed stability score (`87%`) from `audits/latest-audit-report.json`.
+### Remediated Forensic Findings (`AUDIT-v2026.12.19-R3` -> `REMEDIATED`)
+- **`SEC-AE-01` (REMEDIATED via PR `#33`)** — `.github/workflows/cloud-gemini-7lang-readme-sync.yml`: Eliminated unpinned global `@google/gemini-cli`, aligned 40-char Action SHAs, enforced `permissions: {}`, and replaced `--force` with `--force-with-lease`.
+- **`SEC-AE-02` (REMEDIATED via PR `#33`)** — `.gitignore`: Excluded `__pycache__/` and `*.py[cod]` and purged tracked `.pyc` artifacts.
+- **`SEC-AE-03` (REMEDIATED via PR `#33`)** — `engine/operational_flow_probes.py`: Enforced verified `https://` TLS context (`CERT_REQUIRED`), response schema checks, and `X-Audit-Key` / Bearer audit headers.
+- **`SEC-AE-04` (REMEDIATED via PR `#33`)** — `engine/cloud_gemini_7lang_worker.py` & `engine/llm_output_guard.py`: Enforced strict path confinement and token isolation.
+- **`SEC-AE-05` (REMEDIATED via PR `#33`)** — `engine/badge_generator.py`: Replaced hardcoded `95%` badge score with dynamic `resolve_repo_stability_pct()`.
+- **`DEBT-AE-01` (REMEDIATED via `MR-AUDIT-REM-09` Stage-2)** — `registry/repos-40.json` & `registry/repos-registry.json`: Normalized `"name": "audit-engine"` on entry `[39]` and reconciled `security-http3-api` `raw_tech_summary` & `ci_profile`.
 
 ## 3. Mandatory Verification & Governance Workflow
-- **No Direct Main Commits:** Every change requires an approved `WORLD-OF-METARANG/task-hub` `Task-UID`, DCO sign-off (`git commit -s`), valid `Citizen-ID`, and `Closes WORLD-OF-METARANG/audit-engine#<issue>`.
-- **Mandatory Local Verification Command:**
+- **No Direct Main Commits:** Every change requires an approved `WORLD-OF-METARANG/task-hub` `Task-UID`, DCO sign-off (`git commit -s`), valid `Citizen-ID`, and plain `Refs` or `Closes WORLD-OF-METARANG/...#<issue>`.
+- **Mandatory Local Verification Commands:**
   ```bash
-  PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
-  python3 engine/ten_layer_auditor.py --validate-only
+  PYTHONDONTWRITEBYTECODE=1 python3 -m engine.ten_layer_auditor --validate-only
+  PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. pytest -v tests/
   ```
-- **Zero-Override Invariants:** Enforce LF line endings, 40-char Commit SHA pinning for all third-party GitHub Actions, SHA-256 digests (`hashlib.sha256`), and zero inline SAST or secret-scanner bypass annotations.
+- **Zero-Override Invariants:** Enforce LF line endings, workflow-root `permissions: {}`, 40-char Commit SHA pinning for all third-party GitHub Actions, SHA-256 digests (`hashlib.sha256`), and zero inline SAST or secret-scanner bypass annotations.
 
 ## 4. Autonomous Gemini CLI & MCP Tooling
 - Inspect `code-graph/snapshots/repos/audit-engine.symbols.json` and call `get_repo_evidence_pack("audit-engine")` on `audit-engine/mcp/polyrepo-stdio-server.mjs` or `dev_get_repo_topology_impact` on `ai-mcp-server` (`/mcp/dev`) before changing any contract, workflow, or policy boundary.
@@ -53,13 +54,13 @@
 ---
 
 <!-- METARANG-GOV-GRAPH:START -->
-## Live Governance Graph & Agent Preflight (`v2.3.0`)
-- **Preflight CLI:** `python3 ../task-hub/scripts/metarang_preflight.py --repos audit-engine --format markdown --live-leases`
+## Live Governance Graph & Agent Preflight (`v2.9.0`)
+- **Preflight CLI:** `PYTHONDONTWRITEBYTECODE=1 python3 ../task-hub/scripts/metarang_preflight.py --repos audit-engine --format markdown --live-leases`
 - **Edge MCP Tool:** `metarang_get_live_governance_context({ "repos": ["audit-engine"] })`
-- **Living Constitution:** [`governance-constitution.json`](https://github.com/WORLD-OF-METARANG/executive-specs/blob/main/constitution/governance-constitution.json) (`v2.3.0` · `AE-MOD-01`, `AE-HC-02`, `GOV-STAGE-11`, `GOV-RCA-12`)
+- **Living Constitution:** [`governance-constitution.json`](https://github.com/WORLD-OF-METARANG/executive-specs/blob/main/constitution/governance-constitution.json) (`v2.9.0` · `AE-MOD-01`, `AE-HC-02`, `GOV-STAGE-11`, `GOV-RCA-12`, `GOV-PRIV-13`, `GOV-DATA-14`, `GOV-AUTONOMY-15`)
 - **GOV-STAGE-11 Branch Rule:** Non-Dokploy repository (`dokploy_stage_enabled: false`): open DCO-signed PRs directly against `main` with `ci-actions@v2` gates.
-- **Upstream Providers:** None · **Downstream `LOCKSTEP` Consumers:** `multiverse-foundation`
+- **Upstream Providers:** `ci-actions`, `task-hub` · **Downstream `LOCKSTEP` Consumers:** `multiverse-foundation`
 - **Cataloged `ALG-*` Guards (`CG-ALGO-01`):** `ALG-AI-03`, `ALG-AI-04`, `ALG-AI-05` ([registry](https://github.com/WORLD-OF-METARANG/core-algorithms/blob/main/catalog/algorithms-registry.json))
-- **Local Verification Commands:** `pytest -v tests/`
+- **Local Verification Commands:** `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. pytest -v tests/`
 - **Master Google Sheet (10 Live Commenter Tabs):** [Discussions_Queue](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1003#gid=1003) · [Repo_Registry](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=0#gid=0) · [Issues_Queue](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1002#gid=1002) · [Dashboard_Summary](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1001#gid=1001) · [Repo_Readmes_Master](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=656180027#gid=656180027) · [Org_Audit_Snapshots](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1005#gid=1005) · [Contributors_Master](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=483767247#gid=483767247) · [Forensic_Bugs_Tracker](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=491700838#gid=491700838) · [Historical_Tasks_Catalog](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=25717900#gid=25717900) · [Core_Algorithms_Registry](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1804485187#gid=1804485187)
 <!-- METARANG-GOV-GRAPH:END -->

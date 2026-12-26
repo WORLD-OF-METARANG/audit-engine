@@ -111,25 +111,49 @@
       "id": "SEC-GH-01",
       "severity": "critical",
       "location": "templates/metarang-core.yml:20-45",
-      "summary": "4 reusable jobs point to mutable deprecated `@main` paths under `WORLD-OF-METARANG/.github/.github/workflows/reusable-*.yml@main` instead of `ci-actions@v2`, `ai-spec-gate` omits `security-gate` from `needs`, and line 45 has broken single-brace `${ secrets.GEMINI_API_KEY }`."
+      "summary": "4 reusable jobs point to mutable deprecated `@main` paths under `WORLD-OF-METARANG/.github/.github/workflows/reusable-*.yml@main` instead of `ci-actions@v2`, `ai-spec-gate` omits `security-gate` from `needs`, and line 45 has broken single-brace `${ secrets.GEMINI_API_KEY }`.",
+      "status": "REMEDIATED",
+      "remediation_task_uid": "MR-AUDIT-REM-03",
+      "remediated_in_prs": [
+        "https://github.com/WORLD-OF-METARANG/.github/pull/18",
+        "https://github.com/WORLD-OF-METARANG/.github/pull/19"
+      ]
     },
     {
       "id": "SEC-GH-02",
       "severity": "high",
       "location": ".github/workflows/",
-      "summary": "Repository lacks its own `.github/workflows/metarang-core.yml` CI caller on `origin/main` and has `0` unit tests for its `302` LOC of privileged org-admin Python scripts."
+      "summary": "Repository lacks its own `.github/workflows/metarang-core.yml` CI caller on `origin/main` and has `0` unit tests for its `302` LOC of privileged org-admin Python scripts.",
+      "status": "REMEDIATED",
+      "remediation_task_uid": "MR-AUDIT-REM-03",
+      "remediated_in_prs": [
+        "https://github.com/WORLD-OF-METARANG/.github/pull/18",
+        "https://github.com/WORLD-OF-METARANG/.github/pull/19"
+      ]
     },
     {
       "id": "SEC-GH-03",
       "severity": "high",
       "location": "scripts/configure_repo_standards.py:32-36,59-127",
-      "summary": "`REQUIRED_CHECKS` omits `security-gate / security-summary-gate`, branch protection disables `enforce_admins` and `require_code_owner_reviews`, and mutating GitHub API calls (`post`/`patch`/`put`) do not check `raise_for_status()`."
+      "summary": "`REQUIRED_CHECKS` omits `security-gate / security-summary-gate`, branch protection disables `enforce_admins` and `require_code_owner_reviews`, and mutating GitHub API calls (`post`/`patch`/`put`) do not check `raise_for_status()`.",
+      "status": "REMEDIATED",
+      "remediation_task_uid": "MR-AUDIT-REM-03",
+      "remediated_in_prs": [
+        "https://github.com/WORLD-OF-METARANG/.github/pull/18",
+        "https://github.com/WORLD-OF-METARANG/.github/pull/19"
+      ]
     },
     {
       "id": "SEC-GH-04",
       "severity": "medium",
       "location": "profile/README.md & SECURITY.md & governance/repo-migration-map.json",
-      "summary": "`profile/README.md` cites stale '35 Repositories' (actual: 40), `SECURITY.md` cites deprecated `WORLD-OF-METARANG/security-gate` instead of `ci-actions@v2`, and `scripts/*.py` lack pinned `requirements.txt`."
+      "summary": "`profile/README.md` cites stale '35 Repositories' (actual: 40), `SECURITY.md` cites deprecated `WORLD-OF-METARANG/security-gate` instead of `ci-actions@v2`, and `scripts/*.py` lack pinned `requirements.txt`.",
+      "status": "REMEDIATED",
+      "remediation_task_uid": "MR-AUDIT-REM-03",
+      "remediated_in_prs": [
+        "https://github.com/WORLD-OF-METARANG/.github/pull/18",
+        "https://github.com/WORLD-OF-METARANG/.github/pull/19"
+      ]
     }
   ],
   "hyperscale_and_debt_findings": [

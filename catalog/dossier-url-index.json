@@ -23,7 +23,7 @@
       "dossier_url": "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/.github/FORENSIC_DOSSIER.md",
       "technical_analysis_path": "catalog/devops-cybersecurity/.github/technical-analysis.json",
       "technical_analysis_url": "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/.github/technical-analysis.json",
-      "dossier_sha256": "bdb09068db06af2529a9360d95d4acb9ffdda1d5eeb7c8411a12b98bc6c74c16"
+      "dossier_sha256": "bc1a08983d25dbf89915b3389521c3e379f287348b456d0d4d89ca4947cc9c9c"
     },
     "ci-actions": {
       "repo_id": "REPO-003",
@@ -33,7 +33,7 @@
       "dossier_url": "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/ci-actions/FORENSIC_DOSSIER.md",
       "technical_analysis_path": "catalog/devops-cybersecurity/ci-actions/technical-analysis.json",
       "technical_analysis_url": "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/ci-actions/technical-analysis.json",
-      "dossier_sha256": "5df84366b13daa9fdf3baeb5765cf5dd9ad530ec2a16d22294c9e902b0b49728"
+      "dossier_sha256": "08fe6edee2236240f66b1bf3340439189ab95ce760fe5390094bf5c65c699844"
     },
     "repo-topology": {
       "repo_id": "REPO-004",
@@ -403,7 +403,7 @@
       "dossier_url": "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/audit-engine/FORENSIC_DOSSIER.md",
       "technical_analysis_path": "catalog/devops-cybersecurity/audit-engine/technical-analysis.json",
       "technical_analysis_url": "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/audit-engine/technical-analysis.json",
-      "dossier_sha256": "63835310c7c18f146d52c5c515f18eaa743cd74b7fc7b33c8a642c197c05b162"
+      "dossier_sha256": "b66d4465629ddec6e6937fc2d7d3a29100a6860058103cc29d831f991357f822"
     },
     "multiverse-foundation": {
       "repo_id": "REPO-041",

@@ -247,31 +247,56 @@
       "id": "SEC-AE-01",
       "severity": "high",
       "location": ".github/workflows/cloud-gemini-7lang-readme-sync.yml:33-47,74",
-      "summary": "Unpinned global `npm install -g @google/gemini-cli`, mismatched checkout/setup-python 40-char SHAs vs ci-actions@v2 canonical SHAs, non-standard PREFERRED_GEMINI_MODEL='gemini-3.8-flash', and unconditional `--force` branch push."
+      "summary": "Unpinned global `npm install -g @google/gemini-cli`, mismatched checkout/setup-python 40-char SHAs vs ci-actions@v2 canonical SHAs, non-standard PREFERRED_GEMINI_MODEL='gemini-3.8-flash', and unconditional `--force` branch push.",
+      "status": "REMEDIATED",
+      "remediation_task_uid": "MR-AUDIT-REM-09",
+      "remediated_in_prs": [
+        "https://github.com/WORLD-OF-METARANG/audit-engine/pull/33"
+      ]
     },
     {
       "id": "SEC-AE-02",
       "severity": "medium",
       "location": "engine/__pycache__/*.pyc & tests/__pycache__/*.pyc",
-      "summary": "9 compiled Python 3.14 `.pyc` bytecode binaries are committed to origin/main due to missing `.gitignore`."
+      "summary": "9 compiled Python 3.14 `.pyc` bytecode binaries are committed to origin/main due to missing `.gitignore`.",
+      "status": "REMEDIATED",
+      "remediation_task_uid": "MR-AUDIT-REM-09",
+      "remediated_in_prs": [
+        "https://github.com/WORLD-OF-METARANG/audit-engine/pull/33"
+      ]
     },
     {
       "id": "SEC-AE-03",
       "severity": "medium",
       "location": "engine/operational_flow_probes.py:37-49",
-      "summary": "Unauthenticated HTTP probes in `_http_json()` swallow broad `Exception` without TLS certificate/response-schema hardening or authenticated audit header injection."
+      "summary": "Unauthenticated HTTP probes in `_http_json()` swallow broad `Exception` without TLS certificate/response-schema hardening or authenticated audit header injection.",
+      "status": "REMEDIATED",
+      "remediation_task_uid": "MR-AUDIT-REM-09",
+      "remediated_in_prs": [
+        "https://github.com/WORLD-OF-METARANG/audit-engine/pull/33"
+      ]
     },
     {
       "id": "SEC-AE-04",
       "severity": "medium",
       "location": "engine/cloud_gemini_7lang_worker.py:384-396",
-      "summary": "Invokes `gh auth setup-git` and external `gemini` CLI via `subprocess.run` with cross-repo installation token in shared environment without explicit output/path confinement beyond `SAFE_SLUG_RE`."
+      "summary": "Invokes `gh auth setup-git` and external `gemini` CLI via `subprocess.run` with cross-repo installation token in shared environment without explicit output/path confinement beyond `SAFE_SLUG_RE`.",
+      "status": "REMEDIATED",
+      "remediation_task_uid": "MR-AUDIT-REM-09",
+      "remediated_in_prs": [
+        "https://github.com/WORLD-OF-METARANG/audit-engine/pull/33"
+      ]
     },
     {
       "id": "SEC-AE-05",
       "severity": "low",
       "location": "engine/badge_generator.py:29",
-      "summary": "Hardcodes `95%` for `badges/audit-engine.svg` instead of reading `audit-engine`'s computed stability score (`87%`) from `audits/latest-audit-report.json`."
+      "summary": "Hardcodes `95%` for `badges/audit-engine.svg` instead of reading `audit-engine`'s computed stability score (`87%`) from `audits/latest-audit-report.json`.",
+      "status": "REMEDIATED",
+      "remediation_task_uid": "MR-AUDIT-REM-09",
+      "remediated_in_prs": [
+        "https://github.com/WORLD-OF-METARANG/audit-engine/pull/33"
+      ]
     }
   ],
   "hyperscale_and_debt_findings": [
@@ -285,7 +310,9 @@
       "id": "DEBT-AE-01",
       "severity": "medium",
       "location": "registry/repos-40.json",
-      "summary": "Schema key inconsistency on entry #40 (`repo_slug` vs `name` on entries 1-39) and `ci_profile: 'golang'` mislabeling on `security-http3-api`."
+      "summary": "Schema key inconsistency on entry #40 (`repo_slug` vs `name` on entries 1-39) and `ci_profile: 'golang'` mislabeling on `security-http3-api`.",
+      "status": "REMEDIATED",
+      "remediation_task_uid": "MR-AUDIT-REM-09"
     },
     {
       "id": "TEST-AE-01",
