@@ -15,13 +15,13 @@
     {
       "snapshot_id": "SNAP-002",
       "audit_version": "AUDIT-v2026.12.19-R3",
-      "generated_at": "2026-12-20T19:36:16Z",
-      "total_repositories": 40,
-      "total_checks_executed": 408,
-      "organization_avg_stability_pct": 89.0,
-      "operational_flows_health_pct": 100,
+      "generated_at": "2026-12-29T14:33:56Z",
+      "total_repositories": 41,
+      "total_checks_executed": 418,
+      "organization_avg_stability_pct": 92.1,
+      "operational_flows_health_pct": 88,
       "total_defects_detected": 0,
-      "total_enhancements_proposed": 40,
+      "total_enhancements_proposed": 52,
       "self_healed_verified_count": 2,
       "security_gate_held_count": 6
     }

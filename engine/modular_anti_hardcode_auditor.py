@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 WORLD-OF-METARANG Modularity, Anti-Hardcode, Isolation & Simulator Auditor
-Enforces Living Constitution v2.3.0 rules: AE-MOD-01, AE-HC-02, AE-ISO-03, AE-SIM-04.
+Enforces Living Constitution v2.9.0 rules: AE-MOD-01, AE-HC-02, AE-ISO-03, AE-SIM-04, AE-SHEET-PARITY-05.
 """
 from __future__ import annotations
 
@@ -11,6 +11,11 @@ from pathlib import Path
 from typing import Any
 
 import json
+
+try:
+    from engine.sheet_parity_supervisor import audit_workspace_bot1002_contract, supervise_bot1002_sheet_parity
+except ImportError:
+    from sheet_parity_supervisor import audit_workspace_bot1002_contract, supervise_bot1002_sheet_parity
 
 GS_MAX_LOC = 140
 NEW_OPERATIONAL_SCRIPT_MAX_LOC = 300
@@ -54,6 +59,7 @@ EXEMPT_SELF_FILES = frozenset({
     "arbitration_quorum_gate.py",
     "arbitration-council.js",
     "cross_repo_contract_arbiter.py",
+    "sheet_parity_supervisor.py",
 })
 
 
@@ -81,6 +87,7 @@ def evaluate_ae_mod_rules(
     *,
     sheets_simulator_passed: bool | None = None,
     is_bot: bool = False,
+    sheet_parity_context: dict[str, Any] | None = None,
 ) -> list[dict[str, str]]:
     """Evaluate AE-MOD-01, AE-HC-02, AE-ISO-03, and AE-SIM-04 over PR file descriptors."""
     findings: list[dict[str, str]] = []
@@ -175,6 +182,8 @@ def evaluate_ae_mod_rules(
                 "message": "Edit touches `.gs` or `master-sheet-contract.json` without a verified Node `vm` `SpreadsheetApp` simulator test pass.",
             })
 
+    if sheet_parity_context is not None:
+        findings.extend(supervise_bot1002_sheet_parity(sheet_parity_context))
     return findings
 
 
@@ -207,7 +216,8 @@ def audit_directory_ae_mod(repo_dir: Path, run_simulator: bool = False) -> dict[
         else:
             sim_ok = sim_path.is_file()
 
-    findings = evaluate_ae_mod_rules(descriptors, sheets_simulator_passed=sim_ok)
+    sup = audit_workspace_bot1002_contract(repo_dir.parent) if (repo_dir / "schema/master-sheet-contract.json").is_file() else {"ok": True, "findings": []}
+    findings = evaluate_ae_mod_rules(descriptors, sheets_simulator_passed=sim_ok) + list(sup.get("findings") or [])
     return {
         "ok": len(findings) == 0,
         "gs_files_checked": len(gs_files),
