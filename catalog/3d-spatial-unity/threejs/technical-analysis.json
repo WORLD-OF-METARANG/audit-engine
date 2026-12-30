@@ -1,0 +1,33 @@
+{
+  "schema_version": "2.3.0",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "stage_id": "stage-genesis-ms-org-3d-showcase",
+  "generated_at": "2026-12-30T21:15:00Z",
+  "auditor": {
+    "github_handle": "hosseinqadiri",
+    "citizen_id": "HM-2000001"
+  },
+  "baseline_commit_sha": "ebdb14dfc04a4ad488b2ec03d867ddf4ae7eeaf4",
+  "metadata": {
+    "repo_id": "REPO-042",
+    "repo_slug": "threejs",
+    "full_name": "WORLD-OF-METARANG/threejs",
+    "license": "AGPL-3.0-only",
+    "science_branch": "3d-spatial-unity",
+    "execution_plane": "Spatial-Unity-GIS",
+    "dna_deployment_plane": "github-pages-static-webgl",
+    "criticality_tier": "Tier-2-Core-Domain"
+  },
+  "findings": [
+    {
+      "id": "TJS-01",
+      "severity": "LOW",
+      "title": "CDN import map lacks Subresource Integrity"
+    },
+    {
+      "id": "TJS-02",
+      "severity": "LOW",
+      "title": "Animated WebP loop renderer pending"
+    }
+  ]
+}

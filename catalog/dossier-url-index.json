@@ -3,7 +3,7 @@
   "task_uid": "MR-STAGE1-CROSSREPO-ARBITER-TH04-AND-DOSSIER-LINKS",
   "organization": "WORLD-OF-METARANG",
   "base_blob_url": "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main",
-  "total_repositories": 41,
+  "total_repositories": 42,
   "repositories": {
     "task-hub": {
       "repo_id": "REPO-001",
@@ -414,6 +414,16 @@
       "technical_analysis_path": "catalog/ai-mcp-graph/multiverse-foundation/technical-analysis.json",
       "technical_analysis_url": "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/multiverse-foundation/technical-analysis.json",
       "dossier_sha256": "2d141f41a1f1ef3f4a573d477f90f97b2a41c100ea2caea745263378dcfc0a19"
+    },
+    "threejs": {
+      "repo_id": "REPO-042",
+      "repo_slug": "threejs",
+      "catalog_category": "3d-spatial-unity",
+      "dossier_path": "catalog/3d-spatial-unity/threejs/FORENSIC_DOSSIER.md",
+      "dossier_url": "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/threejs/FORENSIC_DOSSIER.md",
+      "technical_analysis_path": "catalog/3d-spatial-unity/threejs/technical-analysis.json",
+      "technical_analysis_url": "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/threejs/technical-analysis.json",
+      "dossier_sha256": "f5ec12f23b7956f3df0cea2a77aabde9f5887233dda48c7d772627a2ee1fea25"
     }
   }
 }
