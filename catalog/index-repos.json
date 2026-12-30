@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "total_repositories": 41,
+  "total_repositories": 42,
   "repositories": {
     "task-hub": {
       "repo_id": "REPO-001",
@@ -3281,6 +3281,42 @@
       "task_hub_roadmap": [
         "MR-IDEA-RFC-001-BIRTH-REPO041-MFL (completed)",
         "EP-MFL-CORE-00 (staged)"
+      ]
+    },
+    "threejs": {
+      "repo_id": "REPO-042",
+      "repo_slug": "threejs",
+      "full_name": "WORLD-OF-METARANG/threejs",
+      "taxonomy": {
+        "science_branch": "3d-spatial-unity",
+        "execution_plane": "Spatial-Unity-GIS",
+        "criticality_tier": "Tier-2-Core-Domain",
+        "primary_stack_detected": ".mjs(4), .md(9), .json(3), .yml(3), .html(1)",
+        "audit_readiness_pct": 90
+      },
+      "top_level_directories": [
+        ".github/",
+        "docs/",
+        "renders/",
+        "src/",
+        "tests/"
+      ],
+      "top_level_files": [
+        ".gitattributes",
+        ".gitignore",
+        "AGENTS.md",
+        "FORENSIC_DOSSIER.md",
+        "LICENSE",
+        "README.md",
+        "index.html",
+        "metarang.dna.json",
+        "package.json"
+      ],
+      "entrypoints": [
+        "index.html"
+      ],
+      "contracts_and_schemas": [
+        "metarang.dna.json"
       ]
     }
   }

@@ -16,20 +16,20 @@ from engine.dossier_url_index import (
 
 
 class TestDossierUrlIndex(unittest.TestCase):
-    def test_all_41_dossiers_indexed_and_exist_on_disk(self):
+    def test_all_42_dossiers_indexed_and_exist_on_disk(self):
         self.assertTrue(DOSSIER_INDEX_PATH.is_file(), "catalog/dossier-url-index.json must exist")
         doc = json.loads(DOSSIER_INDEX_PATH.read_text(encoding="utf-8"))
         index_repos = json.loads(INDEX_REPOS_PATH.read_text(encoding="utf-8"))
         expected_slugs = set(index_repos["repositories"].keys())
         indexed_slugs = set(doc["repositories"].keys())
 
-        self.assertEqual(len(indexed_slugs), 41)
-        self.assertEqual(doc["total_repositories"], 41)
+        self.assertEqual(len(indexed_slugs), 42)
+        self.assertEqual(doc["total_repositories"], 42)
         self.assertEqual(indexed_slugs, expected_slugs)
 
         res = validate_dossier_url_index(DOSSIER_INDEX_PATH, CATALOG_ROOT)
         self.assertTrue(res["ok"])
-        self.assertEqual(res["total_repositories"], 41)
+        self.assertEqual(res["total_repositories"], 42)
 
     def test_every_dossier_url_matches_canonical_github_blob_format(self):
         doc = json.loads(DOSSIER_INDEX_PATH.read_text(encoding="utf-8"))
